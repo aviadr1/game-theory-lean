@@ -14,16 +14,37 @@ theorem duke_given_duke_assassin :
     (opponentDeals 0 3).countP (fun (i, j) => courtDeck i == .duke || courtDeck j == .duke) = 23 := by
   decide
 
+private def lacksBlock (action : Action) (hand : Fin 15 × Fin 15) : Bool :=
+  let canBlock := fun i => action.blockingRoles.contains (courtDeck i)
+  !(canBlock hand.1 || canBlock hand.2)
+
 /-- Count the named target's hands that contain no role able to block this action. -/
 def handsWithoutBlock (mine₁ mine₂ : Fin 15) (action : Action) : Nat :=
-  let canBlock := fun i => action.blockingRoles.contains (courtDeck i)
-  (opponentDeals mine₁ mine₂).countP fun (i, j) => !(canBlock i || canBlock j)
+  (opponentDeals mine₁ mine₂).countP (lacksBlock action)
 
 /-- Opening-deal snapshots for the two candidate hands, before any replacement or exchange. -/
 theorem captain_and_assassin_block_counts :
     courtDeck 6 = .captain ∧ (opponentDeals 0 6).length = 78 ∧
     handsWithoutBlock 0 6 .steal = 28 ∧ handsWithoutBlock 0 3 .assassinate = 45 := by
   decide
+
+/-- Count ordered pairs of rival hands satisfying a predicate, with neither physical
+    card shared across seats. Each individual hand is unordered. -/
+def countRivalDeals (a b : Fin 15)
+    (accept : (Fin 15 × Fin 15) → (Fin 15 × Fin 15) → Bool) : Nat :=
+  let hands := opponentDeals a b
+  (hands.map fun first => hands.countP fun second =>
+    first.1 != second.1 && first.1 != second.2 &&
+    first.2 != second.1 && first.2 != second.2 && accept first second).sum
+
+/-- With Duke and Captain, a free peek lets us choose either rival who cannot
+    block Steal. Without a peek we designate the first rival before the deal. -/
+theorem peek_before_steal :
+    countRivalDeals 0 6 (fun _ _ => true) = 4290 ∧
+    countRivalDeals 0 6 (fun first _ => lacksBlock .steal first) = 1540 ∧
+    countRivalDeals 0 6 (fun first second =>
+      lacksBlock .steal first || lacksBlock .steal second) = 2660 := by
+  decide +kernel
 
 /-- Contributor challenge. For any two distinct cards held by the observer, a target
     lacks a blocker exactly when both cards come from the remaining nonblocking cards.

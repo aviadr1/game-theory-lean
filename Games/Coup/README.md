@@ -2,6 +2,8 @@
 
 **Duke + Captain or Duke + Assassin?** Both can open with Tax and go from two coins to five. Captain protects that money from theft and can take coins from a rival. Assassin can threaten an influence on the next turn. Compare these hands by asking first what a target can block, then how often each hand can win a specified game.
 
+For a proof project that also applies to poker, Battleship or Liar’s Dice, see [five questions about hidden information](#five-questions-about-hidden-information).
+
 ## Warm-up · Can your target block?
 
 Pick a rival before the first action. You see your two cards and have no other evidence. Of the 78 equally likely two-card hands that rival could hold, how many give them no truthful block?
@@ -77,7 +79,33 @@ For a numerical example, suppose you look down at Duke and Assassin. A named riv
 
 These studies leave the exact three-player ranking in the benchmark above open. To ask which hand *wins most often*, specify the seat, the distribution of remaining cards, and how all players act. An adversarial guarantee, a best response to two known opponents, and an empirical win rate for a table of friends are three different quantities.
 
-## Problems for contributors
+## Five questions about hidden information
+
+### When is a private peek valuable?
+
+You hold Duke + Captain and must choose whom to steal from, before either rival acts. Both have two coins and always block truthfully when able. Of **4,290** equally likely ordered pairs of rival hands, a preselected rival cannot block in **1,540**. At least one rival cannot block in **2,660**. A free private signal identifying the vulnerable targets would therefore raise your chance of a successful Steal from **35.9% to 62.0%**. The signal is a hypothetical experiment. An actual Ambassador exchange costs a turn and reveals court cards. [Checked counts in `peek_before_steal`](OpeningHands.lean)
+
+**Prove the general rule.** In a finite decision problem with a fixed prior, payoff table and nonempty set of available actions, a costless private signal weakly increases the best expected payoff. Prove that the gain is zero exactly when one action maximizes conditional expected payoff for **every** signal value of positive probability. Apply it to choosing a square in Battleship. Can two different signals about the fleet leave the same square optimal?
+
+### When is a bluff free to try?
+
+**Prove a dominance criterion.** Suppose passing gives a fixed payoff `L`, getting caught gives the same `L`, and every outcome after acceptance pays at least `L`. Show the bluff weakly dominates passing against every response, and strictly improves the expectation against a fixed opponent policy exactly when the chance of an accepted outcome paying more than `L` is positive. The last-influence Contessa block is a worked application. Give a counterexample after relaxing one hypothesis, such as a poker bluff that risks additional chips.
+
+### Can a claim make its own content less likely?
+
+**Prove the three directions of a Bayesian update.** Let `H` mean the speaker holds the role and `C` mean they make the claim. Assume `0 < P(H) < 1` and `P(C) > 0`. Show that the sign of `P(H | C) − P(H)` equals the sign of `P(C | H) − P(C | ¬H)`. Produce three policies for taking Tax that give a positive, zero and negative update from the same prior. Transfer the example to a bid in Liar’s Dice by stating which fact about the bidder’s private dice the listener is trying to infer.
+
+### Can two hidden positions rule out a guaranteed win?
+
+**Build a certificate a solver can check.** Supply two positive-probability positions at the same decision that give the acting player identical observations, including their own past choices. For each, list the first moves from which some continuation could still guarantee a win, even if the player knew which position they were in. Prove that disjoint lists rule out any observation-based strategy winning almost surely from both positions, including randomized strategies. Try Battleship with one shot left and a one-cell ship in either of two squares. Then seek a pair of legal Coup histories with incompatible winning replies.
+
+### Can two honest tables reverse the ranking of two hands?
+
+**Open Coup question.** Keep the seat, conditional dealing rule, 18-turn horizon and win payoff from the [opening-hand benchmark](#open-question--which-hand-wins-most-against-two-honest-rivals) fixed. Allow the two rivals to use any publicly specified, observation-based honest policies, with nobody challenging. Does one pair of rival policies strictly favor Duke + Captain and another strictly favor Duke + Assassin? Within each comparison, use the same rival policies for both hands and optimize the holder’s honest strategy separately. Give four exact values, or certified bounds tight enough to establish both strict inequalities.
+
+The general notion is a partial order on **value profiles**. For each hand, record its best achievable expected payoff against each permitted table. Prove that two profiles are incomparable exactly when the ranking reverses between two tables. The same test can compare two starting hands in poker by changing only the rules and the permitted opponent policies.
+
+## Further Coup challenges
 
 | Question | A result someone could submit |
 |---|---|
