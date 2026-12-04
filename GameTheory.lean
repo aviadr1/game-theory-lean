@@ -1,2 +1,3 @@
 import GameTheory.FiniteGroup
 import GameTheory.TwoPlayerGame
+import GameTheory.ZeroSumGame
