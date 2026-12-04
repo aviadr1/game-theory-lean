@@ -6,6 +6,8 @@ For tooling, name the single improvement. See CONTRIBUTING.md. -->
 
 What one result does this PR deliver? Link the target. Explain how any supporting files serve that result.
 
+<!-- For a new game or challenge, name the player decision or mathematical insight, the information available, and what would demonstrate the answer. -->
+
 ## Argument
 
 <!-- The proof idea, or the rules being formalized. For an improvement, which repeated
