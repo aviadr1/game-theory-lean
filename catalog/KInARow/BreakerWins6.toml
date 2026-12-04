@@ -15,3 +15,8 @@ The sharpest unresolved case of k-in-a-row on Z^2: Maker wins k = 5 (via Allis
 play = "breaker-6"
 plain = "On an endless sheet of graph paper, one player (the Maker) tries to get 6 of their marks in a straight line, while the other (the Breaker) only tries to stop them. For 5 in a row the Maker wins, and for 8 or more the Breaker can block forever. Nobody knows who wins for 6. This open challenge asks you to prove the Breaker wins."
 math = "Open problem: in the Maker–Breaker game on ℤ² (Maker moves first; Maker wins by claiming 6 consecutive cells horizontally, vertically or diagonally), Breaker has a strategy that prevents Maker from ever completing such a line."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Play Breaker after Maker has claimed three adjacent points. Which reply disrupts a line of 6 in this finite practice window?"
+moves = [177, 158, 178, 159, 179]

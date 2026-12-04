@@ -15,3 +15,8 @@ The Taki card (play a run of one colour) makes this richer than UNO.
 play = "shed-runs"
 plain = "Taki is an Israeli card game similar to UNO, with extra cards such as Stop, Plus, King, and the Taki card that lets you play a whole run of one colour. The idea is to write down the rules exactly and prove who wins small two-player endgames where both hands are visible."
 math = "Proposed: formalize Taki (Stop, Plus, Change Direction, Change Colour, King, Taki/Super-Taki) and determine, with kernel-checked proofs, the winner of small open-hand 2-player endgames. Open."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "A red 1 is showing. You hold red 2 and red Stop, and your opponent holds only gold 2. Find the order that lets you go out first."
+endgame = { top = 0, hands = [[1, 4], [9]], stock = [16, 10] }

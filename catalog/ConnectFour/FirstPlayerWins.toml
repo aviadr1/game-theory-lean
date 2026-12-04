@@ -15,3 +15,7 @@ proved sound in Lean, plus a search for the remaining positions.
 play = "drop"
 plain = "Standard Connect Four (7 columns, 6 rows) was solved in 1988: the first player can always win, starting in the middle column. A checked proof is a huge challenge, since there are trillions of positions, so it needs clever certified shortcuts."
 math = "Standard Connect Four (7 columns × 6 rows, gravity, 4 in a row) is a forced first-player win (Allen; Allis 1988)."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Choose an opening column on the standard 7 × 6 board and test the threats that follow."

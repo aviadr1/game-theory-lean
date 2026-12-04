@@ -16,3 +16,8 @@ explicit constructive strategy for p = 5 or 7 remains open.
 play = "sylver-open"
 plain = "In Sylver Coinage, players take turns naming whole numbers that cannot be made by adding up previously named numbers (using each as often as you like); whoever is forced to name 1 loses. Opening with any prime number 5 or larger is a winning first move. Strangely, the proof shows a winning strategy exists without telling you how to play it."
 math = "For every prime p ≥ 5, naming p as the opening move of Sylver Coinage is winning for the first player: after every legal reply m₂ (m₂ ≥ 2 not in the numerical semigroup ⟨p⟩), the first player has a forced win (a player with no legal move ≥ 2 loses)."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Five has been named. Choose a legal reply in this bounded practice game and track which sums it rules out."
+openingNumber = 5

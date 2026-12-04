@@ -16,3 +16,7 @@ proof-certificate target between `ConnectFour/Board4x4Draw` (Tier 1) and full 7Ã
 play = "connect-6x4"
 plain = "On a Connect Four board 6 columns wide but only 4 rows high, the player who moves second can always win. That is surprising: going first is normally an advantage, but here the first player eventually runs out of safe moves."
 math = "Connect-4 with gravity on a board 6 columns wide and 4 rows high (4 in a row wins) is a forced win for the second player (Tromp)."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Try a first move on the six-column, four-row board. Which landing squares can the second player force you to provide?"

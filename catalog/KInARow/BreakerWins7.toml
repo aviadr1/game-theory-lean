@@ -19,3 +19,8 @@ conjectured to be a Breaker win via finite rectangular tiling reductions.
 play = "breaker-7"
 plain = "On an endless grid, the Maker tries to place 7 marks in a straight line and the Breaker tries to stop them forever. Most experts believe the Breaker wins, but it has never been proved; it is one of the famous open problems about such games. A proof, or a winning Maker strategy, would settle it."
 math = "Open problem: in the Maker–Breaker game on ℤ² (Maker moves first; Maker wins by claiming 7 consecutive cells horizontally, vertically or diagonally), Breaker has a strategy that prevents Maker from ever completing such a line (conjectured true)."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Play Breaker after Maker has claimed three adjacent points. Which reply disrupts a line of 7 in this finite practice window?"
+moves = [177, 158, 178, 159, 179]

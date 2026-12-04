@@ -13,3 +13,7 @@ Solved with area scoring and positional superko.
 play = "go"
 plain = "On a small 5 by 5 Go board, computer search has shown that Black, moving first, wins by 25 points, that is, Black can claim the whole board. The rules matter: points are counted by area, and repeating any earlier board position is forbidden."
 math = "Proposed: 5×5 Go with area scoring and positional superko has value +25 for Black (first player) under optimal play (computer-solved)."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Black to play on an empty 5 × 5 board with no komi. Try to take all 25 points under area scoring."

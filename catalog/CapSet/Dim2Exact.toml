@@ -16,3 +16,7 @@ Warm-up rung on the cap set ladder leading to `F_3^3` (9), `F_3^4` (20), `F_3^6`
 play = "cap"
 plain = "Take a mini SET deck with only 2 features, so 9 cards. What is the largest hand with no SET in it? The answer is 4: four 'corner' cards avoid every SET, but any 5 cards are forced to contain one. It is the warm-up rung of a ladder that quickly becomes very hard."
 math = "r₃(2) = 4: there is a 4-element cap set in F₃² (no three distinct points with x + y + z = 0), and every cap set in F₃² has fewer than 5 elements."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Choose four points on the nine-point board without completing a line. Where could a fifth point go?"

@@ -11,6 +11,10 @@ description = """
 Proved in 2010 with ~35 CPU-years of computation. A kernel proof needs new ideas
 for compressing the certificate (cosets of ⟨U,D,R2,L2,F2,B2⟩, symmetry, …).
 """
-play = "cube"
+play = "cube-superflip"
 plain = "However scrambled a Rubik's Cube is, it can always be solved in 20 moves or fewer, counting any turn of a face (quarter or half) as one move. This 'God's number' was proved in 2010 using about 35 years of computer time. A machine-checked proof would need clever new ways to compress that computation."
 math = "Every 3×3×3 cube state reachable from solved by face turns can be solved by a sequence of at most 20 half-turn-metric moves (the 18 turns X, X², X³ for X ∈ {U, R, F, D, L, B})."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Try a position that needs all twenty face turns. Can you reach the solved cube within that bound?"

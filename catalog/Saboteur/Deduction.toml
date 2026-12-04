@@ -17,3 +17,9 @@ how many plays must a saboteur who blocks the path be identified?
 play = "tunnel-deduction"
 plain = "In Saboteur, miners build a tunnel with path cards while hidden saboteurs try to block it. From the public history of who played what, when can the honest players be certain who the saboteur is? The goal is to define exactly what they 'know' and prove how many plays a blocking saboteur can survive before being identified."
 math = "Proposed: model the Saboteur tunnel as a grid with path-card placements and broken-tool plays; define common knowledge as truth in every role assignment consistent with the public history, and prove a bound on the number of plays after which a path-blocking saboteur must be identified. Open."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Two rounds have been played. Use the public move history and the stated rules for honest miners to decide whether you can already identify the saboteur."
+seed = 2
+historyTurns = 8

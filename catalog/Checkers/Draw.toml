@@ -15,3 +15,7 @@ captures, multi-jumps, kings, a finite draw rule). Then: small endgame databases
 play = "checkers"
 plain = "Checkers (8x8 draughts) was solved in 2007 after 18 years of computer work: with perfect play by both sides, the game is a draw. The first goal here is to write down the full rules exactly (forced captures, multi-jumps, kings, a draw rule), then verify small endgames, on the long road to a checked proof."
 math = "Proposed: in 8×8 English draughts (forced captures, multi-jumps, kings, a finite draw rule), both players can force at least a draw from the initial position (Schaeffer et al. 2007)."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Play from the standard opening. Can you defend when a capture becomes compulsory?"

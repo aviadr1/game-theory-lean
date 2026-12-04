@@ -16,3 +16,8 @@ already proved in GameTheory/MakerBreaker.lean!
 play = "breaker-9"
 plain = "On an endless grid, the Maker wants 9 marks in a straight line, and the Breaker tries to stop them. The Breaker wins with a neat trick: squares are paired up in a repeating 8 by 8 pattern, and whenever the Maker takes one square of a pair, the Breaker takes the other."
 math = "In the Maker–Breaker game on ℤ² (Maker moves first; Maker wins by claiming 9 consecutive cells horizontally, vertically or diagonally), Breaker has a strategy that prevents Maker from ever completing such a line (Hales–Jewett pairing strategy)."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Maker has opened at the center. Find its paired reply in the 19 × 19 practice window."
+moves = [180]

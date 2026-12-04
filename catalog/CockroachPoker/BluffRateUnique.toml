@@ -18,3 +18,9 @@ inequalities are linear in each player's weights once the other is fixed.
 play = "bluff-pass"
 plain = "In Cockroach Poker you pass a face-down bug card and name a bug, truthfully or not, and the receiver calls 'true' or 'false'. Whoever is wrong takes the card. In a single pass, every stable way of playing has the passer lying exactly half the time and the receiver calling 'true' exactly half the time. No other balance works."
 math = "In the 2×2 zero-sum single-pass game (passer: truth/lie; receiver: call true/false; payoff ±1 to the passer, −1 if the call is correct), every Nash equilibrium (p, q) has p(truth) = 1/2 and q(call true) = 1/2."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "You hold a Moth. Make a claim, then keep passing over several rounds. The receiver tracks your choices and can exploit a persistent bias."
+card = "Moth"
+exploit = true

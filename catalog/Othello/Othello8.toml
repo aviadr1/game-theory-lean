@@ -14,3 +14,7 @@ kernel-checkable certificate is a moonshot.
 play = "reversi"
 plain = "Standard 8 by 8 Othello was solved by computer in 2023: with perfect play by both sides, the game ends in a draw, 32 discs each. Turning that enormous computation into a proof a computer can check is a moonshot."
 math = "Othello on the 8×8 board (standard start, Black first, score = #black − #white) is a draw: Black can force a score ≥ 0 and White can force a score ≤ 0 (Takizawa 2023)."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Explore the standard four-disc opening on the 8 × 8 board. What can each color defend?"

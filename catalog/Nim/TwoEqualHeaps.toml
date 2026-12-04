@@ -12,6 +12,11 @@ Before proving Bouton's full XOR theorem for arbitrary heap lists, prove the ico
 two-heap mirror strategy: whatever the first player removes from one heap, the second
 player mirrors from the other, winning by induction on `n`.
 """
-play = "nim-pairs"
+play = "nim"
 plain = "Nim with two heaps of the same size, say 7 and 7. The second player always wins by copying: whatever the first player takes from one heap, take the same amount from the other. The heaps stay equal until the second player takes the last stone."
 math = "For every n ∈ ℕ, two-heap Nim (normal play) starting from heaps (n, n) is a second-player win."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Start with two equal heaps. Take stones from either one and watch the reply. Can the second player always restore equality?"
+heaps = [4, 4]

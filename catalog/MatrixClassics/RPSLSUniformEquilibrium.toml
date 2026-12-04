@@ -15,3 +15,8 @@ but the **unique** Nash equilibrium (extending `RockPaperScissors/UniqueEquilibr
 play = "five"
 plain = "Rock-paper-scissors-lizard-Spock has five choices, and each one beats exactly two others. The only stable way to play is to pick each of the five equally often. Any bias, however small, can be exploited."
 math = "In 5×5 Rock–Paper–Scissors–Lizard–Spock (each action beats two and loses to two, payoff ±1, 0 on ties), the uniform pair is a Nash equilibrium, and every Nash equilibrium (x, y) has x = y = (1/5, …, 1/5)."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "The computer chooses all five signs equally often. Compare the expected payoff of each pure sign against that mix."
+mix = [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1]]

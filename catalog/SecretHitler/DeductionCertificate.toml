@@ -17,3 +17,8 @@ minimal certificates on 5-player games.
 play = "vote-deduction"
 plain = "In hidden-role games like Secret Hitler or Avalon, players try to deduce the traitors from votes and missions. The idea is a checker, proved correct, that accepts a short 'certificate' of logical clues proving that a given player must be a traitor, and then to show how short such certificates can be in 5-player games."
 math = "Proposed: encode vote and mission histories as Boolean constraints on the hidden role assignment; build a checker, proved sound, that accepts small certificates proving 'player X is a fascist/spy', and prove a size bound for minimal certificates in 5-player games. Open."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Read this five-player mission history. Mark only the facts you need to rule out every innocent assignment for one player under this model’s assumptions."
+seed = 1271

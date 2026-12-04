@@ -16,3 +16,9 @@ probability exceeds a threshold. Original problem: the answer is not known to us
 play = "bomb-skip"
 plain = "In a two-player Exploding Kittens game with one kitten in the deck, each player also holds some Skip cards that let them end a turn without drawing. When should you use a Skip? The guess is: only once the chance of drawing the kitten gets high enough. Nobody has worked out the exact rule, so this is an original open question."
 math = "Proposed (open): in 2-player Exploding Kittens with one Exploding Kitten, no Defuse, and each player holding some Skip cards, characterize the optimal Skip policy as a function of deck size and Skip counts and prove it optimal; conjectured to be a threshold rule on the kitten's draw probability."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Three cards remain, one a bomb. You hold the only skip. Does spending it now improve your odds over saving it for the final draw?"
+deckSize = 3
+skips = [1, 0]

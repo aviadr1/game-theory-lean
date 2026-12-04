@@ -16,3 +16,8 @@ SproutsWins (initialState 63) breaks the current computational frontier.
 play = "sprouts-draw"
 plain = "Sprouts is a pencil-and-paper game: start with some dots, and players take turns drawing a curve between dots and adding a new dot on it; no dot may have more than 3 lines, and whoever cannot move loses. Computers have solved every game with up to 62 starting dots. With 63 dots, the first player is expected to win, but nobody has proved it."
 math = "Open problem: in normal-play Sprouts starting from 63 spots, the first player has a winning strategy (conjectured, since 63 ≡ 3 mod 6)."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Draw the opening line on the 63-spot board. Explore how it divides the plane with a second player. The winner under perfect play is open."
+spots = 63

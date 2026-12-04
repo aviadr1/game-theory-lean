@@ -20,3 +20,8 @@ computationally for 89 values up to n=104 (including all n ≤ 62), open for gen
 play = "sprouts-draw"
 plain = "In Sprouts with n starting dots, a famous 1991 guess says the first player wins exactly when n divided by 6 leaves remainder 3, 4 or 5. Computers have confirmed it for all n up to 62 and dozens of larger cases, but nobody knows why it should hold in general."
 math = "Open problem (Applegate–Jacobson–Sleator conjecture): for all n ≥ 1, the first player wins normal-play n-spot Sprouts if and only if n mod 6 ∈ {3, 4, 5}."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Try the three-spot instance with a second player. After the first loop, which spots can still reach each other?"
+spots = 3

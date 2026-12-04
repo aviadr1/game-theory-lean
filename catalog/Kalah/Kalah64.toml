@@ -15,3 +15,7 @@ turns, which `GameTheory.Game` supports (turn is part of the position).
 play = "kalah-6x4"
 plain = "Kalah is a classic mancala game where you sow seeds around a board of pits, earning extra turns and captures. With 6 pits per side and 4 seeds in each, computer search showed the first player can always win. The task is to formalize the rules (stating which variant) and prove that result."
 math = "Proposed: Kalah(6,4) (6 pits per side, 4 seeds per pit; rule variant for empty-pit capture and end-of-game sweep to be specified) is a forced first-player win."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Six pits per side, four seeds in each. Compare openings that reach your store with openings that set up a capture."

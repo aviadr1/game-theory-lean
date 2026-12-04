@@ -14,3 +14,7 @@ need a definition of permutation parity and its behaviour under composition.
 play = "cube-edge-swap"
 plain = "On a Rubik's Cube you can never swap just two edge pieces and leave the rest solved. Every face turn shuffles the corners and the edges in a matched way, so you cannot change one without the other."
 math = "The state that equals solved except that the UF and UR edges are swapped is not reachable from solved by face turns (corner and edge permutation parities agree)."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Two edges have traded places. Compare the edge and corner permutations after each turn."

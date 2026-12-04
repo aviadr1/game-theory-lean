@@ -16,3 +16,8 @@ composite openings can win, but it is open whether any composite winning opening
 play = "sylver-open"
 plain = "In Sylver Coinage, opening with a prime of 5 or more wins. What about non-prime openings like 4, 6 or 16? Many of them are known to lose, and only finitely many could possibly win. The open question is whether every non-prime opening loses."
 math = "Open problem: for every composite m ≥ 4, opening with m in Sylver Coinage is not a winning first move (the second player is not forced to lose)."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Fifteen has been named. Test a prime factor as your reply in the practice game, which allows numbers up to 200."
+openingNumber = 15

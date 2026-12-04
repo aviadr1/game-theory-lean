@@ -14,3 +14,7 @@ The founding theorem of combinatorial game theory. Needs XOR lemmas
 play = "nim"
 plain = "In Nim there are several heaps of stones, and on your turn you take any number of stones from one heap; whoever takes the last stone wins. Write each heap size in binary and combine them with 'add without carrying'. The player about to move is doomed exactly when the result is zero. This 1901 theorem started the mathematics of games."
 math = "For every finite list of heap sizes hs, Nim (normal play) from hs is a second-player win (the player to move loses) iff the nim-sum h₁ ⊕ h₂ ⊕ … ⊕ hₖ (bitwise XOR) equals 0."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Start with heaps of three, four and five. Which move leaves the opponent a zero nim-sum?"

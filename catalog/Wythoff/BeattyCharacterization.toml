@@ -16,3 +16,7 @@ equivalently `(x, y) = (⌊k·φ⌋, ⌊k·φ²⌋)` for the golden ratio `φ = 
 play = "wythoff"
 plain = "Wythoff's game: two heaps of stones, and on your turn you take any number from one heap, or the same number from both; whoever takes the last stone wins. The losing positions follow the golden ratio (about 1.618): (1,2), (3,5), (4,7), (6,10), and so on, where the k-th pair is k times the golden ratio and k times its square, rounded down."
 math = "For all a, b ∈ ℕ, Wythoff's Nim from (a, b) is a second-player win iff, with x = min(a,b) and k = max(a,b) − x, we have k ≤ x and (2x − k)² ≤ 5k² < (2x − k + 2)²; equivalently {a, b} = {⌊kφ⌋, ⌊kφ²⌋} with φ = (1 + √5)/2."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Six stones and eight stones. Can you leave a losing pair by taking from one pile or equally from both?"

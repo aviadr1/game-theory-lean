@@ -11,6 +11,10 @@ description = """
 Play s0, s1, s4, s8 in row-major numbering. Find X's fork, then show what X
 does after each legal reply. A proof can also use the verified minimax solver.
 """
-play = "fork"
+play = "corner-fork"
 plain = "A tic-tac-toe puzzle: X takes a corner, O takes the edge next to it, X takes the center, O blocks the opposite corner. Now X can make a fork, two threats at once, and win whatever O does. The challenge is to prove it."
 math = "In 3×3 tic-tac-toe, after the legal opening X:s0, O:s1, X:s4, O:s8 (squares numbered 0–8 row-major), the first player (X, to move) can force a win."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "X to move after A1, B1, B2, C3. Find a fork and finish after the defender blocks."

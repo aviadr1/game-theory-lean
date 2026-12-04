@@ -19,3 +19,9 @@ for rational-snapped LP/CFR duality certificates in Lean 4.
 play = "kuhn-3"
 plain = "Kuhn poker for three players uses just four cards (jack, queen, king, ace); each player gets one card and there is a single round of betting. The challenge is to write down, with exact fractions, a strategy for each player such that nobody can do better by changing only their own play, and to have the computer check it."
 math = "There exist rational behavioral strategies (s1, s2, s3) for 3-player Kuhn poker (4-card deck J<Q<K<A, ante 1, one limit betting round with bet size 1, 24 equally likely deals) forming a Nash equilibrium: no player can increase their expected payoff by unilaterally switching to any other behavioral strategy."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Start in the second seat with a Queen. After the opening check, compare betting one chip with checking through to the third player."
+privateRank = 1
+seat = 1

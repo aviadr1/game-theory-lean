@@ -12,6 +12,11 @@ Prove that `(1, 2)` is the first non-trivial losing (P-)position of Wythoff's Ni
 every legal move leaves a position from which the second player wins immediately on
 the next turn. A bite-sized stepping stone to the full Beatty characterization.
 """
-play = "wythoff-12"
+play = "wythoff"
 plain = "In Wythoff's game (take from one heap, or the same amount from both), start with heaps of 1 and 2 stones. Whatever the first player does, the second player can then take everything that is left and win. It is the first interesting losing position."
 math = "Wythoff's Nim from heaps (1, 2) is a second-player win."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Start with one stone and two stones. Try each legal move and find the opponent’s winning reply."
+heaps = [1, 2]
