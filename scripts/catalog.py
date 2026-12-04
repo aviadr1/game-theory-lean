@@ -2,7 +2,7 @@
 """Problem catalog tool for game-theory-lean (stdlib only, Python ≥ 3.11).
 
     python3 scripts/catalog.py check       # validate catalog + generated files are fresh (CI)
-    python3 scripts/catalog.py generate    # rewrite PROBLEMS.md, Verify.lean, site/catalog.json
+    python3 scripts/catalog.py generate    # rewrite PROBLEMS.md, Verify.lean (committed) and site/catalog.json (built)
     python3 scripts/catalog.py list [--status S] [--tier N] [--category C] [--game G]
 
 A problem's id is its path under catalog/ without `.toml`, e.g. `Nim/Bouton`. The
@@ -536,9 +536,14 @@ def gen_site_json(entries: list[dict]) -> str:
     return json.dumps(data, ensure_ascii=False, indent=1) + "\n"
 
 
+# Committed outputs: read on GitHub or by Lean, so `check` insists they are up to date.
 GENERATED = {
     "Verify.lean": gen_verify,
     "PROBLEMS.md": gen_problems_md,
+}
+# Built outputs: written by `generate` for local previews and by the Pages build, never
+# committed (.gitignore). The site therefore always reflects main, and PRs never conflict here.
+BUILT = {
     "site/catalog.json": gen_site_json,
 }
 
@@ -564,7 +569,7 @@ def main() -> int:
         return 1
 
     if args.cmd == "generate":
-        for name, gen in GENERATED.items():
+        for name, gen in {**GENERATED, **BUILT}.items():
             (ROOT / name).parent.mkdir(parents=True, exist_ok=True)
             (ROOT / name).write_text(gen(entries), encoding="utf-8", newline="\n")
             print(f"wrote {name}")

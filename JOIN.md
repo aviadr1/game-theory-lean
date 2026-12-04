@@ -49,7 +49,7 @@ cat catalog/<Game>/<Name>.toml Problems/<Game>/<Name>.lean
 # 2. Write Solutions/<Game>/<Name>.lean (namespace Solutions.<Game>.<Name>, theorem proof)
 #    Update catalog/<Game>/<Name>.toml (status = "solved", solved_by = ["your-handle"], ai_assisted = "...")
 
-# 3. Regenerate PROBLEMS.md, Verify.lean, and site/catalog.json, then run the exact CI check
+# 3. Regenerate PROBLEMS.md and Verify.lean (and the uncommitted site/catalog.json), then run the exact CI check
 python3 scripts/catalog.py generate
 python3 scripts/catalog.py check
 python3 scripts/verify-proofs.py

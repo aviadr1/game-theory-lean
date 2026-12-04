@@ -1,10 +1,10 @@
 name: Game room
 on:
   pull_request:
-    paths: ['site/**', 'scripts/stage_pages.py', 'tests/*.mjs', 'tests/playable_browser.py', '.github/workflows/game-room.yml']
+    paths: ['site/**', 'catalog/**', 'scripts/catalog.py', 'scripts/stage_pages.py', 'tests/*.mjs', 'tests/playable_browser.py', '.github/workflows/game-room.yml']
   push:
     branches: [main]
-    paths: ['site/**', 'scripts/stage_pages.py', 'tests/*.mjs', 'tests/playable_browser.py', '.github/workflows/game-room.yml']
+    paths: ['site/**', 'catalog/**', 'scripts/catalog.py', 'scripts/stage_pages.py', 'tests/*.mjs', 'tests/playable_browser.py', '.github/workflows/game-room.yml']
 permissions:
   contents: read
 jobs:
@@ -14,6 +14,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Build site/catalog.json from catalog/ (not committed)
+        run: python3 scripts/catalog.py generate
       - run: node --test tests/*.test.mjs
       - name: Check player decisions in Chromium
         run: |
