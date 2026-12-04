@@ -40,9 +40,9 @@ test("small-board hints play legal complete matches and reproduce known opening 
   const opening = {
     mini: 1,
     wide: 1,
-    drop: 0,
+    "drop-practice": 0,
     hex: 1,
-    reversi: -1,
+    "reversi-practice": -1,
     chomp: 1,
     cap: 1,
     sprouts: -1,
@@ -72,7 +72,7 @@ test("small-board hints play legal complete matches and reproduce known opening 
 test("special turns, forced passes, poison and terminal results", () => {
   const g = games.get("sowing");
   assert.equal(g.play(g.start(), 1, 1).turn, 1);
-  const rev = games.get("reversi"),
+  const rev = games.get("reversi-practice"),
     board = [1, -1, 0, 1, ...Array(12).fill(1)];
   assert.deepEqual(rev.moves(board, -1), [-1]);
   assert.deepEqual(rev.play(board, -1, -1), { board, turn: 1 });

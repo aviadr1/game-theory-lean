@@ -23,8 +23,7 @@
     <main class="wrap section" id="room">
       <h1>Game room</h1>
       <p class="room-intro">
-        Choose a game and play a full match. Reveal a strategy hint whenever you
-        want a hand.
+        Choose a match, a strategy to practice, or a puzzle to solve. Reveal a hint when you want one.
       </p>
       <noscript>Enable JavaScript to play these games.</noscript>
       <div class="room-settings">
@@ -39,6 +38,12 @@
             <option value="friend">Friend on this device</option>
           </select></label
         >
+        <label id="seat-setting">Your seat
+          <select id="human-seat"><option value="1">First</option><option value="-1">Second</option></select>
+        </label>
+        <label id="level-setting">Computer strength
+          <select id="level"><option value="practice">Practice</option><option value="strong" selected>Challenging</option></select>
+        </label>
         <button type="button" id="restart-game">New match</button>
       </div>
       <div class="room-table">
@@ -52,6 +57,8 @@
             <h2 id="whose-turn"></h2>
             <p id="last-action"></p>
           </div>
+          <p id="series" hidden></p>
+          <p id="match-purpose"></p>
           <p id="match-rules"></p>
           <div id="move-list" role="group" aria-label="Available actions"></div>
           <details id="strategy">
