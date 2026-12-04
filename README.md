@@ -13,19 +13,22 @@ A growing repository of tabletop & combinatorial games, their algebraic symmetry
 ```text
 GameTheory/
   FiniteGroup.lean        # Square (3×3), dihedral group D4 (order 8), cyclic group Z2 (order 2)
-  TwoPlayerGame.lean      # Abstract SymmetricGame, WinsIn k s, Symmetry Invariance Theorem (WinsIn.act),
-                          # and verified AND-OR proof-DAG certificate soundness (winsIn_of_checkNode)
+  TwoPlayerGame.lean      # Abstract SymmetricGame, WinsIn k s, Symmetry Invariance (WinsIn.act),
+                          # BinTree O(log n) tables, & verified upper/lower-bound DAG checkers
 Games/
   GobbletGobblers/
     Rules.lean            # Exact 3×3 rules: gobbling, sliding, perspective swap, uncover-opponent-win priority
     Symmetry.lean         # D4 equivariance, D4 × Z2 commutation, 27 → 9 opening orbits, |Aut(lines)| = 8
     Combinatorics.lean    # Exact Burnside's Lemma (D4 & D4 × Z2) verified in Lean
-    Strategy.lean         # 100% kernel-checked proof: first_player_wins : WinsIn gobbletGame 13 initialBoard
-  (coming soon: Coup!, ...)
+    Strategy.lean         # Upper bound: first_player_wins : WinsIn gobbletGame 13 initialBoard (55 nodes)
+    LowerBound.lean       # Lower bound: no_win_in_11 : ¬ WinsIn gobbletGame 11 initialBoard (1,671 nodes)
+                          # & exact optimality: optimal_win_ply : WinsIn 13 ∧ ¬ WinsIn 11
+  (next: Coup!, ...)
 scripts/
   combinatorics.mjs       # Independent Burnside's Lemma & 9! hypergraph automorphism check
   analyze_game.mjs        # Max legal moves (42) & ply-by-ply raw vs D4-distinct game history counts
-  gen_lean_strategy.mjs   # Fast solver & 55-node D4-quotiented certificate generator
+  gen_lean_strategy.mjs   # Fast solver & 55-node D4-quotiented winning-strategy certificate generator
+  gen_lean_lower_bound.mjs # Parallel BinTree defense-DAG generator for ¬ WinsIn 11 initialBoard
 ```
 
 ---
@@ -58,8 +61,8 @@ scripts/
 | 3 | 20,313 | **2,739** | 1,380 |
 | 4 | 572,472 | **72,516** | 16,329 |
 
-### 3. Winning Strategy (`theorem first_player_wins : WinsIn gobbletGame 13 initialBoard`)
-Under standard rules, **Player 1 has a forced win in 13 plies** (7 Player 1 moves, 6 Player 2 moves). Because there are only 12 pieces total, winning necessarily requires sliding a piece already on the board.
+### 3. Exact Optimal Game Length (`optimal_win_ply : WinsIn gobbletGame 13 initialBoard ∧ ¬ WinsIn gobbletGame 11 initialBoard`)
+Under standard rules, **Player 1 has a forced win in 13 plies** (7 Player 1 moves, 6 Player 2 moves) — and **13 plies is exact**: Player 2 can defend against *all 9* canonical openings through ply 11 (`no_win_in_11 : ¬ WinsIn gobbletGame 11 initialBoard`, verified by a 1,671-node $D_4$-quotiented defense DAG stored in balanced `BinTree`s). Because there are only 12 pieces total, winning necessarily requires sliding a piece already on the board.
 
 Opening with **`Large → Center (b2)`** preserves the full $D_4$ symmetry group, reducing Player 2's replies to only **6 distinct moves** modulo $D_4$, and collapsing Player 1's entire winning strategy DAG to just **55 non-trivial canonical positions** (plus direct mate-in-1 moves)!
 
@@ -78,12 +81,14 @@ Opening with **`Large → Center (b2)`** preserves the full $D_4$ symmetry group
 lake build
 ```
 
-Verify that the main theorem relies on **zero** `sorry` or non-standard axioms:
+Verify that the main theorems rely on **zero** `sorry` or non-standard axioms:
 
 ```bash
-lean --stdin << 'EOF'
-import Games.GobbletGobblers.Strategy
+lake env lean --stdin << 'EOF'
+import Games.GobbletGobblers.LowerBound
 #print axioms Games.GobbletGobblers.first_player_wins
+#print axioms Games.GobbletGobblers.no_win_in_11
+#print axioms Games.GobbletGobblers.optimal_win_ply
 EOF
 ```
 
@@ -92,6 +97,6 @@ EOF
 ## Roadmap
 
 - [x] **Core framework** (`GameTheory.FiniteGroup`, `GameTheory.TwoPlayerGame`)
-- [x] **Gobblet Gobblers** — rules, $D_4$ & $D_4 \times \mathbb{Z}/2\mathbb{Z}$ symmetries, Burnside's Lemma, kernel-checked 13-ply winning strategy
-- [ ] **Coup!** — imperfect-information / Bayesian extensive-form game framework & Nash equilibrium analysis
+- [x] **Gobblet Gobblers** — rules, $D_4$ & $D_4 \times \mathbb{Z}/2\mathbb{Z}$ symmetries, Burnside's Lemma, kernel-checked 13-ply winning strategy & exact depth-11 lower bound (`optimal_win_ply`)
+- [ ] **Coup!** — imperfect-information / mixed-strategy Nash equilibrium framework & verified optimal bluffing/challenging strategies
 - [ ] More combinatorial & strategic games

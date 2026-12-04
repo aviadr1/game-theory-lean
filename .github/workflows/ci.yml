@@ -50,8 +50,11 @@ jobs:
         run: |
           OUT=$(printf '%s\n' \
             'import Games.GobbletGobblers.Strategy' \
+            'import Games.GobbletGobblers.LowerBound' \
             'import Games.GobbletGobblers.Combinatorics' \
             '#print axioms Games.GobbletGobblers.first_player_wins' \
+            '#print axioms Games.GobbletGobblers.no_win_in_11' \
+            '#print axioms Games.GobbletGobblers.optimal_win_ply' \
             '#print axioms Games.GobbletGobblers.lineAut_eq_d4' \
             '#print axioms Games.GobbletGobblers.Combinatorics.burnside_d4_orbits' \
             | lake env lean --stdin)
