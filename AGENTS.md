@@ -74,7 +74,8 @@ For agents that use MCP, see the [upstream Beam setup guide](https://github.com/
 - State new matrix-game (bluffing) problems with `GameTheory/ZeroSumGame.lean`, whose
   `checkNash` / `checkNoPureNash` certificates are proved sound, so a solution can be a
   single `decide`. `GameTheory/MatrixGame.lean` is the older model, kept for accepted statements.
-- `PROBLEMS.md`, `Verify.lean` and `site/catalog.json` are generated. When they conflict
+- `PROBLEMS.md` and `Verify.lean` are generated and committed; `site/catalog.json` is generated
+  at build time and ignored by git (run `catalog.py generate` to preview the site). When they conflict
   after merging `main`, take either side and run `python3 scripts/catalog.py generate`.
 - Proposing well-sourced problems and formalizing rules (with sanity checks) is as
   valuable as solving.

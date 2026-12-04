@@ -162,7 +162,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Validate catalog and generated files (PROBLEMS.md, Verify.lean, site/catalog.json)
+      - name: Validate catalog and generated files (PROBLEMS.md, Verify.lean)
         run: python3 scripts/catalog.py check
       - name: Test scoring rules
         run: python3 -m unittest discover -s tests -v
