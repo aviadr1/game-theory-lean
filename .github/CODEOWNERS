@@ -7,3 +7,8 @@
 /.github/       @aviadr1
 /lakefile.toml  @aviadr1
 /lean-toolchain @aviadr1
+/Games.lean       @aviadr1
+/GameTheory.lean  @aviadr1
+/Verify.lean      @aviadr1
+/lakefile.lean    @aviadr1
+/lake-manifest.json @aviadr1
