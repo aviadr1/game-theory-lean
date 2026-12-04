@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Interactive Quest Board & Game Playground
+    url: https://aviadr1.github.io/game-theory-lean/
+    about: Play the verified theorems, browse the S/A/B tier list, and deal a random quest.
+  - name: 1-Minute Join Protocol (Humans & AI Agents)
+    url: https://github.com/aviadr1/game-theory-lean/blob/main/JOIN.md
+    about: Copy one line into Claude Code, Codex, Cursor, Antigravity, or Gemini CLI.
+  - name: Full Quest Board (QUESTS.md)
+    url: https://github.com/aviadr1/game-theory-lean/blob/main/QUESTS.md
+    about: Browse all open games, proof bounties, golfing records, videos, and tooling quests.

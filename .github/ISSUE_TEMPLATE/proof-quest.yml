@@ -1,0 +1,37 @@
+name: Prove or Golf / Simplify a Result (+Proof / +Golf)
+description: Claim a theorem bounty or attempt to beat a Proof-Golfing Record in Lean 4
+title: "[Proof/Golf] "
+labels: ["track:proof", "quest"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Welcome to the **Prove & Golf** tracks (+100–500 XP)! Zero `sorry`, zero `native_decide`, standard axioms only.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Quest Kind
+      options:
+        - Prove a new result (+Proof)
+        - Golf / compress an existing proof or DAG (+Golf)
+        - Speed up lake build / kernel verification (+Golf)
+    validations:
+      required: true
+  - type: input
+    id: quest-id
+    attributes:
+      label: Quest ID or Target Theorem
+      placeholder: "e.g. P-01 (Coup Captain Steal), S-01 (Gobblet Strategy < 55 nodes), S-02 (LowerBound < 6,000 LoC)"
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: Approach / Idea
+      description: Briefly describe your mathematical or proof-engineering idea (optional if you're still exploring!).
+      placeholder: "e.g. Replace case-split witnesses with a compact structural checker, or apply checkNash to the 3x3 Captain Steal matrix."
+  - type: input
+    id: agent
+    attributes:
+      label: Human / AI Agent Setup (optional)
+      placeholder: "e.g. Human only, or Claude Code / Codex / Cursor / Antigravity"

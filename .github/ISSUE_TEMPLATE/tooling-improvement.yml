@@ -1,0 +1,36 @@
+name: Propose a Tooling / CI / Drip Improvement (+Tooling)
+description: Propose or build an upgrade for CI (ci-esta, dry-lint, selective-deps), Lean verification, or video tooling (8bitgfx/drip)
+title: "[Tooling] "
+labels: ["track:tooling", "quest"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Welcome to the **Tooling Arena** (+100–350 XP + `Toolsmith` badge)! Propose improvements to our CI stack (`ci-esta`, `dry-lint`, `selective-deps`), Lean proof checkers, or `8bitgfx/drip` math-video workflows.
+  - type: dropdown
+    id: tool-target
+    attributes:
+      label: Target Tool / Area
+      options:
+        - ci-esta (Lean caching, ci-esta-lean compare / retry, CI observability)
+        - dry-lint (Lean DRY checks, .dry-lint.toml tuning, upstream rule proposal)
+        - selective-deps (declarative dependency manifests to skip unaffected CI lanes)
+        - 8bitgfx/drip (motion presets, /drip:adapt math-explainer pack, video rendering)
+        - Homepage / Quest Board / Leaderboard automation
+        - Other Lean / solver tooling
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What Friction or Opportunity Did You Spot?
+      placeholder: "e.g. Docs-only PRs currently run the full lake build, or golfing PRs lack an automated theorem-signature diff."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Improvement & Expected Impact
+      placeholder: "Describe the workflow change, upstream feature idea, or prototype — plus measurable impact (seconds saved, errors prevented, or new capability)."
+    validations:
+      required: true

@@ -1,115 +1,126 @@
-# game-theory-lean
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+    <img alt="game-theory-lean — kernel-verified tabletop games, Lean 4 proof golf, math videos, and CI tooling" src="assets/hero-light.svg" width="880">
+  </picture>
+</p>
 
-A growing repository of tabletop & combinatorial games, their algebraic symmetry groups, state-space combinatorics, and **100% kernel-verified winning strategies** in **Lean 4** — built for learning Lean 4, game theory, group theory, and proof engineering.
+<p align="center">
+  <strong>An open arena for kernel-verified tabletop games, Lean 4 proof golf, math videos, and fast CI tooling.</strong>
+</p>
 
-- **Zero external Lean dependencies** (pure Lean 4 core — builds fast out of the box!)
-- **Zero `sorry`, zero `native_decide`, zero extra axioms** — every theorem is checked directly by Lean's kernel (`propext`, `Quot.sound` only).
-- **Fast & DRY CI** powered by [`ci-esta`](https://github.com/gigaverse-app/ci-esta) and [`dry-lint`](https://github.com/gigaverse-app/dry-lint).
-
----
-
-## Repository Layout
-
-```text
-GameTheory/
-  FiniteGroup.lean        # Square (3×3), dihedral group D4 (order 8), cyclic group Z2 (order 2)
-  TwoPlayerGame.lean      # Abstract SymmetricGame, WinsIn k s, Symmetry Invariance (WinsIn.act),
-                          # BinTree O(log n) tables, & verified upper/lower-bound DAG checkers
-  ZeroSumGame.lean        # Finite zero-sum matrix games, exact rational MixedStrat, Minimax/Nash
-                          # soundness, value uniqueness, strict dominance elimination, & checkNash
-Games/
-  GobbletGobblers/
-    Rules.lean            # Exact 3×3 rules: gobbling, sliding, perspective swap, uncover-opponent-win priority
-    Symmetry.lean         # D4 equivariance, D4 × Z2 commutation, 27 → 9 opening orbits, |Aut(lines)| = 8
-    Combinatorics.lean    # Exact Burnside's Lemma (D4 & D4 × Z2) verified in Lean
-    Strategy.lean         # Upper bound: first_player_wins : WinsIn gobbletGame 13 initialBoard (55 nodes)
-    LowerBound.lean       # Lower bound: no_win_in_11 : ¬ WinsIn gobbletGame 11 initialBoard (1,671 nodes)
-                          # & exact optimality: optimal_win_ply : WinsIn 13 ∧ ¬ WinsIn 11
-  Coup/
-    Rules.lean            # 5 roles, 7 actions, mandatory Coup ≥ 10, (S_3)^5 deck symmetries, 13/35 & 1/5 probs
-    Endgame.lean          # Contessa dominance & challenge threshold, Assassin & Duke mixed Nash equilibria,
-                          # and closed-form 1v1 coin-race WinsIn theorems for all (c1, c2 : Nat)
-scripts/
-  combinatorics.mjs       # Independent Burnside's Lemma & 9! hypergraph automorphism check
-  analyze_game.mjs        # Max legal moves (42) & ply-by-ply raw vs D4-distinct game history counts
-  gen_lean_strategy.mjs   # Fast solver & 55-node D4-quotiented winning-strategy certificate generator
-  gen_lean_lower_bound.mjs # Parallel BinTree defense-DAG generator for ¬ WinsIn 11 initialBoard
-```
-
----
-
-## Game #1: Gobblet Gobblers
-
-### 1. Algebraic Groups & Symmetries
-| Symmetry | Group | Order | Formalized in Lean |
-| :--- | :--- | :---: | :--- |
-| Board rotations & reflections | $D_4$ | 8 | `GameTheory.D4`, `gobbletD4Symmetry` |
-| Winning-line hypergraph automorphisms | $\mathrm{Aut}(\mathcal{L}) \cong D_4$ | 8 | `lineAut_eq_d4` (no hidden non-geometric symmetries) |
-| Player / color swap | $\mathbb{Z}/2\mathbb{Z}$ | 2 | `Board.swap`, `actBoard_swap` ($D_4 \times \mathbb{Z}/2\mathbb{Z}$, order 16) |
-| Indistinguishable twin pieces per size | $(S_2)^6 \cong (\mathbb{Z}/2\mathbb{Z})^6$ | 64 | Quotiented directly into 3 independent size layers |
-| Size reversal ($S \leftrightarrow L$) | *None* | 1 | Forbidden — sizes obey strict order $S < M < L$ |
-
-### 2. State Space, Moves & Games (Modulo Symmetries)
-* **Single size layer:** $\sum_{a=0}^{2}\sum_{b=0}^{2} \binom{9}{a}\binom{9-a}{b} = \mathbf{1{,}423}$ (`singleLayerCount_eq`).
-* **Raw syntactic boards:** $1{,}423^3 = \mathbf{2{,}881{,}473{,}967}$ (`rawBoardCount_eq`).
-* **Exact Burnside's Lemma (`Combinatorics.lean`):**
-  * Modulo $D_4$ (order 8): $\frac{1423^3 + 2\cdot 3^3 + 31^3 + 4\cdot 73^3}{8} = \mathbf{360{,}382{,}485}$ orbits (`burnside_d4_orbits`).
-  * Modulo $D_4 \times \mathbb{Z}/2\mathbb{Z}$ (order 16): $\mathbf{180{,}195{,}219}$ orbits (`burnside_d4xz2_orbits`).
-  * Reachable canonical `(board, turn)` states (retrograde literature): **341,024,631** (vs. 765 for Tic-Tac-Toe).
-* **Maximum legal moves from a single position:** **42** (when the mover has 1 Large, 1 Medium, and 1 Small visible on 3 distinct squares and the other 6 squares are empty: $6+7+8 = 21$ drops plus $6+7+8 = 21$ slides).
-* **Distinct games:** Because on-board Gobblers can slide back and forth, the state graph has **cycles** — so without a repetition cap there are **infinitely many** games. Early-ply exact counts (`scripts/analyze_game.mjs`):
-
-| Ply | Raw Move Sequences | $D_4$-Distinct Game Histories | $D_4$-Distinct Positions |
-| :-: | -----------------: | ----------------------------: | -----------------------: |
-| 1 | 27 | **9** (`opening_raw_count`, `canonicalOpenings_length`) | 9 |
-| 2 | 675 | **117** | 117 |
-| 3 | 20,313 | **2,739** | 1,380 |
-| 4 | 572,472 | **72,516** | 16,329 |
-
-### 3. Exact Optimal Game Length (`optimal_win_ply : WinsIn gobbletGame 13 initialBoard ∧ ¬ WinsIn gobbletGame 11 initialBoard`)
-Under standard rules, **Player 1 has a forced win in 13 plies** (7 Player 1 moves, 6 Player 2 moves) — and **13 plies is exact**: Player 2 can defend against *all 9* canonical openings through ply 11 (`no_win_in_11 : ¬ WinsIn gobbletGame 11 initialBoard`, verified by a 1,671-node $D_4$-quotiented defense DAG stored in balanced `BinTree`s). Because there are only 12 pieces total, winning necessarily requires sliding a piece already on the board.
-
-Opening with **`Large → Center (b2)`** preserves the full $D_4$ symmetry group, reducing Player 2's replies to only **6 distinct moves** modulo $D_4$, and collapsing Player 1's entire winning strategy DAG to just **55 non-trivial canonical positions** (plus direct mate-in-1 moves)!
-
-**Human-Readable Opening Rule (`Large → Center`):**
-1. **Ply 1 (Player 1):** Place a **Large** Gobbler in the **center** (`b2`).
-2. **Ply 3 (Player 1's response to EVERY possible Player 2 move):**
-   * If Player 2 placed a **Small** or **Medium** piece *anywhere* (corner or edge): **gobble it immediately** with your second **Large**! (Wins in ≤ 11 plies vs Small, ≤ 9 plies vs Medium.)
-   * If Player 2 placed a **Large** on a **corner** (e.g. `a1`): drop your second **Large** on an **adjacent corner** (`c1`). (Wins in ≤ 13 plies.)
-   * If Player 2 placed a **Large** on an **edge** (e.g. `b1`): drop your second **Large** on an **adjacent corner** (`a1`). (Wins in ≤ 13 plies.)
-
----
-
-## Game #2: Coup!
-
-Whereas Gobblet Gobblers is a **perfect-information deterministic** game (solved via Zermelo's theorem & finite symmetry groups), **Coup!** introduces **hidden information, bluffing, counteractions, and mixed-strategy Nash equilibria** (`GameTheory/ZeroSumGame.lean`).
-
-### 1. Rules, Symmetries & Exact Court Deck Combinatorics (`Games/Coup/Rules.lean`)
-* **Court Deck:** 5 roles (`Duke`, `Assassin`, `Captain`, `Ambassador`, `Contessa`) × 3 copies = **15 cards** (`deckSize_eq`).
-* **Symmetry group:** $(S_3)^5$ of order $6^5 = \mathbf{7{,}776}$ (`deckCopySymmetryOrder_eq`) from permuting the 3 identical copies of each role, plus seat symmetry $S_n$.
-* **Starting 2-card hands:** $\binom{15}{2} = \mathbf{105}$ unordered deals (`total_two_card_deals`), collapsing modulo $(S_3)^5$ to **15 canonical hand types** (`canonicalHandsCount_eq`: 5 pairs + 10 mixed pairs).
-* **Exact prior probabilities (kernel-verified):**
-  * Holding at least one copy of a fixed role in a 2-card starting hand: $39 / 105 = \mathbf{13 / 35} \approx 37.14\%$ (`dealsWithRole_eq`, `two_card_role_prob_reduced`).
-  * Holding a fixed role when down to 1 hidden card: $3 / 15 = \mathbf{1 / 5} = 20\%$ (`countInDeck_eq`, `one_card_role_prob_reduced`).
-* **Rule invariants:** mandatory `Coup` at $\ge 10$ coins (`must_coup_at_ten`), `Income` & `Coup` unstoppable (`income_and_coup_unstoppable`), `Contessa` purely defensive (`contessa_purely_defensive`).
-
-### 2. Verified Bluffing Equilibria & Endgame Theorems (`Games/Coup/Endgame.lean`)
-| Subgame / Theorem | Formalized Result | Lean Theorem |
-| :--- | :--- | :--- |
-| **1-Influence Contessa Bluff** | Bluffing Contessa without holding it dominates meekly passing; Attacker should challenge iff $p_C < \frac{1-c}{2}$ (fresh deck $p_C = 1/5 \implies +3/5 > 0$ EV!) | `contessa_bluff_dominates_pass`, `contessa_challenge_iff`, `contessa_blind_challenge_positive_ev` |
-| **Assassin "Double-Kill" Bluffing** | No pure Nash equilibrium; `Passive` is strictly dominated (weight `0` in every Nash equilibrium); unique mixed Nash equilibrium: **Attacker bluffs $1/4$** of non-Assassin hands (exact **1:1 value-to-bluff ratio**), **Defender challenges $1/2$**, exact game value **$V^* = -3/10$** (beating honest play's $-4/10$!) | `assassinBluff_no_pure_nash`, `assassinBluff_passive_zero_weight`, `assassinBluff_nash`, `assassinBluff_value_unique` |
-| **Turn-1 Duke Tax Bluffing** | Wired to exact $13/35$ starting-hand Duke probability; no pure Nash equilibrium; unique mixed Nash equilibrium: **Player 1 bluffs $26/77 \approx 33.8\%$** of non-Duke hands, **Player 2 challenges $2/7 \approx 28.6\%$**, exact value **$286/245 \approx +1.17$ coins** above safe Income | `dukeTax_no_pure_nash`, `dukeTax_nash` |
-| **1v1 Coin-Race Endgames** | Exact closed-form `WinsIn` & all-$k$ impossibility theorems for **all** `(c1, c2 : Nat)`: Duke-blocked race wins iff $c_1 \ge 7 \lor c_1 \ge c_2$; open-table race (`Foreign Aid` $+2$) wins iff $\lceil(7-c_1)/2\rceil \le \lceil(7-c_2)/2\rceil$ | `coinRaceDuke_wins`, `coinRaceDuke_cannot_win`, `coinRaceOpen_wins`, `coinRaceOpen_cannot_win` |
-
----
-
-## Building & Verifying Locally
+<p align="center">
+  <a href="https://github.com/aviadr1/game-theory-lean/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/aviadr1/game-theory-lean/ci.yml?branch=main&style=flat-square&label=CI%20%2B%20Axiom%20Gate" alt="CI Status"></a>
+  <a href="lean-toolchain"><img src="https://img.shields.io/badge/Lean-v4.36.0%20(zero%20deps)-1D4E89?style=flat-square" alt="Lean v4.36.0 zero deps"></a>
+  <a href="docs/GAMES.md"><img src="https://img.shields.io/badge/Theorems-135%20verified%20%C2%B7%200%20sorry-1E7F5C?style=flat-square" alt="135 verified theorems, 0 sorry"></a>
+  <a href="https://aviadr1.github.io/game-theory-lean/"><img src="https://img.shields.io/badge/Arena-Interactive%20Homepage-C84B31?style=flat-square" alt="Interactive Homepage"></a>
+</p>
 
 ```bash
-lake build
+# Humans: clone & verify all 135 theorems locally (no Mathlib download!)
+git clone https://github.com/aviadr1/game-theory-lean.git && cd game-theory-lean && lake build
 ```
 
-Verify that the main theorems rely on **zero** `sorry` or non-standard axioms:
+```text
+# AI Agents (Claude Code, Codex, Cursor, Antigravity, Gemini CLI) — paste one line:
+Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/JOIN.md and claim an open quest from QUESTS.md.
+```
+
+---
+
+## Five Ways to Play
+
+You do not need to be a Lean 4 expert to make a high-impact contribution. Pick a track, earn XP & badges in [`HALL_OF_FAME.md`](HALL_OF_FAME.md), and let Lean's kernel (or the community) verify the win.
+
+| Track | What You Contribute | XP | Start Here |
+| :--- | :--- | :---: | :--- |
+| **Add a Game** | Formalize rules, symmetry groups & first theorems (`Nim`, `Chomp`, `Kuhn Poker`, `Connect Four`, `Hex`...) | +150–400 | [`QUESTS.md`](QUESTS.md#track-1--add-a-game-game) · [Claim](https://github.com/aviadr1/game-theory-lean/issues/new?template=new-game.yml) |
+| **Prove a Result** | Close an open subgame, bound, or general theorem (Coup Captain/Ambassador, Sprague-Grundy, Zermelo) | +150–500 | [`QUESTS.md`](QUESTS.md#track-2--prove-a-result-proof) · [Claim](https://github.com/aviadr1/game-theory-lean/issues/new?template=proof-quest.yml) |
+| **Golf & Simplify** | Shrink certificate nodes, cut LoC, or speed up `lake build` while keeping the exact theorem signature | +100–400 | [`HALL_OF_FAME.md`](HALL_OF_FAME.md#proof-golfing-record-book) · [Claim](https://github.com/aviadr1/game-theory-lean/issues/new?template=proof-quest.yml) |
+| **Make a Math Video** | Film a 60–180s explainer teaching a game's winning strategy or math using [**Drip**](https://github.com/8bitgfx/drip), Manim, or Remotion | +150–300 | [`VIDEOS.md`](VIDEOS.md) · [Claim](https://github.com/aviadr1/game-theory-lean/issues/new?template=video-explainer.yml) |
+| **Upgrade Tooling** | Propose or ship improvements for [**`ci-esta`**](https://github.com/gigaverse-app/ci-esta), [**`dry-lint`**](https://github.com/gigaverse-app/dry-lint), [**`selective-deps`**](https://github.com/gigaverse-app/pytest-selective), or [**`8bitgfx/drip`**](https://github.com/8bitgfx/drip) | +100–350 | [`QUESTS.md`](QUESTS.md#track-5--upgrade-the-tooling-tooling) · [Propose](https://github.com/aviadr1/game-theory-lean/issues/new?template=tooling-improvement.yml) |
+
+---
+
+## The Game Arena Tier List
+
+<p align="center">
+  <a href="https://aviadr1.github.io/game-theory-lean/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/tier-board-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="assets/tier-board-light.svg">
+      <img alt="Game Arena Tier List: S, A, and B tiers of verified and open games" src="assets/tier-board-light.svg" width="880">
+    </picture>
+  </a>
+</p>
+
+Explore the **[Interactive Homepage & Proof Playground](https://aviadr1.github.io/game-theory-lean/)** to test Gobblet Gobblers' optimal opening on a live 3×3 board, tune Coup!'s Bayesian Contessa threshold slider, filter all 30+ quests, or deal a random quest for your coding agent.
+
+---
+
+## Verified Flagships
+
+| Game | Status | Symmetry & Math | Headline Kernel-Verified Theorems | Deep Reference |
+| :--- | :---: | :--- | :--- | :--- |
+| **Gobblet Gobblers** | `✓` | $D_4$ (order 8), $\mathrm{Aut}(\mathcal{L}) \cong D_4$, $D_4 \times \mathbb{Z}/2\mathbb{Z}$ (order 16), Burnside's Lemma (**360,382,485** orbits) | `optimal_win_ply : WinsIn gobbletGame 13 initialBoard ∧ ¬ WinsIn gobbletGame 11 initialBoard` (55-node win DAG + 1,671-node defense DAG) | [`docs/GAMES.md`](docs/GAMES.md#game-1-gobblet-gobblers--kernel-verified) |
+| **Coup!** | `◒` | $(S_3)^5$ deck symmetry (order 7,776), 15 canonical hands, exact `13/35` & `1/5` priors, `ZeroSumGame` mixed Nash | Contessa bluff dominance & $p_C < \frac{1-c}{2}$ (`+3/5` blind-call EV); Assassin 1:1 bluff equilibrium ($V^* = -3/10$); Turn-1 Duke Tax (`26/77` bluff, `+286/245`); closed-form 1v1 coin races for all `(c1, c2)` | [`docs/GAMES.md`](docs/GAMES.md#game-2-coup--core-verified--multiplayer--full-tree-open) |
+
+<details>
+<summary><strong>Cheat Sheet: Beat Anyone at Gobblet Gobblers &amp; Coup! (From Our Verified Proofs)</strong></summary>
+
+**Gobblet Gobblers (`Large → Center` wins in ≤ 13 plies):**
+1. **Ply 1:** Place a **Large** Gobbler in the **center** (`b2`). That preserves full $D_4$ symmetry and reduces Player 2 to only **6** distinct replies.
+2. **Ply 3:**
+   - Opponent plays **Small** anywhere → **gobble it immediately** with your second Large (wins in ≤ 11 plies).
+   - Opponent plays **Medium** anywhere → **gobble it immediately** with your second Large (wins in ≤ 9 plies).
+   - Opponent plays **Large** on a corner or edge → drop your second **Large** on an **adjacent corner** (wins in ≤ 13 plies).
+
+**Coup! (Exact Bluffing &amp; Challenge Math):**
+- **Facing Assassinate at 1 influence without Contessa:** Always bluff Contessa (`contessa_bluff_dominates_pass`).
+- **Challenging a 1-influence Contessa block:** Challenge iff $p_C < \frac{1-c}{2}$ (`contessa_challenge_iff`). From a fresh 15-card deck ($p_C = 1/5$), blindly challenging earns **`+3/5` EV**!
+- **Assassin Double-Kill equilibrium:** Never play `Passive` (strictly dominated). Bluff **`1/4`** of non-Assassin hands (an exact **1:1 value-to-bluff ratio**), lifting EV from `-4/10` to **`-3/10`** (`assassinBluff_nash`).
+- **Turn-1 Duke Tax:** Bluff Duke with **`26/77 ≈ 33.8%`** of non-Duke hands; Defender should challenge **`2/7 ≈ 28.6%`** (`dukeTax_nash`).
+
+</details>
+
+---
+
+## Proof-Golfing Records to Beat
+
+Inspired by [`leanprover-community/riemann-hypothesis`](https://github.com/leanprover-community/riemann-hypothesis), shrinking machine-checked certificates into clean, fast Lean is a first-class sport here. Keep zero `sorry` / zero `native_decide` and preserve the theorem signature:
+
+| Target | Theorem | Current Record | Quest |
+| :--- | :--- | :--- | :---: |
+| **Gobblet Strategy DAG** | `Games.GobbletGobblers.first_player_wins` | **55 nodes · 1,494 LoC** | [`S-01`](QUESTS.md#track-3--golf--simplify-golf) |
+| **Gobblet Lower Bound** | `Games.GobbletGobblers.no_win_in_11` | **1,671 nodes · 11,012 LoC** (11 files) | [`S-02`](QUESTS.md#track-3--golf--simplify-golf) |
+| **Coup! Endgame Suite** | `assassinBluff_nash`, `dukeTax_nash`, `coinRace*` | **511 LoC · 13 theorems** | [`S-04`](QUESTS.md#track-3--golf--simplify-golf) |
+
+---
+
+## How a Contribution Flows
+
+```mermaid
+flowchart TD
+    Q[Pick a Quest in QUESTS.md] --> T{Choose Track}
+    T -->|Game / Proof / Golf| L[Write pure Lean 4 core]
+    T -->|Explainer Video| V[Film with Drip / Manim / Remotion]
+    T -->|Tooling & CI| C[Upgrade ci-esta / dry-lint / selective-deps / drip]
+    L --> G[CI Gate: ci-esta + lake build + Axiom Check + dry-lint]
+    V --> R[Community Review & Theorem Check]
+    C --> G
+    G --> H[Merged -> XP, Badges & Hall of Fame]
+    R --> H
+```
+
+---
+
+## Verify Locally & Repository Map
+
+<details>
+<summary><strong>Run the Axiom Gate &amp; Inspect Repository Layout</strong></summary>
+
+Verify that every flagship theorem uses **zero** `sorry`, **zero** `native_decide`, and standard Lean axioms (`propext`, `Quot.sound`) only:
 
 ```bash
 lake env lean --stdin << 'EOF'
@@ -122,11 +133,26 @@ import Games.Coup.Endgame
 EOF
 ```
 
+Refresh live metrics and theme-safe README SVGs after editing Lean files:
+
+```bash
+node scripts/update_metrics.mjs
+```
+
+```text
+GameTheory/              # Reusable pure-Lean-4 core (FiniteGroup, TwoPlayerGame, ZeroSumGame)
+Games/
+  GobbletGobblers/       # Rules, D4 & D4xZ2 Symmetry, Burnside Combinatorics, Strategy (55 nodes), LowerBound (1,671 nodes)
+  Coup/                  # Rules, (S_3)^5 deck combinatorics, Contessa/Assassin/Duke Nash & 1v1 coin races
+scripts/                 # Solvers, certificate generators & update_metrics.mjs
+docs/                    # Interactive GitHub Pages homepage (index.html) & deep game reference (GAMES.md)
+assets/                  # Auto-generated light/dark SVG hero & tier list
+```
+
+</details>
+
 ---
 
-## Roadmap
+## Community Docs
 
-- [x] **Core framework** (`GameTheory.FiniteGroup`, `GameTheory.TwoPlayerGame`, `GameTheory.ZeroSumGame`)
-- [x] **Gobblet Gobblers** — rules, $D_4$ & $D_4 \times \mathbb{Z}/2\mathbb{Z}$ symmetries, Burnside's Lemma, kernel-checked 13-ply winning strategy & exact depth-11 lower bound (`optimal_win_ply`)
-- [x] **Coup!** — official rules, $(S_3)^5$ deck combinatorics, Contessa bluff dominance, Assassin & Duke mixed-strategy Nash equilibria, and closed-form 1v1 coin-race solutions
-- [ ] More combinatorial & imperfect-information games (Kuhn Poker, Liar's Dice, Nim / Sprague-Grundy, ...)
+[`JOIN.md`](JOIN.md) (1-min human & agent protocol) · [`QUESTS.md`](QUESTS.md) (full quest board) · [`VIDEOS.md`](VIDEOS.md) (math video playbook) · [`HALL_OF_FAME.md`](HALL_OF_FAME.md) (leaderboard & records) · [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`AGENTS.md`](AGENTS.md) · [`docs/GAMES.md`](docs/GAMES.md)

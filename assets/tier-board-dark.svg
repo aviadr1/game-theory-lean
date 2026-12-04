@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 302" width="920" height="302" role="img" aria-label="Game Tier List: S, A, and B tiers showing verified, partial, and open Lean 4 quests">
+  <rect width="920" height="302" rx="16" fill="#111317" stroke="#2A303B" stroke-width="1.5"/>
+  <text x="24" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#F3F1EC">Game Arena Tier List</text>
+  <text x="896" y="32" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" fill="#9AA3B2">✓ Kernel-Verified   ·   ◒ Partial (Quests Open)   ·   ○ Open Bounty</text>
+  
+    <rect x="20" y="52" width="880" height="68" rx="12" fill="#191C22" stroke="#2A303B"/>
+    <rect x="20" y="52" width="80" height="68" rx="12" fill="#E86A4D"/>
+    <rect x="86" y="52" width="14" height="68" fill="#E86A4D"/>
+    <text x="60" y="88" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#FFFFFF">S</text>
+    <text x="60" y="106" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF" opacity="0.9">Flagships</text>
+    
+      <g transform="translate(112, 62)">
+        <rect width="184" height="48" rx="10" fill="#222733" stroke="#34B885" stroke-width="1.3"/>
+        <text x="12" y="21" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F3F1EC">Gobblet Gobblers</text>
+        <text x="12" y="38" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600" fill="#34B885">✓ 13-ply</text>
+      </g>
+      <g transform="translate(306, 62)">
+        <rect width="184" height="48" rx="10" fill="#222733" stroke="#E0AA3E" stroke-width="1.3"/>
+        <text x="12" y="21" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F3F1EC">Coup!</text>
+        <text x="12" y="38" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600" fill="#E0AA3E">◒ Nash + 1v1</text>
+      </g>
+      <g transform="translate(500, 62)">
+        <rect width="184" height="48" rx="10" fill="#222733" stroke="#3B4454" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <text x="12" y="21" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F3F1EC">Hex</text>
+        <text x="12" y="38" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600" fill="#9AA3B2">○ Open</text>
+      </g>
+      <g transform="translate(694, 62)">
+        <rect width="184" height="48" rx="10" fill="#222733" stroke="#3B4454" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <text x="12" y="21" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F3F1EC">Connect Four</text>
+        <text x="12" y="38" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600" fill="#9AA3B2">○ Open</text>
+      </g>
+    <rect x="20" y="130" width="880" height="68" rx="12" fill="#191C22" stroke="#2A303B"/>
+    <rect x="20" y="130" width="80" height="68" rx="12" fill="#E0AA3E"/>
+    <rect x="86" y="130" width="14" height="68" fill="#E0AA3E"/>
+    <text x="60" y="166" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#FFFFFF">A</text>
+    <text x="60" y="184" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF" opacity="0.9">Math Gems</text>
+    
+      <g transform="translate(112, 140)">
+        <rect width="184" height="48" rx="10" fill="#222733" stroke="#3B4454" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <text x="12" y="21" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F3F1EC">Nim & Grundy</text>
+        <text x="12" y="38" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600" fill="#9AA3B2">○ Starter</text>
+      </g>
+      <g transform="translate(306, 140)">
+        <rect width="184" height="48" rx="10" fill="#222733" stroke="#3B4454" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <text x="12" y="21" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F3F1EC">Kuhn Poker</text>
+        <text x="12" y="38" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600" fill="#9AA3B2">○ -1/18</text>
+      </g>
+      <g transform="translate(500, 140)">
+        <rect width="184" height="48" rx="10" fill="#222733" stroke="#3B4454" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <text x="12" y="21" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F3F1EC">Liar's Dice</text>
+        <text x="12" y="38" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600" fill="#9AA3B2">○ Bayes</text>
+      </g>
+      <g transform="translate(694, 140)">
+        <rect width="184" height="48" rx="10" fill="#222733" stroke="#3B4454" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <text x="12" y="21" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F3F1EC">Santorini</text>
+        <text x="12" y="38" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600" fill="#9AA3B2">○ D4+Gods</text>
+      </g>
+    <rect x="20" y="208" width="880" height="68" rx="12" fill="#191C22" stroke="#2A303B"/>
+    <rect x="20" y="208" width="80" height="68" rx="12" fill="#5BA0E0"/>
+    <rect x="86" y="208" width="14" height="68" fill="#5BA0E0"/>
+    <text x="60" y="244" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#FFFFFF">B</text>
+    <text x="60" y="262" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF" opacity="0.9">Fast Wins</text>
+    
+      <g transform="translate(112, 218)">
+        <rect width="184" height="48" rx="10" fill="#222733" stroke="#3B4454" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <text x="12" y="21" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F3F1EC">Chomp</text>
+        <text x="12" y="38" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600" fill="#9AA3B2">○ Steal</text>
+      </g>
+      <g transform="translate(306, 218)">
+        <rect width="184" height="48" rx="10" fill="#222733" stroke="#3B4454" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <text x="12" y="21" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F3F1EC">Dots & Boxes</text>
+        <text x="12" y="38" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600" fill="#9AA3B2">○ Chains</text>
+      </g>
+      <g transform="translate(500, 218)">
+        <rect width="184" height="48" rx="10" fill="#222733" stroke="#3B4454" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <text x="12" y="21" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F3F1EC">Colonel Blotto</text>
+        <text x="12" y="38" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600" fill="#9AA3B2">○ Simplex</text>
+      </g>
+      <g transform="translate(694, 218)">
+        <rect width="184" height="48" rx="10" fill="#222733" stroke="#3B4454" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <text x="12" y="21" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F3F1EC">Skull</text>
+        <text x="12" y="38" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600" fill="#9AA3B2">○ Bluff</text>
+      </g>
+</svg>

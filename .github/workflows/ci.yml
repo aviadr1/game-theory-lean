@@ -72,3 +72,14 @@ jobs:
             echo "Forbidden axiom detected!" >&2
             exit 1
           fi
+
+  metrics-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify live metrics & README SVG assets are up to date
+        run: node scripts/update_metrics.mjs --check
+
