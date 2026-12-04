@@ -14,3 +14,6 @@ information cascades along a chain of players who each update on the claims befo
 them. With 3 players and 2 bug types, compute and prove the equilibrium
 pass-vs-call frequencies.
 """
+play = "bluff-chain"
+plain = "In full Cockroach Poker, the receiver can instead peek at the card and pass it on with a new claim, so each player in a chain has to weigh what everyone before them said. With 3 players and 2 bug types, the goal is to work out and prove how often a perfect player should pass rather than call."
+math = "Proposed: in the Cockroach Poker cascade with 3 players and 2 bug types (receivers may call or peek and pass with a new claim), compute and prove the equilibrium pass-versus-call frequencies. Open."

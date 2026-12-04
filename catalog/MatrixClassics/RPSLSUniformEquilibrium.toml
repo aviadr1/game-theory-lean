@@ -12,3 +12,6 @@ In the 5-action cyclic tournament Rock–Paper–Scissors–Lizard–Spock, prov
 mixing uniformly `(1/5, 1/5, 1/5, 1/5, 1/5)` is not only a Nash equilibrium,
 but the **unique** Nash equilibrium (extending `RockPaperScissors/UniqueEquilibrium`).
 """
+play = "five"
+plain = "Rock-paper-scissors-lizard-Spock has five choices, and each one beats exactly two others. The only stable way to play is to pick each of the five equally often. Any bias, however small, can be exploited."
+math = "In 5×5 Rock–Paper–Scissors–Lizard–Spock (each action beats two and loses to two, payoff ±1, 0 on ties), the uniform pair is a Nash equilibrium, and every Nash equilibrium (x, y) has x = y = (1/5, …, 1/5)."

@@ -12,3 +12,6 @@ On a 2×2 board where 2-in-a-row wins, the first player wins in 3 plies regardle
 of the opponent's reply. A compact warm-up for writing your first `Game.Forces`
 or `GameTheory.Solver` certificate before tackling full 3×3 tic-tac-toe.
 """
+play = "mini"
+plain = "Tic-tac-toe on a tiny 2 by 2 board where two in a row wins. The first player always wins: whatever the opponent does, the second mark makes a line. A warm-up for writing a first game proof."
+math = "The (2,2,2)-game (2 in a row, horizontally, vertically or diagonally, on a 2×2 board) is a forced first-player win."

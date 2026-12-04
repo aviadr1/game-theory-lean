@@ -13,3 +13,6 @@ In 2-player zero-sum games, Nash equilibria are always interchangeable. Exhibit
 two verified behavioral Nash equilibria (s1, s2, s3) and (t1, t2, t3) of 3-player
 Kuhn Poker such that mixing them into (s1, t2, t3) is strictly exploitable!
 """
+play = "kuhn-3"
+plain = "In two-player poker-like games, you can mix and match stable strategies: if both sides each play some stable strategy, the result is still stable. With three players this breaks. The challenge is to find two different stable ways to play three-player Kuhn poker such that player 1 using the first while players 2 and 3 use the second is no longer stable."
+math = "In 3-player Kuhn poker (4-card deck, one betting round) there exist behavioral Nash equilibria (s1, s2, s3) and (t1, t2, t3) such that (s1, t2, t3) is not a Nash equilibrium."

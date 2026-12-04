@@ -14,3 +14,6 @@ discounts. Over all deals of the standard deck, prove the minimum number of turn
 reach 15 points (an upper bound by an explicit line, a lower bound by a counting
 argument), plus the token-conservation invariants of the bank.
 """
+play = "gem-race"
+plain = "Playing Splendor alone, you take gems and buy cards that give permanent discounts, racing to 15 points. What is the fewest turns it can possibly take over all deals of the standard deck? The goal is an explicit fast line plus a counting proof that nothing faster exists."
+math = "Proposed: in solitaire Splendor with the standard deck, determine the minimum number of turns to reach 15 points over all deals (upper bound by an explicit line, lower bound by counting), and prove the bank's token-conservation invariants. Open."

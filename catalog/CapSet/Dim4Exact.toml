@@ -14,3 +14,6 @@ already kernel-verified in Games/CapSet/Rules.lean. The challenge is proving the
 matching upper bound NoCapSet 4 21 (e.g. via affine symmetry reduction or a
 verified SAT/DRAT certificate).
 """
+play = "cap-4"
+plain = "In the real game of SET (81 cards, 4 features), what is the largest number of cards that can be on the table with no SET? The answer is 20: there is a 20-card layout with no SET, and any 21 cards always contain one. Finding the 20 is easy for a computer; proving 21 is impossible is the hard part."
+math = "r₃(4) = 20: there is a 20-element cap set in F₃⁴ (no three distinct points with x + y + z = 0), and every cap set in F₃⁴ has fewer than 21 elements (Pellegrino 1970)."

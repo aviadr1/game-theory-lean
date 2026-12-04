@@ -12,3 +12,6 @@ Solved in 1988 (Allen; Allis, with the knowledge-based program VICTOR). ~4.5·10
 positions: needs Allis-style rule-based certificates (claimeven, baseinverse, …)
 proved sound in Lean, plus a search for the remaining positions.
 """
+play = "drop"
+plain = "Standard Connect Four (7 columns, 6 rows) was solved in 1988: the first player can always win, starting in the middle column. A checked proof is a huge challenge, since there are trillions of positions, so it needs clever certified shortcuts."
+math = "Standard Connect Four (7 columns × 6 rows, gravity, 4 in a row) is a forced first-player win (Allen; Allis 1988)."

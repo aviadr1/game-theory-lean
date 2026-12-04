@@ -12,3 +12,6 @@ Prove constructively that the first player has a winning strategy on the 3×3 He
 board (for instance by opening in the center cell and pairing virtual bridges).
 A concrete stepping stone before the non-constructive `Hex/FirstPlayerWins` theorem.
 """
+play = "hex"
+plain = "Hex is played on a diamond-shaped board of hexagons; one player tries to link top to bottom, the other left to right. On a small 3 by 3 board, the first player can always win, for instance by starting in the middle. A concrete warm-up before the general theorem."
+math = "Hex on the 3×3 board is a forced first-player win (first player connects top to bottom, second player left to right)."

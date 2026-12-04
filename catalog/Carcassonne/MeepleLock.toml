@@ -14,3 +14,6 @@ invariant behind the meeple rule: a feature can never come to hold meeples of a
 player who had none in it except through a merge. Also bound the number of distinct
 farms on an n-tile board.
 """
+play = "tile-farms"
+plain = "In Carcassonne you place tiles so their edges match, and you may only put a follower (meeple) on a road, city or farm that nobody occupies yet. The idea is to describe the tiles precisely and prove that the only way a player can gain a share of an already-occupied feature is by joining two features together. A second goal is to limit how many separate farms a board of a given size can have."
+math = "Proposed: formalize Carcassonne base tiles as planar edge matching and prove the invariant that a feature can acquire meeples of a player who had none in it only via a merge of features; also bound the number of distinct farms on an n-tile board. Open."

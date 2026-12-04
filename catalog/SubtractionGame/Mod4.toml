@@ -11,3 +11,6 @@ description = """
 Worked example showing the whole loop: rules → frozen statement → proof → audit.
 Read `Solutions/SubtractionGame/Mod4.lean` before your first contribution.
 """
+play = "takeaway"
+plain = "Start with a pile of counters; players take turns removing 1, 2 or 3, and whoever takes the last one wins. The second player wins exactly when the pile is a multiple of 4. If you start with 12 counters, whatever the first player takes, the second player tops it up to 4. This is the worked example of the collection."
+math = "For all n ∈ ℕ, in the subtraction game with move set {1, 2, 3} from a pile of n (normal play), the second player has a winning strategy iff n ≡ 0 (mod 4)."

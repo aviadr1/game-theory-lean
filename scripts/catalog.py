@@ -385,7 +385,7 @@ def gen_problems_md(entries: list[dict]) -> str:
                 who += f" · [🎬]({v['url']})"
             lit = "📖" if e["literature"] == "known" else "❓"
             if url := play_url(e):
-                label = "Play this position" if e["id"] in challenge_setups() else "Explore game"
+                label = "Play this position" if e["id"] in challenge_setups() else "Explore related game"
                 link += f" · [{label}]({SITE}{url})"
             guide = ""
             if e.get("plain"):

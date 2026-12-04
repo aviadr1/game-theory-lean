@@ -10,3 +10,6 @@ ai_assisted = ""
 description = """
 As KRK, with a queen: maximum distance-to-mate is 10 moves.
 """
+play = "chess-kqk"
+plain = "With a king and a queen against a lone king, the stronger side can always force checkmate. Endgame databases show it never takes more than 10 moves with best play. The challenge is to prove this with the full chess rules for these three pieces."
+math = "Proposed: from every legal KQK position with White (K+Q) to move, White can force checkmate in at most 10 moves, and 10 is attained (maximal distance-to-mate)."

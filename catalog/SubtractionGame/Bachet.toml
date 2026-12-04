@@ -11,3 +11,6 @@ description = """
 Generalise the worked example `SubtractionGame/Mod4` from `{1,2,3}` to `{1,…,m}`.
 A perfect first PR: copy the structure of the Mod4 solution.
 """
+play = "bachet"
+plain = "There is a pile of n stones, and each turn a player takes between 1 and m stones; whoever takes the last stone wins. The second player can always win exactly when n is a multiple of m+1. For example, with m = 3 and 12 stones, the second player wins by always bringing the pile down to a multiple of 4."
+math = "For all m ≥ 1 and n ∈ ℕ, in the subtraction game with move set {1, …, m} from a pile of n (normal play: the player unable to move loses), the second player has a winning strategy iff (m + 1) ∣ n."

@@ -14,3 +14,6 @@ Seer peeks). Model it as permutations of the role vector, and prove which final 
 are uniquely determined if everyone reports truthfully, for the 3-player base set
 (+3 centre cards). Bonus: show a lying Werewolf can always make two worlds look alike.
 """
+play = "night-swap"
+plain = "In One Night Ultimate Werewolf, night-time roles secretly swap or look at cards, so by morning nobody is sure who they are. With 3 players and 3 cards in the middle, if everyone reports honestly what they did, which final roles can be worked out for certain? Bonus: show that a lying Werewolf can always make two different situations look the same."
+math = "Proposed: model the night (Robber swap, Troublemaker swap, Seer peek) as permutations of the role vector for the 3-player base set plus 3 centre cards, and prove which final roles are uniquely determined under truthful reports; bonus: a lying Werewolf can always make two worlds indistinguishable. Open."

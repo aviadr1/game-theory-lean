@@ -302,7 +302,7 @@ function problemRow(p, catalog) {
   const actions = element("div", undefined, "q-actions");
   if (p.play) {
     const position = new URL(p.play, location.href).searchParams.has("challenge");
-    actions.append(link(position ? "Play this position" : "Explore game", p.play, "btn btn-sm btn-primary"));
+    actions.append(link(position ? "Play this position" : "Explore related game", p.play, "btn btn-sm btn-primary"));
   }
   actions.append(link("Catalog TOML", repository + "catalog/" + p.id + ".toml", "btn btn-sm"));
   if (p.status !== "proposed") {

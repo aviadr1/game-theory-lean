@@ -17,3 +17,6 @@ Formalized via the exact planar combinatorial-map (boundary-region) representati
 in Games/Sprouts/Rules.lean (with 3n-1 termination and n=1 verified). Verified
 computationally for 89 values up to n=104 (including all n ≤ 62), open for general n.
 """
+play = "sprouts-draw"
+plain = "In Sprouts with n starting dots, a famous 1991 guess says the first player wins exactly when n divided by 6 leaves remainder 3, 4 or 5. Computers have confirmed it for all n up to 62 and dozens of larger cases, but nobody knows why it should hold in general."
+math = "Open problem (Applegate–Jacobson–Sleator conjecture): for all n ≥ 1, the first player wins normal-play n-spot Sprouts if and only if n mod 6 ∈ {3, 4, 5}."
