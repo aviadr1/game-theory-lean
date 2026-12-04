@@ -16,3 +16,6 @@ One of the most famous open problems in positional game theory: Maker wins
 5-in-a-row and Breaker wins 8-in-a-row on Z^2, leaving 6 and 7 open. Widely
 conjectured to be a Breaker win via finite rectangular tiling reductions.
 """
+play = "breaker-7"
+plain = "On an endless grid, the Maker tries to place 7 marks in a straight line and the Breaker tries to stop them forever. Most experts believe the Breaker wins, but it has never been proved; it is one of the famous open problems about such games. A proof, or a winning Maker strategy, would settle it."
+math = "Open problem: in the Maker–Breaker game on ℤ² (Maker moves first; Maker wins by claiming 7 consecutive cells horizontally, vertically or diagonally), Breaker has a strategy that prevents Maker from ever completing such a line (conjectured true)."

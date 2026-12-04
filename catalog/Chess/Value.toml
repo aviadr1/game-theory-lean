@@ -11,3 +11,6 @@ description = """
 The moonshot. Generally believed to be a draw. Everything in this catalog is a
 step towards making this question even approachable.
 """
+play = "chess"
+plain = "The biggest question in board games: if both sides play perfectly, does chess end in a win for White, a win for Black, or a draw? Most people believe it is a draw, but nobody can prove it. Everything else in this collection is a small step towards making this question approachable."
+math = "Open problem: determine the game-theoretic value of chess from the initial position (White win, draw, or Black win); conjectured to be a draw."

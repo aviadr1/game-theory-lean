@@ -12,3 +12,6 @@ After matching a daisy petal with the front center, turn F2. Prove that a
 previously solved down-right edge stays solved. The theorem alignedPetal in
 Games/RubiksCube/Moves.lean shows the corresponding calculation for the front edge.
 """
+play = "cube-cross"
+plain = "A beginner's Rubik's Cube step: with white on the bottom, you build the white cross by bringing edge pieces down one at a time, using a double turn of the front face. This challenge checks that this double turn never disturbs a white edge already solved at the bottom-right."
+math = "For every cube state c (in the cubie model), if the DR edge slot holds the DR edge with orientation 0, then after applying F² the DR slot still holds the DR edge with orientation 0."

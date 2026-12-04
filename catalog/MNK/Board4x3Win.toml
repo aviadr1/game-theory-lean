@@ -12,3 +12,6 @@ Standard 3×3 tic-tac-toe is a draw, sitting on a knife-edge: adding a single ex
 column (the `(4, 3, 3)`-game) turns the game into a forced first-player win. Prove
 this with a compact forcing strategy or certified game-tree witness.
 """
+play = "wide"
+plain = "Ordinary tic-tac-toe is a draw. Add just one extra column, making the board 4 wide and 3 high, still needing three in a row, and the first player can always win. A single column tips the balance."
+math = "The (4,3,3)-game (3 in a row on a board 4 columns wide and 3 rows high) is a forced first-player win."

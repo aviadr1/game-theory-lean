@@ -16,3 +16,6 @@ Dimension 7 is the smallest unresolved cap set dimension, with best-known bounds
 236 ≤ r_3(7) ≤ 288. Proving NoCapSet 7 288 sets a new world record upper bound;
 a disproof exhibits a 288-cap and solves r_3(7) = 288.
 """
+play = "cap-4"
+plain = "With 7 features, the SET deck has 2187 cards, and nobody knows the largest SET-free hand: it is somewhere between 236 and 288. This open challenge asks you to prove that no SET-free hand of 288 cards exists. Either a proof or a 288-card example would be new mathematics."
+math = "Open problem: every cap set in F₃⁷ (no three distinct points with x + y + z = 0) has fewer than 288 elements, i.e. r₃(7) ≤ 287. Known: 236 ≤ r₃(7) ≤ 288; a counterexample would show r₃(7) = 288."

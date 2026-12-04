@@ -10,3 +10,6 @@ ai_assisted = ""
 description = """
 Invariant: sum of corner orientations mod 3.
 """
+play = "cube-corner-twist"
+plain = "If you pop out one corner of a Rubik's Cube and put it back twisted, the cube can no longer be solved by turning faces. Equivalently, no sequence of turns twists just one corner in place. The reason is a hidden invariant: the total twist of all corners always stays a multiple of a third of a full turn."
+math = "The state that equals solved except that corner URF is twisted clockwise once (co = (1,0,…,0)) is not reachable from solved by face turns."

@@ -11,3 +11,6 @@ description = """
 Solved by Allis with threat-space search and proof-number search. A kernel
 proof needs a certificate format for threat sequences far beyond brute force.
 """
+play = "gomoku"
+plain = "Gomoku is five-in-a-row on a 15 by 15 board. In the freestyle version, where six or more in a row also counts, the first player can always win; this was shown by computer search in the 1990s. A checked proof needs a compact way to describe chains of threats."
+math = "Freestyle gomoku, the (15,15,5)-game (5 or more in a row on 15×15), is a forced first-player win (Allis 1994)."

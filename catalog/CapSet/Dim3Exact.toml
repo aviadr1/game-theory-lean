@@ -12,3 +12,6 @@ In the 3-attribute, 27-card SET deck (`F_3^3`), exhibit a 9-card cap set and pro
 that any 10 cards must contain a SET (an affine line). Stepping stone between the
 2D warm-up (`CapSet/Dim2Exact`) and full 81-card SET (`CapSet/Dim4Exact`).
 """
+play = "cap-3"
+plain = "A SET deck with 3 features has 27 cards. The claim is that you can hold 9 cards with no SET among them, but any 10 cards must contain a SET. The next rung after the 9-card warm-up, on the way to the real 81-card game."
+math = "r₃(3) = 9: there is a 9-element cap set in F₃³ (no three distinct points with x + y + z = 0), and every cap set in F₃³ has fewer than 10 elements."

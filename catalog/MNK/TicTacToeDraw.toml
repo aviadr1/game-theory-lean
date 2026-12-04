@@ -12,3 +12,6 @@ From the empty 3×3 board, X and O can each guarantee at least a draw.
 The proof produces a strategy for each side. Lean checks the score at each leaf,
 the chosen move at each friendly turn and all legal moves at each opposing turn.
 """
+play = "tic-tac-toe"
+plain = "The game every child figures out: tic-tac-toe ends in a draw if both players play well. X cannot force a win and neither can O. Here this is checked exhaustively by a computer proof."
+math = "3×3 tic-tac-toe (the (3,3,3)-game) is a draw: the first player can force a result ≥ 0 and the second player can force a result ≤ 0."

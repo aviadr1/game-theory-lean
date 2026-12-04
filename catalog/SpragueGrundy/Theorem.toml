@@ -11,3 +11,6 @@ description = """
 Needs disjunctive sums of games and game equivalence on top of `GameTheory.Game`.
 Unlocks a large family of problems (Kayles, Dawson's chess, Grundy's game, …).
 """
+play = "grundy-sum"
+plain = "A cornerstone of game theory: in any game where both players have the same moves available, and whoever cannot move loses, every position behaves exactly like a single pile in Nim of some size. This unlocks the analysis of many games, such as Kayles and Grundy's game. The first step is to build the theory of adding games together."
+math = "Proposed: every finite impartial game under normal play is equivalent (under disjunctive sum) to a Nim heap of size equal to its Grundy value mex{g(options)}; requires disjunctive sums and game equivalence on top of GameTheory.Game."

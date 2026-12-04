@@ -14,3 +14,6 @@ State the resolution procedure formally and prove it always terminates with a un
 outcome (no deadlock, no infinite trigger loop) for a defined card set. Or find a
 combination of real cards that loops, and disprove it.
 """
+play = "counter-stack"
+plain = "In Unstable Unicorns or Here to Slay, players can interrupt each other's cards, and some cards trigger whenever something else happens. Could such chains of reactions ever loop forever, or have two possible outcomes? The goal is to write the resolution rules precisely and prove they always finish with one clear result, or find real cards that loop."
+math = "Proposed: formalize multi-player reaction-stack resolution with passive triggers for a defined card set of Unstable Unicorns / Here to Slay and prove it always terminates with a unique outcome, or exhibit a combination of real cards that loops. Open."

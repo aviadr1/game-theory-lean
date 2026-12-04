@@ -13,3 +13,6 @@ As of 2026, all Sprouts positions 1 ≤ n ≤ 62 have been solved computationall
 n = 63 (≡ 3 mod 6) is the smallest open starting position. Proving or refuting
 SproutsWins (initialState 63) breaks the current computational frontier.
 """
+play = "sprouts-draw"
+plain = "Sprouts is a pencil-and-paper game: start with some dots, and players take turns drawing a curve between dots and adding a new dot on it; no dot may have more than 3 lines, and whoever cannot move loses. Computers have solved every game with up to 62 starting dots. With 63 dots, the first player is expected to win, but nobody has proved it."
+math = "Open problem: in normal-play Sprouts starting from 63 spots, the first player has a winning strategy (conjectured, since 63 ≡ 3 mod 6)."

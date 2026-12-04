@@ -11,3 +11,6 @@ description = """
 The smallest non-trivial stepping stone to full 7×6 Connect Four: on a 4-column,
 4-row board, prove that neither player can force four-in-a-row under perfect play.
 """
+play = "drop-practice"
+plain = "Connect Four on a small board, 4 columns wide and 4 rows high: drop discs and try to get four in a row. With perfect play neither player can force a win, so the game is a draw. A stepping stone to the full-size game."
+math = "Connect-4 with gravity on a board 4 columns wide and 4 rows high (first to get 4 in a row horizontally, vertically or diagonally wins; full board otherwise draws) is a draw: each player can force a result at least as good as a draw."

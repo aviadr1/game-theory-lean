@@ -11,3 +11,6 @@ description = """
 Find the invariant (sum of edge orientations mod 2), show every face turn
 preserves it, and conclude.
 """
+play = "cube-edge-flip"
+plain = "No sequence of Rubik's Cube moves can flip just one edge piece in place and leave everything else solved. The reason is a hidden invariant: the number of flipped edges is always even."
+math = "The state that equals solved except that edge UF is flipped (eo = (0,1,0,…,0)) is not reachable from solved by face turns."

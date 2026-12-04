@@ -19,3 +19,6 @@ heuristics reach ~24.91 (and `< 25` because some deals are unwinnable). Prove th
 legal policy achieves expected score `≥ 24.8`, or disprove it with an information-theoretic
 upper bound `< 24.8`.
 """
+play = "blind-stacks"
+plain = "Hanabi is a cooperative card game where you see your partner's cards but never your own, and you build fireworks together using limited hints. The best score is 25. Can two players following a fair, legal strategy average at least 24.8 over every possible shuffle of the deck? The best computer players reach about 24.78, so this is open either way."
+math = "Open problem: does there exist a deterministic policy Obs → Action (seeing only the partner's hand, public state and history, never one's own cards or the deck order) for standard 2-player 50-card Hanabi whose average final score over all 50! orderings of the deck (score 0 if all fuses are lost) is ≥ 24.8?"
