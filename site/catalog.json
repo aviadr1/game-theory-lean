@@ -826,6 +826,14 @@
       "aviadr1"
      ],
      "tool": "drip"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=mUtnqniAH6c",
+     "title": "Gobblet Gobblers: the math behind the win",
+     "by": [
+      "aviadr1"
+     ],
+     "tool": "drip"
     }
    ],
    "points": 15,
@@ -2389,9 +2397,9 @@
  "leaderboard": [
   {
    "handle": "aviadr1",
-   "points": 114,
+   "points": 119,
    "solved": 5,
-   "videos": 1,
+   "videos": 2,
    "formalized": 23,
    "proposed": 14,
    "achievements": [

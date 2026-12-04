@@ -21,3 +21,9 @@ url = "https://www.youtube.com/watch?v=MICsSXwhC8g"
 title = "Gobblet Gobblers: the opening that always wins"
 by = ["aviadr1"]
 tool = "drip"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=mUtnqniAH6c"
+title = "Gobblet Gobblers: the math behind the win"
+by = ["aviadr1"]
+tool = "drip"
