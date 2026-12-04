@@ -1,9 +1,19 @@
 name = "game-theory-lean"
 version = "0.1.0"
-defaultTargets = ["GameTheory", "Games"]
+defaultTargets = ["GameTheory", "Games", "Problems", "Solutions"]
 
 [[lean_lib]]
 name = "GameTheory"
+globs = ["GameTheory", "GameTheory.+"]
 
 [[lean_lib]]
 name = "Games"
+globs = ["Games", "Games.+"]
+
+[[lean_lib]]
+name = "Problems"
+globs = ["Problems.+"]
+
+[[lean_lib]]
+name = "Solutions"
+globs = ["Solutions.+"]
