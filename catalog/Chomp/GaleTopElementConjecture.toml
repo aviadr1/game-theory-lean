@@ -11,6 +11,7 @@ needs = []
 formalized_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Test the tempting smallest bite. A single rectangle where that opening wins would refute the claim."
 description = """
 Open problem in combinatorial game theory: on any rectangular m×n Chomp board
 with m, n ≥ 3, eating only the single furthest corner (m-1, n-1) is conjectured

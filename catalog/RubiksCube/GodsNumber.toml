@@ -7,6 +7,7 @@ references = ["T. Rokicki, H. Kociemba, M. Davidson, J. Dethridge, 'The diameter
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Certify an upper bound covering every legal scramble and a lower bound from a hardest position."
 description = """
 Proved in 2010 with ~35 CPU-years of computation. A kernel proof needs new ideas
 for compressing the certificate (cosets of ⟨U,D,R2,L2,F2,B2⟩, symmetry, …).

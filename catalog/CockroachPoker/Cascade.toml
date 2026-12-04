@@ -8,6 +8,7 @@ needs = ["chance nodes", "extensive-form games with information sets"]
 proposed_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Track what a receiver learns from peeking and passing. An equilibrium needs the deal, permitted reports and scoring for everyone in the chain."
 description = """
 In the full game a receiver may peek and pass the card on with a new claim, so
 information cascades along a chain of players who each update on the claims before

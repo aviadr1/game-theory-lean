@@ -7,6 +7,7 @@ references = ["K. Thompson's endgame databases; see Haworth's DTM tables."]
 needs = ["chess rules formalization"]
 solved_by = []
 ai_assisted = ""
+purpose = "Test a rook-mate method against every defense. Check the starting-position restrictions, including whether the rook can be lost."
 description = """
 From every legal KRK position with White to move, White mates in at most 16 moves,
 and this is tight. First milestone towards chess: a rules formalization restricted to

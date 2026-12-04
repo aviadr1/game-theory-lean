@@ -11,6 +11,7 @@ needs = []
 formalized_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Can local defenses be combined so that every seven-cell segment is covered, including across tile boundaries?"
 description = """
 One of the most famous open problems in positional game theory: Maker wins
 5-in-a-row and Breaker wins 8-in-a-row on Z^2, leaving 6 and 7 open. Widely

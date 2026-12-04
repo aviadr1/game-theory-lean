@@ -7,6 +7,7 @@ references = ["C. L. Bouton, 'Nim, a game with a complete mathematical theory', 
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Mirror the opponent’s move in the other pile and explain who gets the last stone."
 description = """
 Before proving Bouton's full XOR theorem for arbitrary heap lists, prove the iconic
 two-heap mirror strategy: whatever the first player removes from one heap, the second

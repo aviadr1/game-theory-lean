@@ -7,6 +7,7 @@ references = ["R. C. Bose, 'Mathematical theory of the symmetrical factorial des
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Build a collection of nine and account for every possible tenth card."
 description = """
 In the 3-attribute, 27-card SET deck (`F_3^3`), exhibit a 9-card cap set and prove
 that any 10 cards must contain a SET (an affine line). Stepping stone between the

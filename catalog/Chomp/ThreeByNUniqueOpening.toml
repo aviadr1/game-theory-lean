@@ -11,6 +11,7 @@ needs = []
 formalized_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Find which first bite wins on a three-row board and explain why every other bite fails."
 description = """
 David Gale (1974) asked whether rectangular Chomp always has a unique winning
 opening move; while false in general (8×10 fails), every 3×n board has a unique

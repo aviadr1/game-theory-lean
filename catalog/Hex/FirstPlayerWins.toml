@@ -7,6 +7,7 @@ references = ["J. Nash, 1949; see Gale 1979."]
 needs = ["Hex/NoDraws"]
 solved_by = []
 ai_assisted = ""
+purpose = "Use the connection theorem to prove that a winning strategy exists for the opener on every square board."
 description = """
 Strategy stealing plus no draws: a non-constructive proof. (Explicit winning
 strategies are only known for small boards.)

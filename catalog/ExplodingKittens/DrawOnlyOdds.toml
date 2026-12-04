@@ -7,6 +7,7 @@ references = []
 needs = ["chance nodes (random deals/draws) in GameTheory"]
 solved_by = []
 ai_assisted = ""
+purpose = "As a probability exercise, count which positions in the shuffled deck land on your turns. There is no player decision in this variant."
 description = """
 Two players, a shuffled deck of n cards with exactly one Exploding Kitten and no
 Defuse, players alternate drawing. Prove the first player explodes with probability

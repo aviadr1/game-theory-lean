@@ -11,6 +11,7 @@ needs = []
 formalized_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Rule out 288 points or give coordinates that anyone can check."
 description = """
 Dimension 7 is the smallest unresolved cap set dimension, with best-known bounds
 236 ≤ r_3(7) ≤ 288. Proving NoCapSet 7 288 sets a new world record upper bound;

@@ -11,6 +11,7 @@ needs = []
 formalized_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Give a verifiable winning plan for one side after 16 is named."
 description = """
 16 is the smallest starting move in Sylver Coinage whose winner under optimal
 play is unknown (all smaller openings 1..15 are resolved). Either a proof

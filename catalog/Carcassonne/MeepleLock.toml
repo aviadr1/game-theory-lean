@@ -8,6 +8,7 @@ needs = ["planar tile model"]
 proposed_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Trace when two occupied features can legally become one. A merge can bring rivals onto a feature neither could enter directly."
 description = """
 Tile placement is planar edge matching. Formalize the base tiles, then prove the
 invariant behind the meeple rule: a feature can never come to hold meeples of a

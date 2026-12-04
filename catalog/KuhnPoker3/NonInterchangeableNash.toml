@@ -8,6 +8,7 @@ needs = []
 formalized_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Take policies from two different equilibria and show exactly how a third player can exploit the combination."
 description = """
 In 2-player zero-sum games, Nash equilibria are always interchangeable. Exhibit
 two verified behavioral Nash equilibria (s1, s2, s3) and (t1, t2, t3) of 3-player

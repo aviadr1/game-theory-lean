@@ -7,6 +7,7 @@ references = ["Y. Edel, S. Ferret, I. Landjev & L. Storme, 'The classification o
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Find a forty-five-point construction and a matching argument that the next point is impossible."
 description = """
 Prove that the maximum cap set in `F_3^5` (243 points) has size exactly `45`:
 exhibit an explicit 45-cap and prove no 46-cap exists. Forms the critical bridge

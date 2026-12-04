@@ -7,6 +7,7 @@ references = ["Endgame tablebases (Thompson, Nalimov)."]
 needs = ["chess rules formalization"]
 solved_by = []
 ai_assisted = ""
+purpose = "Use a tablebase to distinguish forced mate from stalemate and check the worst-case distance under the stated starting conditions."
 description = """
 As KRK, with a queen: maximum distance-to-mate is 10 moves.
 """

@@ -7,6 +7,7 @@ references = ["Games/GobbletGobblers/Strategy.lean (55-node winning strategy) an
 needs = []
 solved_by = ["aviadr1"]
 ai_assisted = ""
+purpose = "Follow the opening win against every defense, then exhibit a defense that rules out a faster guarantee."
 description = """
 From the empty board the first player forces a win within 13 plies (open with a
 Large in the centre), and no strategy wins within 11. Both halves are checked

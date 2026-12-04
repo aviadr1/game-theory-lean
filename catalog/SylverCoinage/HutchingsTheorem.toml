@@ -8,6 +8,7 @@ needs = []
 formalized_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Prove that a prime opening admits a winning continuation even when the argument gives no explicit next move."
 description = """
 Opening with any prime p ≥ 5 wins Sylver Coinage by a non-constructive
 strategy-stealing argument via the Frobenius number p*q - p - q. Finding an

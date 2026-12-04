@@ -7,6 +7,7 @@ references = ["Games/TicTacToe/README.md (worked board and exercise)"]
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Find the fork, then name the winning square after each possible block."
 description = """
 Play s0, s1, s4, s8 in row-major numbering. Find X's fork, then show what X
 does after each legal reply. A proof can also use the verified minimax solver.

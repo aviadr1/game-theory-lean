@@ -7,6 +7,7 @@ references = ["L. V. Allis, Searching for Solutions in Games and Artificial Inte
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Build a chain of threats on the full board and check each defensive reply."
 description = """
 Solved by Allis with threat-space search and proof-number search. A kernel
 proof needs a certificate format for threat sequences far beyond brute force.

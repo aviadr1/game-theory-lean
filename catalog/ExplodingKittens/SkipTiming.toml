@@ -7,6 +7,7 @@ references = []
 needs = ["chance nodes (random deals/draws) in GameTheory"]
 solved_by = []
 ai_assisted = ""
+purpose = "Decide when to spend a scarce Skip using the cards left and whose turn follows. Compare saving it with playing it now."
 description = """
 In a 2-player game with one Exploding Kitten, no Defuse, and each player holding
 some Skip cards, characterise the optimal policy (as a function of deck size and

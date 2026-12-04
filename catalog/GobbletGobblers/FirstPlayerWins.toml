@@ -7,6 +7,7 @@ references = []
 needs = ["bridge theorem SymmetricGame.WinsIn → Game.Forces"]
 solved_by = []
 ai_assisted = ""
+purpose = "Turn a bounded winning plan into a reusable theorem about forcing a result."
 description = """
 The win itself is proved in `SymmetricGame.WinsIn` form (see the solved problem
 `GobbletGobblers/OptimalWinPly`). What's left is to restate it as

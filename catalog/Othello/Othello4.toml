@@ -7,6 +7,7 @@ references = ["Folklore; see J. Feinstein, 'Amenor wins world 6x6 championships!
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Verify White’s defense through every Black reply and forced pass on the small board."
 description = """
 Small enough for a well-engineered kernel search: try `Game.valueIs_of_solve`
 first, then add move ordering / transpositions if it is too slow.

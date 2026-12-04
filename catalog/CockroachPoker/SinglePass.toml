@@ -9,6 +9,7 @@ proposed_by = ["aviadr1"]
 formalized_by = ["aviadr1"]
 solved_by = ["aviadr1"]
 ai_assisted = "Claude Opus 5.5"
+purpose = "In a single two-outcome pass, see why any predictable claim or call has a counter."
 description = """
 Slide a bug, name a bug, the receiver calls "true" or "false". As a zero-sum game it has
 no pure equilibrium, and lying half the time against a random caller is an equilibrium

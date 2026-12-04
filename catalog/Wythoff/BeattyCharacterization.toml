@@ -7,6 +7,7 @@ references = ["W. A. Wythoff, 'A modification of the game of Nim', Nieuw Arch. W
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Use the losing-pair formula to choose between taking from one pile and taking equally from both."
 description = """
 Prove Wythoff's 1907 characterization of all losing (P-)positions of Wythoff's Nim
 in pure natural-number arithmetic: `(a, b)` is a second-player win iff `x = min a b`

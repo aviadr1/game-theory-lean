@@ -8,6 +8,7 @@ needs = ["a model of passive (triggered) effects"]
 proposed_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Follow a concrete chain of triggers and show what must decrease at every step, or exhibit a legal loop."
 description = """
 Multi-player interrupt stacks with passive modifiers ("whenever a card is played…").
 State the resolution procedure formally and prove it always terminates with a unique

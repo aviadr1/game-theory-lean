@@ -8,6 +8,7 @@ needs = []
 formalized_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Pair cells so each nine-cell threat contains an entire pair. Then describe Breaker’s reply to a move anywhere."
 description = """
 Breaker blocks every 9-in-a-row on Z^2 via an explicit periodic 8×8 toroidal
 pairing strategy. Directly attackable using GameTheory.breaker_wins_of_pairing

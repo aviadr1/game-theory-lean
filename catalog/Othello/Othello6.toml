@@ -7,6 +7,7 @@ references = ["J. Feinstein, British Othello Federation newsletter, July 1993."]
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Compress a defense for White into a certificate that still covers every legal reply."
 description = """
 Feinstein (1993) found perfect play gives white a 16–20 win. Needs a compact,
 checkable proof tree.

@@ -7,6 +7,7 @@ references = ["J. Nash (Hex, 1949); see Berlekamp–Conway–Guy, Winning Ways, 
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Identify the precise rule that makes an extra friendly mark harmless, then use it to rule out a second-player forced win."
 description = """
 A pure-reasoning proof for *all* m, n, k at once. You need a monotonicity lemma
 ('an extra own stone never hurts') and the classic strategy-stealing argument.

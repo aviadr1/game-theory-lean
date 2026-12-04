@@ -7,6 +7,7 @@ references = ["Well known; see e.g. Jaap's Puzzle Page, 'Pocket Cube'."]
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Build and check a distance table for the pocket cube using a fixed move-count convention."
 description = """
 3,674,160 positions. The upper bound needs a checkable distance table; the
 lower bound needs a position plus a proof that no ≤10-move sequence solves it.

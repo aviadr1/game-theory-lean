@@ -8,6 +8,7 @@ needs = ["epistemic logic (knowledge over possible worlds)"]
 proposed_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Track cards through the night actions. Compare different hidden assignments that fit the same reports under the stated truthfulness assumption."
 description = """
 The night is a fixed pipeline of permutations (Robber swaps, Troublemaker swaps,
 Seer peeks). Model it as permutations of the role vector, and prove which final roles

@@ -8,6 +8,7 @@ needs = []
 formalized_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "The twenty-card construction supplies a lower bound. Rule out every twenty-one-card hand."
 description = """
 An explicit 20-card cap set in F_3^4 (two paraboloids plus two apex points) is
 already kernel-verified in Games/CapSet/Rules.lean. The challenge is proving the

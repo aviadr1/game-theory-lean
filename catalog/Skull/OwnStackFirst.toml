@@ -8,6 +8,7 @@ needs = ["chance nodes"]
 proposed_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Use the roses you placed yourself to bound a safe bid. A bid beyond those known roses needs additional evidence."
 description = """
 A challenger must flip their own stack first. Prove the forced-line facts (with a
 skull-free own stack and a bid no larger than the roses you can see, you win) and

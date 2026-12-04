@@ -8,6 +8,7 @@ needs = []
 proposed_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Choose one rule set and find a public history that excludes every innocent assignment for a player. Votes that either side could legally cast leave ambiguity."
 description = """
 Encode a vote and mission history as boolean constraints on the hidden role
 assignment. Build a checker, proved sound, that accepts a certificate (a small set of

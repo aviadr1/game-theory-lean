@@ -7,6 +7,7 @@ references = ["D. Singmaster, Notes on Rubik's Magic Cube, 1981."]
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Use edge orientation to detect a cube reassembled with one edge flipped."
 description = """
 Find the invariant (sum of edge orientations mod 2), show every face turn
 preserves it, and conclude.

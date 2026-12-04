@@ -7,6 +7,7 @@ references = ["G. Irving, J. Donkers, J. Uiterwijk, 'Solving Kalah', ICGA Journa
 needs = ["rules formalization"]
 solved_by = []
 ai_assisted = ""
+purpose = "Test how landing in your store changes the move order before building a search on more pits."
 description = """
 Formalize Kalah and prove the value of Kalah(2,2), Kalah(3,3), … by kernel
 search. Good practice before Kalah(6,4).

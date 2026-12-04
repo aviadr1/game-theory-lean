@@ -7,6 +7,7 @@ references = ["M. Gardner, 'Hexaflexagons and Other Mathematical Diversions' (19
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Find a bridge and supply its repair move if either connecting cell is taken."
 description = """
 Prove constructively that the first player has a winning strategy on the 3×3 Hex
 board (for instance by opening in the center cell and pairing virtual bridges).

@@ -7,6 +7,7 @@ references = ["C. G. Bachet, Problèmes plaisans et délectables, 1612."]
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Derive the target pile size as the move limit changes and supply the reply restoring it."
 description = """
 Generalise the worked example `SubtractionGame/Mod4` from `{1,2,3}` to `{1,…,m}`.
 A perfect first PR: copy the structure of the Mod4 solution.

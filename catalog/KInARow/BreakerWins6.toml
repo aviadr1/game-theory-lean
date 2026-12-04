@@ -8,6 +8,7 @@ needs = []
 formalized_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Try to cover every six-cell threat, or construct a Maker counterstrategy to the proposed defense."
 description = """
 The sharpest unresolved case of k-in-a-row on Z^2: Maker wins k = 5 (via Allis
 1994), Breaker wins k ≥ 8 (via Zetters 1980), and both k = 6 and k = 7 remain open.

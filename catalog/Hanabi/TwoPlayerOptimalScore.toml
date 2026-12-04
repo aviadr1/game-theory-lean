@@ -10,6 +10,7 @@ references = [
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Design a hinting convention that each partner can execute using only their own observations, and evaluate it over shuffled deals."
 description = """
 In standard 2-player 50-card Hanabi (`Games/Hanabi/Rules.lean`), players see their
 partner's hand and complete public history, never their own cards or the unseen deck.

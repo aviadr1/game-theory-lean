@@ -8,6 +8,7 @@ needs = ["weighted graphs"]
 proposed_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Exhibit a blocking set of routes and a lower bound on its train cost. Check double-route rules and player count for the chosen map."
 description = """
 Blocking a destination ticket is a minimum cut. For the USA map, prove the minimum
 number of trains an opponent must spend to disconnect a given ticket (e.g. Los

@@ -11,6 +11,7 @@ needs = []
 formalized_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Find a betting policy for each seat and test whether any one player can profit by deviating."
 description = """
 Construct and kernel-verify an exact rational behavioral Nash equilibrium across
 all 48 information sets and 24 deals of 3-player Kuhn Poker — a flagship testbed
