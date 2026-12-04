@@ -94,6 +94,7 @@ solved_by = []                  # GitHub handles, no '@'
 ai_assisted = ""                # AI systems used (models/agents), if any
 proposed_by = ["your-handle"]   # optional credit fields: proposed_by, formalized_by
                                 # (and [[videos]] entries, see VIDEOS.md)
+purpose = "Trace the boundary on a filled board to explain why one color connects its sides."
 description = """
 What the question is, why it's interesting, and hints or milestones.
 """

@@ -426,6 +426,7 @@ function problemRow(p, catalog) {
 
   const body = element("div", undefined, "question-body");
   body.hidden = true;
+  if (p.purpose) body.append(element("p", p.purpose, "challenge-purpose"));
   body.append(
     element("p", p.description),
     element(
