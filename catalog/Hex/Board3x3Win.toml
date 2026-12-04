@@ -1,0 +1,14 @@
+title = "3×3 Hex is a first-player win"
+category = "certified-solver"
+tier = 1
+status = "formalized"
+literature = "known"
+references = ["M. Gardner, 'Hexaflexagons and Other Mathematical Diversions' (1959)."]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+Prove constructively that the first player has a winning strategy on the 3×3 Hex
+board (for instance by opening in the center cell and pairing virtual bridges).
+A concrete stepping stone before the non-constructive `Hex/FirstPlayerWins` theorem.
+"""

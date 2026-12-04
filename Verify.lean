@@ -7,7 +7,10 @@ Audits every formalized statement and every solution in the catalog
 
 import GameTheory.Audit
 import Problems.CapSet.AsymptoticBelowEG
+import Problems.CapSet.Dim2Exact
+import Problems.CapSet.Dim3Exact
 import Problems.CapSet.Dim4Exact
+import Problems.CapSet.Dim5Exact
 import Problems.CapSet.Dim6Exact
 import Problems.CapSet.Dim7UpperBound
 import Problems.Chomp.FirstPlayerWins
@@ -15,20 +18,31 @@ import Problems.Chomp.GaleTopElementConjecture
 import Problems.Chomp.ThreeByNUniqueOpening
 import Problems.CockroachPoker.BluffRateUnique
 import Problems.CockroachPoker.SinglePass
+import Problems.ConnectFour.Board4x4Draw
+import Problems.ConnectFour.Board6x4SecondWins
 import Problems.ConnectFour.FirstPlayerWins
 import Problems.Coup.ThreePlayerCorrelatedEq
 import Problems.GobbletGobblers.OptimalWinPly
+import Problems.Hanabi.TwoPlayerOptimalScore
+import Problems.Hex.Board3x3Win
 import Problems.KInARow.BreakerWins6
 import Problems.KInARow.BreakerWins7
 import Problems.KInARow.BreakerWins8
 import Problems.KInARow.BreakerWins9
 import Problems.KuhnPoker3.ExactNashEquilibrium
 import Problems.KuhnPoker3.NonInterchangeableNash
+import Problems.LeducPoker.ExactNashEquilibrium
+import Problems.MNK.Board2x2Win
+import Problems.MNK.Board4x3Win
 import Problems.MNK.CornerFork
 import Problems.MNK.Gomoku
 import Problems.MNK.StrategyStealing
 import Problems.MNK.TicTacToeDraw
+import Problems.MatrixClassics.MatchingPenniesEquilibrium
+import Problems.MatrixClassics.PenaltyKickEquilibrium
+import Problems.MatrixClassics.RPSLSUniformEquilibrium
 import Problems.Nim.Bouton
+import Problems.Nim.TwoEqualHeaps
 import Problems.Othello.Othello4
 import Problems.Othello.Othello6
 import Problems.Othello.Othello8
@@ -50,6 +64,8 @@ import Problems.SylverCoinage.NoCompositeWinningOpening
 import Problems.SylverCoinage.Opening16
 import Problems.UnstableUnicorns.NeighWar
 import Problems.UnstableUnicorns.SuperNeighWar
+import Problems.Wythoff.BeattyCharacterization
+import Problems.Wythoff.Cold12
 import Solutions.CockroachPoker.SinglePass
 import Solutions.GobbletGobblers.OptimalWinPly
 import Solutions.MNK.TicTacToeDraw
@@ -58,7 +74,10 @@ import Solutions.UnstableUnicorns.NeighWar
 
 -- Open statements: well-formed `Prop`s, no `sorry`, no extra axioms.
 #audit_statement Problems.CapSet.AsymptoticBelowEG.statement
+#audit_statement Problems.CapSet.Dim2Exact.statement
+#audit_statement Problems.CapSet.Dim3Exact.statement
 #audit_statement Problems.CapSet.Dim4Exact.statement
+#audit_statement Problems.CapSet.Dim5Exact.statement
 #audit_statement Problems.CapSet.Dim6Exact.statement
 #audit_statement Problems.CapSet.Dim7UpperBound.statement
 #audit_statement Problems.Chomp.FirstPlayerWins.statement
@@ -66,20 +85,31 @@ import Solutions.UnstableUnicorns.NeighWar
 #audit_statement Problems.Chomp.ThreeByNUniqueOpening.statement
 #audit_statement Problems.CockroachPoker.BluffRateUnique.statement
 #audit_statement Problems.CockroachPoker.SinglePass.statement
+#audit_statement Problems.ConnectFour.Board4x4Draw.statement
+#audit_statement Problems.ConnectFour.Board6x4SecondWins.statement
 #audit_statement Problems.ConnectFour.FirstPlayerWins.statement
 #audit_statement Problems.Coup.ThreePlayerCorrelatedEq.statement
 #audit_statement Problems.GobbletGobblers.OptimalWinPly.statement
+#audit_statement Problems.Hanabi.TwoPlayerOptimalScore.statement
+#audit_statement Problems.Hex.Board3x3Win.statement
 #audit_statement Problems.KInARow.BreakerWins6.statement
 #audit_statement Problems.KInARow.BreakerWins7.statement
 #audit_statement Problems.KInARow.BreakerWins8.statement
 #audit_statement Problems.KInARow.BreakerWins9.statement
 #audit_statement Problems.KuhnPoker3.ExactNashEquilibrium.statement
 #audit_statement Problems.KuhnPoker3.NonInterchangeableNash.statement
+#audit_statement Problems.LeducPoker.ExactNashEquilibrium.statement
+#audit_statement Problems.MNK.Board2x2Win.statement
+#audit_statement Problems.MNK.Board4x3Win.statement
 #audit_statement Problems.MNK.CornerFork.statement
 #audit_statement Problems.MNK.Gomoku.statement
 #audit_statement Problems.MNK.StrategyStealing.statement
 #audit_statement Problems.MNK.TicTacToeDraw.statement
+#audit_statement Problems.MatrixClassics.MatchingPenniesEquilibrium.statement
+#audit_statement Problems.MatrixClassics.PenaltyKickEquilibrium.statement
+#audit_statement Problems.MatrixClassics.RPSLSUniformEquilibrium.statement
 #audit_statement Problems.Nim.Bouton.statement
+#audit_statement Problems.Nim.TwoEqualHeaps.statement
 #audit_statement Problems.Othello.Othello4.statement
 #audit_statement Problems.Othello.Othello6.statement
 #audit_statement Problems.Othello.Othello8.statement
@@ -101,6 +131,8 @@ import Solutions.UnstableUnicorns.NeighWar
 #audit_statement Problems.SylverCoinage.Opening16.statement
 #audit_statement Problems.UnstableUnicorns.NeighWar.statement
 #audit_statement Problems.UnstableUnicorns.SuperNeighWar.statement
+#audit_statement Problems.Wythoff.BeattyCharacterization.statement
+#audit_statement Problems.Wythoff.Cold12.statement
 
 -- Solutions: exactly the frozen statement, standard axioms only.
 #audit_solution Solutions.CockroachPoker.SinglePass.proof proves Problems.CockroachPoker.SinglePass.statement

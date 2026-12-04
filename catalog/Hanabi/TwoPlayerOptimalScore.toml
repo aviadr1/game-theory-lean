@@ -1,0 +1,21 @@
+title = "2-Player Hanabi: can a legal decentralized policy average ≥ 24.8 / 25?"
+category = "imperfect-information"
+tier = 4
+status = "formalized"
+literature = "open"
+references = [
+  "N. Bard et al., 'The Hanabi Challenge: A New Frontier for AI Research', Artificial Intelligence 280 (2020).",
+  "A. Lerer et al., 'Improving Policies via Search in Cooperative Partially Observable Games', AAAI (2020).",
+]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+In standard 2-player 50-card Hanabi (`Games/Hanabi/Rules.lean`), players see their
+partner's hand and complete public history, never their own cards or the unseen deck.
+Determining the optimal legal expected score across all `50!` deck shuffles is open:
+as of 2026, the strongest legal self-play AI reaches ~24.78 while open-hand cheating
+heuristics reach ~24.91 (and `< 25` because some deals are unwinnable). Prove that a
+legal policy achieves expected score `≥ 24.8`, or disprove it with an information-theoretic
+upper bound `< 24.8`.
+"""

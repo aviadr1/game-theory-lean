@@ -1,0 +1,15 @@
+title = "2D Cap Set (9-card SET): maximum cap set in F_3^2 has size exactly 4"
+category = "combinatorics"
+tier = 0
+status = "formalized"
+literature = "known"
+references = ["P. Pellegrino, 'Sul massimo ordine delle calotte in S_{4,3}', Matematiche 25 (1970)."]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+In the 9-point affine plane `F_3^2`, the 4 corners `{(0,0), (0,1), (1,0), (1,1)}`
+contain no affine line (no SET), while any 5 points must contain a collinear triple
+(each of the 4 lines through one chosen point can hold at most 1 other point).
+Warm-up rung on the cap set ladder leading to `F_3^3` (9), `F_3^4` (20), `F_3^6` (112), and `F_3^7`.
+"""

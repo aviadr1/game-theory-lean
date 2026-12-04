@@ -1,0 +1,14 @@
+title = "Rock–Paper–Scissors–Lizard–Spock: uniform mixing is the unique equilibrium"
+category = "imperfect-information"
+tier = 1
+status = "formalized"
+literature = "known"
+references = ["S. Kass & K. Bryla (1995); M. J. Osborne, 'An Introduction to Game Theory' (2004)."]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+In the 5-action cyclic tournament Rock–Paper–Scissors–Lizard–Spock, prove that
+mixing uniformly `(1/5, 1/5, 1/5, 1/5, 1/5)` is not only a Nash equilibrium,
+but the **unique** Nash equilibrium (extending `RockPaperScissors/UniqueEquilibrium`).
+"""
