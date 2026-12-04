@@ -52,7 +52,14 @@ function filmCard(film, art, compact) {
     image.alt = "";
     image.src = id ? "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg" : art;
     image.onerror = () => { image.onerror = null; if (art && id) image.src = art; else image.remove(); };
-    watch.prepend(image);
+    const poster = document.createElement("span");
+    poster.className = "film-poster";
+    const cue = document.createElement("span");
+    cue.className = "film-play";
+    cue.textContent = "▶ Watch";
+    cue.setAttribute("aria-hidden", "true");
+    poster.append(image, cue);
+    watch.prepend(poster);
   }
   watch.target = "_blank";
   watch.rel = "noopener";

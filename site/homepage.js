@@ -317,6 +317,10 @@ function problemRow(p, catalog) {
   }
   p.videos.forEach((v) => actions.append(link(v.title, v.url, "btn btn-sm")));
 
+  const pitch = new URL("https://github.com/aviadr1/game-theory-lean/issues/new");
+  pitch.search = new URLSearchParams({ template: "film.yml", target: p.id, title: "[film] " + p.id + " " });
+  actions.append(link("Film this challenge", pitch.href, "btn btn-sm"));
+
   const verb =
     p.status === "proposed"
       ? "formalize"

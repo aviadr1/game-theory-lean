@@ -1312,6 +1312,8 @@ tbody td a {
 .film-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 20px; }
 .film-card { min-width: 0; overflow-wrap: anywhere; }
 .film-watch { display: block; font-weight: 700; color: var(--band-deep); text-underline-offset: .16em; }
+.film-poster { display: block; position: relative; }
+.film-play { position: absolute; bottom: 8px; left: 8px; padding: 3px 10px; border-radius: 20px; font-size: var(--sz-small); background: var(--band-deep); color: white; }
 .film-watch img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--paper-tint); border-radius: 8px; margin-bottom: 8px; }
 .film-card small { display: block; color: var(--ink-soft); font-size: var(--sz-small); }
 .film-group .q-actions { margin-top: 18px; align-items: center; }
