@@ -1623,8 +1623,12 @@
    "achievements": [
     "first-blood",
     "ladder-climber",
-    "rule-maker"
-   ]
+    "rule-maker",
+    "pioneer",
+    "game-hopper",
+    "scout"
+   ],
+   "rank": "♜ Rook"
   }
  ],
  "rules": {
@@ -1674,9 +1678,306 @@
    "polymath": {
     "name": "🎓 Polymath",
     "how": "Solve problems in all four categories"
+   },
+   "bluff-master": {
+    "name": "🃏 Bluff Master",
+    "how": "Solve three imperfect-information problems"
+   },
+   "hat-trick": {
+    "name": "🎩 Hat Trick",
+    "how": "Solve three problems about the same game"
+   },
+   "pioneer": {
+    "name": "🧭 Pioneer",
+    "how": "Solve a problem whose answer was not known (literature = open)"
+   },
+   "board-cleared": {
+    "name": "🏁 Board Cleared",
+    "how": "Help solve every formalized problem of a game (at least two)"
+   },
+   "game-hopper": {
+    "name": "🎲 Game Hopper",
+    "how": "Contribute to problems about five different games"
+   },
+   "scout": {
+    "name": "🔭 Scout",
+    "how": "Propose five problems"
    }
-  }
+  },
+  "ranks": [
+   {
+    "points": 0,
+    "name": "♟️ Pawn"
+   },
+   {
+    "points": 10,
+    "name": "♞ Knight"
+   },
+   {
+    "points": 30,
+    "name": "♝ Bishop"
+   },
+   {
+    "points": 75,
+    "name": "♜ Rook"
+   },
+   {
+    "points": 150,
+    "name": "♛ Queen"
+   },
+   {
+    "points": 400,
+    "name": "♚ King"
+   }
+  ]
  },
+ "games": [
+  {
+   "game": "GobbletGobblers",
+   "total": 2,
+   "settled": 1,
+   "open": 0,
+   "proposed": 1
+  },
+  {
+   "game": "SubtractionGame",
+   "total": 2,
+   "settled": 1,
+   "open": 1,
+   "proposed": 0
+  },
+  {
+   "game": "CockroachPoker",
+   "total": 3,
+   "settled": 1,
+   "open": 1,
+   "proposed": 1
+  },
+  {
+   "game": "UnstableUnicorns",
+   "total": 3,
+   "settled": 1,
+   "open": 1,
+   "proposed": 1
+  },
+  {
+   "game": "MNK",
+   "total": 4,
+   "settled": 1,
+   "open": 3,
+   "proposed": 0
+  },
+  {
+   "game": "RubiksCube",
+   "total": 7,
+   "settled": 0,
+   "open": 7,
+   "proposed": 0
+  },
+  {
+   "game": "CapSet",
+   "total": 4,
+   "settled": 0,
+   "open": 4,
+   "proposed": 0
+  },
+  {
+   "game": "KInARow",
+   "total": 4,
+   "settled": 0,
+   "open": 4,
+   "proposed": 0
+  },
+  {
+   "game": "Chess",
+   "total": 3,
+   "settled": 0,
+   "open": 0,
+   "proposed": 3
+  },
+  {
+   "game": "Chomp",
+   "total": 3,
+   "settled": 0,
+   "open": 3,
+   "proposed": 0
+  },
+  {
+   "game": "Coup",
+   "total": 3,
+   "settled": 0,
+   "open": 1,
+   "proposed": 2
+  },
+  {
+   "game": "Othello",
+   "total": 3,
+   "settled": 0,
+   "open": 3,
+   "proposed": 0
+  },
+  {
+   "game": "SylverCoinage",
+   "total": 3,
+   "settled": 0,
+   "open": 3,
+   "proposed": 0
+  },
+  {
+   "game": "ExplodingKittens",
+   "total": 2,
+   "settled": 0,
+   "open": 0,
+   "proposed": 2
+  },
+  {
+   "game": "Go",
+   "total": 2,
+   "settled": 0,
+   "open": 0,
+   "proposed": 2
+  },
+  {
+   "game": "Hex",
+   "total": 2,
+   "settled": 0,
+   "open": 0,
+   "proposed": 2
+  },
+  {
+   "game": "Kalah",
+   "total": 2,
+   "settled": 0,
+   "open": 0,
+   "proposed": 2
+  },
+  {
+   "game": "KuhnPoker3",
+   "total": 2,
+   "settled": 0,
+   "open": 2,
+   "proposed": 0
+  },
+  {
+   "game": "RockPaperScissors",
+   "total": 2,
+   "settled": 0,
+   "open": 2,
+   "proposed": 0
+  },
+  {
+   "game": "Sprouts",
+   "total": 2,
+   "settled": 0,
+   "open": 2,
+   "proposed": 0
+  },
+  {
+   "game": "Uno",
+   "total": 2,
+   "settled": 0,
+   "open": 0,
+   "proposed": 2
+  },
+  {
+   "game": "Carcassonne",
+   "total": 1,
+   "settled": 0,
+   "open": 0,
+   "proposed": 1
+  },
+  {
+   "game": "Checkers",
+   "total": 1,
+   "settled": 0,
+   "open": 0,
+   "proposed": 1
+  },
+  {
+   "game": "Codenames",
+   "total": 1,
+   "settled": 0,
+   "open": 0,
+   "proposed": 1
+  },
+  {
+   "game": "ConnectFour",
+   "total": 1,
+   "settled": 0,
+   "open": 1,
+   "proposed": 0
+  },
+  {
+   "game": "KuhnPoker",
+   "total": 1,
+   "settled": 0,
+   "open": 0,
+   "proposed": 1
+  },
+  {
+   "game": "Nim",
+   "total": 1,
+   "settled": 0,
+   "open": 1,
+   "proposed": 0
+  },
+  {
+   "game": "Saboteur",
+   "total": 1,
+   "settled": 0,
+   "open": 0,
+   "proposed": 1
+  },
+  {
+   "game": "SecretHitler",
+   "total": 1,
+   "settled": 0,
+   "open": 0,
+   "proposed": 1
+  },
+  {
+   "game": "Skull",
+   "total": 1,
+   "settled": 0,
+   "open": 0,
+   "proposed": 1
+  },
+  {
+   "game": "Splendor",
+   "total": 1,
+   "settled": 0,
+   "open": 0,
+   "proposed": 1
+  },
+  {
+   "game": "SpragueGrundy",
+   "total": 1,
+   "settled": 0,
+   "open": 0,
+   "proposed": 1
+  },
+  {
+   "game": "Taki",
+   "total": 1,
+   "settled": 0,
+   "open": 0,
+   "proposed": 1
+  },
+  {
+   "game": "TicketToRide",
+   "total": 1,
+   "settled": 0,
+   "open": 0,
+   "proposed": 1
+  },
+  {
+   "game": "Werewolf",
+   "total": 1,
+   "settled": 0,
+   "open": 0,
+   "proposed": 1
+  }
+ ],
  "tiers": {
   "0": "🟢 Warm-up",
   "1": "🔵 Classic",

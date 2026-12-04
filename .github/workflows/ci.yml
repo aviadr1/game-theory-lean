@@ -24,6 +24,8 @@ jobs:
           python-version: '3.12'
       - name: Validate catalog and generated files (PROBLEMS.md, Verify.lean)
         run: python3 scripts/catalog.py check
+      - name: Test scoring rules
+        run: python3 -m unittest discover -s tests -v
 
   # Problem statements are the trust root: once merged they are frozen, so a
   # solution PR can never "solve" a problem by quietly changing what it says.
