@@ -13,3 +13,6 @@ No pairing strategy can block 8-in-a-row on Z^2. Brouwer (as T. G. L. Zetters)
 proved Breaker still wins by tiling Z^2 with disjoint 12-cell Z-shaped sub-boards
 and solving a local auxiliary game on each tile — never formalized in Lean 4.
 """
+play = "breaker-8"
+plain = "On an endless grid, the Maker wants 8 marks in a straight line, and the Breaker tries to stop them. The Breaker can block forever, but not with the simple trick of pairing up squares. The known proof cuts the plane into small Z-shaped pieces and defends each piece separately."
+math = "In the Maker–Breaker game on ℤ² (Maker moves first; Maker wins by claiming 8 consecutive cells horizontally, vertically or diagonally), Breaker has a strategy that prevents Maker from ever completing such a line (Zetters 1980)."

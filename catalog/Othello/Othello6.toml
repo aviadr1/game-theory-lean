@@ -11,3 +11,6 @@ description = """
 Feinstein (1993) found perfect play gives white a 16–20 win. Needs a compact,
 checkable proof tree.
 """
+play = "reversi-6"
+plain = "On a 6 by 6 Othello board, the second player (White) can always win, by 20 discs to 16 with perfect play, as found by computer in 1993. The challenge is a compact proof that a computer can check."
+math = "Othello on the 6×6 board (standard centre start, Black first, score = #black − #white) is a forced win for the second player (White) (Feinstein 1993)."

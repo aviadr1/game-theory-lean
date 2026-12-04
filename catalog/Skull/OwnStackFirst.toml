@@ -13,3 +13,6 @@ A challenger must flip their own stack first. Prove the forced-line facts (with 
 skull-free own stack and a bid no larger than the roses you can see, you win) and
 then the two-player bidding equilibrium: the threshold at which raising beats passing.
 """
+play = "skull-bid"
+plain = "In Skull, players secretly stack roses and skulls, then bid on how many roses they can reveal without hitting a skull, and must flip their own stack first. If your own stack has no skull and your bid is no more than the roses you can count on, you cannot lose. The second goal is the two-player bidding question: at what point is raising better than passing?"
+math = "Proposed: formalize Skull's challenge phase (challenger flips own stack first); prove the forced-line facts (a skull-free own stack and a bid ≤ the roses one can guarantee wins), and determine the two-player bidding equilibrium threshold at which raising beats passing. Open."

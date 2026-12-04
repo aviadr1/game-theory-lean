@@ -12,3 +12,6 @@ Two players, a shuffled deck of n cards with exactly one Exploding Kitten and no
 Defuse, players alternate drawing. Prove the first player explodes with probability
 ⌈n/2⌉/n. First milestone for chance nodes in the framework.
 """
+play = "bomb-draw"
+plain = "Two players take turns drawing from a shuffled deck of n cards, one of which is an Exploding Kitten, and whoever draws it loses. The first player is slightly more likely to explode when n is odd, and exactly as likely as the other player when n is even. The goal is to prove the exact odds, as a first step to handling chance in game proofs."
+math = "Proposed: two players alternately draw from a uniformly shuffled deck of n cards containing exactly one Exploding Kitten and no Defuse; the first player draws the kitten with probability ⌈n/2⌉/n."

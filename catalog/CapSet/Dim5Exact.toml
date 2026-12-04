@@ -12,3 +12,6 @@ Prove that the maximum cap set in `F_3^5` (243 points) has size exactly `45`:
 exhibit an explicit 45-cap and prove no 46-cap exists. Forms the critical bridge
 between 4D SET (`CapSet/Dim4Exact`, 20) and 6D (`CapSet/Dim6Exact`, 112).
 """
+play = "cap-4"
+plain = "Imagine SET with 5 features: 243 cards. Mathematicians showed in 2002 that the largest hand with no SET has exactly 45 cards. The challenge is to show both that 45 is possible and that 46 is not, with a machine-checked proof."
+math = "r₃(5) = 45: there is a 45-element cap set in F₃⁵ (no three distinct points with x + y + z = 0), and every cap set in F₃⁵ has fewer than 46 elements (Edel–Ferret–Landjev–Storme 2002)."

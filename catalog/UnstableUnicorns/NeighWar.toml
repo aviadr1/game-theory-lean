@@ -15,3 +15,6 @@ stack where each reaction cancels the one below. With `a` Neighs for the card's 
 and `b` for the opponent, the card resolves exactly when `b ≤ a`. Proved for all hand
 sizes by induction on the Neighs left. The same proof covers Exploding Kittens' Nope chains.
 """
+play = "counter-war"
+plain = "In Unstable Unicorns, when you play a card an opponent can cancel it with a Neigh card; you can cancel that Neigh with a Neigh of your own, and so on. If you hold a Neighs and your opponent holds b, your card goes through exactly when you have at least as many as they do. Ties go to you. The same holds for Nope chains in Exploding Kittens."
+math = "For all a, b ∈ ℕ, in the two-player Neigh war (opponent answers first; each Neigh cancels the one below; passing resolves the stack) where the card's owner holds a Neighs and the opponent b, the owner can force the card to resolve iff b ≤ a."

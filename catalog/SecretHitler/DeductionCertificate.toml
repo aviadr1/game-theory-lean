@@ -14,3 +14,6 @@ assignment. Build a checker, proved sound, that accepts a certificate (a small s
 constraints) proving "player X is a fascist/spy". Then prove a size bound for
 minimal certificates on 5-player games.
 """
+play = "vote-deduction"
+plain = "In hidden-role games like Secret Hitler or Avalon, players try to deduce the traitors from votes and missions. The idea is a checker, proved correct, that accepts a short 'certificate' of logical clues proving that a given player must be a traitor, and then to show how short such certificates can be in 5-player games."
+math = "Proposed: encode vote and mission histories as Boolean constraints on the hidden role assignment; build a checker, proved sound, that accepts small certificates proving 'player X is a fascist/spy', and prove a size bound for minimal certificates in 5-player games. Open."

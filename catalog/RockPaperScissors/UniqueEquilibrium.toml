@@ -13,3 +13,6 @@ weights must be equal, using the pure-deviation inequalities (linear arithmetic
 over `Int`; `omega` cannot multiply variables, so you will need some
 `Int.mul_le_mul` lemmas).
 """
+play = "rps"
+plain = "Playing rock, paper and scissors equally often is not just one stable strategy, it is the only one. If you lean even slightly towards rock, an opponent can exploit it by playing more paper. Bluffing has to be perfectly balanced."
+math = "In rock–paper–scissors, every Nash equilibrium (x, y) (non-negative integer weight vectors with positive total) has x₀ = x₁ = x₂ and y₀ = y₁ = y₂, i.e. both players mix uniformly."

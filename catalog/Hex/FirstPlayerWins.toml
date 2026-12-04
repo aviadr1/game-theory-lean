@@ -11,3 +11,6 @@ description = """
 Strategy stealing plus no draws: a non-constructive proof. (Explicit winning
 strategies are only known for small boards.)
 """
+play = "hex-7"
+plain = "In Hex on any square board, of any size, the first player can always force a win. The famous proof (due to John Nash) never says how: if the second player had a winning plan, the first player could steal it, and an extra stone never hurts. Combined with the fact that Hex cannot end in a draw, a first-player win follows."
+math = "For every n > 0, Hex on the n × n board is a forced first-player win (first player connects top and bottom rows, second player left and right columns)."

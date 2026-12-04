@@ -14,3 +14,6 @@ number of trains an opponent must spend to disconnect a given ticket (e.g. Los
 Angeles–New York) and the shortest completion length, with certificates checked in
 the kernel.
 """
+play = "route-cut"
+plain = "In Ticket to Ride you try to connect two cities with your trains, and an opponent may try to block you. How many trains must the opponent spend to cut off, say, Los Angeles from New York on the USA map, and what is the shortest way to connect them? Both are classic network questions, and the answers should come with checkable certificates."
+math = "Proposed: on the Ticket to Ride USA map, for a given ticket (e.g. Los Angeles–New York) compute and certify the minimum total train length of a cut separating the two cities and the shortest completion length, with kernel-checked certificates."

@@ -12,3 +12,6 @@ Three-card poker with one betting round: the smallest game where bluffing appear
 in equilibrium. Prove the value and the family of equilibria (first player bluffs
 with the Jack with probability α ∈ [0, 1/3]).
 """
+play = "kuhn"
+plain = "Kuhn poker is the simplest real poker: three cards (jack, queen, king), one card each, one round of betting. It is the smallest game where perfect play includes bluffing. With best play on both sides, the player who acts first loses on average 1/18 of a chip per hand."
+math = "Two-player Kuhn poker (cards J<Q<K, ante 1, one betting round with bet size 1, 6 equally likely deals) has value −1/18 for the first player: there is a behavioral Nash equilibrium (s1, s2) with expected payoff to player 1 equal to −1/18."

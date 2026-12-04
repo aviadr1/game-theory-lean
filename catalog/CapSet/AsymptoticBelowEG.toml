@@ -15,3 +15,6 @@ Ellenberg and Gijswijt proved r_3(n) = O(c^n) with base c ≈ 2.7551046. Tighten
 the exponential base strictly below 2.7551 (stated purely in Nat arithmetic as
 1000^n * |S| ≤ C * 2755^n) is a major open problem in additive combinatorics.
 """
+play = "cap-4"
+plain = "In the card game SET, a 'cap' is a hand of cards containing no SET. With n features instead of 4, the deck has 3^n cards, and the biggest SET-free hand grows exponentially. A 2017 breakthrough showed it grows no faster than about 2.7551^n. This open challenge asks you to push that growth rate down to 2.755^n, a small-looking step that nobody knows how to make."
+math = "Open problem: show ∃ C > 0 such that for all n ∈ ℕ and every cap set S ⊆ F₃ⁿ (no three distinct points x, y, z with x + y + z = 0), 1000ⁿ·|S| ≤ C·2755ⁿ, i.e. r₃(n) = O(2.755ⁿ), improving the Ellenberg–Gijswijt base ≈ 2.7551."

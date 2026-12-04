@@ -11,3 +11,6 @@ description = """
 Polynomial special case: if all cards in a hand share one colour, or there are only two
 colours, characterise exactly when the hand can be played out in one sequence, and prove it.
 """
+play = "shed-two-colour"
+plain = "Can you play out an entire UNO hand in one go, each card matching the previous one in colour or number? In general this is a hard puzzle, but in special cases, such as a hand with only one or two colours, there should be a simple rule. The goal is to find and prove that rule."
+math = "Proposed: for hands of UNO cards using a single colour, or only two colours, characterize exactly when the cards can be ordered so that consecutive cards share colour or number, and prove the characterization (a polynomial-time special case)."

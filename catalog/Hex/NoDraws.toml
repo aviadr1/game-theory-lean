@@ -11,3 +11,6 @@ description = """
 A full Hex board always has exactly one winner. Gale showed this is equivalent to
 the 2-D Brouwer fixed-point theorem. A beautiful formalization target.
 """
+play = "hex-5"
+plain = "When a Hex board is completely filled with stones, exactly one player has a connected chain across: either top-to-bottom for the first player or left-to-right for the second, never both and never neither. That is why Hex can never end in a draw. Surprisingly, this fact is equivalent to a deep theorem in topology."
+math = "For every n > 0 and every full n × n Hex board (each cell holding a stone of either player, in any arrangement), exactly one of the following holds: the first player's stones connect the top and bottom rows, or the second player's stones connect the left and right columns."
