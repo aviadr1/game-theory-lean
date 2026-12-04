@@ -127,7 +127,7 @@ The first two games on the board have deep results, all kernel-checked.
   * Modulo $D_4 \times \mathbb{Z}/2\mathbb{Z}$ (order 16): $\mathbf{180{,}195{,}219}$ orbits (`burnside_d4xz2_orbits`).
   * Reachable canonical `(board, turn)` states (retrograde literature): **341,024,631** (vs. 765 for Tic-Tac-Toe).
 * **Maximum legal moves from a single position:** **42** (when the mover has 1 Large, 1 Medium, and 1 Small visible on 3 distinct squares and the other 6 squares are empty: $6+7+8 = 21$ drops plus $6+7+8 = 21$ slides).
-* **Distinct games:** Because on-board Gobblers can slide back and forth, the state graph has **cycles** — so without a repetition cap there are **infinitely many** games. Early-ply exact counts (`scripts/analyze_game.mjs`):
+* **Distinct games:** Because on-board Gobblers can slide back and forth, the state graph has **cycles** — so without a repetition cap there are **infinitely many** games. Early-ply exact counts (`scripts/gobblet/analyze_game.mjs`):
 
 | Ply | Raw Move Sequences | $D_4$-Distinct Game Histories | $D_4$-Distinct Positions |
 | :-: | -----------------: | ----------------------------: | -----------------------: |
@@ -227,7 +227,7 @@ You don't have to pick a brand-new problem to make a huge impact:
   sanity examples) and game-specific results. The [game shelf](PROBLEMS.md#game-shelf) lists them all.
 - `Problems/`, `Solutions/`, `catalog/`: see [How it works](#how-it-works).
 - `scripts/verify-proofs.py` + `audit-proofs.lean`: the CI check (kernel replay + axiom audit).
-- `scripts/*.mjs`: the Gobblet Gobblers solver and certificate generators.
+- `scripts/gobblet/`: the Gobblet Gobblers solver, certificate generators and homepage policy export.
 - `scripts/catalog.py`: validates the catalog, scores the leaderboard, and generates
   `PROBLEMS.md`, `Verify.lean` and `site/catalog.json`.
 - `site/`: the [homepage](https://aviadr1.github.io/game-theory-lean/) (interactive ladder, Gobblet/Coup playgrounds, leaderboard, and screening room), deployed to GitHub Pages by `.github/workflows/pages.yml`.
