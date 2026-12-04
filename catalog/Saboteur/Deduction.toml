@@ -1,0 +1,16 @@
+title = "Saboteur: when is the saboteur identified?"
+category = "imperfect-information"
+tier = 2
+status = "proposed"
+literature = "open"
+references = ["Saboteur (Frederic Moyersoen, Amigo, 2004)."]
+needs = ["epistemic logic (knowledge over possible worlds)"]
+proposed_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+The tunnel is a grid whose connectivity changes with every path card. Given a public
+history of placements and broken-tool plays, define what the honest miners *know*
+(true in every role assignment consistent with the history) and prove a bound: after
+how many plays must a saboteur who blocks the path be identified?
+"""

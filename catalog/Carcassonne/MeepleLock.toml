@@ -1,0 +1,16 @@
+title = "Carcassonne: farms, merges and meeple locks"
+category = "combinatorics"
+tier = 2
+status = "proposed"
+literature = "open"
+references = ["Carcassonne (Klaus-Jürgen Wrede, Hans im Glück, 2000)."]
+needs = ["planar tile model"]
+proposed_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+Tile placement is planar edge matching. Formalize the base tiles, then prove the
+invariant behind the meeple rule: a feature can never come to hold meeples of a
+player who had none in it except through a merge. Also bound the number of distinct
+farms on an n-tile board.
+"""

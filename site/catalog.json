@@ -90,6 +90,30 @@
    "points": 100
   },
   {
+   "id": "Carcassonne/MeepleLock",
+   "game": "Carcassonne",
+   "title": "Carcassonne: farms, merges and meeple locks",
+   "category": "combinatorics",
+   "tier": 2,
+   "status": "proposed",
+   "literature": "open",
+   "description": "Tile placement is planar edge matching. Formalize the base tiles, then prove the\ninvariant behind the meeple rule: a feature can never come to hold meeples of a\nplayer who had none in it except through a merge. Also bound the number of distinct\nfarms on an n-tile board.",
+   "references": [
+    "Carcassonne (Klaus-Jürgen Wrede, Hans im Glück, 2000)."
+   ],
+   "needs": [
+    "planar tile model"
+   ],
+   "solved_by": [],
+   "proposed_by": [
+    "aviadr1"
+   ],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 15
+  },
+  {
    "id": "Checkers/Draw",
    "game": "Checkers",
    "title": "Checkers (8×8 English draughts) is a draw",
@@ -242,6 +266,103 @@
    "ai_assisted": "",
    "videos": [],
    "points": 40
+  },
+  {
+   "id": "CockroachPoker/BluffRateUnique",
+   "game": "CockroachPoker",
+   "title": "Cockroach Poker: every equilibrium bluffs exactly half the time",
+   "category": "imperfect-information",
+   "tier": 1,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Uniqueness, not just existence: in *every* Nash equilibrium of one pass, the passer\nlies with probability exactly 1/2 and the receiver calls \"true\" with probability 1/2.\nTest the equilibrium against both pure deviations and use the weights' sum. The\ninequalities are linear in each player's weights once the other is fixed.",
+   "references": [
+    "J. von Neumann, 1928 (minimax); Cockroach Poker (2004)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [
+    "aviadr1"
+   ],
+   "formalized_by": [
+    "aviadr1"
+   ],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 5
+  },
+  {
+   "id": "CockroachPoker/Cascade",
+   "game": "CockroachPoker",
+   "title": "Cockroach Poker: peeking and passing along a chain",
+   "category": "imperfect-information",
+   "tier": 3,
+   "status": "proposed",
+   "literature": "open",
+   "description": "In the full game a receiver may peek and pass the card on with a new claim, so\ninformation cascades along a chain of players who each update on the claims before\nthem. With 3 players and 2 bug types, compute and prove the equilibrium\npass-vs-call frequencies.",
+   "references": [
+    "Cockroach Poker (2004)."
+   ],
+   "needs": [
+    "chance nodes",
+    "extensive-form games with information sets"
+   ],
+   "solved_by": [],
+   "proposed_by": [
+    "aviadr1"
+   ],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 40
+  },
+  {
+   "id": "CockroachPoker/SinglePass",
+   "game": "CockroachPoker",
+   "title": "Cockroach Poker: one pass requires a 50/50 bluff",
+   "category": "imperfect-information",
+   "tier": 0,
+   "status": "solved",
+   "literature": "known",
+   "description": "Slide a bug, name a bug, the receiver calls \"true\" or \"false\". As a zero-sum game it has\nno pure equilibrium, and lying half the time against a random caller is an equilibrium\nworth 0. Both facts are kernel-checked certificates (`checkNoPureNash`, `checkNash`).",
+   "references": [
+    "Cockroach Poker (Drei Magier Spiele, 2004)."
+   ],
+   "needs": [],
+   "solved_by": [
+    "aviadr1"
+   ],
+   "proposed_by": [
+    "aviadr1"
+   ],
+   "formalized_by": [
+    "aviadr1"
+   ],
+   "ai_assisted": "Claude Opus 5.5",
+   "videos": [],
+   "points": 2
+  },
+  {
+   "id": "Codenames/CatchUp",
+   "game": "Codenames",
+   "title": "Codenames: turn economy and catch-up thresholds",
+   "category": "combinatorics",
+   "tier": 1,
+   "status": "proposed",
+   "literature": "open",
+   "description": "Abstract a turn as \"reveal up to k of your words\". With 9 vs 8 words left and clue\nstrengths bounded by k, prove exactly when the trailing team can still win against a\nperfect leader, and how much clue strength a comeback needs.",
+   "references": [
+    "Codenames (Vlaada Chvátil, Czech Games Edition, 2015)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [
+    "aviadr1"
+   ],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 5
   },
   {
    "id": "ConnectFour/FirstPlayerWins",
@@ -1038,6 +1159,98 @@
    "points": 5
   },
   {
+   "id": "Saboteur/Deduction",
+   "game": "Saboteur",
+   "title": "Saboteur: when is the saboteur identified?",
+   "category": "imperfect-information",
+   "tier": 2,
+   "status": "proposed",
+   "literature": "open",
+   "description": "The tunnel is a grid whose connectivity changes with every path card. Given a public\nhistory of placements and broken-tool plays, define what the honest miners *know*\n(true in every role assignment consistent with the history) and prove a bound: after\nhow many plays must a saboteur who blocks the path be identified?",
+   "references": [
+    "Saboteur (Frederic Moyersoen, Amigo, 2004)."
+   ],
+   "needs": [
+    "epistemic logic (knowledge over possible worlds)"
+   ],
+   "solved_by": [],
+   "proposed_by": [
+    "aviadr1"
+   ],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 15
+  },
+  {
+   "id": "SecretHitler/DeductionCertificate",
+   "game": "SecretHitler",
+   "title": "Secret Hitler / Avalon: minimal deduction certificates",
+   "category": "certified-solver",
+   "tier": 2,
+   "status": "proposed",
+   "literature": "open",
+   "description": "Encode a vote and mission history as boolean constraints on the hidden role\nassignment. Build a checker, proved sound, that accepts a certificate (a small set of\nconstraints) proving \"player X is a fascist/spy\". Then prove a size bound for\nminimal certificates on 5-player games.",
+   "references": [
+    "Secret Hitler (Goat, Wolf & Cabbage, 2016); The Resistance: Avalon (2012)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [
+    "aviadr1"
+   ],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 15
+  },
+  {
+   "id": "Skull/OwnStackFirst",
+   "game": "Skull",
+   "title": "Skull: risk-free lines and optimal bidding",
+   "category": "imperfect-information",
+   "tier": 2,
+   "status": "proposed",
+   "literature": "open",
+   "description": "A challenger must flip their own stack first. Prove the forced-line facts (with a\nskull-free own stack and a bid no larger than the roses you can see, you win) and\nthen the two-player bidding equilibrium: the threshold at which raising beats passing.",
+   "references": [
+    "Skull (Hervé Marly, Lui-même, 2011)."
+   ],
+   "needs": [
+    "chance nodes"
+   ],
+   "solved_by": [],
+   "proposed_by": [
+    "aviadr1"
+   ],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 15
+  },
+  {
+   "id": "Splendor/FifteenPointRace",
+   "game": "Splendor",
+   "title": "Splendor: the fastest possible race to 15 points",
+   "category": "certified-solver",
+   "tier": 3,
+   "status": "proposed",
+   "literature": "open",
+   "description": "A solitaire resource-conversion engine: take gems, buy cards that give permanent\ndiscounts. Over all deals of the standard deck, prove the minimum number of turns to\nreach 15 points (an upper bound by an explicit line, a lower bound by a counting\nargument), plus the token-conservation invariants of the bank.",
+   "references": [
+    "Splendor (Marc André, Space Cowboys, 2014)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [
+    "aviadr1"
+   ],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 40
+  },
+  {
    "id": "SpragueGrundy/Theorem",
    "game": "SpragueGrundy",
    "title": "Sprague–Grundy: every impartial game is equivalent to a Nim heap",
@@ -1235,6 +1448,30 @@
    "points": 15
   },
   {
+   "id": "TicketToRide/CutThreshold",
+   "game": "TicketToRide",
+   "title": "Ticket to Ride: how many trains to block a ticket?",
+   "category": "combinatorics",
+   "tier": 2,
+   "status": "proposed",
+   "literature": "open",
+   "description": "Blocking a destination ticket is a minimum cut. For the USA map, prove the minimum\nnumber of trains an opponent must spend to disconnect a given ticket (e.g. Los\nAngeles–New York) and the shortest completion length, with certificates checked in\nthe kernel.",
+   "references": [
+    "Ticket to Ride (Alan R. Moon, Days of Wonder, 2004)."
+   ],
+   "needs": [
+    "weighted graphs"
+   ],
+   "solved_by": [],
+   "proposed_by": [
+    "aviadr1"
+   ],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 15
+  },
+  {
    "id": "Uno/OpenHandPlayout",
    "game": "Uno",
    "title": "UNO: playing out a single-colour-or-number hand",
@@ -1275,16 +1512,114 @@
    "ai_assisted": "",
    "videos": [],
    "points": 40
+  },
+  {
+   "id": "UnstableUnicorns/DeadlockFreedom",
+   "game": "UnstableUnicorns",
+   "title": "Unstable Unicorns / Here to Slay: reaction stacks always resolve",
+   "category": "combinatorics",
+   "tier": 2,
+   "status": "proposed",
+   "literature": "open",
+   "description": "Multi-player interrupt stacks with passive modifiers (\"whenever a card is played…\").\nState the resolution procedure formally and prove it always terminates with a unique\noutcome (no deadlock, no infinite trigger loop) for a defined card set. Or find a\ncombination of real cards that loops, and disprove it.",
+   "references": [
+    "Here to Slay rulebook (Unstable Games, 2020): challenges and modifiers."
+   ],
+   "needs": [
+    "a model of passive (triggered) effects"
+   ],
+   "solved_by": [],
+   "proposed_by": [
+    "aviadr1"
+   ],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 15
+  },
+  {
+   "id": "UnstableUnicorns/NeighWar",
+   "game": "UnstableUnicorns",
+   "title": "Unstable Unicorns: who wins a Neigh war?",
+   "category": "forced-lines",
+   "tier": 0,
+   "status": "solved",
+   "literature": "open",
+   "description": "A played card can be answered with a Neigh, which can be Neighed, and so on: a LIFO\nstack where each reaction cancels the one below. With `a` Neighs for the card's owner\nand `b` for the opponent, the card resolves exactly when `b ≤ a`. Proved for all hand\nsizes by induction on the Neighs left. The same proof covers Exploding Kittens' Nope chains.",
+   "references": [
+    "Unstable Unicorns rulebook (TeeTurtle, 2017): Neigh cards."
+   ],
+   "needs": [],
+   "solved_by": [
+    "aviadr1"
+   ],
+   "proposed_by": [
+    "aviadr1"
+   ],
+   "formalized_by": [
+    "aviadr1"
+   ],
+   "ai_assisted": "Claude Opus 5.5",
+   "videos": [],
+   "points": 2
+  },
+  {
+   "id": "UnstableUnicorns/SuperNeighWar",
+   "game": "UnstableUnicorns",
+   "title": "Unstable Unicorns: Neigh wars with Super Neighs",
+   "category": "forced-lines",
+   "tier": 1,
+   "status": "formalized",
+   "literature": "open",
+   "description": "A Super Neigh cannot be Neighed, so it ends the exchange. Prove the exact winning\ncondition: the owner wins iff the opponent has no Super Neigh and the owner either\nholds one or has at least as many Neighs. The formula was checked against the\nminimax solver for all hands up to 4 Neighs and 2 Super Neighs each.\nHint: generalise `Solutions/UnstableUnicorns/NeighWar.lean`.",
+   "references": [
+    "Unstable Unicorns rulebook (TeeTurtle, 2017): Super Neigh."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [
+    "aviadr1"
+   ],
+   "formalized_by": [
+    "aviadr1"
+   ],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 5
+  },
+  {
+   "id": "Werewolf/RoleIdentifiability",
+   "game": "Werewolf",
+   "title": "One Night Ultimate Werewolf: which roles can be pinned down?",
+   "category": "imperfect-information",
+   "tier": 2,
+   "status": "proposed",
+   "literature": "open",
+   "description": "The night is a fixed pipeline of permutations (Robber swaps, Troublemaker swaps,\nSeer peeks). Model it as permutations of the role vector, and prove which final roles\nare uniquely determined if everyone reports truthfully, for the 3-player base set\n(+3 centre cards). Bonus: show a lying Werewolf can always make two worlds look alike.",
+   "references": [
+    "One Night Ultimate Werewolf (Bézier Games, 2014)."
+   ],
+   "needs": [
+    "epistemic logic (knowledge over possible worlds)"
+   ],
+   "solved_by": [],
+   "proposed_by": [
+    "aviadr1"
+   ],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 15
   }
  ],
  "leaderboard": [
   {
    "handle": "aviadr1",
-   "points": 79,
-   "solved": 3,
+   "points": 109,
+   "solved": 5,
    "videos": 0,
-   "formalized": 19,
-   "proposed": 0,
+   "formalized": 23,
+   "proposed": 14,
    "achievements": [
     "first-blood",
     "ladder-climber",

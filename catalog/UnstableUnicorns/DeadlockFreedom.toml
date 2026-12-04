@@ -1,0 +1,16 @@
+title = "Unstable Unicorns / Here to Slay: reaction stacks always resolve"
+category = "combinatorics"
+tier = 2
+status = "proposed"
+literature = "open"
+references = ["Here to Slay rulebook (Unstable Games, 2020): challenges and modifiers."]
+needs = ["a model of passive (triggered) effects"]
+proposed_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+Multi-player interrupt stacks with passive modifiers ("whenever a card is played…").
+State the resolution procedure formally and prove it always terminates with a unique
+outcome (no deadlock, no infinite trigger loop) for a defined card set. Or find a
+combination of real cards that loops, and disprove it.
+"""

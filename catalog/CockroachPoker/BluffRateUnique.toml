@@ -1,0 +1,17 @@
+title = "Cockroach Poker: every equilibrium bluffs exactly half the time"
+category = "imperfect-information"
+tier = 1
+status = "formalized"
+literature = "known"
+references = ["J. von Neumann, 1928 (minimax); Cockroach Poker (2004)."]
+needs = []
+proposed_by = ["aviadr1"]
+formalized_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+Uniqueness, not just existence: in *every* Nash equilibrium of one pass, the passer
+lies with probability exactly 1/2 and the receiver calls "true" with probability 1/2.
+Test the equilibrium against both pure deviations and use the weights' sum. The
+inequalities are linear in each player's weights once the other is fixed.
+"""

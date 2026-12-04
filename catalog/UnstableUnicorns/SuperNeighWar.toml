@@ -1,0 +1,18 @@
+title = "Unstable Unicorns: Neigh wars with Super Neighs"
+category = "forced-lines"
+tier = 1
+status = "formalized"
+literature = "open"
+references = ["Unstable Unicorns rulebook (TeeTurtle, 2017): Super Neigh."]
+needs = []
+proposed_by = ["aviadr1"]
+formalized_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+A Super Neigh cannot be Neighed, so it ends the exchange. Prove the exact winning
+condition: the owner wins iff the opponent has no Super Neigh and the owner either
+holds one or has at least as many Neighs. The formula was checked against the
+minimax solver for all hands up to 4 Neighs and 2 Super Neighs each.
+Hint: generalise `Solutions/UnstableUnicorns/NeighWar.lean`.
+"""
