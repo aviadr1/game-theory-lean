@@ -495,50 +495,6 @@
    "points": 15
   },
   {
-   "id": "Kalah/Kalah64",
-   "game": "Kalah",
-   "title": "Kalah(6,4) is a first-player win",
-   "category": "certified-solver",
-   "tier": 3,
-   "status": "proposed",
-   "literature": "known",
-   "description": "Kalah with 6 pits per side and 4 seeds per pit. Watch the rule variants (empty\ncapture, end-of-game sweep): state which one you formalize. Kalah grants extra\nturns, which `GameTheory.Game` supports (turn is part of the position).",
-   "references": [
-    "G. Irving, J. Donkers, J. Uiterwijk, 'Solving Kalah', ICGA Journal 23 (2000)."
-   ],
-   "needs": [
-    "rules formalization"
-   ],
-   "solved_by": [],
-   "proposed_by": [],
-   "formalized_by": [],
-   "ai_assisted": "",
-   "videos": [],
-   "points": 40
-  },
-  {
-   "id": "Kalah/SmallBoards",
-   "game": "Kalah",
-   "title": "Solve Kalah(m,n) for small m, n",
-   "category": "certified-solver",
-   "tier": 1,
-   "status": "proposed",
-   "literature": "known",
-   "description": "Formalize Kalah and prove the value of Kalah(2,2), Kalah(3,3), … by kernel\nsearch. Good practice before Kalah(6,4).",
-   "references": [
-    "G. Irving, J. Donkers, J. Uiterwijk, 'Solving Kalah', ICGA Journal 23 (2000)."
-   ],
-   "needs": [
-    "rules formalization"
-   ],
-   "solved_by": [],
-   "proposed_by": [],
-   "formalized_by": [],
-   "ai_assisted": "",
-   "videos": [],
-   "points": 5
-  },
-  {
    "id": "KInARow/BreakerWins6",
    "game": "KInARow",
    "title": "Open problem: Breaker wins Maker–Breaker 6-in-a-row on the infinite grid Z^2",
@@ -626,6 +582,50 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15
+  },
+  {
+   "id": "Kalah/Kalah64",
+   "game": "Kalah",
+   "title": "Kalah(6,4) is a first-player win",
+   "category": "certified-solver",
+   "tier": 3,
+   "status": "proposed",
+   "literature": "known",
+   "description": "Kalah with 6 pits per side and 4 seeds per pit. Watch the rule variants (empty\ncapture, end-of-game sweep): state which one you formalize. Kalah grants extra\nturns, which `GameTheory.Game` supports (turn is part of the position).",
+   "references": [
+    "G. Irving, J. Donkers, J. Uiterwijk, 'Solving Kalah', ICGA Journal 23 (2000)."
+   ],
+   "needs": [
+    "rules formalization"
+   ],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 40
+  },
+  {
+   "id": "Kalah/SmallBoards",
+   "game": "Kalah",
+   "title": "Solve Kalah(m,n) for small m, n",
+   "category": "certified-solver",
+   "tier": 1,
+   "status": "proposed",
+   "literature": "known",
+   "description": "Formalize Kalah and prove the value of Kalah(2,2), Kalah(3,3), … by kernel\nsearch. Good practice before Kalah(6,4).",
+   "references": [
+    "G. Irving, J. Donkers, J. Uiterwijk, 'Solving Kalah', ICGA Journal 23 (2000)."
+   ],
+   "needs": [
+    "rules formalization"
+   ],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 5
   },
   {
    "id": "KuhnPoker/Value",
