@@ -13,6 +13,8 @@ permissions:
 
 jobs:
   dry-lint:
+    # Fork pull requests run the proof job with a read-only token and no API keys.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

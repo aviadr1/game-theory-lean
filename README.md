@@ -3,8 +3,8 @@
 A growing repository of tabletop & combinatorial games, their algebraic symmetry groups, state-space combinatorics, and **100% kernel-verified winning strategies** in **Lean 4** — built for learning Lean 4, game theory, group theory, and proof engineering.
 
 - **Zero external Lean dependencies** (pure Lean 4 core — builds fast out of the box!)
-- **Zero `sorry`, zero `native_decide`, zero extra axioms** — every theorem is checked directly by Lean's kernel (`propext`, `Quot.sound` only).
-- **Fast & DRY CI** powered by [`ci-esta`](https://github.com/gigaverse-app/ci-esta) and [`dry-lint`](https://github.com/gigaverse-app/dry-lint).
+- **Zero `sorry`, zero `native_decide`, zero extra axioms** — every theorem is checked directly by Lean's kernel (CI permits `propext`, `Classical.choice`, and `Quot.sound`).
+- **Contributions welcome.** Propose a game, an open problem, a proof, or a smaller or clearer solution. [Contribution guide](CONTRIBUTING.md)
 
 ---
 
@@ -105,8 +105,10 @@ Whereas Gobblet Gobblers is a **perfect-information deterministic** game (solved
 
 ## Building & Verifying Locally
 
+To run the pull request proof check from the repository root:
+
 ```bash
-lake build
+python3 scripts/verify-proofs.py
 ```
 
 Verify that the main theorems rely on **zero** `sorry` or non-standard axioms:
