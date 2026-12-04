@@ -1,0 +1,15 @@
+title = "6×4 Connect Four is a second-player win"
+category = "certified-solver"
+tier = 3
+status = "formalized"
+literature = "known"
+references = ["J. Tromp, 'Solving Connect-4 on Medium Board Sizes', ICGA Journal 31 (2008)."]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+Surprisingly, 6-column × 4-row Connect Four is a forced **second-player** win
+(even-height boards of width 6 favor Player 2 by Zugzwang!). A rich intermediate
+proof-certificate target between `ConnectFour/Board4x4Draw` (Tier 1) and full 7×6
+`ConnectFour/FirstPlayerWins` (Tier 3).
+"""

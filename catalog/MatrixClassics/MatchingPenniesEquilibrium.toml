@@ -1,0 +1,14 @@
+title = "Matching Pennies: uniform mixing is a Nash equilibrium"
+category = "imperfect-information"
+tier = 0
+status = "formalized"
+literature = "known"
+references = ["J. von Neumann & O. Morgenstern, 'Theory of Games and Economic Behavior' (1944)."]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+Matching Pennies is the smallest 2×2 zero-sum game with no pure-strategy Nash
+equilibrium. Prove that both players mixing uniformly (`50%` Heads, `50%` Tails)
+is a Nash equilibrium — a great first Lean proof in `GameTheory.MatrixGame`.
+"""

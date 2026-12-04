@@ -1,0 +1,13 @@
+title = "4×4 Connect Four is a draw"
+category = "certified-solver"
+tier = 1
+status = "formalized"
+literature = "known"
+references = ["L. V. Allis, 'A Knowledge-Based Approach of Connect-Four' (1988); J. Tromp, 'Solving Connect-4 on Medium Board Sizes' (2008)."]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+The smallest non-trivial stepping stone to full 7×6 Connect Four: on a 4-column,
+4-row board, prove that neither player can force four-in-a-row under perfect play.
+"""

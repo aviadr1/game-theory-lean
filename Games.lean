@@ -22,3 +22,10 @@ import Games.Sprouts.Rules
 import Games.KInARow.Rules
 import Games.KuhnPoker3.Rules
 import Games.UnstableUnicorns.NeighWar
+import Games.MatrixClassics.Rules
+import Games.Coup.Challenge
+import Games.Hex.Rules
+import Games.Wythoff.Rules
+import Games.KuhnPoker.Rules
+import Games.LeducPoker.Rules
+import Games.Hanabi.Rules

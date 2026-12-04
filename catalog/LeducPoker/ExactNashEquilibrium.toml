@@ -1,0 +1,19 @@
+title = "Leduc Hold'em (2-player, 288 info sets): exact rational behavioral Nash equilibrium"
+category = "imperfect-information"
+tier = 3
+status = "formalized"
+literature = "known"
+references = [
+  "F. Southey et al., 'Bayes' Bluff: Opponent Modelling in Poker', UAI (2005).",
+  "M. Lanctot et al., 'A Unified Game-Theoretic Approach to Multiagent Reinforcement Learning', NeurIPS (2017).",
+]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+Exhibit an exact rational behavioral Nash equilibrium `(s1, s2)` for standard 2-player
+6-card Leduc Hold'em (`Games/LeducPoker/Rules.lean`, 120 deals, 2 betting rounds, 288
+reduced information sets) and prove neither player can improve against the other.
+Floating-point sequence-form LP gives `V₁ ≈ -0.085606424078`, but an exact rational
+LP-duality / CFR-snapping certificate has never been machine-checked in Lean.
+"""

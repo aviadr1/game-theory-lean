@@ -23,6 +23,46 @@
    "points": 100
   },
   {
+   "id": "CapSet/Dim2Exact",
+   "game": "CapSet",
+   "title": "2D Cap Set (9-card SET): maximum cap set in F_3^2 has size exactly 4",
+   "category": "combinatorics",
+   "tier": 0,
+   "status": "formalized",
+   "literature": "known",
+   "description": "In the 9-point affine plane `F_3^2`, the 4 corners `{(0,0), (0,1), (1,0), (1,1)}`\ncontain no affine line (no SET), while any 5 points must contain a collinear triple\n(each of the 4 lines through one chosen point can hold at most 1 other point).\nWarm-up rung on the cap set ladder leading to `F_3^3` (9), `F_3^4` (20), `F_3^6` (112), and `F_3^7`.",
+   "references": [
+    "P. Pellegrino, 'Sul massimo ordine delle calotte in S_{4,3}', Matematiche 25 (1970)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 2
+  },
+  {
+   "id": "CapSet/Dim3Exact",
+   "game": "CapSet",
+   "title": "3D Cap Set (27-card SET): maximum cap set in F_3^3 has size exactly 9",
+   "category": "combinatorics",
+   "tier": 1,
+   "status": "formalized",
+   "literature": "known",
+   "description": "In the 3-attribute, 27-card SET deck (`F_3^3`), exhibit a 9-card cap set and prove\nthat any 10 cards must contain a SET (an affine line). Stepping stone between the\n2D warm-up (`CapSet/Dim2Exact`) and full 81-card SET (`CapSet/Dim4Exact`).",
+   "references": [
+    "R. C. Bose, 'Mathematical theory of the symmetrical factorial design', Sankhyā 8 (1947)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 5
+  },
+  {
    "id": "CapSet/Dim4Exact",
    "game": "CapSet",
    "title": "Standard SET cap set bound: maximum cap set in F_3^4 has size exactly 20",
@@ -43,6 +83,26 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15
+  },
+  {
+   "id": "CapSet/Dim5Exact",
+   "game": "CapSet",
+   "title": "5D Cap Set (243-card SET): maximum cap set in F_3^5 has size exactly 45",
+   "category": "certified-solver",
+   "tier": 3,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Prove that the maximum cap set in `F_3^5` (243 points) has size exactly `45`:\nexhibit an explicit 45-cap and prove no 46-cap exists. Forms the critical bridge\nbetween 4D SET (`CapSet/Dim4Exact`, 20) and 6D (`CapSet/Dim6Exact`, 112).",
+   "references": [
+    "Y. Edel, S. Ferret, I. Landjev & L. Storme, 'The classification of the largest caps in AG(5, 3)', J. Combin. Theory Ser. A 99 (2002)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 40
   },
   {
    "id": "CapSet/Dim6Exact",
@@ -365,6 +425,46 @@
    "points": 5
   },
   {
+   "id": "ConnectFour/Board4x4Draw",
+   "game": "ConnectFour",
+   "title": "4×4 Connect Four is a draw",
+   "category": "certified-solver",
+   "tier": 1,
+   "status": "formalized",
+   "literature": "known",
+   "description": "The smallest non-trivial stepping stone to full 7×6 Connect Four: on a 4-column,\n4-row board, prove that neither player can force four-in-a-row under perfect play.",
+   "references": [
+    "L. V. Allis, 'A Knowledge-Based Approach of Connect-Four' (1988); J. Tromp, 'Solving Connect-4 on Medium Board Sizes' (2008)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 5
+  },
+  {
+   "id": "ConnectFour/Board6x4SecondWins",
+   "game": "ConnectFour",
+   "title": "6×4 Connect Four is a second-player win",
+   "category": "certified-solver",
+   "tier": 3,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Surprisingly, 6-column × 4-row Connect Four is a forced **second-player** win\n(even-height boards of width 6 favor Player 2 by Zugzwang!). A rich intermediate\nproof-certificate target between `ConnectFour/Board4x4Draw` (Tier 1) and full 7×6\n`ConnectFour/FirstPlayerWins` (Tier 3).",
+   "references": [
+    "J. Tromp, 'Solving Connect-4 on Medium Board Sizes', ICGA Journal 31 (2008)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 40
+  },
+  {
    "id": "ConnectFour/FirstPlayerWins",
    "game": "ConnectFour",
    "title": "Connect Four (7×6) is a first-player win",
@@ -569,6 +669,47 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15
+  },
+  {
+   "id": "Hanabi/TwoPlayerOptimalScore",
+   "game": "Hanabi",
+   "title": "2-Player Hanabi: can a legal decentralized policy average ≥ 24.8 / 25?",
+   "category": "imperfect-information",
+   "tier": 4,
+   "status": "formalized",
+   "literature": "open",
+   "description": "In standard 2-player 50-card Hanabi (`Games/Hanabi/Rules.lean`), players see their\npartner's hand and complete public history, never their own cards or the unseen deck.\nDetermining the optimal legal expected score across all `50!` deck shuffles is open:\nas of 2026, the strongest legal self-play AI reaches ~24.78 while open-hand cheating\nheuristics reach ~24.91 (and `< 25` because some deals are unwinnable). Prove that a\nlegal policy achieves expected score `≥ 24.8`, or disprove it with an information-theoretic\nupper bound `< 24.8`.",
+   "references": [
+    "N. Bard et al., 'The Hanabi Challenge: A New Frontier for AI Research', Artificial Intelligence 280 (2020).",
+    "A. Lerer et al., 'Improving Policies via Search in Cooperative Partially Observable Games', AAAI (2020)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 100
+  },
+  {
+   "id": "Hex/Board3x3Win",
+   "game": "Hex",
+   "title": "3×3 Hex is a first-player win",
+   "category": "certified-solver",
+   "tier": 1,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Prove constructively that the first player has a winning strategy on the 3×3 Hex\nboard (for instance by opening in the center cell and pairing virtual bridges).\nA concrete stepping stone before the non-constructive `Hex/FirstPlayerWins` theorem.",
+   "references": [
+    "M. Gardner, 'Hexaflexagons and Other Mathematical Diversions' (1959)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 5
   },
   {
    "id": "Hex/FirstPlayerWins",
@@ -816,6 +957,65 @@
    "points": 40
   },
   {
+   "id": "LeducPoker/ExactNashEquilibrium",
+   "game": "LeducPoker",
+   "title": "Leduc Hold'em (2-player, 288 info sets): exact rational behavioral Nash equilibrium",
+   "category": "imperfect-information",
+   "tier": 3,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Exhibit an exact rational behavioral Nash equilibrium `(s1, s2)` for standard 2-player\n6-card Leduc Hold'em (`Games/LeducPoker/Rules.lean`, 120 deals, 2 betting rounds, 288\nreduced information sets) and prove neither player can improve against the other.\nFloating-point sequence-form LP gives `V₁ ≈ -0.085606424078`, but an exact rational\nLP-duality / CFR-snapping certificate has never been machine-checked in Lean.",
+   "references": [
+    "F. Southey et al., 'Bayes' Bluff: Opponent Modelling in Poker', UAI (2005).",
+    "M. Lanctot et al., 'A Unified Game-Theoretic Approach to Multiagent Reinforcement Learning', NeurIPS (2017)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 40
+  },
+  {
+   "id": "MNK/Board2x2Win",
+   "game": "MNK",
+   "title": "2×2 Tic-Tac-Toe (2-in-a-row): first player wins",
+   "category": "certified-solver",
+   "tier": 0,
+   "status": "formalized",
+   "literature": "known",
+   "description": "On a 2×2 board where 2-in-a-row wins, the first player wins in 3 plies regardless\nof the opponent's reply. A compact warm-up for writing your first `Game.Forces`\nor `GameTheory.Solver` certificate before tackling full 3×3 tic-tac-toe.",
+   "references": [],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 2
+  },
+  {
+   "id": "MNK/Board4x3Win",
+   "game": "MNK",
+   "title": "4×3 Tic-Tac-Toe (4,3,3-game): adding one column gives the first player a win",
+   "category": "certified-solver",
+   "tier": 1,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Standard 3×3 tic-tac-toe is a draw, sitting on a knife-edge: adding a single extra\ncolumn (the `(4, 3, 3)`-game) turns the game into a forced first-player win. Prove\nthis with a compact forcing strategy or certified game-tree witness.",
+   "references": [
+    "M. Gardner, 'Wheels, Life and Other Mathematical Amusements' (1983)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 5
+  },
+  {
    "id": "MNK/CornerFork",
    "game": "MNK",
    "title": "Tic-tac-toe: turn two threats into a forced win",
@@ -898,6 +1098,66 @@
    "points": 5
   },
   {
+   "id": "MatrixClassics/MatchingPenniesEquilibrium",
+   "game": "MatrixClassics",
+   "title": "Matching Pennies: uniform mixing is a Nash equilibrium",
+   "category": "imperfect-information",
+   "tier": 0,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Matching Pennies is the smallest 2×2 zero-sum game with no pure-strategy Nash\nequilibrium. Prove that both players mixing uniformly (`50%` Heads, `50%` Tails)\nis a Nash equilibrium — a great first Lean proof in `GameTheory.MatrixGame`.",
+   "references": [
+    "J. von Neumann & O. Morgenstern, 'Theory of Games and Economic Behavior' (1944)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 2
+  },
+  {
+   "id": "MatrixClassics/PenaltyKickEquilibrium",
+   "game": "MatrixClassics",
+   "title": "Asymmetric Penalty Kick: exact non-uniform mixed equilibrium value 2/3",
+   "category": "imperfect-information",
+   "tier": 0,
+   "status": "formalized",
+   "literature": "known",
+   "description": "When a kicker scores `2` on their stronger side and `1` on their weaker side (and\n`0` if the goalkeeper guesses correctly), uniform mixing is no longer optimal.\nExhibit the exact non-uniform mixed equilibrium (`(2/3, 1/3)` vs `(1/3, 2/3)`) and\nprove the game value is `2/3`.",
+   "references": [
+    "M. J. Osborne & A. Rubinstein, 'A Course in Game Theory' (1994)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 2
+  },
+  {
+   "id": "MatrixClassics/RPSLSUniformEquilibrium",
+   "game": "MatrixClassics",
+   "title": "Rock–Paper–Scissors–Lizard–Spock: uniform mixing is the unique equilibrium",
+   "category": "imperfect-information",
+   "tier": 1,
+   "status": "formalized",
+   "literature": "known",
+   "description": "In the 5-action cyclic tournament Rock–Paper–Scissors–Lizard–Spock, prove that\nmixing uniformly `(1/5, 1/5, 1/5, 1/5, 1/5)` is not only a Nash equilibrium,\nbut the **unique** Nash equilibrium (extending `RockPaperScissors/UniqueEquilibrium`).",
+   "references": [
+    "S. Kass & K. Bryla (1995); M. J. Osborne, 'An Introduction to Game Theory' (2004)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 5
+  },
+  {
    "id": "Nim/Bouton",
    "game": "Nim",
    "title": "Bouton's theorem: the player to move loses Nim iff the nim-sum is 0",
@@ -916,6 +1176,26 @@
    "ai_assisted": "",
    "videos": [],
    "points": 5
+  },
+  {
+   "id": "Nim/TwoEqualHeaps",
+   "game": "Nim",
+   "title": "Two-heap Nim: equal heaps [n, n] are always a second-player win",
+   "category": "forced-lines",
+   "tier": 0,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Before proving Bouton's full XOR theorem for arbitrary heap lists, prove the iconic\ntwo-heap mirror strategy: whatever the first player removes from one heap, the second\nplayer mirrors from the other, winning by induction on `n`.",
+   "references": [
+    "C. L. Bouton, 'Nim, a game with a complete mathematical theory', Ann. Math. 3 (1901)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 2
   },
   {
    "id": "Othello/Othello4",
@@ -1610,6 +1890,46 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15
+  },
+  {
+   "id": "Wythoff/BeattyCharacterization",
+   "game": "Wythoff",
+   "title": "Wythoff's Theorem: losing positions are golden-ratio Beatty pairs",
+   "category": "combinatorics",
+   "tier": 2,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Prove Wythoff's 1907 characterization of all losing (P-)positions of Wythoff's Nim\nin pure natural-number arithmetic: `(a, b)` is a second-player win iff `x = min a b`\nand `k = max a b - x` satisfy `k ≤ x` and `(2x - k)² ≤ 5k² < (2x - k + 2)²`,\nequivalently `(x, y) = (⌊k·φ⌋, ⌊k·φ²⌋)` for the golden ratio `φ = (1 + √5) / 2`.",
+   "references": [
+    "W. A. Wythoff, 'A modification of the game of Nim', Nieuw Arch. Wiskunde 7 (1907)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 15
+  },
+  {
+   "id": "Wythoff/Cold12",
+   "game": "Wythoff",
+   "title": "Wythoff's Nim: (1, 2) is a second-player win",
+   "category": "forced-lines",
+   "tier": 0,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Prove that `(1, 2)` is the first non-trivial losing (P-)position of Wythoff's Nim:\nevery legal move leaves a position from which the second player wins immediately on\nthe next turn. A bite-sized stepping stone to the full Beatty characterization.",
+   "references": [
+    "W. A. Wythoff, 'A modification of the game of Nim', Nieuw Arch. Wiskunde 7 (1907)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 2
   }
  ],
  "leaderboard": [
@@ -1762,9 +2082,16 @@
   },
   {
    "game": "MNK",
-   "total": 4,
+   "total": 6,
    "settled": 1,
-   "open": 3,
+   "open": 5,
+   "proposed": 0
+  },
+  {
+   "game": "CapSet",
+   "total": 7,
+   "settled": 0,
+   "open": 7,
    "proposed": 0
   },
   {
@@ -1772,13 +2099,6 @@
    "total": 7,
    "settled": 0,
    "open": 7,
-   "proposed": 0
-  },
-  {
-   "game": "CapSet",
-   "total": 4,
-   "settled": 0,
-   "open": 4,
    "proposed": 0
   },
   {
@@ -1803,11 +2123,32 @@
    "proposed": 0
   },
   {
+   "game": "ConnectFour",
+   "total": 3,
+   "settled": 0,
+   "open": 3,
+   "proposed": 0
+  },
+  {
    "game": "Coup",
    "total": 3,
    "settled": 0,
    "open": 1,
    "proposed": 2
+  },
+  {
+   "game": "Hex",
+   "total": 3,
+   "settled": 0,
+   "open": 1,
+   "proposed": 2
+  },
+  {
+   "game": "MatrixClassics",
+   "total": 3,
+   "settled": 0,
+   "open": 3,
+   "proposed": 0
   },
   {
    "game": "Othello",
@@ -1838,13 +2179,6 @@
    "proposed": 2
   },
   {
-   "game": "Hex",
-   "total": 2,
-   "settled": 0,
-   "open": 0,
-   "proposed": 2
-  },
-  {
    "game": "Kalah",
    "total": 2,
    "settled": 0,
@@ -1853,6 +2187,13 @@
   },
   {
    "game": "KuhnPoker3",
+   "total": 2,
+   "settled": 0,
+   "open": 2,
+   "proposed": 0
+  },
+  {
+   "game": "Nim",
    "total": 2,
    "settled": 0,
    "open": 2,
@@ -1880,6 +2221,13 @@
    "proposed": 2
   },
   {
+   "game": "Wythoff",
+   "total": 2,
+   "settled": 0,
+   "open": 2,
+   "proposed": 0
+  },
+  {
    "game": "Carcassonne",
    "total": 1,
    "settled": 0,
@@ -1901,7 +2249,7 @@
    "proposed": 1
   },
   {
-   "game": "ConnectFour",
+   "game": "Hanabi",
    "total": 1,
    "settled": 0,
    "open": 1,
@@ -1915,7 +2263,7 @@
    "proposed": 1
   },
   {
-   "game": "Nim",
+   "game": "LeducPoker",
    "total": 1,
    "settled": 0,
    "open": 1,
