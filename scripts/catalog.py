@@ -60,7 +60,7 @@ OPTIONAL = {"purpose": str, "proposed_by": list, "formalized_by": list, "videos"
 # games.html?game=<id>, or a homepage anchor such as index.html#lab); `plain` explains it
 # for a newcomer; `math` states it precisely.
 GUIDE = ("play", "plain", "math")
-GUIDE_REQUIRED = False
+GUIDE_REQUIRED = True
 PLAY_RE = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*|index\.html#[\w-]+")
 SITE = "https://aviadr1.github.io/game-theory-lean/"
 

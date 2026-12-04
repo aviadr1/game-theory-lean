@@ -113,6 +113,7 @@ What the question is, why it's interesting, and hints or milestones.
 ```
 
 Add its card art next to it, `catalog/<Game>/<Name>.svg` (see [Card art](#card-art)),
+fill its three guide fields (see [Explain and link the challenge](#explain-and-link-the-challenge)),
 then run `python3 scripts/catalog.py generate`.
 
 What makes a good problem:
@@ -125,6 +126,33 @@ What makes a good problem:
   say so and set `literature = "open"`.
 - It's split into milestones. A moonshot is better as several rungs (rules →
   endgames → small boards → the real thing).
+
+## Explain and link the challenge
+
+Every challenge is something you can play and understand, not only prove. Each catalog
+entry carries three guide fields, and `catalog.py check` requires all three:
+
+```toml
+play = "hex-7"          # the game that plays it: games.html?game=hex-7 (or "index.html#lab")
+plain = "Two players take turns filling cells of a 7 by 7 diamond board..."
+math = "For every n ≥ 1, Hex on the n×n board is a first-player win..."
+```
+
+- **`play`** names a game in the [game room](https://aviadr1.github.io/game-theory-lean/games.html).
+  Reuse an existing game if it plays this exact position or size. Otherwise add one: a
+  plug-in in `site/rooms/` (see `site/rooms/kit.mjs` and `site/rooms/grundy.mjs`), sent
+  as its own `[tooling]` PR first. A test checks that every `play` link opens a real game.
+  For a commercial game, build a small original game around the mechanic the challenge is
+  about, with generic names and look. Don't recreate the product.
+- **`plain`** is 2–4 short sentences for a curious newcomer: the situation, the claim, and
+  why it is interesting. No symbols or jargon.
+- **`math`** is the precise statement in 1–3 sentences with Unicode math. For a formalized
+  challenge it must say exactly what the Lean `statement` says: who moves first, board
+  sizes, quantifiers, strict or non-strict bounds. Start a proposed one with "Proposed: ",
+  and call an open question open.
+
+A `[seed]` may fill or revise these three fields on existing entries without touching
+anything else.
 
 ## Card art
 
