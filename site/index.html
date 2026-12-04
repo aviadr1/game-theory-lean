@@ -218,12 +218,11 @@
             <h3 id="gob-title">Can you beat the Gobblers?</h3>
             <p><strong>You are Player 1 (orange). The computer is Player 2 (cream).</strong> Get three of your visible pieces
               in a row, column, or diagonal. Each side has two small, two medium, and two large pieces.</p>
-            <p><strong>On your turn,</strong> choose a piece, then tap a highlighted square. You can
-              place a reserve or move one of your visible pieces. A larger piece can cover any
-              smaller piece. Moving it again reveals what was underneath.</p>
-            <p>Player numbers stay the same when you switch who opens. The computer opens
-              by default and follows the proved win. See how long you can defend. To learn the winning side, choose <strong>I go first</strong>
-              and ask for a hint whenever you want one.</p>
+            <p><strong>Pick up, then place.</strong> Tap a piece in your reserve or one of your
+              orange pieces on the board. Tap a marked square to put it down. A larger piece can
+              cover a smaller one, even your own. Moving it again reveals what’s underneath.</p>
+            <p>Let the computer open to face the proved win, or go first to learn it yourself.
+              You can ask for a hint on any turn.</p>
             <details class="lesson-proof">
               <summary>What does the proof guarantee?</summary>
               <p>From an empty board, the first mover can force a win within 13 turns, counting
@@ -234,15 +233,21 @@
             </details>
           </div>
           <div class="lesson-table gob-table">
-            <label>Who opens?
-              <select id="gob-opener">
-                <option value="computer">Computer goes first · face the winning strategy</option>
-                <option value="human">I go first · learn the winning strategy</option>
-              </select>
-            </label>
+            <fieldset class="gob-opener">
+              <legend>First move</legend>
+              <label><input type="radio" name="gob-opener" value="computer" checked /><span>Computer</span></label>
+              <label><input type="radio" name="gob-opener" value="human" /><span>Me</span></label>
+            </fieldset>
             <p id="gob-position" role="status"></p>
-            <label>Piece to play <select id="gob-source"></select></label>
-            <div class="gob-grid" id="gob-grid" role="group" aria-label="Choose a destination for your piece"></div>
+            <fieldset class="gob-reserve">
+              <legend>Your reserve</legend>
+              <div id="gob-tray"></div>
+            </fieldset>
+            <div class="gob-grid" id="gob-grid" role="group" aria-label="Gobblers board"></div>
+            <div class="gob-instruction">
+              <p id="gob-hand" aria-live="polite"></p>
+              <button type="button" class="gob-cancel" id="gob-cancel" hidden>Cancel pickup</button>
+            </div>
             <p id="gob-hint-text" aria-live="polite"></p>
             <div class="lesson-choices">
               <button type="button" class="pill-btn" id="gob-hint">Hint for this turn</button>
