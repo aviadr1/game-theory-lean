@@ -1,0 +1,13 @@
+# GitHub requests the maintainer on ready PRs affecting the rules, claims or verifier.
+/Games/           @aviadr1
+/Games.lean       @aviadr1
+/Problems/        @aviadr1
+/GameTheory/      @aviadr1
+/GameTheory.lean  @aviadr1
+/Verify.lean      @aviadr1
+/scripts/         @aviadr1
+/.github/         @aviadr1
+/lakefile.toml    @aviadr1
+/lakefile.lean    @aviadr1
+/lake-manifest.json @aviadr1
+/lean-toolchain   @aviadr1

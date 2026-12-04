@@ -1,0 +1,50 @@
+name: Review triage
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/review/**'
+      - '.github/workflows/review-triage.yml'
+
+permissions: {}
+
+jobs:
+  preview:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: node --test .github/review/triage.test.cjs
+      - name: Preview the brief using this PR's file list
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: await require('./.github/review/triage.cjs').triage(github, context, core, false)
+
+  publish:
+    if: github.event_name == 'pull_request_target' && (github.event.action != 'edited' || github.event.changes.base)
+    concurrency:
+      group: review-brief-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      # Only main's reviewed code runs with permission to label and comment on fork PRs.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: await require('./.github/review/triage.cjs').triage(github, context, core, true)

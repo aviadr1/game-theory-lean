@@ -27,3 +27,22 @@ each named solution against the exact problem, audits declarations for
 dependencies on axioms beyond `propext`, `Classical.choice`, and `Quot.sound`,
 and replays the compiled declarations through its kernel. A reviewer checks
 that the rules and formal statement express the intended game.
+
+## Finding a PR to review
+
+Start with the green PRs waiting for a first review. When you need the author to
+revise something, submit a “Request changes” review and identify the claim,
+position, or proof step to revisit. The author can push a fix and re-request
+review. [Ready for first review](https://github.com/aviadr1/game-theory-lean/pulls?q=is%3Apr+is%3Aopen+draft%3Afalse+status%3Asuccess+review%3Anone) · [Changes requested](https://github.com/aviadr1/game-theory-lean/pulls?q=is%3Apr+is%3Aopen+review%3Achanges_requested)
+
+The review bot labels the parts of the diff that need attention and keeps one
+brief up to date as the author pushes. A PR can appear in several queues. For
+example, changing an accepted statement alongside its solution calls for checking
+the change in meaning as well as running Lean. Only a maintainer should apply
+the existing `statement-change` exception. [Problem reviews](https://github.com/aviadr1/game-theory-lean/pulls?q=is%3Apr+is%3Aopen+label%3A%22review%3A+problem%22)
+
+For solution revisions, the brief reports lines added and removed in solution
+files. Check whether work moved to a helper, whether a certificate shrank, or
+whether a lemma explains several cases at once. A longer proof can be clearer.
+The reviewer makes that judgment and the proof check verifies the claim.
+[Solution revisions](https://github.com/aviadr1/game-theory-lean/pulls?q=is%3Apr+is%3Aopen+label%3A%22review%3A+solution+revision%22)
