@@ -171,23 +171,6 @@ Whereas Gobblet Gobblers is a **perfect-information deterministic** game (solved
 | **Turn-1 Duke Tax Bluffing** | Wired to exact $13/35$ starting-hand Duke probability; no pure Nash equilibrium; unique mixed Nash equilibrium: **Player 1 bluffs $26/77 \approx 33.8\%$** of non-Duke hands, **Player 2 challenges $2/7 \approx 28.6\%$**, exact value **$286/245 \approx +1.17$ coins** above safe Income | `dukeTax_no_pure_nash`, `dukeTax_nash` |
 | **1v1 Coin-Race Endgames** | Exact closed-form `WinsIn` & all-$k$ impossibility theorems for **all** `(c1, c2 : Nat)`: Duke-blocked race wins iff $c_1 \ge 7 \lor c_1 \ge c_2$; open-table race (`Foreign Aid` $+2$) wins iff $\lceil(7-c_1)/2\rceil \le \lceil(7-c_2)/2\rceil$ | `coinRaceDuke_wins`, `coinRaceDuke_cannot_win`, `coinRaceOpen_wins`, `coinRaceOpen_cannot_win` |
 
-### Party games: Neigh wars and cockroach bluffs
-
-* **Unstable Unicorns: who wins a Neigh war?** Every Neigh cancels the card below it on
-  the stack. With `a` Neighs for the card's owner and `b` for the opponent, the card
-  goes through **exactly when `b ≤ a`**, for every hand size
-  ([`UnstableUnicorns/NeighWar`](Solutions/UnstableUnicorns/NeighWar.lean)). Next up:
-  the same question with Super Neighs ([open](Problems/UnstableUnicorns/SuperNeighWar.lean), 5 points).
-* **Cockroach Poker: you must bluff half the time.** One pass has no pure
-  equilibrium, and lying 50% against a random caller is an equilibrium worth 0
-  ([`CockroachPoker/SinglePass`](Solutions/CockroachPoker/SinglePass.lean)). Proving
-  that *every* equilibrium bluffs exactly half the time is
-  [open](Problems/CockroachPoker/BluffRateUnique.lean).
-
-New on the shelf as proposals: Skull, Saboteur, Secret Hitler / Avalon, One Night
-Ultimate Werewolf, Carcassonne, Ticket to Ride, Splendor and Codenames. Each one
-needs formalizing first; see the [game shelf](PROBLEMS.md#game-shelf).
-
 ## Quick start
 
 Install Lean with elan and clone the project. Elan reads the Lean version from the repository. The catalog command uses Python 3.11 or newer. [Lean installation guide](https://lean-lang.org/install/)

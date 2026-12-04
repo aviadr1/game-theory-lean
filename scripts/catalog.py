@@ -72,20 +72,7 @@ ACHIEVEMENTS = {
     "director": ("🎬 Director", "Make a video for a solved problem"),
     "full-stack": ("🧩 Full Stack", "Propose, formalize, solve and film the same problem"),
     "polymath": ("🎓 Polymath", "Solve problems in all four categories"),
-    "bluff-master": ("🃏 Bluff Master", "Solve three imperfect-information problems"),
-    "hat-trick": ("🎩 Hat Trick", "Solve three problems about the same game"),
-    "pioneer": ("🧭 Pioneer", "Solve a problem whose answer was not known (literature = open)"),
-    "board-cleared": ("🏁 Board Cleared", "Help solve every formalized problem of a game (at least two)"),
-    "game-hopper": ("🎲 Game Hopper", "Contribute to problems about five different games"),
-    "scout": ("🔭 Scout", "Propose five problems"),
 }
-# Ranks by total points, lowest first: (minimum points, name).
-RANKS = [(0, "♟️ Pawn"), (10, "♞ Knight"), (30, "♝ Bishop"), (75, "♜ Rook"),
-         (150, "♛ Queen"), (400, "♚ King")]
-
-
-def rank(points: int) -> str:
-    return [name for floor, name in RANKS if points >= floor][-1]
 ID_RE = re.compile(r"^[A-Z][A-Za-z0-9]*/[A-Z][A-Za-z0-9]*$")
 HANDLE_RE = re.compile(r"^[A-Za-z0-9-]+$")
 
@@ -228,24 +215,6 @@ def md_escape(s: str) -> str:
     return s.replace("|", "\\|")
 
 
-def game_shelf(entries: list[dict]) -> list[dict]:
-    """Per-game progress: how many of its problems are settled, open and proposed."""
-    games: dict[str, dict] = {}
-    for e in entries:
-        g = games.setdefault(e["id"].split("/")[0], {"game": e["id"].split("/")[0], "total": 0,
-                                                     "settled": 0, "open": 0, "proposed": 0})
-        g["total"] += 1
-        g["settled"] += e["status"] in ("solved", "disproved")
-        g["open"] += e["status"] == "formalized"
-        g["proposed"] += e["status"] == "proposed"
-    return sorted(games.values(), key=lambda g: (-g["settled"] / g["total"], -g["total"], g["game"]))
-
-
-def progress_bar(done: int, total: int, width: int = 10) -> str:
-    full = round(width * done / total) if total else 0
-    return "█" * full + "░" * (width - full)
-
-
 def gen_problems_md(entries: list[dict]) -> str:
     total = len(entries)
     by_status = {s: sum(e["status"] == s for e in entries) for s in STATUSES}
@@ -263,17 +232,7 @@ def gen_problems_md(entries: list[dict]) -> str:
         "",
         "Categories: " + " · ".join(f"`{k}` {v}" for k, v in CATEGORIES.items()) + ".",
         "",
-        "## Game shelf",
-        "",
-        "Settle every formalized problem of a game to earn 🏁 *Board Cleared*.",
-        "",
-        "| Game | Progress | ✅ settled | 📜 open | 💡 proposed |",
-        "|---|---|---:|---:|---:|",
     ]
-    for g in game_shelf(entries):
-        out.append(f"| {g['game']} | `{progress_bar(g['settled'], g['total'])}` | "
-                   f"{g['settled']} | {g['open']} | {g['proposed']} |")
-    out.append("")
     for tier, tname in TIERS.items():
         rows = [e for e in entries if e["tier"] == tier]
         if not rows:
@@ -319,8 +278,7 @@ def score(entries: list[dict]) -> list[dict]:
     def p(h: str) -> dict:
         return players.setdefault(h, {"handle": h, "points": 0, "solved": 0, "videos": 0,
                                       "formalized": 0, "proposed": 0, "_tiers": set(),
-                                      "_cats": set(), "_roles": {}, "_open_cats": 0,
-                                      "_games": {}, "achievements": set()})
+                                      "_cats": set(), "_roles": {}, "achievements": set()})
 
     for e in entries:
         pid = e["id"]
@@ -337,12 +295,6 @@ def score(entries: list[dict]) -> list[dict]:
                 q["points"] += POINTS_SOLVE[e["tier"]]; q["solved"] += 1
                 q["_tiers"].add(e["tier"]); q["_cats"].add(e["category"])
                 q["_roles"].setdefault(pid, set()).add("solve")
-                q["_games"].setdefault(pid.split("/")[0], 0)
-                q["_games"][pid.split("/")[0]] += 1
-                if e["category"] == "imperfect-information":
-                    q["_open_cats"] += 1
-                if e["literature"] == "open":
-                    q["achievements"].add("pioneer")
                 q["achievements"].add("first-blood")
                 if e["status"] == "disproved":
                     q["achievements"].add("myth-buster")
@@ -356,27 +308,8 @@ def score(entries: list[dict]) -> list[dict]:
                 q["points"] += POINTS_VIDEO; q["videos"] += 1
                 q["_roles"].setdefault(pid, set()).add("film")
                 q["achievements"].add("director")
-    # a game's board is cleared when all its formalized problems (≥ 2) are settled
-    games: dict[str, list[dict]] = {}
-    for e in entries:
-        if e["status"] != "proposed":
-            games.setdefault(e["id"].split("/")[0], []).append(e)
-    for g, es in games.items():
-        if len(es) >= 2 and all(e["status"] in ("solved", "disproved") for e in es):
-            for e in es:
-                for h in e["solved_by"]:
-                    p(h)["achievements"].add("board-cleared")
     out = []
     for q in players.values():
-        if q["_open_cats"] >= 3:
-            q["achievements"].add("bluff-master")
-        if any(n >= 3 for n in q["_games"].values()):
-            q["achievements"].add("hat-trick")
-        if len({pid.split("/")[0] for pid in q["_roles"]}) >= 5:
-            q["achievements"].add("game-hopper")
-        if q["proposed"] >= 5:
-            q["achievements"].add("scout")
-        q["rank"] = rank(q["points"])
         if len(q["_tiers"]) >= 3:
             q["achievements"].add("ladder-climber")
         if len(q["_cats"]) == len(CATEGORIES):
@@ -396,11 +329,11 @@ def gen_leaderboard_md(entries: list[dict]) -> list[str]:
         return []
     out = ["## Leaderboard", "",
            "Points and achievements are explained in [RULES.md](RULES.md).", "",
-           "| # | Player | Rank | Points | Solved | Videos | Formalized | Proposed | Achievements |",
-           "|---:|---|---|---:|---:|---:|---:|---:|---|"]
+           "| # | Player | Points | Solved | Videos | Formalized | Proposed | Achievements |",
+           "|---:|---|---:|---:|---:|---:|---:|---|"]
     for i, q in enumerate(board, 1):
         ach = " ".join(ACHIEVEMENTS[a][0].split(" ")[0] for a in q["achievements"])
-        out.append(f"| {i} | @{q['handle']} | {q['rank']} | {q['points']} | {q['solved']} | {q['videos']} | "
+        out.append(f"| {i} | @{q['handle']} | {q['points']} | {q['solved']} | {q['videos']} | "
                    f"{q['formalized']} | {q['proposed']} | {ach} |")
     out.append("")
     return out
@@ -423,9 +356,7 @@ def gen_site_json(entries: list[dict]) -> str:
             "propose": POINTS_PROPOSE, "formalize": POINTS_FORMALIZE,
             "solve": {str(k): v for k, v in POINTS_SOLVE.items()}, "video": POINTS_VIDEO,
             "achievements": {k: {"name": n, "how": h} for k, (n, h) in ACHIEVEMENTS.items()},
-            "ranks": [{"points": f, "name": n} for f, n in RANKS],
         },
-        "games": game_shelf(entries),
         "tiers": {str(k): v for k, v in TIERS.items()},
         "categories": CATEGORIES,
     }
