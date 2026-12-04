@@ -147,7 +147,7 @@ from the repository root to reproduce the catalog and proof checks.
 
 ## Making a video
 
-Films are part of the game. Each one scores 5 points and the 🎬 Director badge.
+Teach a winning strategy, a property players can use at the table, or the math a game brings to life. Give viewers a new position where they can try the idea. Each film scores 5 points and the 🎬 Director badge.
 [VIDEOS.md](VIDEOS.md) covers what makes a great one, ready-to-film episode briefs,
 the recommended engine ([drip](https://github.com/8bitgfx/drip)) and other tools,
 and how to add a `[[videos]]` entry to a catalog file.
