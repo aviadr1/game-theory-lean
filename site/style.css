@@ -1213,6 +1213,12 @@ pre {
 .question-body .challenge-math p {
   color: var(--ink);
 }
+.question-body .challenge-history {
+  font-size: 0.88rem;
+}
+.question-body .challenge-history a {
+  color: var(--accent, #c9441b);
+}
 .question-body .challenge-notes {
   font-size: 0.92rem;
 }

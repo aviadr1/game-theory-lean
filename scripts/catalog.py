@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
 import tomllib
 import xml.etree.ElementTree as ET
@@ -505,6 +506,59 @@ def gen_leaderboard_md(entries: list[dict]) -> list[str]:
     return out
 
 
+REPOSITORY = "https://github.com/aviadr1/game-theory-lean"
+STAGES = {"catalog": ("proposed", ".toml"), "Problems": ("formalized", ".lean"), "Solutions": ("solved", ".lean")}
+
+
+def git_lines(*args: str) -> list[str] | None:
+    try:
+        out = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return out.splitlines()
+
+
+@cache
+def history() -> dict:
+    """When each challenge was proposed, formalized and solved, read from git: the merge into
+    main (first parent) that added catalog/<id>.toml, Problems/<id>.lean and Solutions/<id>.lean,
+    plus the last change to any of them. Empty when git history is unavailable or shallow, so
+    builds never depend on it (the Pages build fetches full history)."""
+    if git_lines("rev-parse", "--is-shallow-repository") != ["false"]:
+        return {}
+    events: dict = {}
+
+    def walk(*extra: str):
+        lines = git_lines("log", "--first-parent", "-m", "--name-only", "--format=@@%H|%cI|%s",
+                          *extra, "HEAD", "--", *STAGES) or []
+        commit = None
+        for line in lines:
+            if line.startswith("@@"):
+                sha, date, subject = line[2:].split("|", 2)
+                pr = re.search(r"#(\d+)", subject)
+                commit = {"date": date[:10], "time": date, "commit": sha[:12], "pr": int(pr[1]) if pr else None}
+            elif line and commit:
+                top, _, rest = line.partition("/")
+                if top in STAGES and rest.endswith(STAGES[top][1]):
+                    yield rest[: -len(STAGES[top][1])], STAGES[top][0], commit
+
+    for pid, stage, commit in walk("--diff-filter=A"):  # newest first: the last write is the oldest
+        events.setdefault(pid, {})[stage] = commit
+    for pid, _, commit in walk():  # newest first: the first write is the latest change
+        events.setdefault(pid, {}).setdefault("updated", commit)
+    return events
+
+
+def activity(entries: list[dict], limit: int = 40) -> list[dict]:
+    titles = {e["id"]: e["title"] for e in entries}
+    feed = [{"id": pid, "title": titles[pid], "stage": stage, **c}
+            for pid, stages in history().items() if pid in titles
+            for stage, c in stages.items() if stage != "updated"]
+    order = {"proposed": 0, "formalized": 1, "solved": 2}
+    feed.sort(key=lambda a: (a["time"], order[a["stage"]]), reverse=True)
+    return feed[:limit]
+
+
 def gen_site_json(entries: list[dict]) -> str:
     problems = [{
         "id": e["id"], "game": e["id"].split("/")[0], "title": e["title"],
@@ -519,9 +573,12 @@ def gen_site_json(entries: list[dict]) -> str:
         "play": play_url(e),
         "plain": e.get("plain", "").strip(),
         "math": e.get("math", "").strip(),
+        "history": history().get(e["id"], {}),
     } for e in entries]
     data = {
+        "repository": REPOSITORY,
         "problems": problems,
+        "activity": activity(entries),
         "leaderboard": score(entries),
         "rules": {
             "propose": POINTS_PROPOSE, "formalize": POINTS_FORMALIZE,
