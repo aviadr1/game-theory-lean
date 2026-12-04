@@ -8,6 +8,38 @@ Statuses: 💡 *proposed* (informal; formalizing it is a contribution), 📜 *op
 
 Categories: `forced-lines` Strategic dominance & forced lines · `imperfect-information` Imperfect information, bluffing & epistemic logic · `combinatorics` Combinatorial & geometric bounds · `certified-solver` Certified solvers & witness checking.
 
+## Game shelf
+
+Settle every formalized problem of a game to earn 🏁 *Board Cleared*.
+
+| Game | Progress | ✅ settled | 📜 open | 💡 proposed |
+|---|---|---:|---:|---:|
+| GobbletGobblers | `█████░░░░░` | 1 | 0 | 1 |
+| SubtractionGame | `█████░░░░░` | 1 | 1 | 0 |
+| MNK | `██░░░░░░░░` | 1 | 3 | 0 |
+| RubiksCube | `░░░░░░░░░░` | 0 | 7 | 0 |
+| CapSet | `░░░░░░░░░░` | 0 | 4 | 0 |
+| KInARow | `░░░░░░░░░░` | 0 | 4 | 0 |
+| Chess | `░░░░░░░░░░` | 0 | 0 | 3 |
+| Chomp | `░░░░░░░░░░` | 0 | 3 | 0 |
+| Coup | `░░░░░░░░░░` | 0 | 1 | 2 |
+| Othello | `░░░░░░░░░░` | 0 | 3 | 0 |
+| SylverCoinage | `░░░░░░░░░░` | 0 | 3 | 0 |
+| ExplodingKittens | `░░░░░░░░░░` | 0 | 0 | 2 |
+| Go | `░░░░░░░░░░` | 0 | 0 | 2 |
+| Hex | `░░░░░░░░░░` | 0 | 0 | 2 |
+| Kalah | `░░░░░░░░░░` | 0 | 0 | 2 |
+| KuhnPoker3 | `░░░░░░░░░░` | 0 | 2 | 0 |
+| RockPaperScissors | `░░░░░░░░░░` | 0 | 2 | 0 |
+| Sprouts | `░░░░░░░░░░` | 0 | 2 | 0 |
+| Uno | `░░░░░░░░░░` | 0 | 0 | 2 |
+| Checkers | `░░░░░░░░░░` | 0 | 0 | 1 |
+| ConnectFour | `░░░░░░░░░░` | 0 | 1 | 0 |
+| KuhnPoker | `░░░░░░░░░░` | 0 | 0 | 1 |
+| Nim | `░░░░░░░░░░` | 0 | 1 | 0 |
+| SpragueGrundy | `░░░░░░░░░░` | 0 | 0 | 1 |
+| Taki | `░░░░░░░░░░` | 0 | 0 | 1 |
+
 ## Tier 0 — 🟢 Warm-up · 2 points per solve
 
 | Problem | Status | Category | Lit. | Solved by |
@@ -113,6 +145,6 @@ Building these unlocks the problems listed next to them.
 
 Points and achievements are explained in [RULES.md](RULES.md).
 
-| # | Player | Points | Solved | Videos | Formalized | Proposed | Achievements |
-|---:|---|---:|---:|---:|---:|---:|---|
-| 1 | @aviadr1 | 79 | 3 | 0 | 19 | 0 | 🩸 🪜 📐 |
+| # | Player | Rank | Points | Solved | Videos | Formalized | Proposed | Achievements |
+|---:|---|---|---:|---:|---:|---:|---:|---|
+| 1 | @aviadr1 | ♜ Rook | 79 | 3 | 0 | 19 | 0 | 🩸 🪜 📐 🎲 |

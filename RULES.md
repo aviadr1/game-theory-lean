@@ -48,6 +48,30 @@ up to date. Co-authors each get the full points: teaming up is encouraged.
 | 🎬 Director | Make a video for a problem |
 | 🧩 Full Stack | Propose, formalize, solve **and** film the same problem |
 | 🎓 Polymath | Solve problems in all four categories |
+| 🃏 Bluff Master | Solve three imperfect-information problems |
+| 🎩 Hat Trick | Solve three problems about the same game |
+| 🧭 Pioneer | Solve a problem whose answer was not known before (❓ in the catalog) |
+| 🏁 Board Cleared | Help settle the last open problem of a game (one with at least two formalized problems) |
+| 🎲 Game Hopper | Contribute to problems about five different games |
+| 🔭 Scout | Propose five problems |
+
+### Ranks
+
+Your points set your rank on the leaderboard:
+
+| Rank | Points |
+|---|---:|
+| ♟️ Pawn | 0 |
+| ♞ Knight | 10 |
+| ♝ Bishop | 30 |
+| ♜ Rook | 75 |
+| ♛ Queen | 150 |
+| ♚ King | 400 |
+
+### The game shelf
+
+[PROBLEMS.md](PROBLEMS.md#game-shelf) shows a progress bar for every game: how much of
+it has been settled. Pick a game you love and clear its board.
 
 ## The bosses
 
