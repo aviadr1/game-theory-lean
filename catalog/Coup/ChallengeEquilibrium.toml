@@ -1,18 +1,17 @@
 title = "Coup: equilibrium of the single-claim challenge subgame"
 category = "imperfect-information"
 tier = 1
-status = "proposed"
-literature = "open"
+status = "formalized"
+literature = "known"
 references = []
 needs = []
 solved_by = []
 ai_assisted = ""
 description = """
-Model one Coup interaction as a small Bayesian game: a player claims a role (truthfully
-or as a bluff), the opponent decides whether to challenge; losing a challenge costs an
-influence. Compute the equilibrium bluffing and challenging frequencies as a function of
-the prior that the role is held, and prove it in Lean. Much of the groundwork exists in
-`Games/Coup/Endgame.lean` (`contessa_challenge_iff`, `assassinBluff_nash`, `dukeTax_nash`,
-built on `GameTheory/ZeroSumGame.lean`). Formalizing this problem means stating the
-general, prior-parametrised version as a catalog statement.
+Model one Coup interaction as a prior-parametrised Bayesian challenge game
+(`Games/Coup/Challenge.lean`): a player holds the claimed role with prior `p / q`
+(`0 < p < q`), gains `gain > 0` if the claim succeeds, and a challenge puts `penalty > 0`
+at stake. Whenever `p * (gain + 2 * penalty) < q * (gain + penalty)`, prove the exact
+mixed-strategy Nash equilibrium value `p * gain * (gain + 2 * penalty) / (gain + penalty)`
+(scaled by `q`).
 """
