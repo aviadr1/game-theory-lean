@@ -1,0 +1,89 @@
+"""Exercise the same git-object comparisons as the trusted scope workflow."""
+from contextlib import chdir
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+from contribution_scope import check
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], text=True).strip()
+
+
+class ScopeTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        cwd = chdir(directory.name)
+        cwd.__enter__()
+        self.addCleanup(cwd.__exit__, None, None, None)
+        git("init", "-q")
+        git("config", "user.name", "Test")
+        git("config", "user.email", "test@example.invalid")
+        self.base = self.commit({
+            "catalog/Nim/Win.toml": 'status = "formalized"\n',
+            "catalog/Nim/Old.toml": 'status = "solved"\n',
+            "Problems/Nim/Old.lean": "import Games.Nim.Rules\n",
+            "Solutions/Nim/Old.lean": "import Games.Nim.Certificate\n",
+            "Games/Nim/Rules.lean": "-- rules\n",
+            "Games/Nim/Certificate.lean": "import Games.Nim.Rules\n",
+            "Games.lean": "import Games.Nim.Rules\n",
+        })
+
+    def commit(self, files):
+        for name, body in files.items():
+            path = Path(name)
+            path.parent.mkdir(exist_ok=True, parents=True)
+            path.write_text(body)
+        git("add", ".")
+        git("commit", "-qm", "fixture")
+        return git("rev-parse", "HEAD")
+
+    def test_one_of_each(self):
+        cases = [
+            ("formalization", "Hex", {"Games/Hex/Rules.lean": "-- rules", "Games.lean": "import Games.Nim.Rules\nimport Games.Hex.Rules\n"}),
+            ("formalization", "Nim/New", {"Problems/Nim/New.lean": "-- claim", "catalog/Nim/New.toml": 'status="formalized"'}),
+            ("solution", "Nim/Win", {"Solutions/Nim/Win.lean": "-- proof", "catalog/Nim/Win.toml": 'status="solved"', "Verify.lean": "-- generated"}),
+            ("golf", "Nim/Old", {"Games/Nim/Certificate.lean": "-- smaller certificate"}),
+            ("video", "Nim/Win", {"catalog/Nim/Win.toml": 'status="formalized"\n[[videos]]\nurl="https://example.org/1"', "site/catalog.json": "[]"}),
+            ("tooling", "improve CI", {".github/workflows/tool.yml": "# workflow", "CONTRIBUTING.md": "usage"}),
+        ]
+        for kind, target, files in cases:
+            with self.subTest(kind=kind, target=target):
+                git("checkout", "-q", "--detach", self.base)
+                result = check(f"[{kind}] {target}", self.base, self.commit(files))
+                self.assertEqual(result.split()[0], kind)
+
+    def test_reject_mixed_and_missing_purposes(self):
+        video = '\n[[videos]]\nurl="https://example.org/1"'
+        cases = [
+            ("[solution] Nim/Win", {"Solutions/Nim/Win.lean": "p", "Solutions/Nim/Two.lean": "q"}),
+            ("[solution] Nim/Win", {"Solutions/Nim/Win.lean": "p", "Problems/Nim/Win.lean": "weaker"}),
+            ("[solution] Nim/Win", {"Solutions/Nim/Win.lean": "p", "catalog/Nim/Win.toml": 'status="solved"' + video}),
+            ("[golf] Nim/Old", {"Solutions/Nim/Old.lean": "import Games.Nim.Rules\n", "Games/Nim/Rules.lean": "easier"}),
+            ("[golf] Nim/Win", {"Solutions/Nim/Win.lean": "new"}),
+            ("[solution] Nim/Old", {"Solutions/Nim/Old.lean": "shorter"}),
+            ("[video] Nim/Win", {"catalog/Nim/Win.toml": 'status="formalized"' + video + video}),
+            ("[video] Nim/Win", {"catalog/Nim/Win.toml": 'status="solved"' + video}),
+            ("[formalization] Nim", {"Games/Nim/X.lean": "rules", "Games.lean": "import Games.Other.X\n"}),
+            ("[tooling] do both", {"site/index.html": "site", "catalog/Nim/New.toml": 'title="new"'}),
+            ("[golf] Nim/Old", {"PROBLEMS.md": "generated"}),
+            ("[tooling] onboarding and playground", {"site/index.html": "game", ".github/ISSUE_TEMPLATE/game.yml": "intake"}),
+            ("[tooling] [video] demo", {"site/index.html": "demo"}),
+            ("No category", {"site/index.html": "demo"}),
+        ]
+        for title, files in cases:
+            with self.subTest(title=title, files=list(files)):
+                git("checkout", "-q", "--detach", self.base)
+                with self.assertRaises(ValueError):
+                    check(title, self.base, self.commit(files))
+
+    def test_rename_cannot_disguise_a_second_target(self):
+        git("mv", "Solutions/Nim/Old.lean", "Solutions/Nim/New.lean")
+        head = self.commit({"catalog/Nim/New.toml": 'status="solved"'})
+        with self.assertRaisesRegex(ValueError, "Old.lean"):
+            check("[solution] Nim/New", self.base, head)
