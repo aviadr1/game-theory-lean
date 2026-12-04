@@ -20,6 +20,7 @@ Mention kernel time and anything surprising. -->
 
 - [ ] `python3 scripts/catalog.py check` and `python3 scripts/verify-proofs.py` pass locally
 - [ ] No edits to existing files in `Problems/` (unless this is an approved `statement-change`)
+- [ ] A new challenge includes its card art, `catalog/<Game>/<Name>.svg` (see CONTRIBUTING.md, "Card art")
 - [ ] Credit fields (`proposed_by`, `formalized_by`, `solved_by`, `videos.by`) list every human author's GitHub handle
 
 ## AI assistance

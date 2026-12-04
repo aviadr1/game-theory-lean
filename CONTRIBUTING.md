@@ -99,7 +99,8 @@ What the question is, why it's interesting, and hints or milestones.
 """
 ```
 
-Then run `python3 scripts/catalog.py generate`.
+Add its card art next to it, `catalog/<Game>/<Name>.svg` (see [Card art](#card-art)),
+then run `python3 scripts/catalog.py generate`.
 
 What makes a good problem:
 
@@ -111,6 +112,28 @@ What makes a good problem:
   say so and set `literature = "open"`.
 - It's split into milestones. A moonshot is better as several rungs (rules →
   endgames → small boards → the real thing).
+
+## Card art
+
+Every challenge has a card illustration, `catalog/<Game>/<Name>.svg`, shown beside it
+in [PROBLEMS.md](PROBLEMS.md) and on the homepage. Draw what makes *this* challenge
+interesting (the position, the flipped edge, the bluff), not just the game's logo.
+
+- **Start from the generator:** `python3 scripts/challenge_art.py <Game>/<Name>` draws
+  the card. For a new game, add a scene function to `SCENES` in
+  `scripts/challenge_art.py`, reusing its board, piece, card, cube and tag helpers.
+  Hand-drawn SVGs are welcome too.
+- **Match the tabletop look** of the homepage (`site/drip-base.css`): card stock
+  `#fffaf3`, a wooden board `#f6e4d1`, orange `#c9441b` and blue `#2a8fd6` pieces,
+  ink `#34211a`, gold `#ffc83d` labels, with a darker "pressed" edge under each piece.
+  Keep labels short (`4 × 4 · 2nd wins`) and leave status and points off the card, so it
+  doesn't go stale when the problem is solved.
+- **Format, checked by `catalog.py check`:** `viewBox="0 0 200 200"`, a `<title>` with
+  the challenge title, at most 32 KB, and self-contained: no `<script>`, `<image>`,
+  `<use>`, `<style>`, `foreignObject`, event handlers or external links.
+- Preview every card at once: `python3 scripts/challenge_art.py --sheet sheet.html`.
+
+Better art for an existing challenge is welcome as `[formalization] <Game>/<Name> redraw its card`.
 
 ## Formalizing a problem (writing a statement)
 
