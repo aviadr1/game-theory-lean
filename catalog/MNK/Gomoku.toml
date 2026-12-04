@@ -1,0 +1,13 @@
+title = "Freestyle gomoku (15×15, five or more) is a first-player win"
+category = "certified-solver"
+tier = 4
+status = "formalized"
+literature = "known"
+references = ["L. V. Allis, Searching for Solutions in Games and Artificial Intelligence, PhD thesis, 1994."]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+Solved by Allis with threat-space search and proof-number search. A kernel
+proof needs a certificate format for threat sequences far beyond brute force.
+"""

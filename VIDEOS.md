@@ -1,0 +1,94 @@
+# Making the videos 🎬
+
+A proof shows something is true; a video shows people *why*. A finished problem in
+this repo has three parts: the game, the Lean theorem, and a short film that makes
+someone say "oh, that's clever."
+
+Each video scores **5 points** and the 🎬 Director badge (see [RULES.md](RULES.md)).
+
+## What makes a great video
+
+Aim for **60 seconds to 5 minutes**, built around one idea. A structure that works:
+
+| Beat | Length | What's on screen |
+|---|---|---|
+| **The hook** | 5–10 s | The question, at the table. *"Can the second player ever win Nim?"* |
+| **The game** | 10–20 s | The rules, played out with a real board or animated pieces. |
+| **The twist** | 10–30 s | Why it's hard or surprising: the obvious move loses, there are 4·10¹⁹ cube positions, the bluff has to be random. |
+| **The key idea** | 30 s–3 min | The invariant, the strategy steal, the XOR trick, the certificate. One idea, shown visually. |
+| **The proof moment** | 5–15 s | The Lean theorem name and the build log showing `✔ … proves …`. Checked by the kernel. |
+| **The ladder** | 5 s | What's next: the open problem one rung up, and a link to the catalog. |
+
+Good ideas to film:
+
+- **Invariants you can see.** Colour each cube edge by orientation and watch the
+  parity survive every turn (`RubiksCube/SingleEdgeFlip`).
+- **Strategy stealing.** Animate the first player "borrowing" the second player's
+  strategy plus one extra stone (`MNK/StrategyStealing`).
+- **Nim as binary.** Stack heaps as columns of bits and watch XOR go to zero (`Nim/Bouton`).
+- **Bluffing.** Show why any bias in rock–paper–scissors, or in a Coup challenge, can be exploited.
+- **Certificates.** A huge game tree collapsing into a small proof DAG through
+  symmetry, as `GameTheory/TwoPlayerGame.lean` does for Gobblet Gobblers.
+
+## Tools
+
+Use any tool you like. A phone camera pointed at a real board and a whiteboard
+counts. Some options:
+
+### Recommended: drip
+
+[**drip**](https://github.com/8bitgfx/drip) is a design plugin for coding agents
+(Claude Code, Codex, Cursor and other MCP hosts). Its `/drip:motion` command makes
+films in code and renders them to MP4 on your machine. You describe the scene, and
+your agent writes and renders it. That suits this repo well, since the game rules
+are already code.
+
+```bash
+# any agent (needs Node 22+, and Chrome or Edge)
+npx -y github:8bitgfx/drip install
+
+# or inside Claude Code
+/plugin marketplace add 8bitgfx/drip
+/plugin install drip@drip-design
+```
+
+Then ask, for example:
+
+```text
+/drip:motion a 60-second film: two players take 1–3 stones from a pile of 21;
+show that leaving a multiple of 4 always wins; end on the Lean theorem
+Solutions.SubtractionGame.Mod4.proof with a green "kernel-checked" tick
+```
+
+Read the drip README before installing anything; it's a third-party project.
+
+### Other good options
+
+| Tool | Good for |
+|---|---|
+| [Manim](https://www.manim.community/) | Mathematical animation in Python (the 3Blue1Brown style): equations, graphs, trees |
+| [Motion Canvas](https://motioncanvas.io/) | Code-driven animation in TypeScript, with a live editor |
+| [Remotion](https://www.remotion.dev/) | Videos as React components; reuse web game boards |
+| Screen recording + Lean | Step through a proof in VS Code with the infoview open |
+| A camera and a real board | Often the most convincing option |
+
+## Submitting your video
+
+1. Upload it somewhere public that will stay up (YouTube, Vimeo, PeerTube, or a
+   GitHub release asset). Don't commit video files to the repo.
+2. Add a `[[videos]]` entry to the problem's catalog file:
+
+   ```toml
+   [[videos]]
+   url = "https://www.youtube.com/watch?v=…"
+   title = "Why you can't flip one edge of a Rubik's cube"
+   by = ["your-github-handle"]
+   tool = "drip"            # or "manim", "motion-canvas", "remotion", "camera", …
+   ```
+
+3. Run `python3 scripts/catalog.py generate` and open a PR. Your video shows up in
+   [PROBLEMS.md](PROBLEMS.md) (🎬) and on the homepage.
+
+Videos can cover open problems too, not only solved ones: explaining the question
+well is how new solvers find it. Just be clear about what's proved and what isn't
+(fair-play rule 4).

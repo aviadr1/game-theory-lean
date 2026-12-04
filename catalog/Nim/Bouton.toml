@@ -1,0 +1,13 @@
+title = "Bouton's theorem: the player to move loses Nim iff the nim-sum is 0"
+category = "forced-lines"
+tier = 1
+status = "formalized"
+literature = "known"
+references = ["C. L. Bouton, 'Nim, a game with a complete mathematical theory', Ann. of Math. 3 (1901)."]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+The founding theorem of combinatorial game theory. Needs XOR lemmas
+(`Nat.xor` is in core) and the P/N-position technique from `SubtractionGame/Mod4`.
+"""

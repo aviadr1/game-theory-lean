@@ -1,0 +1,13 @@
+title = "God's number is 20: every cube position is solvable in ≤ 20 face turns"
+category = "certified-solver"
+tier = 4
+status = "formalized"
+literature = "known"
+references = ["T. Rokicki, H. Kociemba, M. Davidson, J. Dethridge, 'The diameter of the Rubik's Cube group is twenty', SIAM J. Discrete Math. 27 (2013)."]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+Proved in 2010 with ~35 CPU-years of computation. A kernel proof needs new ideas
+for compressing the certificate (cosets of ⟨U,D,R2,L2,F2,B2⟩, symmetry, …).
+"""

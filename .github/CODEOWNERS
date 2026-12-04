@@ -1,0 +1,9 @@
+# Statements, rules and foundations are the trust root: a maintainer must review them.
+# Solutions only need green CI (the kernel and #audit_solution do the reviewing).
+/Problems/      @aviadr1
+/Games/         @aviadr1
+/GameTheory/    @aviadr1
+/scripts/       @aviadr1
+/.github/       @aviadr1
+/lakefile.toml  @aviadr1
+/lean-toolchain @aviadr1

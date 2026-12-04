@@ -1,0 +1,13 @@
+title = "UNO is hard, even for a single player"
+category = "combinatorics"
+tier = 3
+status = "proposed"
+literature = "known"
+references = ["E. Demaine, M. Demaine, R. Uehara, T. Uno, Y. Uno, 'UNO is hard, even for a single player', FUN 2010."]
+needs = ["a small complexity-theory layer (reductions)"]
+solved_by = []
+ai_assisted = ""
+description = """
+Deciding whether one player can play out an entire open hand (each card matching the
+previous one in colour or number) is NP-complete. Formalize the reduction.
+"""

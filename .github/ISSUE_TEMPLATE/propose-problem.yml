@@ -1,0 +1,51 @@
+name: 💡 Propose a problem
+description: Bring a game, a position, or a question for the community to formalize
+title: "[proposal] <Game>: <question>"
+labels: ["proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Plain English and drawings are welcome. Tell us the rules and one question you would enjoy answering.
+        You can also open a PR adding `catalog/<Game>/<Name>.toml` directly — see CONTRIBUTING.md.
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      placeholder: Kalah, Coup, Exploding Kittens, Hex, …
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Precise question
+      description: Name the edition or house rules, starting position and what each player knows. What would count as an answer?
+      placeholder: "Kalah(6,4) with the empty-capture rule is a first-player win."
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - forced-lines (strategic dominance & forced lines)
+        - imperfect-information (bluffing & epistemic logic)
+        - combinatorics (combinatorial & geometric bounds)
+        - certified-solver (certified solvers & witness checking)
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Suggested tier
+      options:
+        - 0 warm-up
+        - 1 classic
+        - 2 challenge
+        - 3 frontier (large computation to certify)
+        - 4 moonshot
+  - type: textarea
+    id: references
+    attributes:
+      label: References / why it's true
+      description: Papers, databases, or your own computation (say so). Leave empty if the answer is open.

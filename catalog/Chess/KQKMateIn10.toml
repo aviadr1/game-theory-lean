@@ -1,0 +1,12 @@
+title = "Chess: king and queen mate a lone king within 10 moves"
+category = "certified-solver"
+tier = 2
+status = "proposed"
+literature = "known"
+references = ["Endgame tablebases (Thompson, Nalimov)."]
+needs = ["chess rules formalization"]
+solved_by = []
+ai_assisted = ""
+description = """
+As KRK, with a queen: maximum distance-to-mate is 10 moves.
+"""

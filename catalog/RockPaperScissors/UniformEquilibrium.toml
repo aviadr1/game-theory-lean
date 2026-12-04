@@ -1,0 +1,12 @@
+title = "Uniform mixing is a Nash equilibrium of rock–paper–scissors"
+category = "imperfect-information"
+tier = 0
+status = "formalized"
+literature = "known"
+references = ["J. von Neumann, 'Zur Theorie der Gesellschaftsspiele', 1928."]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+Your first Lean proof. Hint: unfold the statement and let the kernel compute.
+"""
