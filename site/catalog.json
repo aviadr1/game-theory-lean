@@ -22,7 +22,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 100,
-   "art": "catalog/CapSet/AsymptoticBelowEG.svg"
+   "art": "catalog/CapSet/AsymptoticBelowEG.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "CapSet/Dim2Exact",
@@ -44,7 +47,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 2,
-   "art": "catalog/CapSet/Dim2Exact.svg"
+   "art": "catalog/CapSet/Dim2Exact.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "CapSet/Dim3Exact",
@@ -66,7 +72,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 5,
-   "art": "catalog/CapSet/Dim3Exact.svg"
+   "art": "catalog/CapSet/Dim3Exact.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "CapSet/Dim4Exact",
@@ -90,7 +99,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15,
-   "art": "catalog/CapSet/Dim4Exact.svg"
+   "art": "catalog/CapSet/Dim4Exact.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "CapSet/Dim5Exact",
@@ -112,7 +124,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 40,
-   "art": "catalog/CapSet/Dim5Exact.svg"
+   "art": "catalog/CapSet/Dim5Exact.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "CapSet/Dim6Exact",
@@ -136,7 +151,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 40,
-   "art": "catalog/CapSet/Dim6Exact.svg"
+   "art": "catalog/CapSet/Dim6Exact.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "CapSet/Dim7UpperBound",
@@ -161,7 +179,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 100,
-   "art": "catalog/CapSet/Dim7UpperBound.svg"
+   "art": "catalog/CapSet/Dim7UpperBound.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Carcassonne/MeepleLock",
@@ -187,7 +208,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15,
-   "art": "catalog/Carcassonne/MeepleLock.svg"
+   "art": "catalog/Carcassonne/MeepleLock.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Checkers/Draw",
@@ -211,7 +235,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 100,
-   "art": "catalog/Checkers/Draw.svg"
+   "art": "catalog/Checkers/Draw.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Chess/KQKMateIn10",
@@ -235,7 +262,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15,
-   "art": "catalog/Chess/KQKMateIn10.svg"
+   "art": "catalog/Chess/KQKMateIn10.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Chess/KRKMateIn16",
@@ -259,7 +289,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15,
-   "art": "catalog/Chess/KRKMateIn16.svg"
+   "art": "catalog/Chess/KRKMateIn16.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Chess/Value",
@@ -281,7 +314,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 100,
-   "art": "catalog/Chess/Value.svg"
+   "art": "catalog/Chess/Value.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Chomp/FirstPlayerWins",
@@ -305,7 +341,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 5,
-   "art": "catalog/Chomp/FirstPlayerWins.svg"
+   "art": "catalog/Chomp/FirstPlayerWins.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Chomp/GaleTopElementConjecture",
@@ -330,7 +369,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 100,
-   "art": "catalog/Chomp/GaleTopElementConjecture.svg"
+   "art": "catalog/Chomp/GaleTopElementConjecture.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Chomp/ThreeByNUniqueOpening",
@@ -355,7 +397,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 40,
-   "art": "catalog/Chomp/ThreeByNUniqueOpening.svg"
+   "art": "catalog/Chomp/ThreeByNUniqueOpening.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "CockroachPoker/BluffRateUnique",
@@ -381,7 +426,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 5,
-   "art": "catalog/CockroachPoker/BluffRateUnique.svg"
+   "art": "catalog/CockroachPoker/BluffRateUnique.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "CockroachPoker/Cascade",
@@ -408,7 +456,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 40,
-   "art": "catalog/CockroachPoker/Cascade.svg"
+   "art": "catalog/CockroachPoker/Cascade.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "CockroachPoker/SinglePass",
@@ -436,7 +487,10 @@
    "ai_assisted": "Claude Opus 5.5",
    "videos": [],
    "points": 2,
-   "art": "catalog/CockroachPoker/SinglePass.svg"
+   "art": "catalog/CockroachPoker/SinglePass.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Codenames/CatchUp",
@@ -460,7 +514,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 5,
-   "art": "catalog/Codenames/CatchUp.svg"
+   "art": "catalog/Codenames/CatchUp.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "ConnectFour/Board4x4Draw",
@@ -482,7 +539,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 5,
-   "art": "catalog/ConnectFour/Board4x4Draw.svg"
+   "art": "catalog/ConnectFour/Board4x4Draw.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "ConnectFour/Board6x4SecondWins",
@@ -504,7 +564,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 40,
-   "art": "catalog/ConnectFour/Board6x4SecondWins.svg"
+   "art": "catalog/ConnectFour/Board6x4SecondWins.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "ConnectFour/FirstPlayerWins",
@@ -527,7 +590,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 40,
-   "art": "catalog/ConnectFour/FirstPlayerWins.svg"
+   "art": "catalog/ConnectFour/FirstPlayerWins.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Coup/ChallengeEquilibrium",
@@ -547,7 +613,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 5,
-   "art": "catalog/Coup/ChallengeEquilibrium.svg"
+   "art": "catalog/Coup/ChallengeEquilibrium.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Coup/HonestPlayIsExploitable",
@@ -569,7 +638,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15,
-   "art": "catalog/Coup/HonestPlayIsExploitable.svg"
+   "art": "catalog/Coup/HonestPlayIsExploitable.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Coup/ThreePlayerCorrelatedEq",
@@ -594,7 +666,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15,
-   "art": "catalog/Coup/ThreePlayerCorrelatedEq.svg"
+   "art": "catalog/Coup/ThreePlayerCorrelatedEq.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "ExplodingKittens/DrawOnlyOdds",
@@ -616,7 +691,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 2,
-   "art": "catalog/ExplodingKittens/DrawOnlyOdds.svg"
+   "art": "catalog/ExplodingKittens/DrawOnlyOdds.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "ExplodingKittens/SkipTiming",
@@ -638,7 +716,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15,
-   "art": "catalog/ExplodingKittens/SkipTiming.svg"
+   "art": "catalog/ExplodingKittens/SkipTiming.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Go/Go19",
@@ -660,7 +741,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 100,
-   "art": "catalog/Go/Go19.svg"
+   "art": "catalog/Go/Go19.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Go/Go5x5",
@@ -684,7 +768,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 40,
-   "art": "catalog/Go/Go5x5.svg"
+   "art": "catalog/Go/Go5x5.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "GobbletGobblers/FirstPlayerWins",
@@ -706,7 +793,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15,
-   "art": "catalog/GobbletGobblers/FirstPlayerWins.svg"
+   "art": "catalog/GobbletGobblers/FirstPlayerWins.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "GobbletGobblers/OptimalWinPly",
@@ -730,7 +820,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15,
-   "art": "catalog/GobbletGobblers/OptimalWinPly.svg"
+   "art": "catalog/GobbletGobblers/OptimalWinPly.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Hanabi/TwoPlayerOptimalScore",
@@ -753,7 +846,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 100,
-   "art": "catalog/Hanabi/TwoPlayerOptimalScore.svg"
+   "art": "catalog/Hanabi/TwoPlayerOptimalScore.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Hex/Board3x3Win",
@@ -775,7 +871,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 5,
-   "art": "catalog/Hex/Board3x3Win.svg"
+   "art": "catalog/Hex/Board3x3Win.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Hex/FirstPlayerWins",
@@ -799,7 +898,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15,
-   "art": "catalog/Hex/FirstPlayerWins.svg"
+   "art": "catalog/Hex/FirstPlayerWins.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Hex/NoDraws",
@@ -821,7 +923,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15,
-   "art": "catalog/Hex/NoDraws.svg"
+   "art": "catalog/Hex/NoDraws.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "KInARow/BreakerWins6",
@@ -845,7 +950,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 100,
-   "art": "catalog/KInARow/BreakerWins6.svg"
+   "art": "catalog/KInARow/BreakerWins6.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "KInARow/BreakerWins7",
@@ -870,7 +978,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 100,
-   "art": "catalog/KInARow/BreakerWins7.svg"
+   "art": "catalog/KInARow/BreakerWins7.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "KInARow/BreakerWins8",
@@ -894,7 +1005,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 40,
-   "art": "catalog/KInARow/BreakerWins8.svg"
+   "art": "catalog/KInARow/BreakerWins8.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "KInARow/BreakerWins9",
@@ -918,7 +1032,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15,
-   "art": "catalog/KInARow/BreakerWins9.svg"
+   "art": "catalog/KInARow/BreakerWins9.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Kalah/Kalah64",
@@ -942,7 +1059,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 40,
-   "art": "catalog/Kalah/Kalah64.svg"
+   "art": "catalog/Kalah/Kalah64.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Kalah/SmallBoards",
@@ -966,7 +1086,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 5,
-   "art": "catalog/Kalah/SmallBoards.svg"
+   "art": "catalog/Kalah/SmallBoards.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "KuhnPoker/Value",
@@ -988,7 +1111,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15,
-   "art": "catalog/KuhnPoker/Value.svg"
+   "art": "catalog/KuhnPoker/Value.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "KuhnPoker3/ExactNashEquilibrium",
@@ -1013,7 +1139,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 40,
-   "art": "catalog/KuhnPoker3/ExactNashEquilibrium.svg"
+   "art": "catalog/KuhnPoker3/ExactNashEquilibrium.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "KuhnPoker3/NonInterchangeableNash",
@@ -1037,7 +1166,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 40,
-   "art": "catalog/KuhnPoker3/NonInterchangeableNash.svg"
+   "art": "catalog/KuhnPoker3/NonInterchangeableNash.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "LeducPoker/ExactNashEquilibrium",
@@ -1060,7 +1192,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 40,
-   "art": "catalog/LeducPoker/ExactNashEquilibrium.svg"
+   "art": "catalog/LeducPoker/ExactNashEquilibrium.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "MNK/Board2x2Win",
@@ -1080,7 +1215,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 2,
-   "art": "catalog/MNK/Board2x2Win.svg"
+   "art": "catalog/MNK/Board2x2Win.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "MNK/Board4x3Win",
@@ -1102,7 +1240,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 5,
-   "art": "catalog/MNK/Board4x3Win.svg"
+   "art": "catalog/MNK/Board4x3Win.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "MNK/CornerFork",
@@ -1124,7 +1265,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 2,
-   "art": "catalog/MNK/CornerFork.svg"
+   "art": "catalog/MNK/CornerFork.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "MNK/Gomoku",
@@ -1146,7 +1290,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 100,
-   "art": "catalog/MNK/Gomoku.svg"
+   "art": "catalog/MNK/Gomoku.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "MNK/StrategyStealing",
@@ -1168,7 +1315,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15,
-   "art": "catalog/MNK/StrategyStealing.svg"
+   "art": "catalog/MNK/StrategyStealing.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "MNK/TicTacToeDraw",
@@ -1192,7 +1342,10 @@
    "ai_assisted": "OpenAI Codex",
    "videos": [],
    "points": 5,
-   "art": "catalog/MNK/TicTacToeDraw.svg"
+   "art": "catalog/MNK/TicTacToeDraw.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "MatrixClassics/MatchingPenniesEquilibrium",
@@ -1214,7 +1367,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 2,
-   "art": "catalog/MatrixClassics/MatchingPenniesEquilibrium.svg"
+   "art": "catalog/MatrixClassics/MatchingPenniesEquilibrium.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "MatrixClassics/PenaltyKickEquilibrium",
@@ -1236,7 +1392,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 2,
-   "art": "catalog/MatrixClassics/PenaltyKickEquilibrium.svg"
+   "art": "catalog/MatrixClassics/PenaltyKickEquilibrium.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "MatrixClassics/RPSLSUniformEquilibrium",
@@ -1258,7 +1417,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 5,
-   "art": "catalog/MatrixClassics/RPSLSUniformEquilibrium.svg"
+   "art": "catalog/MatrixClassics/RPSLSUniformEquilibrium.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Nim/Bouton",
@@ -1280,7 +1442,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 5,
-   "art": "catalog/Nim/Bouton.svg"
+   "art": "catalog/Nim/Bouton.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Nim/TwoEqualHeaps",
@@ -1302,7 +1467,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 2,
-   "art": "catalog/Nim/TwoEqualHeaps.svg"
+   "art": "catalog/Nim/TwoEqualHeaps.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Othello/Othello4",
@@ -1324,7 +1492,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15,
-   "art": "catalog/Othello/Othello4.svg"
+   "art": "catalog/Othello/Othello4.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Othello/Othello6",
@@ -1346,7 +1517,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 40,
-   "art": "catalog/Othello/Othello6.svg"
+   "art": "catalog/Othello/Othello6.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Othello/Othello8",
@@ -1368,7 +1542,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 100,
-   "art": "catalog/Othello/Othello8.svg"
+   "art": "catalog/Othello/Othello8.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "RockPaperScissors/UniformEquilibrium",
@@ -1390,7 +1567,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 2,
-   "art": "catalog/RockPaperScissors/UniformEquilibrium.svg"
+   "art": "catalog/RockPaperScissors/UniformEquilibrium.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "RockPaperScissors/UniqueEquilibrium",
@@ -1412,7 +1592,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 5,
-   "art": "catalog/RockPaperScissors/UniqueEquilibrium.svg"
+   "art": "catalog/RockPaperScissors/UniqueEquilibrium.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "RubiksCube/GodsNumber",
@@ -1434,7 +1617,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 100,
-   "art": "catalog/RubiksCube/GodsNumber.svg"
+   "art": "catalog/RubiksCube/GodsNumber.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "RubiksCube/PocketGodsNumber",
@@ -1456,7 +1642,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 40,
-   "art": "catalog/RubiksCube/PocketGodsNumber.svg"
+   "art": "catalog/RubiksCube/PocketGodsNumber.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "RubiksCube/PreserveCrossEdge",
@@ -1479,7 +1668,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 2,
-   "art": "catalog/RubiksCube/PreserveCrossEdge.svg"
+   "art": "catalog/RubiksCube/PreserveCrossEdge.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "RubiksCube/SingleCornerTwist",
@@ -1501,7 +1693,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 5,
-   "art": "catalog/RubiksCube/SingleCornerTwist.svg"
+   "art": "catalog/RubiksCube/SingleCornerTwist.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "RubiksCube/SingleEdgeFlip",
@@ -1523,7 +1718,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 5,
-   "art": "catalog/RubiksCube/SingleEdgeFlip.svg"
+   "art": "catalog/RubiksCube/SingleEdgeFlip.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "RubiksCube/SuperflipTwenty",
@@ -1545,7 +1743,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 40,
-   "art": "catalog/RubiksCube/SuperflipTwenty.svg"
+   "art": "catalog/RubiksCube/SuperflipTwenty.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "RubiksCube/TwoEdgeSwap",
@@ -1567,7 +1768,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 5,
-   "art": "catalog/RubiksCube/TwoEdgeSwap.svg"
+   "art": "catalog/RubiksCube/TwoEdgeSwap.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Saboteur/Deduction",
@@ -1593,7 +1797,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15,
-   "art": "catalog/Saboteur/Deduction.svg"
+   "art": "catalog/Saboteur/Deduction.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "SecretHitler/DeductionCertificate",
@@ -1617,7 +1824,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15,
-   "art": "catalog/SecretHitler/DeductionCertificate.svg"
+   "art": "catalog/SecretHitler/DeductionCertificate.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Skull/OwnStackFirst",
@@ -1643,7 +1853,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15,
-   "art": "catalog/Skull/OwnStackFirst.svg"
+   "art": "catalog/Skull/OwnStackFirst.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Splendor/FifteenPointRace",
@@ -1667,7 +1880,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 40,
-   "art": "catalog/Splendor/FifteenPointRace.svg"
+   "art": "catalog/Splendor/FifteenPointRace.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "SpragueGrundy/Theorem",
@@ -1691,7 +1907,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15,
-   "art": "catalog/SpragueGrundy/Theorem.svg"
+   "art": "catalog/SpragueGrundy/Theorem.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Sprouts/Sprouts63",
@@ -1715,7 +1934,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 100,
-   "art": "catalog/Sprouts/Sprouts63.svg"
+   "art": "catalog/Sprouts/Sprouts63.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Sprouts/SproutsConjecture",
@@ -1741,7 +1963,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 100,
-   "art": "catalog/Sprouts/SproutsConjecture.svg"
+   "art": "catalog/Sprouts/SproutsConjecture.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "SubtractionGame/Bachet",
@@ -1763,7 +1988,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 2,
-   "art": "catalog/SubtractionGame/Bachet.svg"
+   "art": "catalog/SubtractionGame/Bachet.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "SubtractionGame/Mod4",
@@ -1787,7 +2015,10 @@
    "ai_assisted": "Claude Opus 5.5",
    "videos": [],
    "points": 2,
-   "art": "catalog/SubtractionGame/Mod4.svg"
+   "art": "catalog/SubtractionGame/Mod4.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "SylverCoinage/HutchingsTheorem",
@@ -1811,7 +2042,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15,
-   "art": "catalog/SylverCoinage/HutchingsTheorem.svg"
+   "art": "catalog/SylverCoinage/HutchingsTheorem.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "SylverCoinage/NoCompositeWinningOpening",
@@ -1835,7 +2069,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 100,
-   "art": "catalog/SylverCoinage/NoCompositeWinningOpening.svg"
+   "art": "catalog/SylverCoinage/NoCompositeWinningOpening.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "SylverCoinage/Opening16",
@@ -1860,7 +2097,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 100,
-   "art": "catalog/SylverCoinage/Opening16.svg"
+   "art": "catalog/SylverCoinage/Opening16.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Taki/OpenHandSolver",
@@ -1882,7 +2122,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15,
-   "art": "catalog/Taki/OpenHandSolver.svg"
+   "art": "catalog/Taki/OpenHandSolver.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "TicketToRide/CutThreshold",
@@ -1908,7 +2151,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15,
-   "art": "catalog/TicketToRide/CutThreshold.svg"
+   "art": "catalog/TicketToRide/CutThreshold.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Uno/OpenHandPlayout",
@@ -1930,7 +2176,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 5,
-   "art": "catalog/Uno/OpenHandPlayout.svg"
+   "art": "catalog/Uno/OpenHandPlayout.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Uno/SinglePlayerNPComplete",
@@ -1954,7 +2203,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 40,
-   "art": "catalog/Uno/SinglePlayerNPComplete.svg"
+   "art": "catalog/Uno/SinglePlayerNPComplete.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "UnstableUnicorns/DeadlockFreedom",
@@ -1980,7 +2232,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15,
-   "art": "catalog/UnstableUnicorns/DeadlockFreedom.svg"
+   "art": "catalog/UnstableUnicorns/DeadlockFreedom.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "UnstableUnicorns/NeighWar",
@@ -2008,7 +2263,10 @@
    "ai_assisted": "Claude Opus 5.5",
    "videos": [],
    "points": 2,
-   "art": "catalog/UnstableUnicorns/NeighWar.svg"
+   "art": "catalog/UnstableUnicorns/NeighWar.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "UnstableUnicorns/SuperNeighWar",
@@ -2034,7 +2292,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 5,
-   "art": "catalog/UnstableUnicorns/SuperNeighWar.svg"
+   "art": "catalog/UnstableUnicorns/SuperNeighWar.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Werewolf/RoleIdentifiability",
@@ -2060,7 +2321,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15,
-   "art": "catalog/Werewolf/RoleIdentifiability.svg"
+   "art": "catalog/Werewolf/RoleIdentifiability.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Wythoff/BeattyCharacterization",
@@ -2082,7 +2346,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15,
-   "art": "catalog/Wythoff/BeattyCharacterization.svg"
+   "art": "catalog/Wythoff/BeattyCharacterization.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   },
   {
    "id": "Wythoff/Cold12",
@@ -2104,7 +2371,10 @@
    "ai_assisted": "",
    "videos": [],
    "points": 2,
-   "art": "catalog/Wythoff/Cold12.svg"
+   "art": "catalog/Wythoff/Cold12.svg",
+   "play": null,
+   "plain": "",
+   "math": ""
   }
  ],
  "leaderboard": [

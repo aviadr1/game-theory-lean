@@ -269,9 +269,15 @@ function problemRow(p, catalog) {
   const body = element("div", undefined, "question-body");
   body.hidden = true;
   if (p.art) body.append(challengeArt(p));
+  if (p.plain) body.append(element("p", p.plain, "challenge-plain"));
   if (p.purpose) body.append(element("p", p.purpose, "challenge-purpose"));
+  if (p.math) {
+    const math = element("div", undefined, "challenge-math");
+    math.append(element("strong", "The math"), element("p", p.math));
+    body.append(math);
+  }
   body.append(
-    element("p", p.description),
+    element("p", p.description, p.plain ? "challenge-notes" : undefined),
     element(
       "p",
       [
@@ -294,6 +300,7 @@ function problemRow(p, catalog) {
   if (p.needs.length) body.append(element("p", "Needed: " + p.needs.join(", ")));
 
   const actions = element("div", undefined, "q-actions");
+  if (p.play) actions.append(link("▶ Play this game", p.play, "btn btn-sm btn-primary"));
   actions.append(link("Catalog TOML", repository + "catalog/" + p.id + ".toml", "btn btn-sm"));
   if (p.status !== "proposed") {
     actions.append(
