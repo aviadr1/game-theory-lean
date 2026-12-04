@@ -170,142 +170,12 @@ const fx = (() => {
   return { burst };
 })();
 
-/* ================= PLAYABLE PROOF STREAK TRACKER ================= */
-const streak = (() => {
-  const cracked = new Set();
-
-  function render(justCompletedAll = false) {
-    const countEl = byId("streak-count");
-    const segs = document.querySelectorAll(".streak-seg");
-    const statusBox = byId("streak-status");
-    if (!countEl || !segs.length || !statusBox) return;
-
-    const n = cracked.size;
-    countEl.textContent = `${n} / 3`;
-    segs.forEach((seg, idx) => {
-      seg.classList.toggle("lit", idx < n);
-      seg.classList.toggle("all-done", n === 3);
-    });
-    if (n === 3) {
-      statusBox.replaceChildren(
-        element("span", "Q.E.D.! 3/3 CRACKED", "qed-stamp slam"),
-        link("Deal an open proof", "#ladder", "btn btn-sm btn-primary"),
-      );
-      if (justCompletedAll) {
-        sfx.stamp();
-        fx.burst(statusBox, 44);
-      }
-    }
-  }
-
-  function mark(id, anchorEl) {
-    if (cracked.has(id)) return;
-    cracked.add(id);
-    const card = byId(`station-${id}`);
-    if (card) {
-      card.classList.add("cracked");
-      const badge = card.querySelector(".station-badge");
-      if (badge) badge.textContent = "Q.E.D.";
-    }
-    sfx.win();
-    fx.burst(anchorEl || card, 24);
-    render(cracked.size === 3);
-  }
-
-  return { mark };
-})();
-
-/* ================= STATION 1: TIC-TAC-TOE CORNER FORK ================= */
-const forkPosition = ["X", "O", "", "", "X", "", "", "", "O"];
-
-function initPuzzle() {
-  const grid = byId("puzzle-grid");
-  const reset = byId("reset");
-  const feedback = byId("move-feedback");
-  const foot = byId("ttt-foot");
-  if (!grid || !reset || !feedback) return;
-
-  const lines = [
-    [0, 1, 2],
-    [3, 4, 5],
-    [6, 7, 8],
-    [0, 3, 6],
-    [1, 4, 7],
-    [2, 5, 8],
-    [0, 4, 8],
-    [2, 4, 6],
-  ];
-  const coordinate = (i) => "ABC"[i % 3] + (Math.floor(i / 3) + 1);
-
-  function draw(move = -1) {
-    const board = forkPosition.slice();
-    if (move >= 0) board[move] = "X";
-    const threats = board.map(
-      (mark, i) =>
-        !mark &&
-        lines.some((line) => line.includes(i) && line.every((n) => n === i || board[n] === "X")),
-    );
-    const wins = threats.flatMap((threat, i) => (threat ? [coordinate(i)] : []));
-
-    grid.replaceChildren(
-      ...board.map((mark, i) => {
-        const square = element("button", undefined, "square");
-        square.type = "button";
-        square.disabled = Boolean(mark) || move >= 0;
-        const isThreat = move >= 0 && threats[i];
-        square.setAttribute(
-          "aria-label",
-          coordinate(i) + ", " + (mark || (isThreat ? "winning square for X" : "empty")),
-        );
-        square.classList.toggle("threat", isThreat);
-        square.classList.toggle("played", move === i);
-        if (mark) square.append(element("span", mark, "stone " + mark.toLowerCase()));
-        square.addEventListener("click", () => {
-          draw(i);
-          reset.focus({ preventScroll: true });
-        });
-        return square;
-      }),
-    );
-
-    if (foot) foot.classList.toggle("win-state", wins.length > 1);
-
-    if (move < 0) {
-      feedback.textContent = "Play X in an empty square to create two simultaneous threats.";
-    } else if (wins.length > 1) {
-      feedback.textContent =
-        "FORK! X threatens " + wins.join(" and ") + ". O can block only one — Q.E.D.!";
-      streak.mark("ttt", grid);
-    } else {
-      sfx.nope();
-      feedback.textContent = wins.length
-        ? "Only one threat at " + wins[0] + " — O blocks it. Reset and try a corner!"
-        : "O defends easily here. Hit reset and look for a double threat.";
-    }
-  }
-
-  reset.addEventListener("click", () => {
-    sfx.click();
-    draw();
-    const first = grid.querySelector("button:enabled");
-    if (first) first.focus({ preventScroll: true });
-  });
-  draw();
-}
-
-/* ================= STRATEGY LAB: LESSON PICKER ================= */
-function initLessonPicker() {
-  const buttons = document.querySelectorAll(".lesson-picker button");
-  for (const choice of buttons) {
-    choice.addEventListener("click", () => {
-      for (const button of buttons) {
-        const active = button === choice;
-        button.setAttribute("aria-pressed", String(active));
-        byId(button.getAttribute("aria-controls")).hidden = !active;
-      }
-    });
-  }
-}
+// Keep published bookmarks pointing to the same activity after the room move.
+const previousTables = {
+  "#lab": "gobblers", "#gob-lesson": "gobblers", "#station-ttt": "corner-fork",
+  "#station-stones": "takeaway",
+};
+if (previousTables[location.hash]) location.replace("games.html?game=" + previousTables[location.hash]);
 
 /* ================= CATALOG, LADDER & DEAL SLOT MACHINE ================= */
 function gameName(id) {
@@ -838,8 +708,6 @@ document.addEventListener("click", (event) => {
   if (textBtn) copyText(textBtn, textBtn.dataset.copyText);
 });
 
-initPuzzle();
-initLessonPicker();
 
 fetch("catalog.json")
   .then((response) => {

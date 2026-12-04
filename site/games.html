@@ -15,22 +15,30 @@
     <header class="mast">
       <nav class="wrap mast-inner" aria-label="Main navigation">
         <a class="brand" href="index.html"
-          ><span class="brand-mark" aria-hidden="true"></span>Game Theory
+          ><span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 4v16M5 12h14"/></svg></span>Game Theory
           Lean</a
         ><a class="textlink" href="index.html#ladder">Challenge ladder</a>
       </nav>
     </header>
     <main class="wrap section" id="room">
+      <div class="room-heading">
       <h1>Game room</h1>
       <p class="room-intro">
-        Choose a match, a strategy to practice, or a puzzle to solve. Reveal a hint when you want one.
+        Choose a game, play a move, and reveal a hint when you want one.
       </p>
+      </div>
       <noscript>Enable JavaScript to play these games.</noscript>
       <div class="room-settings">
         <label
           >Game
           <select id="game-choice"></select
         ></label>
+          <fieldset class="gob-opener" id="gob-seat" hidden>
+            <legend>First move</legend>
+            <label><input type="radio" name="gob-opener" value="computer" checked /><span>Computer</span></label>
+            <label><input type="radio" name="gob-opener" value="human" /><span>Me</span></label>
+          </fieldset>
+        <div id="match-settings">
         <label
           >Opponent
           <select id="opponent">
@@ -45,8 +53,46 @@
           <select id="level"><option value="practice">Practice</option><option value="strong" selected>Challenging</option></select>
         </label>
         <button type="button" id="restart-game">New match</button>
+        </div>
       </div>
-      <div class="room-table">
+      <section id="gob-lesson" class="gob-room room-table" aria-labelledby="gob-title" hidden>
+        <div class="room-felt gob-table">
+          <h2 id="gob-title">Gobblet Gobblers</h2>
+          <p>Get three visible pieces in a row.</p>
+          <div class="gob-turn"><p id="gob-position" role="status"></p>
+            <button type="button" id="gob-hint">Reveal a move</button>
+          </div>
+          <p id="gob-hint-text" aria-live="polite"></p>
+          <div class="gob-grid" id="gob-grid" role="group" aria-label="Gobblers board"></div>
+          <fieldset class="gob-reserve">
+            <legend>Your reserve</legend>
+            <div id="gob-tray"></div>
+          </fieldset>
+          <div class="gob-instruction">
+            <p id="gob-hand" aria-live="polite"></p>
+            <button type="button" class="gob-cancel" id="gob-cancel" hidden>Cancel pickup</button>
+          </div>
+        </div>
+        <div class="room-panel gob-panel">
+
+          <h3>How to play</h3>
+          <p>Pick an orange piece from your reserve or the board. Place it on an empty square or cover any smaller piece. Lifting a piece reveals what’s underneath.</p>
+          <div class="gob-controls">
+            <button type="button" class="btn btn-sm" id="gob-back">Undo my turn</button>
+            <button type="button" class="btn btn-sm" id="gob-reset">New game</button>
+          </div>
+          <details>
+            <summary>Moves and explanations</summary>
+            <ol id="gob-history"></ol>
+          </details>
+          <details>
+            <summary>What can the first player force?</summary>
+            <p>From the empty board, the opener can win within 13 turns counting both players’ moves. The large center piece starts that strategy. Against a large reply, take an adjacent corner. Each later reply determines the next move.</p>
+            <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/blob/main/Solutions/GobbletGobblers/OptimalWinPly.lean">Read the checked proof ↗</a>
+          </details>
+        </div>
+      </section>
+      <div class="room-table" id="regular-table">
         <section class="room-felt" aria-labelledby="match-name">
           <h2 id="match-name">Tic-tac-toe</h2>
           <p id="board-description"></p>

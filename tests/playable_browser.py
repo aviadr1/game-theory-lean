@@ -24,6 +24,20 @@ def check(page, base):
     workers = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("worker", lambda worker: workers.append(worker.url))
+    page.goto(base)
+    page.get_by_role("link", name="Play Gobblers").click()
+    expect(page.locator("#game-choice")).to_have_value("gobblers")
+    expect(page.locator("#gob-grid .gob-piece")).to_have_count(1)
+    page.get_by_role("radio", name="Me", exact=True).check()
+    page.get_by_role("button", name="Reveal a move").click()
+    expect(page.locator("#gob-hint-text")).to_contain_text("Proved move")
+    page.locator(".gob-hint").click()
+    expect(page.locator("#gob-history li")).to_have_count(2)
+    page.get_by_role("button", name="Undo my turn").click()
+    expect(page.locator("#gob-grid .gob-piece")).to_have_count(0)
+    page.goto(base + "#station-ttt")
+    expect(page.locator("#game-choice")).to_have_value("corner-fork")
+    expect(page.locator('#board-cells [data-owner="1"]')).to_have_count(2)
     page.goto(base + "games.html?game=drop")
     cells = page.locator("#board-cells button")
     expect(cells).to_have_count(42)
@@ -68,7 +82,12 @@ def check(page, base):
 
     for option in page.locator("#game-choice option").evaluate_all("options => options.map(o => o.value)"):
         page.select_option("#game-choice", option)
-        expect(page.locator("#match-purpose")).not_to_be_empty()
+        if option == "gobblers":
+            expect(page.locator("#gob-lesson")).to_be_visible()
+            expect(page.locator("#regular-table")).to_be_hidden()
+        else:
+            expect(page.locator("#match-purpose")).to_be_visible()
+            expect(page.locator("#match-purpose")).not_to_be_empty()
     page.set_viewport_size({"width": 390, "height": 844})
     page.select_option("#game-choice", "reversi")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

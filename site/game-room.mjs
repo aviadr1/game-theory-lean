@@ -1,3 +1,4 @@
+import { startGobblers } from "./gobblet-lab.mjs";
 import {
   standardBoards,
   gridGames,
@@ -26,6 +27,7 @@ const select = $("game-choice"),
   details = $("strategy");
 const games = new Map(
   [
+    { id: "gobblers", name: "Gobblet Gobblers" },
     ...standardBoards,
     ...gridGames,
     ...pileGames,
@@ -144,6 +146,16 @@ function reset(keepSeries = false) {
   lastDisc = null;
   lastFlips = [];
   predictionDone = !["mini", "sprouts"].includes(game.id);
+  const gobblers = game.id === "gobblers";
+  $("gob-lesson").hidden = !gobblers;
+  $("gob-seat").hidden = !gobblers;
+  $("match-settings").hidden = gobblers;
+  $("regular-table").hidden = gobblers;
+  if (gobblers) {
+    concealHint();
+    startGobblers();
+    return;
+  }
   $("series").hidden = !game.options && game !== poker;
   $("restart-game").textContent =
     game.options || game === poker ? "Next round" : "New match";
@@ -512,5 +524,5 @@ for (const control of [opponent, $("human-seat"), $("level")])
   control.addEventListener("change", reset);
 $("restart-game").addEventListener("click", () => reset(over));
 const requested = new URL(location.href).searchParams.get("game");
-select.value = games.has(requested) ? requested : "tic-tac-toe";
+select.value = games.has(requested) ? requested : "gobblers";
 reset();

@@ -1,5 +1,7 @@
 // The picker and the table use the same classification and learning objective.
 export const purposes = {
+  gobblers: ["Full matches", "Try the certified first-player opening or defend against it."],
+  "corner-fork": ["Puzzles and principles", "X to move. Create two winning threats, then finish the game against the defender’s reply."],
   "tic-tac-toe": [
     "Winning strategies",
     "Find forks and distinguish a forced win from a position both players can draw.",

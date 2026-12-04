@@ -1,6 +1,6 @@
 # Coup!: bluffing equilibria and endgames
 
-Explore the [Coup lessons](https://aviadr1.github.io/game-theory-lean/#lab), the [deck model](../../Games/Coup/Rules.lean) and the [endgame proofs](../../Games/Coup/Endgame.lean).
+Explore the [deck model](../../Games/Coup/Rules.lean) and the [endgame proofs](../../Games/Coup/Endgame.lean).
 
 ## Rules, Symmetries & Exact Court Deck Combinatorics (`Games/Coup/Rules.lean`)
 * **Court Deck:** 5 roles (`Duke`, `Assassin`, `Captain`, `Ambassador`, `Contessa`) × 3 copies = **15 cards** (`deckSize_eq`).
