@@ -20,11 +20,20 @@ class GuidePublishingTest(unittest.TestCase):
             for directory in (site, game, notes):
                 directory.mkdir(parents=True)
             shutil.copytree(Path(__file__).parent, root / "scripts" / "guides")
+            scripts = Path(__file__).resolve().parents[1]
+            shutil.copy(scripts / "catalog.py", root / "scripts")
+            (root / "scripts/challenge_purposes.json").write_text("{}")
+            catalog = root / "catalog" / "Example"
+            catalog.mkdir(parents=True)
             (site / "index.html").write_text("<!-- published guide questions -->")
             (notes / "example.md").write_text("# A second guide\n")
             (game / "Rules.lean").write_text("-- a source link\n")
             source = game / "README.md"
             for revision, question in enumerate(["Should I pass?", "Should I call?"]):
+                film = ["First screening", "Renamed screening"][revision]
+                (catalog / "Opening.toml").write_text(
+                    f'title = "Opening"\n[[videos]]\ntitle = "{film}"\n'
+                    'url = "https://example.org/watch"\nby = ["director"]\n')
                 source.write_text(f"# A new game\n\n## {question}\n\n"
                                   "[Proof](Rules.lean) · [More](../../docs/games/example.md)\n"
                                   "\n```lean\n-- ## Is this a heading?\n```\n")
@@ -38,6 +47,13 @@ class GuidePublishingTest(unittest.TestCase):
                 self.assertIn("edit/main/Games/Example/README.md", guide)
                 self.assertIn('href="../../games/example/"', guide)
                 docs = json.loads((output / "guides/search/search_index.json").read_text())["docs"]
+                screenings = (output / "guides/films/index.html").read_text()
+                self.assertIn(f'href="https://example.org/watch">{film}</a>', screenings)
+                self.assertIn("@director", screenings)
+                self.assertIn('href="../../#film/Example/Opening"', screenings)
+                self.assertTrue(any(film in d["text"] for d in docs))
+                if revision:
+                    self.assertNotIn("First screening", screenings)
                 hit, = [d for d in docs if d["title"] == question]
                 self.assertIn(f'href="guides/{hit["location"]}"', home)
                 self.assertIn(f'id="{hit["location"].split("#")[1]}"', guide)

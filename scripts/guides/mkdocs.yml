@@ -16,6 +16,7 @@ validation:
     anchors: warn
 watch:
   - ../../Games
+  - ../../catalog
 theme:
   name: mkdocs
   custom_dir: theme

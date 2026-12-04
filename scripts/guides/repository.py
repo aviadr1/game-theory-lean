@@ -1,12 +1,17 @@
 """Publish game Markdown where it is authored, preserving links to repository sources."""
+from html import escape
 import posixpath
 import re
+import sys
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit, urlunsplit
 
 from markdown.extensions import Extension
 from markdown.treeprocessors import Treeprocessor
 from mkdocs.structure.files import File
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from catalog import load as load_catalog
 
 
 def github_heading(text, separator):
@@ -22,6 +27,24 @@ def on_config(config):
     return config
 
 
+def film_directory(entries):
+    lines = ["# Game films", "",
+             "Watch a strategy unfold, then try the position or read the proof in its screening room.", ""]
+    screenings = [entry for entry in entries if entry.get("videos")]
+    for entry in screenings:
+        challenge = entry["id"]
+        lines.extend([f"## {challenge}", "", "<ul>"])
+        for film in entry["videos"]:
+            credits = ", ".join(f"@{escape(h)}" for h in film["by"])
+            lines.append(f'<li><a href="{escape(film["url"], quote=True)}">{escape(film["title"])}</a>'
+                         f' · {credits}</li>')
+        lines.extend(["</ul>", "",
+                      f'<p><a href="../../#film/{challenge}">Open the screening for {escape(entry["title"])}</a></p>', ""])
+    if not screenings:
+        lines.append("The first film will appear here when its catalog entry is merged.")
+    return "\n".join(lines)
+
+
 def on_files(files, config):
     root = Path(config.docs_dir).parent
     games = root / "Games"
@@ -34,6 +57,9 @@ def on_files(files, config):
     for file in files.documentation_pages():
         file.edit_uri = Path(file.abs_src_path).relative_to(root).as_posix()
 
+    if files.get_file_from_path("films.md"):
+        raise ValueError("The films.md guide path is reserved for catalog screenings")
+    files.append(File.generated(config, "films.md", content=film_directory(load_catalog())))
     if not files.get_file_from_path("index.md"):
         files.append(File.generated(config, "index.md", content="# Guides and research questions\n"))
     links.published = {Path(f.abs_src_path): f.src_uri for f in files if f.abs_src_path}
