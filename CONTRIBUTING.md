@@ -1,32 +1,143 @@
-# Contributing games and proofs
+# Contributing
 
-You can start with an issue in plain English. Name the game and rules variant,
-describe the starting position, and give the question or proposed proof idea.
-A position that someone else can play through makes a good first problem.
+Choose the contribution that fits your idea.
 
-| Contribution | What to put in the pull request |
-| --- | --- |
-| Game | Add rules under `Games/<Game>/`. Include a small checked example showing a legal move, outcome, or invariant. |
-| Proof about a game | Add the theorem next to the game it concerns, or put a lemma shared by several games in `GameTheory/`. Name the theorem in the PR and explain the proof idea. |
-| Open problem | Add `Problems/<Game>/<Name>.lean`. Define `statement : Prop` in the matching namespace and describe the question in game terms. An open problem can go green on its own. |
-| Solution | Import the problem in `Solutions/<Game>/<Name>.lean`. In the matching namespace, give `theorem proof : Problems.<Game>.<Name>.statement`. A refutation uses `theorem disproof : ¬ Problems.<Game>.<Name>.statement`. |
-| Improvement | Edit the existing proof while keeping its theorem, problem statement, and rules fixed. Give the before-and-after line or certificate-node count for a smaller proof, or explain which argument became clearer. Reviewers assess elegance. |
+| You want to… | You change | Review |
+|---|---|---|
+| **Solve** an open problem | add `Solutions/<Game>/<Name>.lean`, set `status = "solved"` | CI only |
+| **Improve** a solution | simplify its existing proof or certificate | CI checks correctness and reviewers assess clarity |
+| **Propose** a problem | add `catalog/<Game>/<Name>.toml` with `status = "proposed"` | light |
+| **Formalize** a proposed problem | add `Problems/<Game>/<Name>.lean`, set `status = "formalized"` | **careful**: statements are frozen |
+| Add a **game** | add `Games/<Game>/Rules.lean` (+ sanity checks) | careful |
+| Build **infrastructure** | `GameTheory/` (chance nodes, information sets, certificate checkers, …) | careful |
+| **Improve** a solution | edit an existing proof, keeping its theorem, statement and rules fixed | review assesses elegance |
 
-The Gobblet example separates the accepted claim from the certificate that proves
-it. [Problem](Problems/GobbletGobblers/OptimalWinPly.lean) · [Solution](Solutions/GobbletGobblers/OptimalWinPly.lean)
+You can start with a drawing or a question in plain English. [Propose a game](https://github.com/aviadr1/game-theory-lean/issues/new?template=propose-problem.yml) · [Report a statement bug](https://github.com/aviadr1/game-theory-lean/issues/new?template=statement-bug.yml)
 
-With Elan installed, run the same check as the pull request from the repository root.
+For a first encounter with Lean, play the five-move paper exercise or try the white cross with a cube in hand. Both walkthroughs include a small proof to contribute. [Tic-tac-toe](Games/TicTacToe/README.md) · [Rubik’s Cube](Games/RubiksCube/README.md)
 
-```sh
-python3 scripts/verify-proofs.py
+## Solving a problem
+
+1. Pick one: `python3 scripts/catalog.py list --status formalized` or [PROBLEMS.md](PROBLEMS.md).
+   Open a **draft PR** early so others can see it's being worked on.
+2. Create `Solutions/<Game>/<Name>.lean`:
+
+   ```lean
+   import Problems.Nim.Bouton
+
+   namespace Solutions.Nim.Bouton
+
+   -- helper lemmas …
+
+   theorem proof : Problems.Nim.Bouton.statement := by
+     …
+
+   end Solutions.Nim.Bouton
+   ```
+
+   To **disprove** a statement, name the theorem `disproof : ¬ Problems.….statement`
+   and use `status = "disproved"`.
+3. In `catalog/<Game>/<Name>.toml` set `status = "solved"`, add your GitHub handle to
+   `solved_by`, and name any AI systems you used in `ai_assisted`.
+4. `python3 scripts/catalog.py generate && python3 scripts/verify-proofs.py`. The build output should include
+   `✔ Solutions.….proof proves Problems.….statement`.
+
+For a larger example, compare the Gobblet Gobblers
+[problem](Problems/GobbletGobblers/OptimalWinPly.lean) and
+[solution](Solutions/GobbletGobblers/OptimalWinPly.lean): the statement is two lines,
+and the certificate behind it is thousands.
+
+### The rules for proofs
+
+- No `sorry`, no new `axiom`, **no `native_decide`**. The audit allows only
+  `propext`, `Classical.choice` and `Quot.sound`. Use `decide` / `decide +kernel`
+  instead: the kernel does the computing, which is exactly the point.
+- The proof must have exactly the type `Problems.<Game>.<Name>.statement`.
+  Don't restate it.
+- Don't edit `Problems/`. CI blocks changes to merged statements.
+- Reusable lemmas are welcome in `GameTheory/` or `Games/<Game>/`. Look for shared rules and lemmas before adding another copy. The dry-lint workflow checks same-repository PRs and pushes to main.
+- A proof that takes minutes in the kernel is acceptable; tens of minutes is not. Use
+  a certificate with a cheap, proved-sound checker (see `GameTheory/Solver.lean` and
+  `GameTheory/TwoPlayerGame.lean`).
+
+## Proposing a problem
+
+Add `catalog/<Game>/<Name>.toml` (`UpperCamelCase` for both parts):
+
+```toml
+title = "Hex cannot end in a draw"
+category = "combinatorics"      # forced-lines | imperfect-information | combinatorics | certified-solver
+tier = 2                        # 0 warm-up · 1 classic · 2 challenge · 3 frontier · 4 moonshot
+status = "proposed"             # proposed | formalized | solved | disproved
+literature = "known"            # known (answer in the literature) | open (nobody knows)
+references = ["D. Gale, 'The game of Hex and the Brouwer fixed-point theorem', 1979."]
+needs = ["rules formalization"] # infrastructure this problem is waiting on
+solved_by = []                  # GitHub handles, no '@'
+ai_assisted = ""                # AI systems used (models/agents), if any
+proposed_by = ["your-handle"]   # optional credit fields: proposed_by, formalized_by
+                                # (and [[videos]] entries, see VIDEOS.md)
+description = """
+What the question is, why it's interesting, and hints or milestones.
+"""
 ```
 
-Lake builds the pinned Lean version's package targets and every source module in
-the four contribution directories. Build warnings fail the check. Lean checks
-each named solution against the exact problem, audits declarations for
-dependencies on axioms beyond `propext`, `Classical.choice`, and `Quot.sound`,
-and replays the compiled declarations through its kernel. A reviewer checks
-that the rules and formal statement express the intended game.
+Then run `python3 scripts/catalog.py generate`.
+
+What makes a good problem:
+
+- It's a precise question with a yes/no or numeric answer. "Analyse Coup" is
+  too vague; "the honest strategy in 2-player Coup is strictly dominated" works.
+- It's interesting: it teaches something, connects to real mathematics, or is a
+  stepping stone towards a bigger game.
+- It's sourced: cite where a known result comes from. If you computed it yourself,
+  say so and set `literature = "open"`.
+- It's split into milestones. A moonshot is better as several rungs (rules →
+  endgames → small boards → the real thing).
+
+## Formalizing a problem (writing a statement)
+
+Statements are the only part of the repository that isn't checked by a machine, so
+they need care:
+
+- State it with the shared vocabulary in `GameTheory/Forcing.lean`
+  (`FirstPlayerWins`, `IsDraw`, `ValueIs`, …) or `GameTheory/MatrixGame.lean`, not
+  ad-hoc definitions.
+- Put the rules in `Games/<Game>/Rules.lean` with kernel-checked sanity examples:
+  move counts, known positions, known move orders. The Rubik's cube model, for
+  example, checks that `R U` has order 105.
+- `Problems/<Game>/<Name>.lean` must define `def statement : Prop` inside
+  `namespace Problems.<Game>.<Name>`, with a docstring giving the informal statement.
+- Make sure the statement is not *trivially* true or false because of a modelling bug.
+  For example, an opponent with no legal moves must not count as a forced win; `Forces`
+  already rules this out.
+- A maintainer reviews it (see `.github/CODEOWNERS`). After merge it's frozen. If a
+  bug is found later, file a *statement bug*. The fix is a new problem (`…V2`), or a
+  maintainer-approved `statement-change` PR if nobody has a solution yet.
+
+## Improving a solution
+
+Open a PR against the existing theorem. Keep its statement, rules, and public
+theorem name fixed so that the same check runs on both proofs. Show the old and
+new line or certificate-node count if size is the improvement. For elegance,
+explain the proof idea, such as a symmetry lemma that replaces a case split.
+Reviewers judge that explanation. CI checks the mathematics.
+
+Run `python3 scripts/catalog.py check` and `python3 scripts/verify-proofs.py`
+from the repository root to reproduce the catalog and proof checks.
+
+## Making a video
+
+Films are part of the game. Each one scores 5 points and the 🎬 Director badge.
+[VIDEOS.md](VIDEOS.md) covers what makes a great one, the recommended engine
+([drip](https://github.com/8bitgfx/drip)) and other tools, and how to add a
+`[[videos]]` entry to a catalog file.
+
+## Credit
+
+Credit goes to the GitHub handles in `proposed_by`, `formalized_by`, `solved_by` and
+`[[videos]]`. Points and badges ([RULES.md](RULES.md)) show up on the leaderboard in
+`PROBLEMS.md` and on the homepage. Co-authors are welcome: list everyone. If AI helped, say which
+system in `ai_assisted`. That's for transparency, not a penalty.
 
 ## Finding a PR to review
 

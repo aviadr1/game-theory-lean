@@ -1,0 +1,12 @@
+title = "The superflip needs at least 20 face turns"
+category = "certified-solver"
+tier = 3
+status = "formalized"
+literature = "known"
+references = ["M. Reid, 'Superflip requires 20 face turns', Cube Lovers mailing list, 1995."]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+Reid (1995) proved the lower bound with a computer search using symmetry.
+"""

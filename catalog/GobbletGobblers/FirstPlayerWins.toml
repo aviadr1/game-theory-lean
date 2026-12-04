@@ -1,0 +1,15 @@
+title = "Gobblet Gobblers is a first-player win"
+category = "certified-solver"
+tier = 2
+status = "proposed"
+literature = "known"
+references = []
+needs = ["bridge theorem SymmetricGame.WinsIn → Game.Forces"]
+solved_by = []
+ai_assisted = ""
+description = """
+The win itself is proved in `SymmetricGame.WinsIn` form (see the solved problem
+`GobbletGobblers/OptimalWinPly`). What's left is to restate it as
+`Game.FirstPlayerWins` and prove a bridge theorem from `SymmetricGame.WinsIn` to
+`Game.Forces`. The bridge would also let other `WinsIn` results join the shared vocabulary.
+"""

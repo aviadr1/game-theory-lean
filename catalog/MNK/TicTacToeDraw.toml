@@ -1,0 +1,14 @@
+title = "Tic-tac-toe is a draw"
+category = "certified-solver"
+tier = 1
+status = "solved"
+literature = "known"
+references = ["Folklore."]
+needs = []
+solved_by = ["aviadr1"]
+ai_assisted = "OpenAI Codex"
+description = """
+From the empty 3×3 board, X and O can each guarantee at least a draw.
+The proof produces a strategy for each side. Lean checks the score at each leaf,
+the chosen move at each friendly turn and all legal moves at each opposing turn.
+"""

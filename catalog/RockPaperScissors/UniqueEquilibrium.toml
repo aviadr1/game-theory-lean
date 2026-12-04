@@ -1,0 +1,15 @@
+title = "The uniform equilibrium of rock–paper–scissors is unique"
+category = "imperfect-information"
+tier = 1
+status = "formalized"
+literature = "known"
+references = ["J. von Neumann, 1928."]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+Why bluffing must be balanced: any bias is exploitable. Prove that equilibrium
+weights must be equal, using the pure-deviation inequalities (linear arithmetic
+over `Int`; `omega` cannot multiply variables, so you will need some
+`Int.mul_le_mul` lemmas).
+"""

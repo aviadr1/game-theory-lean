@@ -1,0 +1,13 @@
+title = "UNO: playing out a single-colour-or-number hand"
+category = "combinatorics"
+tier = 1
+status = "proposed"
+literature = "known"
+references = ["E. Demaine et al., 'UNO is hard, even for a single player', FUN 2010 (tractable cases)."]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+Polynomial special case: if all cards in a hand share one colour, or there are only two
+colours, characterise exactly when the hand can be played out in one sequence, and prove it.
+"""

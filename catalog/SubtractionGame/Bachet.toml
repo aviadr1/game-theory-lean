@@ -1,0 +1,13 @@
+title = "Bachet's game: removing 1..m stones, second player wins iff (m+1) ∣ n"
+category = "forced-lines"
+tier = 0
+status = "formalized"
+literature = "known"
+references = ["C. G. Bachet, Problèmes plaisans et délectables, 1612."]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+Generalise the worked example `SubtractionGame/Mod4` from `{1,2,3}` to `{1,…,m}`.
+A perfect first PR: copy the structure of the Mod4 solution.
+"""

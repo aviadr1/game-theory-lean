@@ -1,0 +1,13 @@
+title = "4×4 Othello is a second-player win"
+category = "certified-solver"
+tier = 2
+status = "formalized"
+literature = "known"
+references = ["Folklore; see J. Feinstein, 'Amenor wins world 6x6 championships!', British Othello Federation newsletter, 1993."]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+Small enough for a well-engineered kernel search: try `Game.valueIs_of_solve`
+first, then add move ordering / transpositions if it is too slow.
+"""

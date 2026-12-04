@@ -1,0 +1,13 @@
+title = "Hex cannot end in a draw"
+category = "combinatorics"
+tier = 2
+status = "proposed"
+literature = "known"
+references = ["D. Gale, 'The game of Hex and the Brouwer fixed-point theorem', Amer. Math. Monthly 86 (1979)."]
+needs = ["rules formalization"]
+solved_by = []
+ai_assisted = ""
+description = """
+A full Hex board always has exactly one winner. Gale showed this is equivalent to
+the 2-D Brouwer fixed-point theorem. A beautiful formalization target.
+"""

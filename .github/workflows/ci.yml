@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+    # `labeled` re-runs the statement-freeze check when a maintainer adds `statement-change`.
     types: [opened, synchronize, reopened, labeled, unlabeled]
 
 permissions:
@@ -14,6 +15,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate catalog and generated files (PROBLEMS.md, Verify.lean)
+        run: python3 scripts/catalog.py check
+
+  # Problem statements are the trust root: once merged they are frozen, so a
+  # solution PR can never "solve" a problem by quietly changing what it says.
   statement-freeze:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
@@ -51,6 +64,9 @@ jobs:
         with:
           path: ~/.elan/toolchains
           key: elan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}
+
+      - name: Measure proof build CPU with ci-esta
+        uses: gigaverse-app/ci-esta/actions/measure-runner-cpu@1c8d122752c6c3607be9f450fed3dd6b0acb9cb3 # v1.41.3
 
       - name: Build and verify proofs
         run: python3 scripts/verify-proofs.py

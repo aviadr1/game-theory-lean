@@ -1,13 +1,14 @@
-# GitHub requests the maintainer on ready PRs affecting the rules, claims or verifier.
-/Games/           @aviadr1
+# Statements, rules and foundations are the trust root: a maintainer must review them.
+# Solutions only need green CI (the kernel and #audit_solution do the reviewing).
+/Problems/      @aviadr1
+/Games/         @aviadr1
+/GameTheory/    @aviadr1
+/scripts/       @aviadr1
+/.github/       @aviadr1
+/lakefile.toml  @aviadr1
+/lean-toolchain @aviadr1
 /Games.lean       @aviadr1
-/Problems/        @aviadr1
-/GameTheory/      @aviadr1
 /GameTheory.lean  @aviadr1
 /Verify.lean      @aviadr1
-/scripts/         @aviadr1
-/.github/         @aviadr1
-/lakefile.toml    @aviadr1
 /lakefile.lean    @aviadr1
 /lake-manifest.json @aviadr1
-/lean-toolchain   @aviadr1
