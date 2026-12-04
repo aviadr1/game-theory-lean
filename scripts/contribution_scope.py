@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tomllib
 
-from catalog import GENERATED, ID_RE
+from catalog import BUILT, GENERATED, ID_RE
 
 KINDS = ("formalization", "solution", "golf", "tooling", "video", "seed")
 SEED_DIRS = ("Games/", "Problems/", "Solutions/", "catalog/")
@@ -89,7 +89,7 @@ def check(title, base, head):
         raise ValueError("Choose exactly one category in the PR title.")
     base = git("merge-base", base, head).decode().strip()
     diff = changes(base, head)
-    paths = set(diff) - GENERATED.keys()
+    paths = set(diff) - GENERATED.keys() - BUILT.keys()
     if not paths:
         raise ValueError("Generated outputs alone do not describe a contribution.")
     if kind == "tooling":

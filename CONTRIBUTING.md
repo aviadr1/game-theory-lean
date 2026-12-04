@@ -15,7 +15,8 @@ a proof simplification, and a film as separate PRs when they are separate delive
 | `[seed] Party games: Neigh wars and Cockroach Poker` | Maintainer-approved batch of **new** games, statements, solutions and proposals that would otherwise be a chain of dependent PRs. It may only add files under `Games/`, `Problems/`, `Solutions/` and `catalog/`, plus import lines in `Games.lean`; it cannot touch existing statements, rules, credits, videos, tooling or docs. Every statement still needs the same review as a `[formalization]`. |
 
 Regenerate the catalog when a contribution changes its source. Its three generated
-outputs (`PROBLEMS.md`, `Verify.lean`, `site/catalog.json`) travel with the change.
+outputs (`PROBLEMS.md`, `Verify.lean`) travel with the change. `site/catalog.json` is built
+during deployment and is not committed.
 If they conflict after you merge `main`, take either side and run
 `python3 scripts/catalog.py generate` again. The catalog check verifies their contents. Shared
 infrastructure improvements can go first as tooling. A solution can include a
