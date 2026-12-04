@@ -1,0 +1,16 @@
+title = "One Night Ultimate Werewolf: which roles can be pinned down?"
+category = "imperfect-information"
+tier = 2
+status = "proposed"
+literature = "open"
+references = ["One Night Ultimate Werewolf (Bézier Games, 2014)."]
+needs = ["epistemic logic (knowledge over possible worlds)"]
+proposed_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+The night is a fixed pipeline of permutations (Robber swaps, Troublemaker swaps,
+Seer peeks). Model it as permutations of the role vector, and prove which final roles
+are uniquely determined if everyone reports truthfully, for the 3-player base set
+(+3 centre cards). Bonus: show a lying Werewolf can always make two worlds look alike.
+"""

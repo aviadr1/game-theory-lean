@@ -1,0 +1,15 @@
+title = "Codenames: turn economy and catch-up thresholds"
+category = "combinatorics"
+tier = 1
+status = "proposed"
+literature = "open"
+references = ["Codenames (Vlaada Chvátil, Czech Games Edition, 2015)."]
+needs = []
+proposed_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+Abstract a turn as "reveal up to k of your words". With 9 vs 8 words left and clue
+strengths bounded by k, prove exactly when the trailing team can still win against a
+perfect leader, and how much clue strength a comeback needs.
+"""

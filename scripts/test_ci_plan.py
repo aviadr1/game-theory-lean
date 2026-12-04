@@ -196,19 +196,24 @@ class TestCiPlanSelection(unittest.TestCase):
         self.assertEqual(plan["lean_mode"], "full")
         self.assertEqual(len(plan["selected_lean_modules"]), plan["total_lean_modules"])
         # Full run splits GobbletGobblers from core & other games into parallel shards.
-        self.assertEqual([s["id"] for s in plan["lean_shards"]], ["gobblet-gobblers", "core-and-games"])
+        shard_ids = [s["id"] for s in plan["lean_shards"]]
+        self.assertGreaterEqual(len(shard_ids), 2)
+        self.assertIn("gobblet-gobblers", shard_ids)
+        self.assertIn("core-and-games", shard_ids)
         flat = [m for s in plan["lean_shards"] for m in s["modules"]]
         expected_non_agg = [m for m in plan["selected_lean_modules"] if m != "Games"]
         self.assertEqual(len(flat), len(expected_non_agg))
         self.assertEqual(set(flat), set(expected_non_agg))
         # Every import listed in Games.lean must be verified across the shards.
         self.assertTrue(graph.imports["Games"].issubset(set(flat)))
-        # core-and-games must NEVER transitively import any GobbletGobblers module.
-        other_shard = next(s for s in plan["lean_shards"] if s["id"] == "core-and-games")
-        for mod in other_shard["modules"]:
-            deps = {mod} | graph.trans_imports[mod]
-            leaked = [d for d in deps if "GobbletGobblers" in d]
-            self.assertEqual(leaked, [], f"{mod} leaked GobbletGobblers deps into core-and-games: {leaked}")
+        # Non-gobblet shards must NEVER transitively import any GobbletGobblers module.
+        for other_shard in plan["lean_shards"]:
+            if other_shard["id"] == "gobblet-gobblers":
+                continue
+            for mod in other_shard["modules"]:
+                deps = {mod} | graph.trans_imports[mod]
+                leaked = [d for d in deps if "GobbletGobblers" in d]
+                self.assertEqual(leaked, [], f"{mod} leaked GobbletGobblers deps into {other_shard['id']}: {leaked}")
 
     def test_deleted_lean_file_and_manual_verify_edit_fall_back_to_full(self) -> None:
         p_del = ci_plan.plan_ci(
@@ -279,6 +284,18 @@ class TestCiPlanSelection(unittest.TestCase):
         self.assertEqual(len(reused_items), 1)
         self.assertEqual(reused_items[0]["receipt"], "Validated inputs abcdef123456")
         self.assertEqual([s["id"] for s in pending], [s["id"] for s in plan["lean_shards"][1:]])
+
+    def test_scoring_tests_trigger_catalog_and_skip_lean(self) -> None:
+        plan = ci_plan.plan_ci(
+            event_name="pull_request",
+            changed_files=["tests/test_scoring.py"],
+            collection_complete=True,
+        )
+        self.assertEqual(
+            plan["planned_lanes"],
+            {"catalog": True, "statement_freeze": False, "ci_tests": False, "lean": False},
+        )
+        self.assertEqual(plan["lean_mode"], "none")
 
 
 if __name__ == "__main__":

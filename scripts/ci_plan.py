@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LIBRARIES = ("GameTheory", "Games", "Problems", "Solutions")
 AGGREGATOR_MODULES = frozenset({"GameTheory", "Games", "Verify"})
 
-CATALOG_INPUT_PREFIXES = ("catalog/", "Problems/", "Solutions/")
+CATALOG_INPUT_PREFIXES = ("catalog/", "Problems/", "Solutions/", "tests/")
 CATALOG_INPUT_FILES = frozenset({
     "PROBLEMS.md",
     "Verify.lean",
@@ -347,9 +347,10 @@ def pack_lean_shards(
             "weight": total_weight,
         }]
 
-    # Scale shard count smoothly: 1 shard for the heaviest component + enough shards for
-    # the remaining weight (each ~TARGET_SHARD_WEIGHT), capped at max_shards and len(components).
-    extra_shards = max(1, (remainder + TARGET_SHARD_WEIGHT - 1) // TARGET_SHARD_WEIGHT)
+    # Scale shard count smoothly: 1 shard for the heaviest component + enough shards so no
+    # non-dominant shard exceeds the critical path (~75% of heaviest) or TARGET_SHARD_WEIGHT.
+    shard_target = max(TARGET_SHARD_WEIGHT, int(heaviest * 0.75))
+    extra_shards = max(1, (remainder + shard_target - 1) // shard_target)
     target_shards = max(2, min(max_shards, len(components), 1 + extra_shards))
 
     # LPT bin-packing of components into `target_shards` buckets.

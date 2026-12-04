@@ -13,6 +13,8 @@ import Problems.CapSet.Dim7UpperBound
 import Problems.Chomp.FirstPlayerWins
 import Problems.Chomp.GaleTopElementConjecture
 import Problems.Chomp.ThreeByNUniqueOpening
+import Problems.CockroachPoker.BluffRateUnique
+import Problems.CockroachPoker.SinglePass
 import Problems.ConnectFour.FirstPlayerWins
 import Problems.Coup.ThreePlayerCorrelatedEq
 import Problems.GobbletGobblers.OptimalWinPly
@@ -46,9 +48,13 @@ import Problems.SubtractionGame.Mod4
 import Problems.SylverCoinage.HutchingsTheorem
 import Problems.SylverCoinage.NoCompositeWinningOpening
 import Problems.SylverCoinage.Opening16
+import Problems.UnstableUnicorns.NeighWar
+import Problems.UnstableUnicorns.SuperNeighWar
+import Solutions.CockroachPoker.SinglePass
 import Solutions.GobbletGobblers.OptimalWinPly
 import Solutions.MNK.TicTacToeDraw
 import Solutions.SubtractionGame.Mod4
+import Solutions.UnstableUnicorns.NeighWar
 
 -- Open statements: well-formed `Prop`s, no `sorry`, no extra axioms.
 #audit_statement Problems.CapSet.AsymptoticBelowEG.statement
@@ -58,6 +64,8 @@ import Solutions.SubtractionGame.Mod4
 #audit_statement Problems.Chomp.FirstPlayerWins.statement
 #audit_statement Problems.Chomp.GaleTopElementConjecture.statement
 #audit_statement Problems.Chomp.ThreeByNUniqueOpening.statement
+#audit_statement Problems.CockroachPoker.BluffRateUnique.statement
+#audit_statement Problems.CockroachPoker.SinglePass.statement
 #audit_statement Problems.ConnectFour.FirstPlayerWins.statement
 #audit_statement Problems.Coup.ThreePlayerCorrelatedEq.statement
 #audit_statement Problems.GobbletGobblers.OptimalWinPly.statement
@@ -91,8 +99,12 @@ import Solutions.SubtractionGame.Mod4
 #audit_statement Problems.SylverCoinage.HutchingsTheorem.statement
 #audit_statement Problems.SylverCoinage.NoCompositeWinningOpening.statement
 #audit_statement Problems.SylverCoinage.Opening16.statement
+#audit_statement Problems.UnstableUnicorns.NeighWar.statement
+#audit_statement Problems.UnstableUnicorns.SuperNeighWar.statement
 
 -- Solutions: exactly the frozen statement, standard axioms only.
+#audit_solution Solutions.CockroachPoker.SinglePass.proof proves Problems.CockroachPoker.SinglePass.statement
 #audit_solution Solutions.GobbletGobblers.OptimalWinPly.proof proves Problems.GobbletGobblers.OptimalWinPly.statement
 #audit_solution Solutions.MNK.TicTacToeDraw.proof proves Problems.MNK.TicTacToeDraw.statement
 #audit_solution Solutions.SubtractionGame.Mod4.proof proves Problems.SubtractionGame.Mod4.statement
+#audit_solution Solutions.UnstableUnicorns.NeighWar.proof proves Problems.UnstableUnicorns.NeighWar.statement

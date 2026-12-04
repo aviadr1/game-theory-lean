@@ -1,0 +1,15 @@
+title = "Skull: risk-free lines and optimal bidding"
+category = "imperfect-information"
+tier = 2
+status = "proposed"
+literature = "open"
+references = ["Skull (Hervé Marly, Lui-même, 2011)."]
+needs = ["chance nodes"]
+proposed_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+A challenger must flip their own stack first. Prove the forced-line facts (with a
+skull-free own stack and a bid no larger than the roses you can see, you win) and
+then the two-player bidding equilibrium: the threshold at which raising beats passing.
+"""

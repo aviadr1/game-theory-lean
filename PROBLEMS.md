@@ -2,11 +2,53 @@
 
 # Problem catalog
 
-**60 problems** — 💡 proposed: 20 · 📜 open: 37 · ✅ solved: 3 · ❌ disproved: 0
+**74 problems** — 💡 proposed: 30 · 📜 open: 39 · ✅ solved: 5 · ❌ disproved: 0
 
 Statuses: 💡 *proposed* (informal; formalizing it is a contribution), 📜 *open* (frozen Lean statement, waiting for a proof), ✅ *solved*, ❌ *disproved*. Literature: 📖 the answer is known (but may never have been machine-checked), ❓ the answer is not known.
 
 Categories: `forced-lines` Strategic dominance & forced lines · `imperfect-information` Imperfect information, bluffing & epistemic logic · `combinatorics` Combinatorial & geometric bounds · `certified-solver` Certified solvers & witness checking.
+
+## Game shelf
+
+Settle every formalized problem of a game to earn 🏁 *Board Cleared*.
+
+| Game | Progress | ✅ settled | 📜 open | 💡 proposed |
+|---|---|---:|---:|---:|
+| GobbletGobblers | `█████░░░░░` | 1 | 0 | 1 |
+| SubtractionGame | `█████░░░░░` | 1 | 1 | 0 |
+| CockroachPoker | `███░░░░░░░` | 1 | 1 | 1 |
+| UnstableUnicorns | `███░░░░░░░` | 1 | 1 | 1 |
+| MNK | `██░░░░░░░░` | 1 | 3 | 0 |
+| RubiksCube | `░░░░░░░░░░` | 0 | 7 | 0 |
+| CapSet | `░░░░░░░░░░` | 0 | 4 | 0 |
+| KInARow | `░░░░░░░░░░` | 0 | 4 | 0 |
+| Chess | `░░░░░░░░░░` | 0 | 0 | 3 |
+| Chomp | `░░░░░░░░░░` | 0 | 3 | 0 |
+| Coup | `░░░░░░░░░░` | 0 | 1 | 2 |
+| Othello | `░░░░░░░░░░` | 0 | 3 | 0 |
+| SylverCoinage | `░░░░░░░░░░` | 0 | 3 | 0 |
+| ExplodingKittens | `░░░░░░░░░░` | 0 | 0 | 2 |
+| Go | `░░░░░░░░░░` | 0 | 0 | 2 |
+| Hex | `░░░░░░░░░░` | 0 | 0 | 2 |
+| Kalah | `░░░░░░░░░░` | 0 | 0 | 2 |
+| KuhnPoker3 | `░░░░░░░░░░` | 0 | 2 | 0 |
+| RockPaperScissors | `░░░░░░░░░░` | 0 | 2 | 0 |
+| Sprouts | `░░░░░░░░░░` | 0 | 2 | 0 |
+| Uno | `░░░░░░░░░░` | 0 | 0 | 2 |
+| Carcassonne | `░░░░░░░░░░` | 0 | 0 | 1 |
+| Checkers | `░░░░░░░░░░` | 0 | 0 | 1 |
+| Codenames | `░░░░░░░░░░` | 0 | 0 | 1 |
+| ConnectFour | `░░░░░░░░░░` | 0 | 1 | 0 |
+| KuhnPoker | `░░░░░░░░░░` | 0 | 0 | 1 |
+| Nim | `░░░░░░░░░░` | 0 | 1 | 0 |
+| Saboteur | `░░░░░░░░░░` | 0 | 0 | 1 |
+| SecretHitler | `░░░░░░░░░░` | 0 | 0 | 1 |
+| Skull | `░░░░░░░░░░` | 0 | 0 | 1 |
+| Splendor | `░░░░░░░░░░` | 0 | 0 | 1 |
+| SpragueGrundy | `░░░░░░░░░░` | 0 | 0 | 1 |
+| Taki | `░░░░░░░░░░` | 0 | 0 | 1 |
+| TicketToRide | `░░░░░░░░░░` | 0 | 0 | 1 |
+| Werewolf | `░░░░░░░░░░` | 0 | 0 | 1 |
 
 ## Tier 0 — 🟢 Warm-up · 2 points per solve
 
@@ -17,27 +59,33 @@ Categories: `forced-lines` Strategic dominance & forced lines · `imperfect-info
 | Uniform mixing is a Nash equilibrium of rock–paper–scissors<br>[`RockPaperScissors/UniformEquilibrium`](catalog/RockPaperScissors/UniformEquilibrium.toml) · [statement](Problems/RockPaperScissors/UniformEquilibrium.lean) | 📜 open | `imperfect-information` | 📖 |  |
 | Rubik’s Cube: keep the down-right white cross edge in place<br>[`RubiksCube/PreserveCrossEdge`](catalog/RubiksCube/PreserveCrossEdge.toml) · [statement](Problems/RubiksCube/PreserveCrossEdge.lean) | 📜 open | `combinatorics` | 📖 |  |
 | Bachet's game: removing 1..m stones, second player wins iff (m+1) ∣ n<br>[`SubtractionGame/Bachet`](catalog/SubtractionGame/Bachet.toml) · [statement](Problems/SubtractionGame/Bachet.lean) | 📜 open | `forced-lines` | 📖 |  |
+| Cockroach Poker: one pass requires a 50/50 bluff<br>[`CockroachPoker/SinglePass`](catalog/CockroachPoker/SinglePass.toml) · [statement](Problems/CockroachPoker/SinglePass.lean) · [proof](Solutions/CockroachPoker/SinglePass.lean) | ✅ solved | `imperfect-information` | 📖 | @aviadr1 (with Claude Opus 5.5) |
 | {1,2,3} subtraction game: second player wins iff n ≡ 0 (mod 4)<br>[`SubtractionGame/Mod4`](catalog/SubtractionGame/Mod4.toml) · [statement](Problems/SubtractionGame/Mod4.lean) · [proof](Solutions/SubtractionGame/Mod4.lean) | ✅ solved | `forced-lines` | 📖 | @aviadr1 (with Claude Opus 5.5) |
+| Unstable Unicorns: who wins a Neigh war?<br>[`UnstableUnicorns/NeighWar`](catalog/UnstableUnicorns/NeighWar.toml) · [statement](Problems/UnstableUnicorns/NeighWar.lean) · [proof](Solutions/UnstableUnicorns/NeighWar.lean) | ✅ solved | `forced-lines` | ❓ | @aviadr1 (with Claude Opus 5.5) |
 
 ## Tier 1 — 🔵 Classic · 5 points per solve
 
 | Problem | Status | Category | Lit. | Solved by |
 |---|---|---|---|---|
+| Codenames: turn economy and catch-up thresholds<br>[`Codenames/CatchUp`](catalog/Codenames/CatchUp.toml) | 💡 proposed | `combinatorics` | ❓ |  |
 | Coup: equilibrium of the single-claim challenge subgame<br>[`Coup/ChallengeEquilibrium`](catalog/Coup/ChallengeEquilibrium.toml) | 💡 proposed | `imperfect-information` | ❓ |  |
 | Solve Kalah(m,n) for small m, n<br>[`Kalah/SmallBoards`](catalog/Kalah/SmallBoards.toml) | 💡 proposed | `certified-solver` | 📖 |  |
 | UNO: playing out a single-colour-or-number hand<br>[`Uno/OpenHandPlayout`](catalog/Uno/OpenHandPlayout.toml) | 💡 proposed | `combinatorics` | 📖 |  |
 | Chomp on any rectangle larger than 1×1 is a first-player win<br>[`Chomp/FirstPlayerWins`](catalog/Chomp/FirstPlayerWins.toml) · [statement](Problems/Chomp/FirstPlayerWins.lean) | 📜 open | `forced-lines` | 📖 |  |
+| Cockroach Poker: every equilibrium bluffs exactly half the time<br>[`CockroachPoker/BluffRateUnique`](catalog/CockroachPoker/BluffRateUnique.toml) · [statement](Problems/CockroachPoker/BluffRateUnique.lean) | 📜 open | `imperfect-information` | 📖 |  |
 | Bouton's theorem: the player to move loses Nim iff the nim-sum is 0<br>[`Nim/Bouton`](catalog/Nim/Bouton.toml) · [statement](Problems/Nim/Bouton.lean) | 📜 open | `forced-lines` | 📖 |  |
 | The uniform equilibrium of rock–paper–scissors is unique<br>[`RockPaperScissors/UniqueEquilibrium`](catalog/RockPaperScissors/UniqueEquilibrium.toml) · [statement](Problems/RockPaperScissors/UniqueEquilibrium.lean) | 📜 open | `imperfect-information` | 📖 |  |
 | Rubik's cube: a single twisted corner is unreachable<br>[`RubiksCube/SingleCornerTwist`](catalog/RubiksCube/SingleCornerTwist.toml) · [statement](Problems/RubiksCube/SingleCornerTwist.lean) | 📜 open | `combinatorics` | 📖 |  |
 | Rubik's cube: a single flipped edge is unreachable<br>[`RubiksCube/SingleEdgeFlip`](catalog/RubiksCube/SingleEdgeFlip.toml) · [statement](Problems/RubiksCube/SingleEdgeFlip.lean) | 📜 open | `combinatorics` | 📖 |  |
 | Rubik's cube: swapping exactly two edges is impossible<br>[`RubiksCube/TwoEdgeSwap`](catalog/RubiksCube/TwoEdgeSwap.toml) · [statement](Problems/RubiksCube/TwoEdgeSwap.lean) | 📜 open | `combinatorics` | 📖 |  |
+| Unstable Unicorns: Neigh wars with Super Neighs<br>[`UnstableUnicorns/SuperNeighWar`](catalog/UnstableUnicorns/SuperNeighWar.toml) · [statement](Problems/UnstableUnicorns/SuperNeighWar.lean) | 📜 open | `forced-lines` | ❓ |  |
 | Tic-tac-toe is a draw<br>[`MNK/TicTacToeDraw`](catalog/MNK/TicTacToeDraw.toml) · [statement](Problems/MNK/TicTacToeDraw.lean) · [proof](Solutions/MNK/TicTacToeDraw.lean) | ✅ solved | `certified-solver` | 📖 | @aviadr1 (with OpenAI Codex) |
 
 ## Tier 2 — 🟣 Challenge · 15 points per solve
 
 | Problem | Status | Category | Lit. | Solved by |
 |---|---|---|---|---|
+| Carcassonne: farms, merges and meeple locks<br>[`Carcassonne/MeepleLock`](catalog/Carcassonne/MeepleLock.toml) | 💡 proposed | `combinatorics` | ❓ |  |
 | Chess: king and queen mate a lone king within 10 moves<br>[`Chess/KQKMateIn10`](catalog/Chess/KQKMateIn10.toml) | 💡 proposed | `certified-solver` | 📖 |  |
 | Chess: king and rook mate a lone king within 16 moves<br>[`Chess/KRKMateIn16`](catalog/Chess/KRKMateIn16.toml) | 💡 proposed | `certified-solver` | 📖 |  |
 | Coup: never bluffing is strictly dominated<br>[`Coup/HonestPlayIsExploitable`](catalog/Coup/HonestPlayIsExploitable.toml) | 💡 proposed | `imperfect-information` | ❓ |  |
@@ -46,8 +94,14 @@ Categories: `forced-lines` Strategic dominance & forced lines · `imperfect-info
 | Hex is a first-player win on every n×n board<br>[`Hex/FirstPlayerWins`](catalog/Hex/FirstPlayerWins.toml) | 💡 proposed | `forced-lines` | 📖 |  |
 | Hex cannot end in a draw<br>[`Hex/NoDraws`](catalog/Hex/NoDraws.toml) | 💡 proposed | `combinatorics` | 📖 |  |
 | Kuhn poker: the game value is −1/18 for the first player<br>[`KuhnPoker/Value`](catalog/KuhnPoker/Value.toml) | 💡 proposed | `imperfect-information` | 📖 |  |
+| Saboteur: when is the saboteur identified?<br>[`Saboteur/Deduction`](catalog/Saboteur/Deduction.toml) | 💡 proposed | `imperfect-information` | ❓ |  |
+| Secret Hitler / Avalon: minimal deduction certificates<br>[`SecretHitler/DeductionCertificate`](catalog/SecretHitler/DeductionCertificate.toml) | 💡 proposed | `certified-solver` | ❓ |  |
+| Skull: risk-free lines and optimal bidding<br>[`Skull/OwnStackFirst`](catalog/Skull/OwnStackFirst.toml) | 💡 proposed | `imperfect-information` | ❓ |  |
 | Sprague–Grundy: every impartial game is equivalent to a Nim heap<br>[`SpragueGrundy/Theorem`](catalog/SpragueGrundy/Theorem.toml) | 💡 proposed | `combinatorics` | 📖 |  |
 | Taki: certified solutions for open-hand 2-player endgames<br>[`Taki/OpenHandSolver`](catalog/Taki/OpenHandSolver.toml) | 💡 proposed | `certified-solver` | ❓ |  |
+| Ticket to Ride: how many trains to block a ticket?<br>[`TicketToRide/CutThreshold`](catalog/TicketToRide/CutThreshold.toml) | 💡 proposed | `combinatorics` | ❓ |  |
+| Unstable Unicorns / Here to Slay: reaction stacks always resolve<br>[`UnstableUnicorns/DeadlockFreedom`](catalog/UnstableUnicorns/DeadlockFreedom.toml) | 💡 proposed | `combinatorics` | ❓ |  |
+| One Night Ultimate Werewolf: which roles can be pinned down?<br>[`Werewolf/RoleIdentifiability`](catalog/Werewolf/RoleIdentifiability.toml) | 💡 proposed | `imperfect-information` | ❓ |  |
 | Standard SET cap set bound: maximum cap set in F_3^4 has size exactly 20<br>[`CapSet/Dim4Exact`](catalog/CapSet/Dim4Exact.toml) · [statement](Problems/CapSet/Dim4Exact.lean) | 📜 open | `combinatorics` | 📖 |  |
 | Non-product symmetric Aumann Correlated Equilibrium in 3-player Coup! Standoff<br>[`Coup/ThreePlayerCorrelatedEq`](catalog/Coup/ThreePlayerCorrelatedEq.toml) · [statement](Problems/Coup/ThreePlayerCorrelatedEq.lean) | 📜 open | `imperfect-information` | 📖 |  |
 | Hales–Jewett Theorem: Breaker wins 9-in-a-row on the infinite grid Z^2<br>[`KInARow/BreakerWins9`](catalog/KInARow/BreakerWins9.toml) · [statement](Problems/KInARow/BreakerWins9.lean) | 📜 open | `combinatorics` | 📖 |  |
@@ -60,8 +114,10 @@ Categories: `forced-lines` Strategic dominance & forced lines · `imperfect-info
 
 | Problem | Status | Category | Lit. | Solved by |
 |---|---|---|---|---|
+| Cockroach Poker: peeking and passing along a chain<br>[`CockroachPoker/Cascade`](catalog/CockroachPoker/Cascade.toml) | 💡 proposed | `imperfect-information` | ❓ |  |
 | 5×5 Go is a win for Black by 25 points<br>[`Go/Go5x5`](catalog/Go/Go5x5.toml) | 💡 proposed | `certified-solver` | 📖 |  |
 | Kalah(6,4) is a first-player win<br>[`Kalah/Kalah64`](catalog/Kalah/Kalah64.toml) | 💡 proposed | `certified-solver` | 📖 |  |
+| Splendor: the fastest possible race to 15 points<br>[`Splendor/FifteenPointRace`](catalog/Splendor/FifteenPointRace.toml) | 💡 proposed | `certified-solver` | ❓ |  |
 | UNO is hard, even for a single player<br>[`Uno/SinglePlayerNPComplete`](catalog/Uno/SinglePlayerNPComplete.toml) | 💡 proposed | `combinatorics` | 📖 |  |
 | Six-dimensional cap set bound: maximum cap set in F_3^6 has size exactly 112<br>[`CapSet/Dim6Exact`](catalog/CapSet/Dim6Exact.toml) · [statement](Problems/CapSet/Dim6Exact.lean) | 📜 open | `certified-solver` | 📖 |  |
 | 3×n Chomp has a unique winning opening move for every n ≥ 1<br>[`Chomp/ThreeByNUniqueOpening`](catalog/Chomp/ThreeByNUniqueOpening.toml) · [statement](Problems/Chomp/ThreeByNUniqueOpening.lean) | 📜 open | `forced-lines` | 📖 |  |
@@ -101,18 +157,23 @@ Building these unlocks the problems listed next to them.
 |---|---|
 | rules formalization | `Checkers/Draw`, `Hex/FirstPlayerWins`, `Hex/NoDraws`, `Kalah/Kalah64`, `Kalah/SmallBoards`, `Taki/OpenHandSolver` |
 | chess rules formalization | `Chess/KQKMateIn10`, `Chess/KRKMateIn16`, `Chess/Value` |
+| extensive-form games with information sets | `CockroachPoker/Cascade`, `Coup/HonestPlayIsExploitable`, `KuhnPoker/Value` |
 | Go rules formalization (superko, scoring) | `Go/Go19`, `Go/Go5x5` |
+| chance nodes | `CockroachPoker/Cascade`, `Skull/OwnStackFirst` |
 | chance nodes (random deals/draws) in GameTheory | `ExplodingKittens/DrawOnlyOdds`, `ExplodingKittens/SkipTiming` |
-| extensive-form games with information sets | `Coup/HonestPlayIsExploitable`, `KuhnPoker/Value` |
+| epistemic logic (knowledge over possible worlds) | `Saboteur/Deduction`, `Werewolf/RoleIdentifiability` |
 | Hex/NoDraws | `Hex/FirstPlayerWins` |
+| a model of passive (triggered) effects | `UnstableUnicorns/DeadlockFreedom` |
 | a small complexity-theory layer (reductions) | `Uno/SinglePlayerNPComplete` |
 | bridge theorem SymmetricGame.WinsIn → Game.Forces | `GobbletGobblers/FirstPlayerWins` |
 | game sums in GameTheory | `SpragueGrundy/Theorem` |
+| planar tile model | `Carcassonne/MeepleLock` |
+| weighted graphs | `TicketToRide/CutThreshold` |
 
 ## Leaderboard
 
 Points and achievements are explained in [RULES.md](RULES.md).
 
-| # | Player | Points | Solved | Videos | Formalized | Proposed | Achievements |
-|---:|---|---:|---:|---:|---:|---:|---|
-| 1 | @aviadr1 | 79 | 3 | 0 | 19 | 0 | 🩸 🪜 📐 |
+| # | Player | Rank | Points | Solved | Videos | Formalized | Proposed | Achievements |
+|---:|---|---|---:|---:|---:|---:|---:|---|
+| 1 | @aviadr1 | ♜ Rook | 109 | 5 | 0 | 23 | 14 | 🩸 🪜 📐 🧭 🎲 🔭 |

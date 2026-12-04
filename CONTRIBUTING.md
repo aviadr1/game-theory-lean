@@ -12,6 +12,7 @@ a proof simplification, and a film as separate PRs when they are separate delive
 | `[golf] Nim/Bouton replace the case split with a lemma` | Simplify one existing solution or its certificate. Identify the size reduction or explain the clearer argument. |
 | `[tooling] Show the last proof run on the homepage` | One repository-tooling improvement with its implementation, tests, and usage docs. Submit website features separately from changes to issue intake or review automation. |
 | `[video] Nim/Bouton explain the XOR strategy` | Add or revise one film in one existing catalog entry. |
+| `[seed] Party games: Neigh wars and Cockroach Poker` | Maintainer-approved batch of **new** games, statements, solutions and proposals that would otherwise be a chain of dependent PRs. It may only add files under `Games/`, `Problems/`, `Solutions/` and `catalog/`, plus import lines in `Games.lean`; it cannot touch existing statements, rules, credits, videos, tooling or docs. Every statement still needs the same review as a `[formalization]`. |
 
 Regenerate the catalog when a contribution changes its source. Its three generated
 outputs travel with the change. The catalog check verifies their contents. Shared
@@ -27,7 +28,7 @@ maintainer (maintain or admin role) confirms this review by commenting
 sign-off. The sole maintainer can sign off their own PR. The check independently
 rejects mixed targets and categories even when someone signs off.
 
-You can start with a drawing or a question in plain English. [Propose a game](https://github.com/aviadr1/game-theory-lean/issues/new?template=propose-problem.yml) · [Report a statement bug](https://github.com/aviadr1/game-theory-lean/issues/new?template=statement-bug.yml)
+You can start with a drawing or a question in plain English. [Propose a game](https://github.com/aviadr1/game-theory-lean/issues/new?template=propose-problem.yml) · [Claim a film](https://github.com/aviadr1/game-theory-lean/issues/new?labels=video) · [Propose a tooling upgrade](https://github.com/aviadr1/game-theory-lean/issues/new?labels=tooling) · [Report a statement bug](https://github.com/aviadr1/game-theory-lean/issues/new?template=statement-bug.yml) · [1-line agent onboarding (`JOIN.md`)](JOIN.md)
 
 For a first encounter with Lean, play the five-move paper exercise or try the white cross with a cube in hand. Both walkthroughs include a small proof to contribute. [Tic-tac-toe](Games/TicTacToe/README.md) · [Rubik’s Cube](Games/RubiksCube/README.md)
 
@@ -129,7 +130,7 @@ they need care:
   bug is found later, file a *statement bug*. The fix is a new problem (`…V2`), or a
   maintainer-approved `statement-change` PR if nobody has a solution yet.
 
-## Improving a solution
+## Improving a solution (proof golfing)
 
 Open a PR against the existing theorem. Keep its statement, rules, and public
 theorem name fixed so that the same check runs on both proofs. Show the old and
@@ -137,15 +138,30 @@ new line or certificate-node count if size is the improvement. For elegance,
 explain the proof idea, such as a symmetry lemma that replaces a case split.
 Reviewers judge that explanation. CI checks the mathematics.
 
+Current baselines to beat:
+- `Games/GobbletGobblers/Strategy.lean`: **55 canonical nodes** / **1,493 lines**
+- `Games/GobbletGobblers/LowerBound.lean` (+ `LowerBound/*.lean`): **1,671 canonical nodes** / **11,001 lines**
+- `Games/Coup/Endgame.lean`: **510 lines**
+
 Run `python3 scripts/catalog.py check` and `python3 scripts/verify-proofs.py`
 from the repository root to reproduce the catalog and proof checks.
 
 ## Making a video
 
-Films are part of the game. Each one scores 5 points and the 🎬 Director badge.
-[VIDEOS.md](VIDEOS.md) covers what makes a great one, the recommended engine
-([drip](https://github.com/8bitgfx/drip)) and other tools, and how to add a
-`[[videos]]` entry to a catalog file.
+Teach a winning strategy, a property players can use at the table, or the math a game brings to life. Give viewers a new position where they can try the idea. Each film scores 5 points and the 🎬 Director badge.
+[VIDEOS.md](VIDEOS.md) covers what makes a great one, ready-to-film episode briefs,
+the recommended engine ([drip](https://github.com/8bitgfx/drip)) and other tools,
+and how to add a `[[videos]]` entry to a catalog file.
+
+## Tooling & CI improvements
+
+Not every contribution is a Lean proof! You can propose or ship improvements to the
+machinery that powers the community ([open a Tooling issue](https://github.com/aviadr1/game-theory-lean/issues/new?labels=tooling)):
+
+- **[`ci-esta`](https://github.com/gigaverse-app/ci-esta)** — CI runner CPU profiling, caching, and Lean build diagnostics.
+- **[`dry-lint`](https://github.com/gigaverse-app/dry-lint)** — catching duplicated game-theory definitions and proof boilerplate across PRs.
+- **[`selective-deps`](https://github.com/gigaverse-app/pytest-selective)** — declarative dependency manifests so docs-, video-, or site-only PRs skip expensive proof rebuilds.
+- **[`8bitgfx/drip`](https://github.com/8bitgfx/drip)** — reusable `/drip:motion` presets and `/drip:adapt` math-explainer packs for game boards and Lean theorem cards.
 
 ## Credit
 

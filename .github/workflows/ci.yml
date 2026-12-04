@@ -88,7 +88,7 @@ jobs:
           planned-lanes: ${{ steps.plan.outputs.planned-lanes }}
           lane-keys: '{"catalog":["catalog"]}'
           allow-reuse: ${{ steps.plan.outputs.allow-reuse }}
-          input-paths: '["catalog","Problems","Solutions","PROBLEMS.md","Verify.lean","site/catalog.json","scripts/catalog.py",".github/workflows/ci.yml"]'
+          input-paths: '["catalog","Problems","Solutions","PROBLEMS.md","Verify.lean","site/catalog.json","scripts/catalog.py","tests",".github/workflows/ci.yml"]'
           reuse-after-merge: 'true'
 
       - name: Resolve CI tests lane evidence
@@ -164,6 +164,8 @@ jobs:
           persist-credentials: false
       - name: Validate catalog and generated files (PROBLEMS.md, Verify.lean, site/catalog.json)
         run: python3 scripts/catalog.py check
+      - name: Test scoring rules
+        run: python3 -m unittest discover -s tests -v
       - name: ${{ needs.plan.outputs.catalog-receipt }}
         if: ${{ needs.plan.outputs.catalog-receipt != '' }}
         run: 'true'
@@ -265,8 +267,13 @@ jobs:
           pr_num = os.environ["PR_NUMBER"]
           ref_name = re.sub(r"[^a-zA-Z0-9._-]+", "-", os.environ["REF_NAME"])[:40]
           scope = "main" if (event == "push" and ref_name == "main") else (f"pr-{pr_num}" if pr_num else f"ref-{ref_name}")
-          # Map single-game PRs to main's matching shard bucket for warm Lake cache hits.
-          bucket = "gobblet-gobblers" if "gobblet" in shard_id else "core-and-games"
+          # Map shards and single-game PRs to main's matching shard bucket for warm Lake cache hits.
+          if "gobblet" in shard_id:
+              bucket = "gobblet-gobblers"
+          elif shard_id.startswith("games-"):
+              bucket = shard_id
+          else:
+              bucket = "core-and-games"
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
               fh.write(f"scope={scope}\n")
               fh.write(f"bucket={bucket}\n")
