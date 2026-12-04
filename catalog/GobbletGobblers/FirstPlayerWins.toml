@@ -13,6 +13,6 @@ The win itself is proved in `SymmetricGame.WinsIn` form (see the solved problem
 `Game.FirstPlayerWins` and prove a bridge theorem from `SymmetricGame.WinsIn` to
 `Game.Forces`. The bridge would also let other `WinsIn` results join the shared vocabulary.
 """
-play = "index.html#arena"
+play = "gobblers"
 plain = "Gobblet Gobblers is tic-tac-toe where bigger pieces can swallow smaller ones and pieces can be moved. It is already proved here that the first player can force a win. What remains is translating that proof into the standard language used for all the other games in this collection."
 math = "Proposed: restate the known first-player win in Gobblet Gobblers as Game.FirstPlayerWins and prove a bridge theorem from SymmetricGame.WinsIn to Game.Forces."
