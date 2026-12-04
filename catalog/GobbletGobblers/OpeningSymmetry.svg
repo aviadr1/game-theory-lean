@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><title>Corner, edge and center squares on a three-by-three board</title><rect width="200" height="200" rx="18" fill="#fff1e4"/>
+<rect x="17" y="17" width="54" height="54" rx="5" fill="#f6e4d1" stroke="#6e4f3e"/>
+<circle cx="37.5" cy="44" r="4" fill="#34211a"/>
+<circle cx="50.5" cy="44" r="4" fill="#34211a"/>
+<rect x="73" y="17" width="54" height="54" rx="5" fill="#cfeaff" stroke="#6e4f3e"/>
+<circle cx="100" cy="44" r="4" fill="#34211a"/>
+<rect x="129" y="17" width="54" height="54" rx="5" fill="#f6e4d1" stroke="#6e4f3e"/>
+<circle cx="149.5" cy="44" r="4" fill="#34211a"/>
+<circle cx="162.5" cy="44" r="4" fill="#34211a"/>
+<rect x="17" y="73" width="54" height="54" rx="5" fill="#cfeaff" stroke="#6e4f3e"/>
+<circle cx="44" cy="100" r="4" fill="#34211a"/>
+<rect x="73" y="73" width="54" height="54" rx="5" fill="#ffc83d" stroke="#6e4f3e"/>
+<rect x="129" y="73" width="54" height="54" rx="5" fill="#cfeaff" stroke="#6e4f3e"/>
+<circle cx="156" cy="100" r="4" fill="#34211a"/>
+<rect x="17" y="129" width="54" height="54" rx="5" fill="#f6e4d1" stroke="#6e4f3e"/>
+<circle cx="37.5" cy="156" r="4" fill="#34211a"/>
+<circle cx="50.5" cy="156" r="4" fill="#34211a"/>
+<rect x="73" y="129" width="54" height="54" rx="5" fill="#cfeaff" stroke="#6e4f3e"/>
+<circle cx="100" cy="156" r="4" fill="#34211a"/>
+<rect x="129" y="129" width="54" height="54" rx="5" fill="#f6e4d1" stroke="#6e4f3e"/>
+<circle cx="149.5" cy="156" r="4" fill="#34211a"/>
+<circle cx="162.5" cy="156" r="4" fill="#34211a"/>
+</svg>

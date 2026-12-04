@@ -23,6 +23,7 @@ import Problems.ConnectFour.Board6x4SecondWins
 import Problems.ConnectFour.FirstPlayerWins
 import Problems.Coup.ChallengeEquilibrium
 import Problems.Coup.ThreePlayerCorrelatedEq
+import Problems.GobbletGobblers.OpeningSymmetry
 import Problems.GobbletGobblers.OptimalWinPly
 import Problems.Hanabi.TwoPlayerOptimalScore
 import Problems.Hex.Board3x3Win
@@ -94,6 +95,7 @@ import Solutions.UnstableUnicorns.NeighWar
 #audit_statement Problems.ConnectFour.FirstPlayerWins.statement
 #audit_statement Problems.Coup.ChallengeEquilibrium.statement
 #audit_statement Problems.Coup.ThreePlayerCorrelatedEq.statement
+#audit_statement Problems.GobbletGobblers.OpeningSymmetry.statement
 #audit_statement Problems.GobbletGobblers.OptimalWinPly.statement
 #audit_statement Problems.Hanabi.TwoPlayerOptimalScore.statement
 #audit_statement Problems.Hex.Board3x3Win.statement
