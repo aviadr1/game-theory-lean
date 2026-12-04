@@ -1,12 +1,12 @@
 title = "Asymmetric Penalty Kick: exact non-uniform mixed equilibrium value 2/3"
 category = "imperfect-information"
 tier = 0
-status = "formalized"
+status = "solved"
 literature = "known"
 references = ["M. J. Osborne & A. Rubinstein, 'A Course in Game Theory' (1994)."]
 needs = []
-solved_by = []
-ai_assisted = ""
+solved_by = ["aviadr1"]
+ai_assisted = "OpenAI Codex"
 purpose = "Derive each mix from this variant’s published scoring table. An actual football recommendation would need measured scoring rates."
 description = """
 When a kicker scores `2` on their stronger side and `1` on their weaker side (and
