@@ -97,12 +97,21 @@ class TestCiPlanSelection(unittest.TestCase):
     def test_proposed_catalog_only_runs_catalog_and_skips_lean(self) -> None:
         plan = ci_plan.plan_ci(
             event_name="pull_request",
-            changed_files=["catalog/Chess/Value.toml", "PROBLEMS.md", "site/catalog.json"],
+            changed_files=["catalog/Chess/Value.toml", "PROBLEMS.md"],
             collection_complete=True,
         )
         self.assertTrue(plan["planned_lanes"]["catalog"])
         self.assertFalse(plan["planned_lanes"]["lean"])
         self.assertFalse(plan["planned_lanes"]["statement_freeze"])
+
+    def test_site_builder_change_runs_the_catalog_lane(self) -> None:
+        plan = ci_plan.plan_ci(
+            event_name="pull_request",
+            changed_files=["scripts/build_site.py"],
+            collection_complete=True,
+        )
+        self.assertTrue(plan["planned_lanes"]["catalog"])
+        self.assertFalse(plan["planned_lanes"]["lean"])
 
     def test_single_solution_pr_selects_only_affected_game(self) -> None:
         plan = ci_plan.plan_ci(
@@ -112,7 +121,6 @@ class TestCiPlanSelection(unittest.TestCase):
                 "catalog/SubtractionGame/Mod4.toml",
                 "Verify.lean",
                 "PROBLEMS.md",
-                "site/catalog.json",
             ],
             collection_complete=True,
         )
@@ -307,7 +315,6 @@ class TestCiPlanSelection(unittest.TestCase):
                 "Verify.lean",
                 "catalog/Hex/Board3x3Win.toml",
                 "PROBLEMS.md",
-                "site/catalog.json",
             ],
             collection_complete=True,
         )
