@@ -92,6 +92,22 @@ class ScopeTests(unittest.TestCase):
         })
         self.assertEqual(check("[seed] two new games", self.base, head), "seed two new games")
 
+    def test_card_art_travels_with_its_challenge(self):
+        svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><title>t</title></svg>'
+        ok = [
+            ("[formalization] Nim/New", {"Problems/Nim/New.lean": "-- claim", "catalog/Nim/New.toml": 'status="formalized"',
+                                         "catalog/Nim/New.svg": svg}),
+            ("[formalization] Nim/Win draw its card", {"catalog/Nim/Win.svg": svg}),
+            ("[seed] art for every challenge", {"catalog/Nim/Win.svg": svg, "catalog/Nim/Old.svg": svg}),
+        ]
+        for title, files in ok:
+            with self.subTest(title=title):
+                git("checkout", "-q", "--detach", self.base)
+                check(title, self.base, self.commit(files))
+        git("checkout", "-q", "--detach", self.base)
+        with self.assertRaises(ValueError):
+            check("[formalization] Nim/Win", self.base, self.commit({"catalog/Nim/Old.svg": svg}))
+
     def test_seed_cannot_change_existing_work(self):
         video = 'status="proposed"\n[[videos]]\nurl="https://example.org/1"'
         cases = [
