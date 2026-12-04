@@ -27,6 +27,7 @@ cat catalog/<Game>/<Name>.toml Problems/<Game>/<Name>.lean   # read the statemen
 # write Solutions/<Game>/<Name>.lean  (namespace Solutions.<Game>.<Name>, theorem proof)
 # edit catalog/<Game>/<Name>.toml     (status = "solved", solved_by, ai_assisted)
 # new challenge? also catalog/<Game>/<Name>.svg: python3 scripts/challenge_art.py <Game>/<Name>
+#                 and play/plain/math in its TOML (CONTRIBUTING.md, "Explain and link the challenge")
 python3 scripts/catalog.py generate
 python3 scripts/verify-proofs.py                             # the CI check; must end with "Kernel replay … passed"
 ```
