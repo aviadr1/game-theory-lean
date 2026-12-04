@@ -9,7 +9,8 @@ import tomllib
 
 from catalog import GENERATED, ID_RE
 
-KINDS = ("formalization", "solution", "golf", "tooling", "video")
+KINDS = ("formalization", "solution", "golf", "tooling", "video", "seed")
+SEED_DIRS = ("Games/", "Problems/", "Solutions/", "catalog/")
 
 
 def git(*args):
@@ -44,6 +45,31 @@ def videos(entries):
     return Counter(json.dumps(entry, sort_keys=True) for entry in entries)
 
 
+def check_seed(goal, base, head, diff, paths):
+    """A maintainer-approved batch of new games, statements, solutions and proposals.
+
+    A seed may only add files, so it cannot rewrite an accepted statement, change the
+    rules under an existing statement, edit credits or videos, or carry tooling.
+    """
+    extra = {p for p in paths if not (p.startswith(SEED_DIRS) or p == "Games.lean")}
+    if extra:
+        raise ValueError("A seed adds games and problems only; send these separately: " +
+                         ", ".join(sorted(extra)))
+    changed = {p for p in paths if p != "Games.lean" and diff[p] != "A"}
+    if changed:
+        raise ValueError("A seed only adds new files; it changes " + ", ".join(sorted(changed)))
+    if "Games.lean" in paths:
+        old = Counter(content(base, "Games.lean").splitlines())
+        new = Counter(content(head, "Games.lean").splitlines())
+        if (old - new) or not all(not line.strip() or re.fullmatch(r"import Games\.[\w.]+", line)
+                                  for line in new - old):
+            raise ValueError("A seed may only add import lines to Games.lean.")
+    for path in paths:
+        if path.startswith("catalog/") and tomllib.loads(content(head, path)).get("videos"):
+            raise ValueError("Submit the video separately.")
+    return f"seed {goal}"
+
+
 def check(title, base, head):
     match = re.fullmatch(r"\[(\w+)\] (.+)", title.strip())
     if not match or match[1] not in KINDS:
@@ -71,6 +97,9 @@ def check(title, base, head):
         if website and intake:
             raise ValueError("Split the website change from the PR or issue intake change.")
         return kind
+
+    if kind == "seed":
+        return check_seed(goal, base, head, diff, paths)
 
     target = goal.split()[0]
     game_only = kind == "formalization" and re.fullmatch(r"[A-Z][A-Za-z0-9]*", target)
