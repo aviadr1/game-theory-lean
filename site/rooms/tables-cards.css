@@ -1,0 +1,115 @@
+/* blind-stacks, word-race, gem-race (site/rooms/tables-cards.mjs) */
+#board-cells.plugin.blind-stacks,
+#board-cells.plugin.word-race,
+#board-cells.plugin.gem-race {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  color: #fff7dd;
+}
+#board-cells.plugin.blind-stacks > p,
+#board-cells.plugin.blind-stacks h3,
+#board-cells.plugin.word-race p,
+#board-cells.plugin.word-race strong,
+#board-cells.plugin.gem-race .gr-head > strong {
+  color: #fff7dd;
+}
+#board-cells.plugin.blind-stacks .bs-stacks,
+#board-cells.plugin.blind-stacks .bs-hand {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: 8px;
+}
+#board-cells.plugin.blind-stacks .bs-hand {
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+}
+#board-cells.plugin.blind-stacks .bs-stack,
+#board-cells.plugin.blind-stacks .bs-card {
+  display: grid;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 2px solid #fff7dd55;
+  text-align: center;
+  color: #1b1b1b;
+  min-width: 0;
+}
+#board-cells.plugin.blind-stacks .bs-stack strong { font-size: 1.6rem; }
+#board-cells.plugin.blind-stacks .bs-card strong { font-size: 1.05rem; }
+#board-cells.plugin.blind-stacks .bs-card small { overflow-wrap: anywhere; }
+#board-cells.plugin.blind-stacks .bs-c0 { background: #e8826f; }
+#board-cells.plugin.blind-stacks .bs-c1 { background: #f2cd5c; }
+#board-cells.plugin.blind-stacks .bs-c2 { background: #8cc98a; }
+#board-cells.plugin.blind-stacks .bs-c3 { background: #85b3e8; }
+#board-cells.plugin.blind-stacks .bs-c4 { background: #bf9ae0; }
+#board-cells.plugin.blind-stacks .bs-back {
+  background: repeating-linear-gradient(45deg, #2f4f3f, #2f4f3f 6px, #3b5f4d 6px, #3b5f4d 12px);
+  color: #fff7dd;
+}
+#board-cells.plugin.blind-stacks .bs-btns { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+#board-cells.plugin.blind-stacks .bs-btns button { flex: 1 1 auto; min-width: 0; padding: 4px 6px; }
+#board-cells.plugin.blind-stacks .bs-h { margin: 4px 0 0; font-size: 1rem; }
+#board-cells.plugin.blind-stacks .bs-info { margin: 0; }
+#board-cells.plugin.blind-stacks .bs-cover {
+  display: grid;
+  gap: 10px;
+  padding: 24px;
+  border: 2px dashed #fff7dd88;
+  border-radius: 10px;
+  text-align: center;
+}
+
+#board-cells.plugin.word-race .wr-row { display: grid; gap: 6px; }
+#board-cells.plugin.word-race .wr-dots { display: flex; flex-wrap: wrap; gap: 6px; }
+#board-cells.plugin.word-race .wr-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 2px solid #fff7dd;
+}
+#board-cells.plugin.word-race .wr-t0 { background: #e8a95c; }
+#board-cells.plugin.word-race .wr-t1 { background: #7fb2e0; }
+#board-cells.plugin.word-race .wr-done { background: transparent; opacity: 0.4; }
+#board-cells.plugin.word-race .wr-cap { margin: 4px 0 0; }
+#board-cells.plugin.word-race .wr-table {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(58px, 1fr));
+  gap: 6px;
+}
+#board-cells.plugin.word-race .wr-cell {
+  display: grid;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #fff7dd55;
+  text-align: center;
+}
+#board-cells.plugin.word-race .wr-win { background: #2f6b45; }
+#board-cells.plugin.word-race .wr-lose { background: #6b2f2f; }
+#board-cells.plugin.word-race .wr-now { outline: 3px solid #f2cd5c; }
+
+#board-cells.plugin.gem-race .gr-head { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+#board-cells.plugin.gem-race .gr-gem { padding: 3px 8px; border-radius: 6px; color: #1b1b1b; }
+#board-cells.plugin.gem-race .gr-market {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 8px;
+}
+#board-cells.plugin.gem-race .gr-card {
+  display: grid;
+  gap: 3px;
+  padding: 8px;
+  border-radius: 8px;
+  color: #1b1b1b;
+  min-width: 0;
+}
+#board-cells.plugin.gem-race .gr-g0 { background: #f0b860; }
+#board-cells.plugin.gem-race .gr-g1 { background: #7fcca0; }
+#board-cells.plugin.gem-race .gr-g2 { background: #8fb0ec; }
+#board-cells.plugin.gem-race .gr-owned { opacity: 0.55; }
+#board-cells.plugin.gem-race .gr-tag { font-weight: 700; }
+#board-cells.plugin.blind-stacks button:disabled,
+#board-cells.plugin.gem-race button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

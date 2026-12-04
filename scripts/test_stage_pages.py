@@ -14,7 +14,8 @@ class PagesReleaseTest(unittest.TestCase):
                 stage(source, output, revision)
                 for page, resource in [
                     ("index.html", "style.css"),
-                    ("index.html", "gobblet-lab.mjs"),
+                    ("games.html", "game-room.mjs"),
+                    ("game-room.mjs", "./gobblet-lab.mjs"),
                     ("gobblet-lab.mjs", "./gobblet-game.mjs"),
                     ("gobblet-game.mjs", "./gobblet-policy.mjs"),
                 ]:
