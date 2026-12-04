@@ -1,4 +1,6 @@
--- verify-proofs.py prepends imports for all repository proof modules.
+-- verify-proofs.py prepends imports for the convex batch of proof modules to audit.
+-- Each imported project module is checked and replayed against its non-batch imports,
+-- enabling both parallel multi-core kernel replay and selective PR verification.
 import Lean
 import Lean.Replay
 
@@ -10,6 +12,8 @@ run_cmd do
   let mut dependencies : Array Import := #[]
   let libraries := [`Init, `Lean, `Lean.Replay]
   let projectModules := (env.header.imports.map (·.module)).filter (!libraries.contains ·)
+  if projectModules.isEmpty then
+    throwError "no modules selected for kernel replay audit"
   for mod in projectModules do
     let some idx := env.getModuleIdx? mod
       | throwError "could not load {mod}"
@@ -43,8 +47,8 @@ run_cmd do
       unless forbidden.isEmpty do
         throwError "{mod}: {name} depends on forbidden axioms {forbidden}"
       declarations := declarations.insert name decl
-  -- Start with the libraries alone so that each project theorem is checked
+  -- Start with external imports alone so that every audited theorem is checked
   -- against its actual proof term, including proofs produced by metaprograms.
   let base ← importModules dependencies {}
   let _ ← base.toKernelEnv.replay declarations
-  logInfo m!"Kernel replay and axiom audit passed for {declarations.size} declarations."
+  logInfo m!"Kernel replay and axiom audit passed for {declarations.size} declarations across {projectModules.size} module(s)."
