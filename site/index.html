@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="drip-base.css" />
     <link rel="stylesheet" href="style.css" />
     <script src="homepage.js" defer></script>
+    <script type="module" src="coup-lab.mjs"></script>
     <script type="module" src="gobblet-lab.mjs"></script>
     <script type="module" src="stone-table.js"></script>
   </head>
@@ -374,8 +375,7 @@
           <div>
             <h2 id="arena-title">Warm up in your browser</h2>
             <p>
-              No setup. Every game and lesson below follows a theorem already proved in this repo.
-              Play, ask for a hint, then go prove a new one.
+              Play a match, solve a position, or test a strategy against the choices an opponent can actually make.
             </p>
           </div>
           <a
@@ -481,11 +481,11 @@
               </div>
             </div>
             <div class="station-body">
-              <p>Choose a lesson. Try a move or change the odds, then see why the strategy works.</p>
+              <p>Choose a lesson. Make a decision from the board or the cards you can see, then check the consequences.</p>
               <div class="lesson-picker" role="group" aria-label="Choose a lesson">
                 <button type="button" aria-controls="gob-lesson" aria-pressed="true">Gobblet Gobblers · Play a match</button>
                 <button type="button" aria-controls="bluff-lesson" aria-pressed="false">Coup · Call a bluff</button>
-                <button type="button" aria-controls="race-lesson" aria-pressed="false">Coup · Race to seven</button>
+                <button type="button" aria-controls="race-lesson" aria-pressed="false">Coup · Survive an assassination</button>
               </div>
         <section class="lesson" id="gob-lesson" aria-labelledby="gob-title">
           <div class="lesson-brief">
@@ -537,38 +537,22 @@
 
         <section class="lesson" id="bluff-lesson" aria-labelledby="bluff-title" hidden>
           <div class="lesson-brief">
-            <h3 id="bluff-title">Should you challenge “I have the Contessa”?</h3>
-            <p><strong>The situation.</strong> You try to assassinate your opponent’s last hidden
-              card. They claim it is the Contessa, which can block an assassination. They could
-              be bluffing.</p>
-            <p><strong>Your choice.</strong> Accept the block and the game continues.
-              Challenge and they must reveal their card. In this endgame you win against a bluff
-              and lose against a real Contessa.</p>
-            <details class="lesson-proof">
-              <summary>Why the odds matter</summary>
-              <p>Score a win as +1 and a loss as −1. If accepting is worth zero, challenge when
-                a bluff is more likely than a real Contessa. At equal odds either choice is worth
-                the same. If continuing already favors you, you need better odds to challenge.</p>
-              <a href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/Coup/Endgame.lean">Read the challenge threshold in Lean ↗</a>
-            </details>
+            <h3 id="bluff-title">Can you prove the Contessa block is a bluff?</h3>
+            <p>Four players started with the standard deck of fifteen cards, three of each role.
+              Two players are out. You and your opponent each have one influence left.
+              Your card is the Assassin. You paid three coins to assassinate them. They claim Contessa.</p>
+            <p>If you challenge a false block, they lose their last influence. If they show a real
+              Contessa, you lose yours. Use the face-up losses and your own hand to decide what you can guarantee.</p>
           </div>
           <div class="lesson-table">
-            <div class="range-row">
-              <label for="coup-p">Chance their claim is true <strong id="coup-pv">20%</strong></label>
-              <input id="coup-p" type="range" min="0" max="100" value="20" />
-            </div>
-            <details class="lesson-proof">
-              <summary>Change the value of continuing</summary>
-              <p>Zero means an even game if you accept the block. A positive score favors you.</p>
-              <div class="range-row">
-                <label for="coup-c">Score for accepting <strong id="coup-cv">0.00</strong></label>
-                <input id="coup-c" type="range" min="0" max="80" value="0" />
-              </div>
-            </details>
-            <p>With these odds, what would you do?</p>
-            <div class="lesson-choices" role="group" aria-label="Your response to the Contessa claim">
-              <button type="button" class="pill-btn" data-call="challenge">Challenge</button>
-              <button type="button" class="pill-btn" data-call="accept">Accept the block</button>
+            <label>Table position <select id="coup-position">
+              <option value="0">Table A</option><option value="1">Table B</option>
+            </select></label>
+            <p id="coup-evidence"></p>
+            <p>Does challenging guarantee you win?</p>
+            <div class="lesson-choices" role="group" aria-label="Judge the block">
+              <button type="button" class="pill-btn" data-call="certain">Yes, the block must be a bluff</button>
+              <button type="button" class="pill-btn" data-call="possible">No, the claim could be true</button>
             </div>
             <p id="coup-ev" class="lesson-feedback" aria-live="polite"></p>
           </div>
@@ -576,27 +560,21 @@
 
         <section class="lesson" id="race-lesson" aria-labelledby="race-title" hidden>
           <div class="lesson-brief">
-            <h3 id="race-title">Who can pay for a coup first?</h3>
-            <p><strong>How to win.</strong> Each player has one card left. Start your turn with at
-              least seven coins and you can spend seven on a coup, eliminating the other player.
-              Collecting coins uses your whole turn.</p>
-            <p><strong>The strategy.</strong> In this coin-only endgame, take the largest income
-              available each turn and launch a coup as soon as you can. You go first, so you win
-              if you both need the same number of collecting turns.</p>
-            <a href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/Coup/Endgame.lean">Read the coin-race proofs ↗</a>
+            <h3 id="race-title">Can you guarantee survival this turn?</h3>
+            <p>You hold Duke and Ambassador. An opponent pays three coins and declares an assassination
+              against you. Everyone else passes. You can let it through, challenge their Assassin,
+              or claim a Contessa block. They can challenge your block.</p>
+            <p>Your goal is to keep at least one influence after this action, whatever their hidden card.
+              Which response guarantees that?</p>
           </div>
           <div class="lesson-table">
-            <p>Start one coin behind. Switch the income rule to see when going first makes
-              up for that gap.</p>
-            <label>Income rule <select id="race-income">
-              <option value="1">Duke blocks aid · collect 1</option>
-              <option value="2">Aid is open · collect up to 2</option>
-            </select></label>
-            <div class="lesson-inputs">
-              <label>Your coins <input id="rc1" type="number" min="0" max="12" value="3" /></label>
-              <label>Their coins <input id="rc2" type="number" min="0" max="12" value="4" /></label>
+            <div class="lesson-choices" role="group" aria-label="Respond to the assassination">
+              <button type="button" class="pill-btn" data-defense="allow">Let it through</button>
+              <button type="button" class="pill-btn" data-defense="challenge">Challenge the Assassin</button>
+              <button type="button" class="pill-btn" data-defense="block">Claim Contessa</button>
             </div>
-            <p id="race-out" class="lesson-feedback" aria-live="polite"></p>
+            <p id="defense-out" class="lesson-feedback" aria-live="polite"></p>
+            <a href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/Coup/Endgame.lean">Explore the Assassin double-kill model in Lean ↗</a>
           </div>
         </section>
         <noscript><p>Enable JavaScript to play the lessons, or open the winning strategy above.</p></noscript>

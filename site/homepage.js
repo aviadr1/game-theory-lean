@@ -293,7 +293,7 @@ function initPuzzle() {
   draw();
 }
 
-/* ================= STRATEGY LAB: LESSON PICKER, CONTESSA BLUFF, COIN RACE ================= */
+/* ================= STRATEGY LAB: LESSON PICKER ================= */
 function initLessonPicker() {
   const buttons = document.querySelectorAll(".lesson-picker button");
   for (const choice of buttons) {
@@ -305,61 +305,6 @@ function initLessonPicker() {
       }
     });
   }
-}
-
-function initBluffLesson() {
-  const chance = byId("coup-p");
-  const continuation = byId("coup-c");
-  const result = byId("coup-ev");
-  function reset() {
-    byId("coup-pv").textContent = chance.value + "%";
-    byId("coup-cv").textContent = (Number(continuation.value) / 100).toFixed(2);
-    chance.setAttribute("aria-valuetext", chance.value + " percent");
-    continuation.setAttribute("aria-valuetext", byId("coup-cv").textContent);
-    result.textContent = "";
-  }
-  for (const button of document.querySelectorAll("[data-call]")) {
-    button.addEventListener("click", () => {
-      const probability = Number(chance.value);
-      const challenge = 100 - 2 * probability;
-      const accept = Number(continuation.value);
-      const picked = button.dataset.call === "challenge" ? "challenge" : "accept the block";
-      const best = challenge > accept ? "Challenge" : "Accept the block";
-      const verdict = challenge === accept ? "Both choices are equally good." : best + " for the better average score.";
-      result.textContent = "You chose to " + picked + ". " + verdict + " A challenge wins " +
-        (100 - probability) + "% of the time and loses " + probability +
-        "%, averaging " + (challenge / 100).toFixed(2) + ". Accepting is worth " + (accept / 100).toFixed(2) + ".";
-    });
-  }
-  chance.addEventListener("input", reset);
-  continuation.addEventListener("input", reset);
-  reset();
-}
-
-function initCoinRace() {
-  const income = byId("race-income");
-  const mine = byId("rc1");
-  const theirs = byId("rc2");
-  function draw() {
-    const result = byId("race-out");
-    if ([mine, theirs].some((field) => field.value === "" || !field.validity.valid)) {
-      result.textContent = "Enter a whole number from 0 to 12 for each player.";
-      return;
-    }
-    const turns = (coins) => Math.ceil(Math.max(0, 7 - coins) / Number(income.value));
-    const myTurns = turns(mine.valueAsNumber);
-    const theirTurns = turns(theirs.valueAsNumber);
-    const winner = myTurns <= theirTurns ? "You win." : "They win.";
-    const count = (n) => n + (n === 1 ? " collecting turn" : " collecting turns");
-    const timing = myTurns === 0 ? "You can pay for a coup right now."
-      : myTurns === theirTurns ? "You go first, so you get to spend the seven coins first."
-      : "The player who finishes collecting sooner gets the first chance to spend seven.";
-    result.textContent = winner + " You need " + count(myTurns) + ". They need " + count(theirTurns) + ". " + timing;
-  }
-  income.addEventListener("change", draw);
-  mine.addEventListener("input", draw);
-  theirs.addEventListener("input", draw);
-  draw();
 }
 
 /* ================= CATALOG, LADDER & DEAL SLOT MACHINE ================= */
@@ -894,8 +839,6 @@ document.addEventListener("click", (event) => {
 
 initPuzzle();
 initLessonPicker();
-initBluffLesson();
-initCoinRace();
 
 fetch("catalog.json")
   .then((response) => {
