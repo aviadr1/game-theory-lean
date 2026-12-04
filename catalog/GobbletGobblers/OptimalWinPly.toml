@@ -28,6 +28,12 @@ title = "Gobblet Gobblers: the math behind the win"
 by = ["aviadr1"]
 tool = "drip"
 
+[[videos]]
+url = "https://www.youtube.com/watch?v=q5TIZS8k-Ck"
+title = "Nobody has read this proof. So how do we know it is true?"
+by = ["aviadr1"]
+tool = "drip"
+
 # Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
 [setup]
 prompt = "You move first. Can you finish within thirteen individual turns, counting your opponent’s replies?"
