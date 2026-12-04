@@ -246,6 +246,33 @@ function setRowOpen(row, open) {
   if (body) body.hidden = !open;
 }
 
+/* "Proposed Dec 4, 2026 (#2) · Formalized … · Solved …", read from git at build time */
+function challengeHistory(p, catalog) {
+  const h = p.history || {};
+  const steps = [
+    ["proposed", "Proposed"],
+    ["formalized", "Formalized"],
+    ["solved", p.status === "disproved" ? "Disproved" : "Solved"],
+  ].filter(([key]) => h[key]);
+  if (!steps.length) return null;
+  const line = element("p", undefined, "challenge-history");
+  steps.forEach(([key, label], i) => {
+    if (i) line.append(" · ");
+    const when = new Date(h[key].date + "T12:00:00Z").toLocaleDateString(undefined, {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
+    line.append(label + " " + when);
+    if (h[key].pr && catalog.repository) {
+      line.append(" (");
+      line.append(link("#" + h[key].pr, catalog.repository + "/pull/" + h[key].pr));
+      line.append(")");
+    }
+  });
+  return line;
+}
+
 function problemRow(p, catalog) {
   const row = element("article", undefined, "question");
   const trigger = element("button", undefined, "question-trigger");
@@ -298,6 +325,8 @@ function problemRow(p, catalog) {
     );
   }
   if (p.needs.length) body.append(element("p", "Needed: " + p.needs.join(", ")));
+  const story = challengeHistory(p, catalog);
+  if (story) body.append(story);
 
   const actions = element("div", undefined, "q-actions");
   if (p.play) {

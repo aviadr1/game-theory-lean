@@ -1,4 +1,5 @@
 {
+ "repository": "https://github.com/aviadr1/game-theory-lean",
  "problems": [
   {
    "id": "CapSet/AsymptoticBelowEG",
@@ -25,7 +26,27 @@
    "art": "catalog/CapSet/AsymptoticBelowEG.svg",
    "play": "games.html?game=cap-4",
    "plain": "In the card game SET, a 'cap' is a hand of cards containing no SET. With n features instead of 4, the deck has 3^n cards, and the biggest SET-free hand grows exponentially. A 2017 breakthrough showed it grows no faster than about 2.7551^n. This open challenge asks you to push that growth rate down to 2.755^n, a small-looking step that nobody knows how to make.",
-   "math": "Open problem: show ∃ C > 0 such that for all n ∈ ℕ and every cap set S ⊆ F₃ⁿ (no three distinct points x, y, z with x + y + z = 0), 1000ⁿ·|S| ≤ C·2755ⁿ, i.e. r₃(n) = O(2.755ⁿ), improving the Ellenberg–Gijswijt base ≈ 2.7551."
+   "math": "Open problem: show ∃ C > 0 such that for all n ∈ ℕ and every cap set S ⊆ F₃ⁿ (no three distinct points x, y, z with x + y + z = 0), 1000ⁿ·|S| ≤ C·2755ⁿ, i.e. r₃(n) = O(2.755ⁿ), improving the Ellenberg–Gijswijt base ≈ 2.7551.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "CapSet/Dim2Exact",
@@ -50,7 +71,27 @@
    "art": "catalog/CapSet/Dim2Exact.svg",
    "play": "games.html?game=cap&challenge=CapSet/Dim2Exact",
    "plain": "Take a mini SET deck with only 2 features, so 9 cards. What is the largest hand with no SET in it? The answer is 4: four 'corner' cards avoid every SET, but any 5 cards are forced to contain one. It is the warm-up rung of a ladder that quickly becomes very hard.",
-   "math": "r₃(2) = 4: there is a 4-element cap set in F₃² (no three distinct points with x + y + z = 0), and every cap set in F₃² has fewer than 5 elements."
+   "math": "r₃(2) = 4: there is a 4-element cap set in F₃² (no three distinct points with x + y + z = 0), and every cap set in F₃² has fewer than 5 elements.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "CapSet/Dim3Exact",
@@ -75,7 +116,27 @@
    "art": "catalog/CapSet/Dim3Exact.svg",
    "play": "games.html?game=cap-3&challenge=CapSet/Dim3Exact",
    "plain": "A SET deck with 3 features has 27 cards. The claim is that you can hold 9 cards with no SET among them, but any 10 cards must contain a SET. The next rung after the 9-card warm-up, on the way to the real 81-card game.",
-   "math": "r₃(3) = 9: there is a 9-element cap set in F₃³ (no three distinct points with x + y + z = 0), and every cap set in F₃³ has fewer than 10 elements."
+   "math": "r₃(3) = 9: there is a 9-element cap set in F₃³ (no three distinct points with x + y + z = 0), and every cap set in F₃³ has fewer than 10 elements.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "CapSet/Dim4Exact",
@@ -102,7 +163,27 @@
    "art": "catalog/CapSet/Dim4Exact.svg",
    "play": "games.html?game=cap-4&challenge=CapSet/Dim4Exact",
    "plain": "In the real game of SET (81 cards, 4 features), what is the largest number of cards that can be on the table with no SET? The answer is 20: there is a 20-card layout with no SET, and any 21 cards always contain one. Finding the 20 is easy for a computer; proving 21 is impossible is the hard part.",
-   "math": "r₃(4) = 20: there is a 20-element cap set in F₃⁴ (no three distinct points with x + y + z = 0), and every cap set in F₃⁴ has fewer than 21 elements (Pellegrino 1970)."
+   "math": "r₃(4) = 20: there is a 20-element cap set in F₃⁴ (no three distinct points with x + y + z = 0), and every cap set in F₃⁴ has fewer than 21 elements (Pellegrino 1970).",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "CapSet/Dim5Exact",
@@ -127,7 +208,27 @@
    "art": "catalog/CapSet/Dim5Exact.svg",
    "play": "games.html?game=cap-5&challenge=CapSet/Dim5Exact",
    "plain": "Imagine SET with 5 features: 243 cards. Mathematicians showed in 2002 that the largest hand with no SET has exactly 45 cards. The challenge is to show both that 45 is possible and that 46 is not, with a machine-checked proof.",
-   "math": "r₃(5) = 45: there is a 45-element cap set in F₃⁵ (no three distinct points with x + y + z = 0), and every cap set in F₃⁵ has fewer than 46 elements (Edel–Ferret–Landjev–Storme 2002)."
+   "math": "r₃(5) = 45: there is a 45-element cap set in F₃⁵ (no three distinct points with x + y + z = 0), and every cap set in F₃⁵ has fewer than 46 elements (Edel–Ferret–Landjev–Storme 2002).",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "CapSet/Dim6Exact",
@@ -154,7 +255,27 @@
    "art": "catalog/CapSet/Dim6Exact.svg",
    "play": "games.html?game=cap-6&challenge=CapSet/Dim6Exact",
    "plain": "With 6 features, the SET deck has 729 cards, and the largest SET-free hand has exactly 112 cards. This is the largest size of deck where the answer is known at all, and it was found by computer search. A checked proof would be a first.",
-   "math": "r₃(6) = 112: there is a 112-element cap set in F₃⁶ (no three distinct points with x + y + z = 0), and every cap set in F₃⁶ has fewer than 113 elements (Potechin 2008)."
+   "math": "r₃(6) = 112: there is a 112-element cap set in F₃⁶ (no three distinct points with x + y + z = 0), and every cap set in F₃⁶ has fewer than 113 elements (Potechin 2008).",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "CapSet/Dim7UpperBound",
@@ -182,7 +303,27 @@
    "art": "catalog/CapSet/Dim7UpperBound.svg",
    "play": "games.html?game=cap-7&challenge=CapSet/Dim7UpperBound",
    "plain": "With 7 features, the SET deck has 2187 cards, and nobody knows the largest SET-free hand: it is somewhere between 236 and 288. This open challenge asks you to prove that no SET-free hand of 288 cards exists. Either a proof or a 288-card example would be new mathematics.",
-   "math": "Open problem: every cap set in F₃⁷ (no three distinct points with x + y + z = 0) has fewer than 288 elements, i.e. r₃(7) ≤ 287. Known: 236 ≤ r₃(7) ≤ 288; a counterexample would show r₃(7) = 288."
+   "math": "Open problem: every cap set in F₃⁷ (no three distinct points with x + y + z = 0) has fewer than 288 elements, i.e. r₃(7) ≤ 287. Known: 236 ≤ r₃(7) ≤ 288; a counterexample would show r₃(7) = 288.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Carcassonne/MeepleLock",
@@ -211,7 +352,21 @@
    "art": "catalog/Carcassonne/MeepleLock.svg",
    "play": "games.html?game=tile-farms&challenge=Carcassonne/MeepleLock",
    "plain": "In Carcassonne you place tiles so their edges match, and you may only put a follower (meeple) on a road, city or farm that nobody occupies yet. The idea is to describe the tiles precisely and prove that the only way a player can gain a share of an already-occupied feature is by joining two features together. A second goal is to limit how many separate farms a board of a given size can have.",
-   "math": "Proposed: formalize Carcassonne base tiles as planar edge matching and prove the invariant that a feature can acquire meeples of a player who had none in it only via a merge of features; also bound the number of distinct farms on an n-tile board. Open."
+   "math": "Proposed: formalize Carcassonne base tiles as planar edge matching and prove the invariant that a feature can acquire meeples of a player who had none in it only via a merge of features; also bound the number of distinct farms on an n-tile board. Open.",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:10:53+02:00",
+     "commit": "5edd35fa343d",
+     "pr": 6
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Checkers/Draw",
@@ -238,7 +393,21 @@
    "art": "catalog/Checkers/Draw.svg",
    "play": "games.html?game=checkers&challenge=Checkers/Draw",
    "plain": "Checkers (8x8 draughts) was solved in 2007 after 18 years of computer work: with perfect play by both sides, the game is a draw. The first goal here is to write down the full rules exactly (forced captures, multi-jumps, kings, a draw rule), then verify small endgames, on the long road to a checked proof.",
-   "math": "Proposed: in 8×8 English draughts (forced captures, multi-jumps, kings, a finite draw rule), both players can force at least a draw from the initial position (Schaeffer et al. 2007)."
+   "math": "Proposed: in 8×8 English draughts (forced captures, multi-jumps, kings, a finite draw rule), both players can force at least a draw from the initial position (Schaeffer et al. 2007).",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Chess/KQKMateIn10",
@@ -265,7 +434,21 @@
    "art": "catalog/Chess/KQKMateIn10.svg",
    "play": "games.html?game=chess-kqk&challenge=Chess/KQKMateIn10",
    "plain": "With a king and a queen against a lone king, the stronger side can always force checkmate. Endgame databases show it never takes more than 10 moves with best play. The challenge is to prove this with the full chess rules for these three pieces.",
-   "math": "Proposed: from every legal KQK position with White (K+Q) to move, White can force checkmate in at most 10 moves, and 10 is attained (maximal distance-to-mate)."
+   "math": "Proposed: from every legal KQK position with White (K+Q) to move, White can force checkmate in at most 10 moves, and 10 is attained (maximal distance-to-mate).",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Chess/KRKMateIn16",
@@ -292,7 +475,21 @@
    "art": "catalog/Chess/KRKMateIn16.svg",
    "play": "games.html?game=chess-krk&challenge=Chess/KRKMateIn16",
    "plain": "A king and a rook can always checkmate a lone king, and endgame tables say it never takes more than 16 moves with best play, with some positions needing all 16. Proving this formally is the first step towards reasoning about real chess.",
-   "math": "Proposed: from every legal KRK position with White (K+R) to move, White can force checkmate in at most 16 moves, and this bound is tight."
+   "math": "Proposed: from every legal KRK position with White (K+R) to move, White can force checkmate in at most 16 moves, and this bound is tight.",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Chess/Value",
@@ -317,7 +514,21 @@
    "art": "catalog/Chess/Value.svg",
    "play": "games.html?game=chess&challenge=Chess/Value",
    "plain": "The biggest question in board games: if both sides play perfectly, does chess end in a win for White, a win for Black, or a draw? Most people believe it is a draw, but nobody can prove it. Everything else in this collection is a small step towards making this question approachable.",
-   "math": "Open problem: determine the game-theoretic value of chess from the initial position (White win, draw, or Black win); conjectured to be a draw."
+   "math": "Open problem: determine the game-theoretic value of chess from the initial position (White win, draw, or Black win); conjectured to be a draw.",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Chomp/FirstPlayerWins",
@@ -344,7 +555,27 @@
    "art": "catalog/Chomp/FirstPlayerWins.svg",
    "play": "games.html?game=chomp&challenge=Chomp/FirstPlayerWins",
    "plain": "Chomp is played on a chocolate bar whose corner square is poisoned. Players take turns biting a square plus everything above and to the right of it; whoever must eat the poison loses. On any bar bigger than one square, the first player can always win. The surprise: the proof shows a winning strategy exists without telling you what it is.",
-   "math": "For all m, n ≥ 1 with (m, n) ≠ (1, 1), the first player has a forced win (in finitely many plies) in Chomp on the m × n rectangle, where leaving only the poisoned square (0,0) wins for the mover."
+   "math": "For all m, n ≥ 1 with (m, n) ≠ (1, 1), the first player has a forced win (in finitely many plies) in Chomp on the m × n rectangle, where leaving only the poisoned square (0,0) wins for the mover.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Chomp/GaleTopElementConjecture",
@@ -372,7 +603,27 @@
    "art": "catalog/Chomp/GaleTopElementConjecture.svg",
    "play": "games.html?game=chomp&challenge=Chomp/GaleTopElementConjecture",
    "plain": "In Chomp, one natural first move is the tiniest possible bite: just the single square in the far corner. David Gale conjectured in 1974 that on any bar at least 3 by 3, this smallest bite is never a winning opening. It is still unproved.",
-   "math": "Open problem (Gale): for all m, n ≥ 3, biting only the far corner (m−1, n−1) of the m × n Chomp rectangle is not a winning opening move, i.e. after it the second player (now to move) has a forced win."
+   "math": "Open problem (Gale): for all m, n ≥ 3, biting only the far corner (m−1, n−1) of the m × n Chomp rectangle is not a winning opening move, i.e. after it the second player (now to move) has a forced win.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Chomp/ThreeByNUniqueOpening",
@@ -400,7 +651,27 @@
    "art": "catalog/Chomp/ThreeByNUniqueOpening.svg",
    "play": "games.html?game=chomp&challenge=Chomp/ThreeByNUniqueOpening",
    "plain": "On a Chomp bar with 3 rows and any number of columns, there is exactly one winning first bite, never two. This is not true in general: an 8 by 10 bar has more than one. Proving it for every length needs a careful description of the losing positions.",
-   "math": "For every n ≥ 1, the 3 × n Chomp rectangle (3 rows of length n) has exactly one winning opening move (r, c): ∃! m such that m is legal and either leaves only the poisoned square or leaves a position from which the opponent has no forced win."
+   "math": "For every n ≥ 1, the 3 × n Chomp rectangle (3 rows of length n) has exactly one winning opening move (r, c): ∃! m such that m is legal and either leaves only the poisoned square or leaves a position from which the opponent has no forced win.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "CockroachPoker/BluffRateUnique",
@@ -429,7 +700,27 @@
    "art": "catalog/CockroachPoker/BluffRateUnique.svg",
    "play": "games.html?game=bluff-pass&challenge=CockroachPoker/BluffRateUnique",
    "plain": "In Cockroach Poker you pass a face-down bug card and name a bug, truthfully or not, and the receiver calls 'true' or 'false'. Whoever is wrong takes the card. In a single pass, every stable way of playing has the passer lying exactly half the time and the receiver calling 'true' exactly half the time. No other balance works.",
-   "math": "In the 2×2 zero-sum single-pass game (passer: truth/lie; receiver: call true/false; payoff ±1 to the passer, −1 if the call is correct), every Nash equilibrium (p, q) has p(truth) = 1/2 and q(call true) = 1/2."
+   "math": "In the 2×2 zero-sum single-pass game (passer: truth/lie; receiver: call true/false; payoff ±1 to the passer, −1 if the call is correct), every Nash equilibrium (p, q) has p(truth) = 1/2 and q(call true) = 1/2.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:10:53+02:00",
+     "commit": "5edd35fa343d",
+     "pr": 6
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:10:53+02:00",
+     "commit": "5edd35fa343d",
+     "pr": 6
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "CockroachPoker/Cascade",
@@ -459,7 +750,21 @@
    "art": "catalog/CockroachPoker/Cascade.svg",
    "play": "games.html?game=bluff-chain&challenge=CockroachPoker/Cascade",
    "plain": "In full Cockroach Poker, the receiver can instead peek at the card and pass it on with a new claim, so each player in a chain has to weigh what everyone before them said. With 3 players and 2 bug types, the goal is to work out and prove how often a perfect player should pass rather than call.",
-   "math": "Proposed: in the Cockroach Poker cascade with 3 players and 2 bug types (receivers may call or peek and pass with a new claim), compute and prove the equilibrium pass-versus-call frequencies. Open."
+   "math": "Proposed: in the Cockroach Poker cascade with 3 players and 2 bug types (receivers may call or peek and pass with a new claim), compute and prove the equilibrium pass-versus-call frequencies. Open.",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:10:53+02:00",
+     "commit": "5edd35fa343d",
+     "pr": 6
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "CockroachPoker/SinglePass",
@@ -490,7 +795,33 @@
    "art": "catalog/CockroachPoker/SinglePass.svg",
    "play": "games.html?game=bluff-pass&challenge=CockroachPoker/SinglePass",
    "plain": "One pass in Cockroach Poker: you slide a bug card, name a bug, and the receiver calls 'true' or 'false'; whoever is wrong takes the card. Any predictable habit can be exploited, so there is no fixed best choice for either side. Lying half the time against someone who calls at random is a stable balance, and on average nobody gains.",
-   "math": "In the 2×2 zero-sum single-pass game (payoff to the passer: −1 if the receiver's call is correct, +1 otherwise), no pair of pure strategies is a Nash equilibrium, and (1/2, 1/2) for both players is a Nash equilibrium with value 0."
+   "math": "In the 2×2 zero-sum single-pass game (payoff to the passer: −1 if the receiver's call is correct, +1 otherwise), no pair of pure strategies is a Nash equilibrium, and (1/2, 1/2) for both players is a Nash equilibrium with value 0.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:10:53+02:00",
+     "commit": "5edd35fa343d",
+     "pr": 6
+    },
+    "solved": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:10:53+02:00",
+     "commit": "5edd35fa343d",
+     "pr": 6
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:10:53+02:00",
+     "commit": "5edd35fa343d",
+     "pr": 6
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Codenames/CatchUp",
@@ -517,7 +848,21 @@
    "art": "catalog/Codenames/CatchUp.svg",
    "play": "games.html?game=word-race&challenge=Codenames/CatchUp",
    "plain": "In Codenames, each team tries to get all its words guessed first. If a turn can reveal at most a certain number of words, when can a team that is behind, say 9 words left against 8, still win against a perfect opponent? The goal is to find exactly how strong the clues must be for a comeback.",
-   "math": "Proposed: model a Codenames turn as revealing up to k of one's own words; with 9 vs 8 words remaining and clue strength bounded by k, characterize exactly when the trailing team can still win against a perfect leader. Open."
+   "math": "Proposed: model a Codenames turn as revealing up to k of one's own words; with 9 vs 8 words remaining and clue strength bounded by k, characterize exactly when the trailing team can still win against a perfect leader. Open.",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:10:53+02:00",
+     "commit": "5edd35fa343d",
+     "pr": 6
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "ConnectFour/Board4x4Draw",
@@ -542,7 +887,27 @@
    "art": "catalog/ConnectFour/Board4x4Draw.svg",
    "play": "games.html?game=drop-practice&challenge=ConnectFour/Board4x4Draw",
    "plain": "Connect Four on a small board, 4 columns wide and 4 rows high: drop discs and try to get four in a row. With perfect play neither player can force a win, so the game is a draw. A stepping stone to the full-size game.",
-   "math": "Connect-4 with gravity on a board 4 columns wide and 4 rows high (first to get 4 in a row horizontally, vertically or diagonally wins; full board otherwise draws) is a draw: each player can force a result at least as good as a draw."
+   "math": "Connect-4 with gravity on a board 4 columns wide and 4 rows high (first to get 4 in a row horizontally, vertically or diagonally wins; full board otherwise draws) is a draw: each player can force a result at least as good as a draw.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "ConnectFour/Board6x4SecondWins",
@@ -567,7 +932,27 @@
    "art": "catalog/ConnectFour/Board6x4SecondWins.svg",
    "play": "games.html?game=connect-6x4&challenge=ConnectFour/Board6x4SecondWins",
    "plain": "On a Connect Four board 6 columns wide but only 4 rows high, the player who moves second can always win. That is surprising: going first is normally an advantage, but here the first player eventually runs out of safe moves.",
-   "math": "Connect-4 with gravity on a board 6 columns wide and 4 rows high (4 in a row wins) is a forced win for the second player (Tromp)."
+   "math": "Connect-4 with gravity on a board 6 columns wide and 4 rows high (4 in a row wins) is a forced win for the second player (Tromp).",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "ConnectFour/FirstPlayerWins",
@@ -593,7 +978,27 @@
    "art": "catalog/ConnectFour/FirstPlayerWins.svg",
    "play": "games.html?game=drop&challenge=ConnectFour/FirstPlayerWins",
    "plain": "Standard Connect Four (7 columns, 6 rows) was solved in 1988: the first player can always win, starting in the middle column. A checked proof is a huge challenge, since there are trillions of positions, so it needs clever certified shortcuts.",
-   "math": "Standard Connect Four (7 columns × 6 rows, gravity, 4 in a row) is a forced first-player win (Allen; Allis 1988)."
+   "math": "Standard Connect Four (7 columns × 6 rows, gravity, 4 in a row) is a forced first-player win (Allen; Allis 1988).",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Coup/ChallengeEquilibrium",
@@ -616,7 +1021,27 @@
    "art": "catalog/Coup/ChallengeEquilibrium.svg",
    "play": "games.html?game=claim-duel",
    "plain": "In Coup you can claim a role card you may not really hold, and your opponent can challenge you; whoever is wrong about the challenge pays a price. This challenge models one claim as a bluff-or-honest versus accept-or-challenge game. Whenever bluffing is risky enough, it gives an exact formula for what the claimer earns on average when both sides mix their choices optimally.",
-   "math": "For all p, q, gain, penalty ∈ ℕ with 0 < p < q, gain > 0, penalty > 0 and p(gain + 2·penalty) < q(gain + penalty), the 2×2 game with claimant payoffs (scaled by q) Honest/Accept = p·gain, Honest/Challenge = p(gain+penalty), Bluff/Accept = q·gain, Bluff/Challenge = p(gain+penalty) − (q−p)·penalty has an equilibrium with value p·gain·(gain + 2·penalty)/(gain + penalty)."
+   "math": "For all p, q, gain, penalty ∈ ℕ with 0 < p < q, gain > 0, penalty > 0 and p(gain + 2·penalty) < q(gain + penalty), the 2×2 game with claimant payoffs (scaled by q) Honest/Accept = p·gain, Honest/Challenge = p(gain+penalty), Bluff/Accept = q·gain, Bluff/Challenge = p(gain+penalty) − (q−p)·penalty has an equilibrium with value p·gain·(gain + 2·penalty)/(gain + penalty).",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:34:49+02:00",
+     "commit": "f91bda399b47",
+     "pr": 23
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Coup/HonestPlayIsExploitable",
@@ -641,7 +1066,21 @@
    "art": "catalog/Coup/HonestPlayIsExploitable.svg",
    "play": "games.html?game=claim-reduced&challenge=Coup/HonestPlayIsExploitable",
    "plain": "Is it ever safe to play Coup completely honestly, only claiming roles you actually hold? The idea is to prove that, in a 2-player game with a reduced deck, an honest player can be beaten more than half the time by a suitable opponent strategy. That would show bluffing is not optional.",
-   "math": "Proposed: in 2-player Coup with a reduced deck, from the standard deal, some opponent strategy beats the strategy 'never claim a role you do not hold' with probability > 1/2. Requires an extensive-form imperfect-information framework. Open."
+   "math": "Proposed: in 2-player Coup with a reduced deck, from the standard deal, some opponent strategy beats the strategy 'never claim a role you do not hold' with probability > 1/2. Requires an extensive-form imperfect-information framework. Open.",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Coup/ThreePlayerCorrelatedEq",
@@ -669,7 +1108,27 @@
    "art": "catalog/Coup/ThreePlayerCorrelatedEq.svg",
    "play": "games.html?game=standoff-3&challenge=Coup/ThreePlayerCorrelatedEq",
    "plain": "Three Coup players each have one life left, and each can attack the player on the left, attack the one on the right, or lie low. A truce where everyone lies low is unstable, because anyone gains by attacking. This challenge asks for a 'referee' that secretly recommends moves to each player, such that nobody gains by disobeying, everyone gets a fair equal share, and the recommendations are genuinely coordinated rather than independent coin flips.",
-   "math": "In the 3-player standoff with actions {attack left, attack right, lay low} and zero-sum payoffs (sole survivor +4, each of two survivors +1, eliminated −2, 0 or 3 survivors 0), there is a correlated equilibrium σ on Fin 3³ with expected payoff 0 for each player such that σ is not the product of any three independent mixed strategies."
+   "math": "In the 3-player standoff with actions {attack left, attack right, lay low} and zero-sum payoffs (sole survivor +4, each of two survivors +1, eliminated −2, 0 or 3 survivors 0), there is a correlated equilibrium σ on Fin 3³ with expected payoff 0 for each player such that σ is not the product of any three independent mixed strategies.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "ExplodingKittens/DrawOnlyOdds",
@@ -694,7 +1153,21 @@
    "art": "catalog/ExplodingKittens/DrawOnlyOdds.svg",
    "play": "games.html?game=bomb-draw&challenge=ExplodingKittens/DrawOnlyOdds",
    "plain": "Two players take turns drawing from a shuffled deck of n cards, one of which is an Exploding Kitten, and whoever draws it loses. The first player is slightly more likely to explode when n is odd, and exactly as likely as the other player when n is even. The goal is to prove the exact odds, as a first step to handling chance in game proofs.",
-   "math": "Proposed: two players alternately draw from a uniformly shuffled deck of n cards containing exactly one Exploding Kitten and no Defuse; the first player draws the kitten with probability ⌈n/2⌉/n."
+   "math": "Proposed: two players alternately draw from a uniformly shuffled deck of n cards containing exactly one Exploding Kitten and no Defuse; the first player draws the kitten with probability ⌈n/2⌉/n.",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "ExplodingKittens/SkipTiming",
@@ -719,7 +1192,21 @@
    "art": "catalog/ExplodingKittens/SkipTiming.svg",
    "play": "games.html?game=bomb-skip&challenge=ExplodingKittens/SkipTiming",
    "plain": "In a two-player Exploding Kittens game with one kitten in the deck, each player also holds some Skip cards that let them end a turn without drawing. When should you use a Skip? The guess is: only once the chance of drawing the kitten gets high enough. Nobody has worked out the exact rule, so this is an original open question.",
-   "math": "Proposed (open): in 2-player Exploding Kittens with one Exploding Kitten, no Defuse, and each player holding some Skip cards, characterize the optimal Skip policy as a function of deck size and Skip counts and prove it optimal; conjectured to be a threshold rule on the kitten's draw probability."
+   "math": "Proposed (open): in 2-player Exploding Kittens with one Exploding Kitten, no Defuse, and each player holding some Skip cards, characterize the optimal Skip policy as a function of deck size and Skip counts and prove it optimal; conjectured to be a threshold rule on the kitten's draw probability.",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Go/Go19",
@@ -744,7 +1231,21 @@
    "art": "catalog/Go/Go19.svg",
    "play": "games.html?game=go-19&challenge=Go/Go19",
    "plain": "The other great board-game question: on the full 19 by 19 Go board, if both players play perfectly, who wins, and by how much? Computers now beat every human, but nobody is anywhere near a proof.",
-   "math": "Open problem: determine the game-theoretic value (winner and margin) of 19×19 Go under optimal play."
+   "math": "Open problem: determine the game-theoretic value (winner and margin) of 19×19 Go under optimal play.",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Go/Go5x5",
@@ -771,7 +1272,21 @@
    "art": "catalog/Go/Go5x5.svg",
    "play": "games.html?game=go&challenge=Go/Go5x5",
    "plain": "On a small 5 by 5 Go board, computer search has shown that Black, moving first, wins by 25 points, that is, Black can claim the whole board. The rules matter: points are counted by area, and repeating any earlier board position is forbidden.",
-   "math": "Proposed: 5×5 Go with area scoring and positional superko has value +25 for Black (first player) under optimal play (computer-solved)."
+   "math": "Proposed: 5×5 Go with area scoring and positional superko has value +25 for Black (first player) under optimal play (computer-solved).",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "GobbletGobblers/FirstPlayerWins",
@@ -796,7 +1311,21 @@
    "art": "catalog/GobbletGobblers/FirstPlayerWins.svg",
    "play": "games.html?game=gobblers&challenge=GobbletGobblers/FirstPlayerWins",
    "plain": "Gobblet Gobblers is tic-tac-toe where bigger pieces can swallow smaller ones and pieces can be moved. It is already proved here that the first player can force a win. What remains is translating that proof into the standard language used for all the other games in this collection.",
-   "math": "Proposed: restate the known first-player win in Gobblet Gobblers as Game.FirstPlayerWins and prove a bridge theorem from SymmetricGame.WinsIn to Game.Forces."
+   "math": "Proposed: restate the known first-player win in Gobblet Gobblers as Game.FirstPlayerWins and prove a bridge theorem from SymmetricGame.WinsIn to Game.Forces.",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T01:01:01+02:00",
+     "commit": "0b6deeef8c76",
+     "pr": 62
+    }
+   }
   },
   {
    "id": "GobbletGobblers/OptimalWinPly",
@@ -840,7 +1369,33 @@
    "art": "catalog/GobbletGobblers/OptimalWinPly.svg",
    "play": "games.html?game=gobblers&challenge=GobbletGobblers/OptimalWinPly",
    "plain": "Gobblet Gobblers is tic-tac-toe with nesting pieces in three sizes that can cover smaller ones and be moved around. From the empty board, the first player can always win within 13 single moves (7 of their own), starting with a large piece in the center. The defender can always survive at least that long: no plan wins in 11 or fewer.",
-   "math": "In Gobblet Gobblers from the empty board, the first player has a strategy that forces a win within 13 plies (WinsIn 13), and no strategy forces a win within 11 plies; so the optimal win length is exactly 13 plies."
+   "math": "In Gobblet Gobblers from the empty board, the first player has a strategy that forces a win within 13 plies (WinsIn 13), and no strategy forces a win within 11 plies; so the optimal win length is exactly 13 plies.",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T20:53:10+02:00",
+     "commit": "b1a583daa723",
+     "pr": 1
+    },
+    "solved": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T20:53:10+02:00",
+     "commit": "b1a583daa723",
+     "pr": 1
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T01:13:18+02:00",
+     "commit": "8d95e89a63ae",
+     "pr": 61
+    }
+   }
   },
   {
    "id": "Hanabi/TwoPlayerOptimalScore",
@@ -866,7 +1421,27 @@
    "art": "catalog/Hanabi/TwoPlayerOptimalScore.svg",
    "play": "games.html?game=blind-stacks&challenge=Hanabi/TwoPlayerOptimalScore",
    "plain": "Hanabi is a cooperative card game where you see your partner's cards but never your own, and you build fireworks together using limited hints. The best score is 25. Can two players following a fair, legal strategy average at least 24.8 over every possible shuffle of the deck? The best computer players reach about 24.78, so this is open either way.",
-   "math": "Open problem: does there exist a deterministic policy Obs → Action (seeing only the partner's hand, public state and history, never one's own cards or the deck order) for standard 2-player 50-card Hanabi whose average final score over all 50! orderings of the deck (score 0 if all fuses are lost) is ≥ 24.8?"
+   "math": "Open problem: does there exist a deterministic policy Obs → Action (seeing only the partner's hand, public state and history, never one's own cards or the deck order) for standard 2-player 50-card Hanabi whose average final score over all 50! orderings of the deck (score 0 if all fuses are lost) is ≥ 24.8?",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Hex/Board3x3Win",
@@ -891,7 +1466,27 @@
    "art": "catalog/Hex/Board3x3Win.svg",
    "play": "games.html?game=hex&challenge=Hex/Board3x3Win",
    "plain": "Hex is played on a diamond-shaped board of hexagons; one player tries to link top to bottom, the other left to right. On a small 3 by 3 board, the first player can always win, for instance by starting in the middle. A concrete warm-up before the general theorem.",
-   "math": "Hex on the 3×3 board is a forced first-player win (first player connects top to bottom, second player left to right)."
+   "math": "Hex on the 3×3 board is a forced first-player win (first player connects top to bottom, second player left to right).",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Hex/FirstPlayerWins",
@@ -918,7 +1513,27 @@
    "art": "catalog/Hex/FirstPlayerWins.svg",
    "play": "games.html?game=hex-7&challenge=Hex/FirstPlayerWins",
    "plain": "In Hex on any square board, of any size, the first player can always force a win. The famous proof (due to John Nash) never says how: if the second player had a winning plan, the first player could steal it, and an extra stone never hurts. Combined with the fact that Hex cannot end in a draw, a first-player win follows.",
-   "math": "For every n > 0, Hex on the n × n board is a forced first-player win (first player connects top and bottom rows, second player left and right columns)."
+   "math": "For every n > 0, Hex on the n × n board is a forced first-player win (first player connects top and bottom rows, second player left and right columns).",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T23:09:25+02:00",
+     "commit": "96e8c6978473",
+     "pr": 33
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Hex/NoDraws",
@@ -943,7 +1558,27 @@
    "art": "catalog/Hex/NoDraws.svg",
    "play": "games.html?game=hex-5&challenge=Hex/NoDraws",
    "plain": "When a Hex board is completely filled with stones, exactly one player has a connected chain across: either top-to-bottom for the first player or left-to-right for the second, never both and never neither. That is why Hex can never end in a draw. Surprisingly, this fact is equivalent to a deep theorem in topology.",
-   "math": "For every n > 0 and every full n × n Hex board (each cell holding a stone of either player, in any arrangement), exactly one of the following holds: the first player's stones connect the top and bottom rows, or the second player's stones connect the left and right columns."
+   "math": "For every n > 0 and every full n × n Hex board (each cell holding a stone of either player, in any arrangement), exactly one of the following holds: the first player's stones connect the top and bottom rows, or the second player's stones connect the left and right columns.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T23:07:20+02:00",
+     "commit": "331e33580e7c",
+     "pr": 25
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "KInARow/BreakerWins6",
@@ -970,7 +1605,27 @@
    "art": "catalog/KInARow/BreakerWins6.svg",
    "play": "games.html?game=breaker-6&challenge=KInARow/BreakerWins6",
    "plain": "On an endless sheet of graph paper, one player (the Maker) tries to get 6 of their marks in a straight line, while the other (the Breaker) only tries to stop them. For 5 in a row the Maker wins, and for 8 or more the Breaker can block forever. Nobody knows who wins for 6. This open challenge asks you to prove the Breaker wins.",
-   "math": "Open problem: in the Maker–Breaker game on ℤ² (Maker moves first; Maker wins by claiming 6 consecutive cells horizontally, vertically or diagonally), Breaker has a strategy that prevents Maker from ever completing such a line."
+   "math": "Open problem: in the Maker–Breaker game on ℤ² (Maker moves first; Maker wins by claiming 6 consecutive cells horizontally, vertically or diagonally), Breaker has a strategy that prevents Maker from ever completing such a line.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "KInARow/BreakerWins7",
@@ -998,7 +1653,27 @@
    "art": "catalog/KInARow/BreakerWins7.svg",
    "play": "games.html?game=breaker-7&challenge=KInARow/BreakerWins7",
    "plain": "On an endless grid, the Maker tries to place 7 marks in a straight line and the Breaker tries to stop them forever. Most experts believe the Breaker wins, but it has never been proved; it is one of the famous open problems about such games. A proof, or a winning Maker strategy, would settle it.",
-   "math": "Open problem: in the Maker–Breaker game on ℤ² (Maker moves first; Maker wins by claiming 7 consecutive cells horizontally, vertically or diagonally), Breaker has a strategy that prevents Maker from ever completing such a line (conjectured true)."
+   "math": "Open problem: in the Maker–Breaker game on ℤ² (Maker moves first; Maker wins by claiming 7 consecutive cells horizontally, vertically or diagonally), Breaker has a strategy that prevents Maker from ever completing such a line (conjectured true).",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "KInARow/BreakerWins8",
@@ -1025,7 +1700,27 @@
    "art": "catalog/KInARow/BreakerWins8.svg",
    "play": "games.html?game=breaker-8&challenge=KInARow/BreakerWins8",
    "plain": "On an endless grid, the Maker wants 8 marks in a straight line, and the Breaker tries to stop them. The Breaker can block forever, but not with the simple trick of pairing up squares. The known proof cuts the plane into small Z-shaped pieces and defends each piece separately.",
-   "math": "In the Maker–Breaker game on ℤ² (Maker moves first; Maker wins by claiming 8 consecutive cells horizontally, vertically or diagonally), Breaker has a strategy that prevents Maker from ever completing such a line (Zetters 1980)."
+   "math": "In the Maker–Breaker game on ℤ² (Maker moves first; Maker wins by claiming 8 consecutive cells horizontally, vertically or diagonally), Breaker has a strategy that prevents Maker from ever completing such a line (Zetters 1980).",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "KInARow/BreakerWins9",
@@ -1052,7 +1747,27 @@
    "art": "catalog/KInARow/BreakerWins9.svg",
    "play": "games.html?game=breaker-9&challenge=KInARow/BreakerWins9",
    "plain": "On an endless grid, the Maker wants 9 marks in a straight line, and the Breaker tries to stop them. The Breaker wins with a neat trick: squares are paired up in a repeating 8 by 8 pattern, and whenever the Maker takes one square of a pair, the Breaker takes the other.",
-   "math": "In the Maker–Breaker game on ℤ² (Maker moves first; Maker wins by claiming 9 consecutive cells horizontally, vertically or diagonally), Breaker has a strategy that prevents Maker from ever completing such a line (Hales–Jewett pairing strategy)."
+   "math": "In the Maker–Breaker game on ℤ² (Maker moves first; Maker wins by claiming 9 consecutive cells horizontally, vertically or diagonally), Breaker has a strategy that prevents Maker from ever completing such a line (Hales–Jewett pairing strategy).",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Kalah/Kalah64",
@@ -1079,7 +1794,21 @@
    "art": "catalog/Kalah/Kalah64.svg",
    "play": "games.html?game=kalah-6x4&challenge=Kalah/Kalah64",
    "plain": "Kalah is a classic mancala game where you sow seeds around a board of pits, earning extra turns and captures. With 6 pits per side and 4 seeds in each, computer search showed the first player can always win. The task is to formalize the rules (stating which variant) and prove that result.",
-   "math": "Proposed: Kalah(6,4) (6 pits per side, 4 seeds per pit; rule variant for empty-pit capture and end-of-game sweep to be specified) is a forced first-player win."
+   "math": "Proposed: Kalah(6,4) (6 pits per side, 4 seeds per pit; rule variant for empty-pit capture and end-of-game sweep to be specified) is a forced first-player win.",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Kalah/SmallBoards",
@@ -1106,7 +1835,21 @@
    "art": "catalog/Kalah/SmallBoards.svg",
    "play": "games.html?game=sowing&challenge=Kalah/SmallBoards",
    "plain": "Before tackling full-size Kalah, start small: write down the rules of this mancala game and let the computer prove who wins on tiny boards, such as 2 pits with 2 seeds or 3 pits with 3 seeds.",
-   "math": "Proposed: formalize Kalah(m,n) (m pits per side, n seeds per pit) and determine and prove the game value of small instances such as Kalah(2,2), Kalah(3,3), … by kernel-checked search."
+   "math": "Proposed: formalize Kalah(m,n) (m pits per side, n seeds per pit) and determine and prove the game value of small instances such as Kalah(2,2), Kalah(3,3), … by kernel-checked search.",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "KuhnPoker/Value",
@@ -1131,7 +1874,27 @@
    "art": "catalog/KuhnPoker/Value.svg",
    "play": "games.html?game=kuhn&challenge=KuhnPoker/Value",
    "plain": "Kuhn poker is the simplest real poker: three cards (jack, queen, king), one card each, one round of betting. It is the smallest game where perfect play includes bluffing. With best play on both sides, the player who acts first loses on average 1/18 of a chip per hand.",
-   "math": "Two-player Kuhn poker (cards J<Q<K, ante 1, one betting round with bet size 1, 6 equally likely deals) has value −1/18 for the first player: there is a behavioral Nash equilibrium (s1, s2) with expected payoff to player 1 equal to −1/18."
+   "math": "Two-player Kuhn poker (cards J<Q<K, ante 1, one betting round with bet size 1, 6 equally likely deals) has value −1/18 for the first player: there is a behavioral Nash equilibrium (s1, s2) with expected payoff to player 1 equal to −1/18.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:38:52+02:00",
+     "commit": "b70f2d5cfee9",
+     "pr": 24
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "KuhnPoker3/ExactNashEquilibrium",
@@ -1159,7 +1922,27 @@
    "art": "catalog/KuhnPoker3/ExactNashEquilibrium.svg",
    "play": "games.html?game=kuhn-3&challenge=KuhnPoker3/ExactNashEquilibrium",
    "plain": "Kuhn poker for three players uses just four cards (jack, queen, king, ace); each player gets one card and there is a single round of betting. The challenge is to write down, with exact fractions, a strategy for each player such that nobody can do better by changing only their own play, and to have the computer check it.",
-   "math": "There exist rational behavioral strategies (s1, s2, s3) for 3-player Kuhn poker (4-card deck J<Q<K<A, ante 1, one limit betting round with bet size 1, 24 equally likely deals) forming a Nash equilibrium: no player can increase their expected payoff by unilaterally switching to any other behavioral strategy."
+   "math": "There exist rational behavioral strategies (s1, s2, s3) for 3-player Kuhn poker (4-card deck J<Q<K<A, ante 1, one limit betting round with bet size 1, 24 equally likely deals) forming a Nash equilibrium: no player can increase their expected payoff by unilaterally switching to any other behavioral strategy.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "KuhnPoker3/NonInterchangeableNash",
@@ -1186,7 +1969,27 @@
    "art": "catalog/KuhnPoker3/NonInterchangeableNash.svg",
    "play": "games.html?game=kuhn-3",
    "plain": "In two-player poker-like games, you can mix and match stable strategies: if both sides each play some stable strategy, the result is still stable. With three players this breaks. The challenge is to find two different stable ways to play three-player Kuhn poker such that player 1 using the first while players 2 and 3 use the second is no longer stable.",
-   "math": "In 3-player Kuhn poker (4-card deck, one betting round) there exist behavioral Nash equilibria (s1, s2, s3) and (t1, t2, t3) such that (s1, t2, t3) is not a Nash equilibrium."
+   "math": "In 3-player Kuhn poker (4-card deck, one betting round) there exist behavioral Nash equilibria (s1, s2, s3) and (t1, t2, t3) such that (s1, t2, t3) is not a Nash equilibrium.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "LeducPoker/ExactNashEquilibrium",
@@ -1212,7 +2015,27 @@
    "art": "catalog/LeducPoker/ExactNashEquilibrium.svg",
    "play": "games.html?game=leduc&challenge=LeducPoker/ExactNashEquilibrium",
    "plain": "Leduc Hold'em is a small poker game used to test poker AIs: six cards, two betting rounds, and one shared card revealed in the middle. Computers can find near-perfect strategies with decimal arithmetic, but nobody has written down an exactly perfect pair of strategies in fractions and had it checked. That is the challenge.",
-   "math": "There exist rational behavioral strategies (s1, s2) for 2-player Leduc Hold'em (6 cards: two each of J, Q, K; 120 deals; two betting rounds with bet sizes 2 and 4 and at most 2 bets per round) forming a Nash equilibrium: neither player can improve their expected payoff by any unilateral deviation."
+   "math": "There exist rational behavioral strategies (s1, s2) for 2-player Leduc Hold'em (6 cards: two each of J, Q, K; 120 deals; two betting rounds with bet sizes 2 and 4 and at most 2 bets per round) forming a Nash equilibrium: neither player can improve their expected payoff by any unilateral deviation.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "MNK/Board2x2Win",
@@ -1235,7 +2058,27 @@
    "art": "catalog/MNK/Board2x2Win.svg",
    "play": "games.html?game=mini&challenge=MNK/Board2x2Win",
    "plain": "Tic-tac-toe on a tiny 2 by 2 board where two in a row wins. The first player always wins: whatever the opponent does, the second mark makes a line. A warm-up for writing a first game proof.",
-   "math": "The (2,2,2)-game (2 in a row, horizontally, vertically or diagonally, on a 2×2 board) is a forced first-player win."
+   "math": "The (2,2,2)-game (2 in a row, horizontally, vertically or diagonally, on a 2×2 board) is a forced first-player win.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "MNK/Board4x3Win",
@@ -1260,7 +2103,27 @@
    "art": "catalog/MNK/Board4x3Win.svg",
    "play": "games.html?game=wide&challenge=MNK/Board4x3Win",
    "plain": "Ordinary tic-tac-toe is a draw. Add just one extra column, making the board 4 wide and 3 high, still needing three in a row, and the first player can always win. A single column tips the balance.",
-   "math": "The (4,3,3)-game (3 in a row on a board 4 columns wide and 3 rows high) is a forced first-player win."
+   "math": "The (4,3,3)-game (3 in a row on a board 4 columns wide and 3 rows high) is a forced first-player win.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "MNK/CornerFork",
@@ -1285,7 +2148,27 @@
    "art": "catalog/MNK/CornerFork.svg",
    "play": "games.html?game=corner-fork&challenge=MNK/CornerFork",
    "plain": "A tic-tac-toe puzzle: X takes a corner, O takes the edge next to it, X takes the center, O blocks the opposite corner. Now X can make a fork, two threats at once, and win whatever O does. The challenge is to prove it.",
-   "math": "In 3×3 tic-tac-toe, after the legal opening X:s0, O:s1, X:s4, O:s8 (squares numbered 0–8 row-major), the first player (X, to move) can force a win."
+   "math": "In 3×3 tic-tac-toe, after the legal opening X:s0, O:s1, X:s4, O:s8 (squares numbered 0–8 row-major), the first player (X, to move) can force a win.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "MNK/Gomoku",
@@ -1310,7 +2193,27 @@
    "art": "catalog/MNK/Gomoku.svg",
    "play": "games.html?game=gomoku&challenge=MNK/Gomoku",
    "plain": "Gomoku is five-in-a-row on a 15 by 15 board. In the freestyle version, where six or more in a row also counts, the first player can always win; this was shown by computer search in the 1990s. A checked proof needs a compact way to describe chains of threats.",
-   "math": "Freestyle gomoku, the (15,15,5)-game (5 or more in a row on 15×15), is a forced first-player win (Allis 1994)."
+   "math": "Freestyle gomoku, the (15,15,5)-game (5 or more in a row on 15×15), is a forced first-player win (Allis 1994).",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "MNK/StrategyStealing",
@@ -1335,7 +2238,27 @@
    "art": "catalog/MNK/StrategyStealing.svg",
    "play": "games.html?game=wide&challenge=MNK/StrategyStealing",
    "plain": "In any game of 'get k in a row' on any rectangular board, the second player can never have a guaranteed win. The reason is a clever trick: an extra mark of your own never hurts, so the first player could just copy any winning plan of the second player.",
-   "math": "For all m, n, k ∈ ℕ, the (m,n,k)-game (board m columns × n rows, first to get k in a row wins, full board draws) is not a forced second-player win."
+   "math": "For all m, n, k ∈ ℕ, the (m,n,k)-game (board m columns × n rows, first to get k in a row wins, full board draws) is not a forced second-player win.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "MNK/TicTacToeDraw",
@@ -1362,7 +2285,33 @@
    "art": "catalog/MNK/TicTacToeDraw.svg",
    "play": "games.html?game=tic-tac-toe&challenge=MNK/TicTacToeDraw",
    "plain": "The game every child figures out: tic-tac-toe ends in a draw if both players play well. X cannot force a win and neither can O. Here this is checked exhaustively by a computer proof.",
-   "math": "3×3 tic-tac-toe (the (3,3,3)-game) is a draw: the first player can force a result ≥ 0 and the second player can force a result ≤ 0."
+   "math": "3×3 tic-tac-toe (the (3,3,3)-game) is a draw: the first player can force a result ≥ 0 and the second player can force a result ≤ 0.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "solved": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "MatrixClassics/MatchingPenniesEquilibrium",
@@ -1387,7 +2336,27 @@
    "art": "catalog/MatrixClassics/MatchingPenniesEquilibrium.svg",
    "play": "games.html?game=pennies&challenge=MatrixClassics/MatchingPenniesEquilibrium",
    "plain": "Two players each secretly show a coin as heads or tails; one wins if they match, the other if they differ. No fixed choice is safe. Flipping a fair coin (half heads, half tails) is the stable choice for both: neither can gain by switching.",
-   "math": "In Matching Pennies (2×2, row payoff +1 on match and −1 otherwise), the uniform pair ((1/2, 1/2), (1/2, 1/2)) is a Nash equilibrium: no pure deviation improves either player's expected payoff."
+   "math": "In Matching Pennies (2×2, row payoff +1 on match and −1 otherwise), the uniform pair ((1/2, 1/2), (1/2, 1/2)) is a Nash equilibrium: no pure deviation improves either player's expected payoff.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "MatrixClassics/PenaltyKickEquilibrium",
@@ -1412,7 +2381,27 @@
    "art": "catalog/MatrixClassics/PenaltyKickEquilibrium.svg",
    "play": "games.html?game=kicks&challenge=MatrixClassics/PenaltyKickEquilibrium",
    "plain": "A penalty kicker scores 2 points kicking to their strong side and 1 point to their weak side, but nothing if the goalkeeper guesses right. Kicking half-and-half is no longer best. The challenge is to show that the kicker's average score under best play on both sides is exactly 2/3 of a point, using an uneven mix.",
-   "math": "The 2×2 zero-sum game with kicker payoffs (L,L)=0, (L,R)=1, (R,L)=2, (R,R)=0 has value 2/3: there is a mixed Nash equilibrium with expected row payoff 2/3 (namely (2/3, 1/3) vs (1/3, 2/3))."
+   "math": "The 2×2 zero-sum game with kicker payoffs (L,L)=0, (L,R)=1, (R,L)=2, (R,R)=0 has value 2/3: there is a mixed Nash equilibrium with expected row payoff 2/3 (namely (2/3, 1/3) vs (1/3, 2/3)).",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "MatrixClassics/RPSLSUniformEquilibrium",
@@ -1437,7 +2426,27 @@
    "art": "catalog/MatrixClassics/RPSLSUniformEquilibrium.svg",
    "play": "games.html?game=five&challenge=MatrixClassics/RPSLSUniformEquilibrium",
    "plain": "Rock-paper-scissors-lizard-Spock has five choices, and each one beats exactly two others. The only stable way to play is to pick each of the five equally often. Any bias, however small, can be exploited.",
-   "math": "In 5×5 Rock–Paper–Scissors–Lizard–Spock (each action beats two and loses to two, payoff ±1, 0 on ties), the uniform pair is a Nash equilibrium, and every Nash equilibrium (x, y) has x = y = (1/5, …, 1/5)."
+   "math": "In 5×5 Rock–Paper–Scissors–Lizard–Spock (each action beats two and loses to two, payoff ±1, 0 on ties), the uniform pair is a Nash equilibrium, and every Nash equilibrium (x, y) has x = y = (1/5, …, 1/5).",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Nim/Bouton",
@@ -1462,7 +2471,27 @@
    "art": "catalog/Nim/Bouton.svg",
    "play": "games.html?game=nim&challenge=Nim/Bouton",
    "plain": "In Nim there are several heaps of stones, and on your turn you take any number of stones from one heap; whoever takes the last stone wins. Write each heap size in binary and combine them with 'add without carrying'. The player about to move is doomed exactly when the result is zero. This 1901 theorem started the mathematics of games.",
-   "math": "For every finite list of heap sizes hs, Nim (normal play) from hs is a second-player win (the player to move loses) iff the nim-sum h₁ ⊕ h₂ ⊕ … ⊕ hₖ (bitwise XOR) equals 0."
+   "math": "For every finite list of heap sizes hs, Nim (normal play) from hs is a second-player win (the player to move loses) iff the nim-sum h₁ ⊕ h₂ ⊕ … ⊕ hₖ (bitwise XOR) equals 0.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Nim/TwoEqualHeaps",
@@ -1487,7 +2516,27 @@
    "art": "catalog/Nim/TwoEqualHeaps.svg",
    "play": "games.html?game=nim&challenge=Nim/TwoEqualHeaps",
    "plain": "Nim with two heaps of the same size, say 7 and 7. The second player always wins by copying: whatever the first player takes from one heap, take the same amount from the other. The heaps stay equal until the second player takes the last stone.",
-   "math": "For every n ∈ ℕ, two-heap Nim (normal play) starting from heaps (n, n) is a second-player win."
+   "math": "For every n ∈ ℕ, two-heap Nim (normal play) starting from heaps (n, n) is a second-player win.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Othello/Othello4",
@@ -1512,7 +2561,27 @@
    "art": "catalog/Othello/Othello4.svg",
    "play": "games.html?game=reversi-practice&challenge=Othello/Othello4",
    "plain": "Othello (Reversi) on a tiny 4 by 4 board: place discs to trap and flip your opponent's discs, and whoever has more discs at the end wins. On this small board, the second player (White) can always win with perfect play.",
-   "math": "Othello on the 4×4 board (standard centre start, Black first, forced passes, score = #black − #white when neither side can move) is a forced win for the second player (White)."
+   "math": "Othello on the 4×4 board (standard centre start, Black first, forced passes, score = #black − #white when neither side can move) is a forced win for the second player (White).",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Othello/Othello6",
@@ -1537,7 +2606,27 @@
    "art": "catalog/Othello/Othello6.svg",
    "play": "games.html?game=reversi-6&challenge=Othello/Othello6",
    "plain": "On a 6 by 6 Othello board, the second player (White) can always win, by 20 discs to 16 with perfect play, as found by computer in 1993. The challenge is a compact proof that a computer can check.",
-   "math": "Othello on the 6×6 board (standard centre start, Black first, score = #black − #white) is a forced win for the second player (White) (Feinstein 1993)."
+   "math": "Othello on the 6×6 board (standard centre start, Black first, score = #black − #white) is a forced win for the second player (White) (Feinstein 1993).",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Othello/Othello8",
@@ -1562,7 +2651,27 @@
    "art": "catalog/Othello/Othello8.svg",
    "play": "games.html?game=reversi&challenge=Othello/Othello8",
    "plain": "Standard 8 by 8 Othello was solved by computer in 2023: with perfect play by both sides, the game ends in a draw, 32 discs each. Turning that enormous computation into a proof a computer can check is a moonshot.",
-   "math": "Othello on the 8×8 board (standard start, Black first, score = #black − #white) is a draw: Black can force a score ≥ 0 and White can force a score ≤ 0 (Takizawa 2023)."
+   "math": "Othello on the 8×8 board (standard start, Black first, score = #black − #white) is a draw: Black can force a score ≥ 0 and White can force a score ≤ 0 (Takizawa 2023).",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "RockPaperScissors/UniformEquilibrium",
@@ -1587,7 +2696,27 @@
    "art": "catalog/RockPaperScissors/UniformEquilibrium.svg",
    "play": "games.html?game=rps&challenge=RockPaperScissors/UniformEquilibrium",
    "plain": "In rock-paper-scissors, if both players pick rock, paper and scissors with equal chance, neither can do better by changing their habit. This is the simplest example of a stable mixed strategy, and a good first proof.",
-   "math": "In rock–paper–scissors (3×3, payoff +1 win, −1 loss, 0 tie), the uniform pair ((1/3,1/3,1/3), (1/3,1/3,1/3)) is a Nash equilibrium."
+   "math": "In rock–paper–scissors (3×3, payoff +1 win, −1 loss, 0 tie), the uniform pair ((1/3,1/3,1/3), (1/3,1/3,1/3)) is a Nash equilibrium.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "RockPaperScissors/UniqueEquilibrium",
@@ -1612,7 +2741,27 @@
    "art": "catalog/RockPaperScissors/UniqueEquilibrium.svg",
    "play": "games.html?game=rps&challenge=RockPaperScissors/UniqueEquilibrium",
    "plain": "Playing rock, paper and scissors equally often is not just one stable strategy, it is the only one. If you lean even slightly towards rock, an opponent can exploit it by playing more paper. Bluffing has to be perfectly balanced.",
-   "math": "In rock–paper–scissors, every Nash equilibrium (x, y) (non-negative integer weight vectors with positive total) has x₀ = x₁ = x₂ and y₀ = y₁ = y₂, i.e. both players mix uniformly."
+   "math": "In rock–paper–scissors, every Nash equilibrium (x, y) (non-negative integer weight vectors with positive total) has x₀ = x₁ = x₂ and y₀ = y₁ = y₂, i.e. both players mix uniformly.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "RubiksCube/GodsNumber",
@@ -1637,7 +2786,27 @@
    "art": "catalog/RubiksCube/GodsNumber.svg",
    "play": "games.html?game=cube-superflip&challenge=RubiksCube/GodsNumber",
    "plain": "However scrambled a Rubik's Cube is, it can always be solved in 20 moves or fewer, counting any turn of a face (quarter or half) as one move. This 'God's number' was proved in 2010 using about 35 years of computer time. A machine-checked proof would need clever new ways to compress that computation.",
-   "math": "Every 3×3×3 cube state reachable from solved by face turns can be solved by a sequence of at most 20 half-turn-metric moves (the 18 turns X, X², X³ for X ∈ {U, R, F, D, L, B})."
+   "math": "Every 3×3×3 cube state reachable from solved by face turns can be solved by a sequence of at most 20 half-turn-metric moves (the 18 turns X, X², X³ for X ∈ {U, R, F, D, L, B}).",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "RubiksCube/PocketGodsNumber",
@@ -1662,7 +2831,27 @@
    "art": "catalog/RubiksCube/PocketGodsNumber.svg",
    "play": "games.html?game=cube-2&challenge=RubiksCube/PocketGodsNumber",
    "plain": "The 2x2x2 'pocket cube' has about 3.7 million positions. Every one of them can be solved in 11 moves or fewer (counting quarter and half turns as one move), and some positions really need all 11.",
-   "math": "For the 2×2×2 cube (corners only, generated by the 9 moves U, R, F and their squares and cubes): every reachable state is solvable in ≤ 11 such moves, and some reachable state cannot be solved in fewer than 11."
+   "math": "For the 2×2×2 cube (corners only, generated by the 9 moves U, R, F and their squares and cubes): every reachable state is solvable in ≤ 11 such moves, and some reachable state cannot be solved in fewer than 11.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "RubiksCube/PreserveCrossEdge",
@@ -1688,7 +2877,27 @@
    "art": "catalog/RubiksCube/PreserveCrossEdge.svg",
    "play": "games.html?game=cube-cross&challenge=RubiksCube/PreserveCrossEdge",
    "plain": "A beginner's Rubik's Cube step: with white on the bottom, you build the white cross by bringing edge pieces down one at a time, using a double turn of the front face. This challenge checks that this double turn never disturbs a white edge already solved at the bottom-right.",
-   "math": "For every cube state c (in the cubie model), if the DR edge slot holds the DR edge with orientation 0, then after applying F² the DR slot still holds the DR edge with orientation 0."
+   "math": "For every cube state c (in the cubie model), if the DR edge slot holds the DR edge with orientation 0, then after applying F² the DR slot still holds the DR edge with orientation 0.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "RubiksCube/SingleCornerTwist",
@@ -1713,7 +2922,27 @@
    "art": "catalog/RubiksCube/SingleCornerTwist.svg",
    "play": "games.html?game=cube-corner-twist&challenge=RubiksCube/SingleCornerTwist",
    "plain": "If you pop out one corner of a Rubik's Cube and put it back twisted, the cube can no longer be solved by turning faces. Equivalently, no sequence of turns twists just one corner in place. The reason is a hidden invariant: the total twist of all corners always stays a multiple of a third of a full turn.",
-   "math": "The state that equals solved except that corner URF is twisted clockwise once (co = (1,0,…,0)) is not reachable from solved by face turns."
+   "math": "The state that equals solved except that corner URF is twisted clockwise once (co = (1,0,…,0)) is not reachable from solved by face turns.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "RubiksCube/SingleEdgeFlip",
@@ -1738,7 +2967,27 @@
    "art": "catalog/RubiksCube/SingleEdgeFlip.svg",
    "play": "games.html?game=cube-edge-flip&challenge=RubiksCube/SingleEdgeFlip",
    "plain": "No sequence of Rubik's Cube moves can flip just one edge piece in place and leave everything else solved. The reason is a hidden invariant: the number of flipped edges is always even.",
-   "math": "The state that equals solved except that edge UF is flipped (eo = (0,1,0,…,0)) is not reachable from solved by face turns."
+   "math": "The state that equals solved except that edge UF is flipped (eo = (0,1,0,…,0)) is not reachable from solved by face turns.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "RubiksCube/SuperflipTwenty",
@@ -1763,7 +3012,27 @@
    "art": "catalog/RubiksCube/SuperflipTwenty.svg",
    "play": "games.html?game=cube-superflip&challenge=RubiksCube/SuperflipTwenty",
    "plain": "The 'superflip' is a famous Rubik's Cube pattern where every edge piece is flipped in place and everything else is solved. It cannot be solved in fewer than 20 moves, as shown by a computer search in 1995. Since 20 moves always suffice, it is one of the hardest positions there is.",
-   "math": "Every sequence of half-turn-metric face turns that takes the superflip (all 12 edges flipped in place, everything else solved) to solved has length ≥ 20."
+   "math": "Every sequence of half-turn-metric face turns that takes the superflip (all 12 edges flipped in place, everything else solved) to solved has length ≥ 20.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "RubiksCube/TwoEdgeSwap",
@@ -1788,7 +3057,27 @@
    "art": "catalog/RubiksCube/TwoEdgeSwap.svg",
    "play": "games.html?game=cube-edge-swap&challenge=RubiksCube/TwoEdgeSwap",
    "plain": "On a Rubik's Cube you can never swap just two edge pieces and leave the rest solved. Every face turn shuffles the corners and the edges in a matched way, so you cannot change one without the other.",
-   "math": "The state that equals solved except that the UF and UR edges are swapped is not reachable from solved by face turns (corner and edge permutation parities agree)."
+   "math": "The state that equals solved except that the UF and UR edges are swapped is not reachable from solved by face turns (corner and edge permutation parities agree).",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Saboteur/Deduction",
@@ -1817,7 +3106,21 @@
    "art": "catalog/Saboteur/Deduction.svg",
    "play": "games.html?game=tunnel-deduction&challenge=Saboteur/Deduction",
    "plain": "In Saboteur, miners build a tunnel with path cards while hidden saboteurs try to block it. From the public history of who played what, when can the honest players be certain who the saboteur is? The goal is to define exactly what they 'know' and prove how many plays a blocking saboteur can survive before being identified.",
-   "math": "Proposed: model the Saboteur tunnel as a grid with path-card placements and broken-tool plays; define common knowledge as truth in every role assignment consistent with the public history, and prove a bound on the number of plays after which a path-blocking saboteur must be identified. Open."
+   "math": "Proposed: model the Saboteur tunnel as a grid with path-card placements and broken-tool plays; define common knowledge as truth in every role assignment consistent with the public history, and prove a bound on the number of plays after which a path-blocking saboteur must be identified. Open.",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:10:53+02:00",
+     "commit": "5edd35fa343d",
+     "pr": 6
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "SecretHitler/DeductionCertificate",
@@ -1844,7 +3147,21 @@
    "art": "catalog/SecretHitler/DeductionCertificate.svg",
    "play": "games.html?game=vote-deduction&challenge=SecretHitler/DeductionCertificate",
    "plain": "In hidden-role games like Secret Hitler or Avalon, players try to deduce the traitors from votes and missions. The idea is a checker, proved correct, that accepts a short 'certificate' of logical clues proving that a given player must be a traitor, and then to show how short such certificates can be in 5-player games.",
-   "math": "Proposed: encode vote and mission histories as Boolean constraints on the hidden role assignment; build a checker, proved sound, that accepts small certificates proving 'player X is a fascist/spy', and prove a size bound for minimal certificates in 5-player games. Open."
+   "math": "Proposed: encode vote and mission histories as Boolean constraints on the hidden role assignment; build a checker, proved sound, that accepts small certificates proving 'player X is a fascist/spy', and prove a size bound for minimal certificates in 5-player games. Open.",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:10:53+02:00",
+     "commit": "5edd35fa343d",
+     "pr": 6
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Skull/OwnStackFirst",
@@ -1873,7 +3190,21 @@
    "art": "catalog/Skull/OwnStackFirst.svg",
    "play": "games.html?game=skull-bid&challenge=Skull/OwnStackFirst",
    "plain": "In Skull, players secretly stack roses and skulls, then bid on how many roses they can reveal without hitting a skull, and must flip their own stack first. If your own stack has no skull and your bid is no more than the roses you can count on, you cannot lose. The second goal is the two-player bidding question: at what point is raising better than passing?",
-   "math": "Proposed: formalize Skull's challenge phase (challenger flips own stack first); prove the forced-line facts (a skull-free own stack and a bid ≤ the roses one can guarantee wins), and determine the two-player bidding equilibrium threshold at which raising beats passing. Open."
+   "math": "Proposed: formalize Skull's challenge phase (challenger flips own stack first); prove the forced-line facts (a skull-free own stack and a bid ≤ the roses one can guarantee wins), and determine the two-player bidding equilibrium threshold at which raising beats passing. Open.",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:10:53+02:00",
+     "commit": "5edd35fa343d",
+     "pr": 6
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Splendor/FifteenPointRace",
@@ -1900,7 +3231,21 @@
    "art": "catalog/Splendor/FifteenPointRace.svg",
    "play": "games.html?game=gem-race",
    "plain": "Playing Splendor alone, you take gems and buy cards that give permanent discounts, racing to 15 points. What is the fewest turns it can possibly take over all deals of the standard deck? The goal is an explicit fast line plus a counting proof that nothing faster exists.",
-   "math": "Proposed: in solitaire Splendor with the standard deck, determine the minimum number of turns to reach 15 points over all deals (upper bound by an explicit line, lower bound by counting), and prove the bank's token-conservation invariants. Open."
+   "math": "Proposed: in solitaire Splendor with the standard deck, determine the minimum number of turns to reach 15 points over all deals (upper bound by an explicit line, lower bound by counting), and prove the bank's token-conservation invariants. Open.",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:10:53+02:00",
+     "commit": "5edd35fa343d",
+     "pr": 6
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "SpragueGrundy/Theorem",
@@ -1927,7 +3272,21 @@
    "art": "catalog/SpragueGrundy/Theorem.svg",
    "play": "games.html?game=grundy-sum&challenge=SpragueGrundy/Theorem",
    "plain": "A cornerstone of game theory: in any game where both players have the same moves available, and whoever cannot move loses, every position behaves exactly like a single pile in Nim of some size. This unlocks the analysis of many games, such as Kayles and Grundy's game. The first step is to build the theory of adding games together.",
-   "math": "Proposed: every finite impartial game under normal play is equivalent (under disjunctive sum) to a Nim heap of size equal to its Grundy value mex{g(options)}; requires disjunctive sums and game equivalence on top of GameTheory.Game."
+   "math": "Proposed: every finite impartial game under normal play is equivalent (under disjunctive sum) to a Nim heap of size equal to its Grundy value mex{g(options)}; requires disjunctive sums and game equivalence on top of GameTheory.Game.",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Sprouts/Sprouts63",
@@ -1954,7 +3313,27 @@
    "art": "catalog/Sprouts/Sprouts63.svg",
    "play": "games.html?game=sprouts-draw&challenge=Sprouts/Sprouts63",
    "plain": "Sprouts is a pencil-and-paper game: start with some dots, and players take turns drawing a curve between dots and adding a new dot on it; no dot may have more than 3 lines, and whoever cannot move loses. Computers have solved every game with up to 62 starting dots. With 63 dots, the first player is expected to win, but nobody has proved it.",
-   "math": "Open problem: in normal-play Sprouts starting from 63 spots, the first player has a winning strategy (conjectured, since 63 ≡ 3 mod 6)."
+   "math": "Open problem: in normal-play Sprouts starting from 63 spots, the first player has a winning strategy (conjectured, since 63 ≡ 3 mod 6).",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Sprouts/SproutsConjecture",
@@ -1983,7 +3362,27 @@
    "art": "catalog/Sprouts/SproutsConjecture.svg",
    "play": "games.html?game=sprouts-draw&challenge=Sprouts/SproutsConjecture",
    "plain": "In Sprouts with n starting dots, a famous 1991 guess says the first player wins exactly when n divided by 6 leaves remainder 3, 4 or 5. Computers have confirmed it for all n up to 62 and dozens of larger cases, but nobody knows why it should hold in general.",
-   "math": "Open problem (Applegate–Jacobson–Sleator conjecture): for all n ≥ 1, the first player wins normal-play n-spot Sprouts if and only if n mod 6 ∈ {3, 4, 5}."
+   "math": "Open problem (Applegate–Jacobson–Sleator conjecture): for all n ≥ 1, the first player wins normal-play n-spot Sprouts if and only if n mod 6 ∈ {3, 4, 5}.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "SubtractionGame/Bachet",
@@ -2008,7 +3407,27 @@
    "art": "catalog/SubtractionGame/Bachet.svg",
    "play": "games.html?game=bachet&challenge=SubtractionGame/Bachet",
    "plain": "There is a pile of n stones, and each turn a player takes between 1 and m stones; whoever takes the last stone wins. The second player can always win exactly when n is a multiple of m+1. For example, with m = 3 and 12 stones, the second player wins by always bringing the pile down to a multiple of 4.",
-   "math": "For all m ≥ 1 and n ∈ ℕ, in the subtraction game with move set {1, …, m} from a pile of n (normal play: the player unable to move loses), the second player has a winning strategy iff (m + 1) ∣ n."
+   "math": "For all m ≥ 1 and n ∈ ℕ, in the subtraction game with move set {1, …, m} from a pile of n (normal play: the player unable to move loses), the second player has a winning strategy iff (m + 1) ∣ n.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "SubtractionGame/Mod4",
@@ -2035,7 +3454,33 @@
    "art": "catalog/SubtractionGame/Mod4.svg",
    "play": "games.html?game=takeaway&challenge=SubtractionGame/Mod4",
    "plain": "Start with a pile of counters; players take turns removing 1, 2 or 3, and whoever takes the last one wins. The second player wins exactly when the pile is a multiple of 4. If you start with 12 counters, whatever the first player takes, the second player tops it up to 4. This is the worked example of the collection.",
-   "math": "For all n ∈ ℕ, in the subtraction game with move set {1, 2, 3} from a pile of n (normal play), the second player has a winning strategy iff n ≡ 0 (mod 4)."
+   "math": "For all n ∈ ℕ, in the subtraction game with move set {1, 2, 3} from a pile of n (normal play), the second player has a winning strategy iff n ≡ 0 (mod 4).",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "solved": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "SylverCoinage/HutchingsTheorem",
@@ -2062,7 +3507,27 @@
    "art": "catalog/SylverCoinage/HutchingsTheorem.svg",
    "play": "games.html?game=sylver-open&challenge=SylverCoinage/HutchingsTheorem",
    "plain": "In Sylver Coinage, players take turns naming whole numbers that cannot be made by adding up previously named numbers (using each as often as you like); whoever is forced to name 1 loses. Opening with any prime number 5 or larger is a winning first move. Strangely, the proof shows a winning strategy exists without telling you how to play it.",
-   "math": "For every prime p ≥ 5, naming p as the opening move of Sylver Coinage is winning for the first player: after every legal reply m₂ (m₂ ≥ 2 not in the numerical semigroup ⟨p⟩), the first player has a forced win (a player with no legal move ≥ 2 loses)."
+   "math": "For every prime p ≥ 5, naming p as the opening move of Sylver Coinage is winning for the first player: after every legal reply m₂ (m₂ ≥ 2 not in the numerical semigroup ⟨p⟩), the first player has a forced win (a player with no legal move ≥ 2 loses).",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "SylverCoinage/NoCompositeWinningOpening",
@@ -2089,7 +3554,27 @@
    "art": "catalog/SylverCoinage/NoCompositeWinningOpening.svg",
    "play": "games.html?game=sylver-open&challenge=SylverCoinage/NoCompositeWinningOpening",
    "plain": "In Sylver Coinage, opening with a prime of 5 or more wins. What about non-prime openings like 4, 6 or 16? Many of them are known to lose, and only finitely many could possibly win. The open question is whether every non-prime opening loses.",
-   "math": "Open problem: for every composite m ≥ 4, opening with m in Sylver Coinage is not a winning first move (the second player is not forced to lose)."
+   "math": "Open problem: for every composite m ≥ 4, opening with m in Sylver Coinage is not a winning first move (the second player is not forced to lose).",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "SylverCoinage/Opening16",
@@ -2117,7 +3602,27 @@
    "art": "catalog/SylverCoinage/Opening16.svg",
    "play": "games.html?game=sylver-open&challenge=SylverCoinage/Opening16",
    "plain": "In Sylver Coinage, the fate of every opening number from 1 to 15 is known. 16 is the smallest number for which nobody knows whether it is a winning first move. John Conway offered a 1,000 dollar prize for the answer. This challenge asks you to prove that 16 wins (or show it does not).",
-   "math": "Open problem (Conway's prize): opening with 16 in Sylver Coinage is a winning first move: every legal reply m₂ (m₂ ≥ 2, not a multiple of 16) leaves the first player with a forced win."
+   "math": "Open problem (Conway's prize): opening with 16 in Sylver Coinage is a winning first move: every legal reply m₂ (m₂ ≥ 2, not a multiple of 16) leaves the first player with a forced win.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:27:50+02:00",
+     "commit": "0252706b8e74",
+     "pr": null
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Taki/OpenHandSolver",
@@ -2142,7 +3647,21 @@
    "art": "catalog/Taki/OpenHandSolver.svg",
    "play": "games.html?game=shed-runs&challenge=Taki/OpenHandSolver",
    "plain": "Taki is an Israeli card game similar to UNO, with extra cards such as Stop, Plus, King, and the Taki card that lets you play a whole run of one colour. The idea is to write down the rules exactly and prove who wins small two-player endgames where both hands are visible.",
-   "math": "Proposed: formalize Taki (Stop, Plus, Change Direction, Change Colour, King, Taki/Super-Taki) and determine, with kernel-checked proofs, the winner of small open-hand 2-player endgames. Open."
+   "math": "Proposed: formalize Taki (Stop, Plus, Change Direction, Change Colour, King, Taki/Super-Taki) and determine, with kernel-checked proofs, the winner of small open-hand 2-player endgames. Open.",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "TicketToRide/CutThreshold",
@@ -2171,7 +3690,21 @@
    "art": "catalog/TicketToRide/CutThreshold.svg",
    "play": "games.html?game=route-cut",
    "plain": "In Ticket to Ride you try to connect two cities with your trains, and an opponent may try to block you. How many trains must the opponent spend to cut off, say, Los Angeles from New York on the USA map, and what is the shortest way to connect them? Both are classic network questions, and the answers should come with checkable certificates.",
-   "math": "Proposed: on the Ticket to Ride USA map, for a given ticket (e.g. Los Angeles–New York) compute and certify the minimum total train length of a cut separating the two cities and the shortest completion length, with kernel-checked certificates."
+   "math": "Proposed: on the Ticket to Ride USA map, for a given ticket (e.g. Los Angeles–New York) compute and certify the minimum total train length of a cut separating the two cities and the shortest completion length, with kernel-checked certificates.",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:10:53+02:00",
+     "commit": "5edd35fa343d",
+     "pr": 6
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Uno/OpenHandPlayout",
@@ -2196,7 +3729,21 @@
    "art": "catalog/Uno/OpenHandPlayout.svg",
    "play": "games.html?game=shed-two-colour&challenge=Uno/OpenHandPlayout",
    "plain": "Can you play out an entire UNO hand in one go, each card matching the previous one in colour or number? In general this is a hard puzzle, but in special cases, such as a hand with only one or two colours, there should be a simple rule. The goal is to find and prove that rule.",
-   "math": "Proposed: for hands of UNO cards using a single colour, or only two colours, characterize exactly when the cards can be ordered so that consecutive cards share colour or number, and prove the characterization (a polynomial-time special case)."
+   "math": "Proposed: for hands of UNO cards using a single colour, or only two colours, characterize exactly when the cards can be ordered so that consecutive cards share colour or number, and prove the characterization (a polynomial-time special case).",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Uno/SinglePlayerNPComplete",
@@ -2223,7 +3770,21 @@
    "art": "catalog/Uno/SinglePlayerNPComplete.svg",
    "play": "games.html?game=shed-solo&challenge=Uno/SinglePlayerNPComplete",
    "plain": "Can a single player lay down their whole UNO hand in one sequence, each card matching the previous card's colour or number? It sounds simple, but deciding this is NP-complete, which means it is as hard as famously difficult puzzles like Sudoku in general. The goal is to formalize that reduction.",
-   "math": "Proposed: deciding whether a given hand of UNO cards (colour, number) can be ordered so that each card matches the previous one in colour or number is NP-complete; formalize the reduction."
+   "math": "Proposed: deciding whether a given hand of UNO cards (colour, number) can be ordered so that each card matches the previous one in colour or number is NP-complete; formalize the reduction.",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T21:07:31+02:00",
+     "commit": "56e82a1f0aa4",
+     "pr": 2
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "UnstableUnicorns/DeadlockFreedom",
@@ -2252,7 +3813,21 @@
    "art": "catalog/UnstableUnicorns/DeadlockFreedom.svg",
    "play": "games.html?game=counter-stack",
    "plain": "In Unstable Unicorns or Here to Slay, players can interrupt each other's cards, and some cards trigger whenever something else happens. Could such chains of reactions ever loop forever, or have two possible outcomes? The goal is to write the resolution rules precisely and prove they always finish with one clear result, or find real cards that loop.",
-   "math": "Proposed: formalize multi-player reaction-stack resolution with passive triggers for a defined card set of Unstable Unicorns / Here to Slay and prove it always terminates with a unique outcome, or exhibit a combination of real cards that loops. Open."
+   "math": "Proposed: formalize multi-player reaction-stack resolution with passive triggers for a defined card set of Unstable Unicorns / Here to Slay and prove it always terminates with a unique outcome, or exhibit a combination of real cards that loops. Open.",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:10:53+02:00",
+     "commit": "5edd35fa343d",
+     "pr": 6
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "UnstableUnicorns/NeighWar",
@@ -2283,7 +3858,33 @@
    "art": "catalog/UnstableUnicorns/NeighWar.svg",
    "play": "games.html?game=counter-war&challenge=UnstableUnicorns/NeighWar",
    "plain": "In Unstable Unicorns, when you play a card an opponent can cancel it with a Neigh card; you can cancel that Neigh with a Neigh of your own, and so on. If you hold a Neighs and your opponent holds b, your card goes through exactly when you have at least as many as they do. Ties go to you. The same holds for Nope chains in Exploding Kittens.",
-   "math": "For all a, b ∈ ℕ, in the two-player Neigh war (opponent answers first; each Neigh cancels the one below; passing resolves the stack) where the card's owner holds a Neighs and the opponent b, the owner can force the card to resolve iff b ≤ a."
+   "math": "For all a, b ∈ ℕ, in the two-player Neigh war (opponent answers first; each Neigh cancels the one below; passing resolves the stack) where the card's owner holds a Neighs and the opponent b, the owner can force the card to resolve iff b ≤ a.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:10:53+02:00",
+     "commit": "5edd35fa343d",
+     "pr": 6
+    },
+    "solved": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:10:53+02:00",
+     "commit": "5edd35fa343d",
+     "pr": 6
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:10:53+02:00",
+     "commit": "5edd35fa343d",
+     "pr": 6
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "UnstableUnicorns/SuperNeighWar",
@@ -2312,7 +3913,27 @@
    "art": "catalog/UnstableUnicorns/SuperNeighWar.svg",
    "play": "games.html?game=counter-war-super&challenge=UnstableUnicorns/SuperNeighWar",
    "plain": "Add Super Neighs to an Unstable Unicorns Neigh war: a Super Neigh cannot be cancelled, so it ends the exchange. Your card goes through exactly when your opponent has no Super Neigh, and you either have a Super Neigh yourself or at least as many ordinary Neighs as they do.",
-   "math": "For all a, b, sa, sb ∈ ℕ, in the Neigh war where the card's owner holds a Neighs and sa Super Neighs and the opponent (who answers first) holds b and sb, the owner can force the card to resolve iff sb = 0 ∧ (sa > 0 ∨ b ≤ a)."
+   "math": "For all a, b, sa, sb ∈ ℕ, in the Neigh war where the card's owner holds a Neighs and sa Super Neighs and the opponent (who answers first) holds b and sb, the owner can force the card to resolve iff sb = 0 ∧ (sa > 0 ∨ b ≤ a).",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:10:53+02:00",
+     "commit": "5edd35fa343d",
+     "pr": 6
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:10:53+02:00",
+     "commit": "5edd35fa343d",
+     "pr": 6
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Werewolf/RoleIdentifiability",
@@ -2341,7 +3962,21 @@
    "art": "catalog/Werewolf/RoleIdentifiability.svg",
    "play": "games.html?game=night-swap&challenge=Werewolf/RoleIdentifiability",
    "plain": "In One Night Ultimate Werewolf, night-time roles secretly swap or look at cards, so by morning nobody is sure who they are. With 3 players and 3 cards in the middle, if everyone reports honestly what they did, which final roles can be worked out for certain? Bonus: show that a lying Werewolf can always make two different situations look the same.",
-   "math": "Proposed: model the night (Robber swap, Troublemaker swap, Seer peek) as permutations of the role vector for the 3-player base set plus 3 centre cards, and prove which final roles are uniquely determined under truthful reports; bonus: a lying Werewolf can always make two worlds indistinguishable. Open."
+   "math": "Proposed: model the night (Robber swap, Troublemaker swap, Seer peek) as permutations of the role vector for the 3-player base set plus 3 centre cards, and prove which final roles are uniquely determined under truthful reports; bonus: a lying Werewolf can always make two worlds indistinguishable. Open.",
+   "history": {
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:10:53+02:00",
+     "commit": "5edd35fa343d",
+     "pr": 6
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Wythoff/BeattyCharacterization",
@@ -2366,7 +4001,27 @@
    "art": "catalog/Wythoff/BeattyCharacterization.svg",
    "play": "games.html?game=wythoff&challenge=Wythoff/BeattyCharacterization",
    "plain": "Wythoff's game: two heaps of stones, and on your turn you take any number from one heap, or the same number from both; whoever takes the last stone wins. The losing positions follow the golden ratio (about 1.618): (1,2), (3,5), (4,7), (6,10), and so on, where the k-th pair is k times the golden ratio and k times its square, rounded down.",
-   "math": "For all a, b ∈ ℕ, Wythoff's Nim from (a, b) is a second-player win iff, with x = min(a,b) and k = max(a,b) − x, we have k ≤ x and (2x − k)² ≤ 5k² < (2x − k + 2)²; equivalently {a, b} = {⌊kφ⌋, ⌊kφ²⌋} with φ = (1 + √5)/2."
+   "math": "For all a, b ∈ ℕ, Wythoff's Nim from (a, b) is a second-player win iff, with x = min(a,b) and k = max(a,b) − x, we have k ≤ x and (2x − k)² ≤ 5k² < (2x − k + 2)²; equivalently {a, b} = {⌊kφ⌋, ⌊kφ²⌋} with φ = (1 + √5)/2.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
   },
   {
    "id": "Wythoff/Cold12",
@@ -2391,7 +4046,389 @@
    "art": "catalog/Wythoff/Cold12.svg",
    "play": "games.html?game=wythoff&challenge=Wythoff/Cold12",
    "plain": "In Wythoff's game (take from one heap, or the same amount from both), start with heaps of 1 and 2 stones. Whatever the first player does, the second player can then take everything that is left and win. It is the first interesting losing position.",
-   "math": "Wythoff's Nim from heaps (1, 2) is a second-player win."
+   "math": "Wythoff's Nim from heaps (1, 2) is a second-player win.",
+   "history": {
+    "formalized": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "proposed": {
+     "date": "2026-12-04",
+     "time": "2026-12-04T22:28:43+02:00",
+     "commit": "3450c3e188ef",
+     "pr": 21
+    },
+    "updated": {
+     "date": "2026-12-05",
+     "time": "2026-12-05T00:27:38+02:00",
+     "commit": "e68c463c2448",
+     "pr": 55
+    }
+   }
+  }
+ ],
+ "activity": [
+  {
+   "id": "Hex/FirstPlayerWins",
+   "title": "Hex is a first-player win on every n×n board",
+   "stage": "formalized",
+   "date": "2026-12-04",
+   "time": "2026-12-04T23:09:25+02:00",
+   "commit": "96e8c6978473",
+   "pr": 33
+  },
+  {
+   "id": "Hex/NoDraws",
+   "title": "Hex cannot end in a draw",
+   "stage": "formalized",
+   "date": "2026-12-04",
+   "time": "2026-12-04T23:07:20+02:00",
+   "commit": "331e33580e7c",
+   "pr": 25
+  },
+  {
+   "id": "KuhnPoker/Value",
+   "title": "Kuhn poker: the game value is −1/18 for the first player",
+   "stage": "formalized",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:38:52+02:00",
+   "commit": "b70f2d5cfee9",
+   "pr": 24
+  },
+  {
+   "id": "Coup/ChallengeEquilibrium",
+   "title": "Coup: equilibrium of the single-claim challenge subgame",
+   "stage": "formalized",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:34:49+02:00",
+   "commit": "f91bda399b47",
+   "pr": 23
+  },
+  {
+   "id": "CapSet/Dim2Exact",
+   "title": "2D Cap Set (9-card SET): maximum cap set in F_3^2 has size exactly 4",
+   "stage": "formalized",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "CapSet/Dim3Exact",
+   "title": "3D Cap Set (27-card SET): maximum cap set in F_3^3 has size exactly 9",
+   "stage": "formalized",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "CapSet/Dim5Exact",
+   "title": "5D Cap Set (243-card SET): maximum cap set in F_3^5 has size exactly 45",
+   "stage": "formalized",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "ConnectFour/Board4x4Draw",
+   "title": "4×4 Connect Four is a draw",
+   "stage": "formalized",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "ConnectFour/Board6x4SecondWins",
+   "title": "6×4 Connect Four is a second-player win",
+   "stage": "formalized",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "Hanabi/TwoPlayerOptimalScore",
+   "title": "2-Player Hanabi: can a legal decentralized policy average ≥ 24.8 / 25?",
+   "stage": "formalized",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "Hex/Board3x3Win",
+   "title": "3×3 Hex is a first-player win",
+   "stage": "formalized",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "LeducPoker/ExactNashEquilibrium",
+   "title": "Leduc Hold'em (2-player, 288 info sets): exact rational behavioral Nash equilibrium",
+   "stage": "formalized",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "MNK/Board2x2Win",
+   "title": "2×2 Tic-Tac-Toe (2-in-a-row): first player wins",
+   "stage": "formalized",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "MNK/Board4x3Win",
+   "title": "4×3 Tic-Tac-Toe (4,3,3-game): adding one column gives the first player a win",
+   "stage": "formalized",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "MatrixClassics/MatchingPenniesEquilibrium",
+   "title": "Matching Pennies: uniform mixing is a Nash equilibrium",
+   "stage": "formalized",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "MatrixClassics/PenaltyKickEquilibrium",
+   "title": "Asymmetric Penalty Kick: exact non-uniform mixed equilibrium value 2/3",
+   "stage": "formalized",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "MatrixClassics/RPSLSUniformEquilibrium",
+   "title": "Rock–Paper–Scissors–Lizard–Spock: uniform mixing is the unique equilibrium",
+   "stage": "formalized",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "Nim/TwoEqualHeaps",
+   "title": "Two-heap Nim: equal heaps [n, n] are always a second-player win",
+   "stage": "formalized",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "Wythoff/BeattyCharacterization",
+   "title": "Wythoff's Theorem: losing positions are golden-ratio Beatty pairs",
+   "stage": "formalized",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "Wythoff/Cold12",
+   "title": "Wythoff's Nim: (1, 2) is a second-player win",
+   "stage": "formalized",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "CapSet/Dim2Exact",
+   "title": "2D Cap Set (9-card SET): maximum cap set in F_3^2 has size exactly 4",
+   "stage": "proposed",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "CapSet/Dim3Exact",
+   "title": "3D Cap Set (27-card SET): maximum cap set in F_3^3 has size exactly 9",
+   "stage": "proposed",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "CapSet/Dim5Exact",
+   "title": "5D Cap Set (243-card SET): maximum cap set in F_3^5 has size exactly 45",
+   "stage": "proposed",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "ConnectFour/Board4x4Draw",
+   "title": "4×4 Connect Four is a draw",
+   "stage": "proposed",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "ConnectFour/Board6x4SecondWins",
+   "title": "6×4 Connect Four is a second-player win",
+   "stage": "proposed",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "Hanabi/TwoPlayerOptimalScore",
+   "title": "2-Player Hanabi: can a legal decentralized policy average ≥ 24.8 / 25?",
+   "stage": "proposed",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "Hex/Board3x3Win",
+   "title": "3×3 Hex is a first-player win",
+   "stage": "proposed",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "LeducPoker/ExactNashEquilibrium",
+   "title": "Leduc Hold'em (2-player, 288 info sets): exact rational behavioral Nash equilibrium",
+   "stage": "proposed",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "MNK/Board2x2Win",
+   "title": "2×2 Tic-Tac-Toe (2-in-a-row): first player wins",
+   "stage": "proposed",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "MNK/Board4x3Win",
+   "title": "4×3 Tic-Tac-Toe (4,3,3-game): adding one column gives the first player a win",
+   "stage": "proposed",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "MatrixClassics/MatchingPenniesEquilibrium",
+   "title": "Matching Pennies: uniform mixing is a Nash equilibrium",
+   "stage": "proposed",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "MatrixClassics/PenaltyKickEquilibrium",
+   "title": "Asymmetric Penalty Kick: exact non-uniform mixed equilibrium value 2/3",
+   "stage": "proposed",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "MatrixClassics/RPSLSUniformEquilibrium",
+   "title": "Rock–Paper–Scissors–Lizard–Spock: uniform mixing is the unique equilibrium",
+   "stage": "proposed",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "Nim/TwoEqualHeaps",
+   "title": "Two-heap Nim: equal heaps [n, n] are always a second-player win",
+   "stage": "proposed",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "Wythoff/BeattyCharacterization",
+   "title": "Wythoff's Theorem: losing positions are golden-ratio Beatty pairs",
+   "stage": "proposed",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "Wythoff/Cold12",
+   "title": "Wythoff's Nim: (1, 2) is a second-player win",
+   "stage": "proposed",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:28:43+02:00",
+   "commit": "3450c3e188ef",
+   "pr": 21
+  },
+  {
+   "id": "CockroachPoker/SinglePass",
+   "title": "Cockroach Poker: one pass requires a 50/50 bluff",
+   "stage": "solved",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:10:53+02:00",
+   "commit": "5edd35fa343d",
+   "pr": 6
+  },
+  {
+   "id": "UnstableUnicorns/NeighWar",
+   "title": "Unstable Unicorns: who wins a Neigh war?",
+   "stage": "solved",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:10:53+02:00",
+   "commit": "5edd35fa343d",
+   "pr": 6
+  },
+  {
+   "id": "CockroachPoker/BluffRateUnique",
+   "title": "Cockroach Poker: every equilibrium bluffs exactly half the time",
+   "stage": "formalized",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:10:53+02:00",
+   "commit": "5edd35fa343d",
+   "pr": 6
+  },
+  {
+   "id": "CockroachPoker/SinglePass",
+   "title": "Cockroach Poker: one pass requires a 50/50 bluff",
+   "stage": "formalized",
+   "date": "2026-12-04",
+   "time": "2026-12-04T22:10:53+02:00",
+   "commit": "5edd35fa343d",
+   "pr": 6
   }
  ],
  "leaderboard": [
