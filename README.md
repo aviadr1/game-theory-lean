@@ -12,6 +12,7 @@ Bring a question from your table, turn an argument into code, or build a faster 
 <p align="center">
   <strong><a href="PROBLEMS.md">Challenge ladder</a> ·
   <a href="RULES.md">Rules &amp; scoring</a> ·
+  <a href="https://aviadr1.github.io/game-theory-lean/#film">Watch the films</a> ·
   <a href="VIDEOS.md">Make a film</a> ·
   <a href="JOIN.md">Join with an agent</a> ·
   <a href="CONTRIBUTING.md">Contribute</a></strong>

@@ -19,7 +19,7 @@
     <link rel="preload" href="art/hero-arena.webp" as="image" type="image/webp" />
     <link rel="stylesheet" href="drip-base.css" />
     <link rel="stylesheet" href="style.css" />
-    <script src="homepage.js" defer></script>
+    <script src="homepage.js" type="module"></script>
   </head>
   <body>
     <canvas id="fx-canvas" aria-hidden="true"></canvas>
@@ -38,7 +38,8 @@
           <a href="#play">Contribute</a>
           <a href="games.html">Game room</a>
           <a href="#ladder">Challenges</a>
-          <a href="#golf-films">Golf &amp; films</a>
+          <a href="#golf-films">Proof golf</a>
+          <a href="#film">Films</a>
           <a href="#board">Leaderboard</a>
         </div>
         <div class="mast-actions">
@@ -88,6 +89,7 @@
                 Play a game
                 <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
               </a>
+              <a class="textlink" href="#film">Watch a game explained</a>
             </div>
           </div>
 
@@ -297,7 +299,7 @@
                   </p>
                 </div>
                 <div>
-                  <a class="btn btn-sm" href="#golf-films">See film guide</a>
+                  <a class="btn btn-sm" href="#film">Watch the films</a>
                 </div>
               </div>
             </article>
@@ -450,27 +452,31 @@
         </noscript>
       </section>
 
+      <section class="wrap section-block" id="film" aria-labelledby="film-heading">
+        <div class="section-head">
+          <div><h2 id="film-heading">Screening room</h2>
+            <p>Watch a move explained, then try it on the board.</p></div>
+          <a class="btn btn-sm" href="https://github.com/aviadr1/game-theory-lean/blob/main/VIDEOS.md">Make a film · 5 pts</a>
+        </div>
+        <div id="vids"><p>Loading films…</p></div>
+        <p><a class="textlink" href="https://github.com/aviadr1/game-theory-lean/issues?q=is%3Aissue+is%3Aopen+label%3Avideo">Find an episode to film ↗</a></p>
+        <noscript><a href="https://github.com/aviadr1/game-theory-lean/blob/main/PROBLEMS.md">Browse films in the catalog</a></noscript>
+      </section>
+
       <!-- ==================== 5. PROOF GOLF & THE SCREENING ROOM ==================== -->
       <section class="paper-band" id="golf-films" aria-labelledby="golf-films-title">
         <div class="wrap section-block">
           <div class="section-head">
             <div>
-              <h2 id="golf-films-title">Proof golf &amp; the screening room</h2>
+              <h2 id="golf-films-title">Proof golf</h2>
               <p>
-                Already proved? Shrink the kernel certificate to set a record—or turn the strategy and
-                proof into a punchy 1–5 minute film.
+                Find a shorter argument for an existing result.
               </p>
             </div>
-            <a
-              class="btn btn-sm"
-              href="https://github.com/aviadr1/game-theory-lean/blob/main/VIDEOS.md"
-            >
-              Storyboard &amp; film guide
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-            </a>
+
           </div>
 
-          <div class="split-2">
+          <div>
             <!-- Left: Proof Golfing Baselines (unique SVG DAG Compression visual — no repeated art!) -->
             <article class="feature-panel" aria-labelledby="golf-heading">
               <div>
@@ -538,81 +544,7 @@
               </div>
             </article>
 
-            <!-- Right: Screening Room (Strategy Videos + Proof Videos) -->
-            <article class="feature-panel" id="film" aria-labelledby="film-heading">
-              <div>
-                <h3 id="film-heading">Make a game film · +5 pts</h3>
-                <p>
-                  Shoot a real board, or animate in code with
-                  <a href="https://github.com/8bitgfx/drip">Drip</a>,
-                  <a href="https://www.manim.community/">Manim</a>,
-                  <a href="https://motioncanvas.io/">Motion Canvas</a>, or
-                  <a href="https://www.remotion.dev/">Remotion</a>.
-                </p>
-              </div>
 
-              <div class="video-tracks">
-                <div class="track-box">
-                  <strong>Track A · Winning Strategy</strong>
-                  <p>
-                    Teach the exact move, threshold, or invariant a player can use at the table—backed
-                    by the Lean theorem.
-                  </p>
-                </div>
-                <div class="track-box">
-                  <strong>Track B · Inside the Proof</strong>
-                  <p>
-                    Walk through the minimax tree, case split, or induction step that convinces the
-                    Lean 4 kernel.
-                  </p>
-                </div>
-              </div>
-
-              <div>
-                <p>
-                  <strong>Sample beat · Why leave multiples of 4 stones?</strong> (Take 1, 2, or 3;
-                  last stone wins. From 8 stones, answer every move to stay on <code>0 mod 4</code>:)
-                </p>
-                <ul class="stone-replies" aria-label="Winning replies from eight stones">
-                  <li><span>They take <b>1</b></span><span>You take <b>3</b></span></li>
-                  <li><span>They take <b>2</b></span><span>You take <b>2</b></span></li>
-                  <li><span>They take <b>3</b></span><span>You take <b>1</b></span></li>
-                </ul>
-              </div>
-
-              <details class="guide">
-                <summary>Six-shot film storyboard (1–5 min)</summary>
-                <ol>
-                  <li><b>Hook.</b> Ask the question at the table.</li>
-                  <li><b>Game.</b> Play just enough moves to teach the rules.</li>
-                  <li><b>Twist.</b> Show where the obvious intuition breaks.</li>
-                  <li><b>Key idea.</b> Show the invariant or reply table that beats every move.</li>
-                  <li><b>Proof.</b> Name the exact Lean theorem in this repo.</li>
-                  <li><b>Next challenge.</b> Leave viewers with an open puzzle to try.</li>
-                </ol>
-              </details>
-
-              <div id="vids"></div>
-
-              <div class="q-actions">
-                <a
-                  class="btn btn-sm btn-primary"
-                  href="https://github.com/aviadr1/game-theory-lean/blob/main/VIDEOS.md"
-                >
-                  Open VIDEOS.md
-                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-                </a>
-                <a class="btn btn-sm" href="https://github.com/8bitgfx/drip">
-                  Animate with Drip
-                </a>
-                <a
-                  class="btn btn-sm"
-                  href="https://github.com/aviadr1/game-theory-lean/blob/main/Solutions/SubtractionGame/Mod4.lean"
-                >
-                  Read Mod4.lean
-                </a>
-              </div>
-            </article>
           </div>
         </div>
       </section>
@@ -832,7 +764,7 @@ python3 scripts/verify-proofs.py</pre>
           <a href="https://github.com/aviadr1/game-theory-lean/blob/main/PROBLEMS.md">Catalog</a>
           <a href="https://github.com/aviadr1/game-theory-lean/blob/main/RULES.md">Rules</a>
           <a href="https://github.com/aviadr1/game-theory-lean/blob/main/JOIN.md">Join</a>
-          <a href="https://github.com/aviadr1/game-theory-lean/blob/main/VIDEOS.md">Films</a>
+          <a href="#film">Films</a>
           <a href="https://github.com/aviadr1/game-theory-lean">GitHub</a>
         </div>
       </div>

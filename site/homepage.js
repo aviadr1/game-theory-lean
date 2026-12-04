@@ -1,4 +1,4 @@
-"use strict";
+import { loadFilmCatalog, renderScreenings } from "./films.mjs";
 
 const byId = (id) => document.getElementById(id);
 const repository = "https://github.com/aviadr1/game-theory-lean/blob/main/";
@@ -316,6 +316,10 @@ function problemRow(p, catalog) {
     );
   }
   p.videos.forEach((v) => actions.append(link(v.title, v.url, "btn btn-sm")));
+
+  const pitch = new URL("https://github.com/aviadr1/game-theory-lean/issues/new");
+  pitch.search = new URLSearchParams({ template: "film.yml", target: p.id, title: "[film] " + p.id + " " });
+  actions.append(link("Film this challenge", pitch.href, "btn btn-sm"));
 
   const verb =
     p.status === "proposed"
@@ -648,26 +652,11 @@ function initCatalog(catalog) {
     }
   }
 
-  // Videos
   const vids = byId("vids");
-  if (vids) {
-    vids.replaceChildren();
-    const films = problems.flatMap((p) => p.videos.map((v) => ({ ...v, problem: p.title })));
-    if (!films.length) {
-      vids.append(
-        element("p", "The screening room is wide open—claim the first Director badge (+5 pts)!"),
-      );
-    } else {
-      films.forEach((v) => {
-        const entry = element("p");
-        entry.append(
-          link(v.title, v.url),
-          document.createTextNode(" · " + v.problem + " · " + v.by.map((h) => "@" + h).join(", ")),
-        );
-        vids.append(entry);
-      });
-    }
-  }
+  renderScreenings(vids, problems);
+  if (!vids.childElementCount) vids.append(element("p", "The first screening is open for submissions."));
+  if (location.hash.startsWith("#film/")) byId(location.hash.slice(1))?.scrollIntoView();
+
 }
 
 /* ================= COPY & SFX CONTROLS ================= */
@@ -719,13 +708,10 @@ document.addEventListener("click", (event) => {
 });
 
 
-fetch("catalog.json")
-  .then((response) => {
-    if (!response.ok) throw new Error("Catalog unavailable");
-    return response.json();
-  })
+loadFilmCatalog()
   .then(initCatalog)
   .catch(() => {
+    byId("vids").replaceChildren(link("Browse films on GitHub", repository + "PROBLEMS.md"));
     const q = byId("questions");
     if (q) {
       q.replaceChildren(

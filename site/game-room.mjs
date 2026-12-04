@@ -1,3 +1,4 @@
+import { loadFilmCatalog, renderScreenings } from "./films.mjs";
 import { startGobblers } from "./gobblet-lab.mjs";
 import {
   standardBoards,
@@ -585,6 +586,19 @@ function showHint() {
   $("hint-text").textContent = hint;
 }
 details.addEventListener("toggle", showHint);
+let filmedProblems = [];
+function updateFilms() {
+  const panel = $("room-films");
+  const active = new URL(location.href).searchParams.get("challenge");
+  const matches = filmedProblems.filter(p => new URL(p.play, location.href).searchParams.get("game") === select.value);
+  const exact = matches.filter(p => p.id === active);
+  panel.open = false;
+  panel.hidden = !matches.length;
+  const hint = select.value === "gobblers" ? $("gob-lesson").querySelector(".gob-controls") : details;
+  hint.after(panel);
+  renderScreenings($("room-film-list"), exact.length ? exact : matches, true);
+}
+
 select.addEventListener("change", () => {
   const url = new URL(location.href);
   if (setup?.opener) document.querySelector('input[name="gob-opener"][value="computer"]').checked = true;
@@ -594,6 +608,7 @@ select.addEventListener("change", () => {
   url.searchParams.set("game", select.value);
   if (location.protocol !== "file:") window.history.replaceState(null, "", url);
   reset();
+  updateFilms();
 });
 for (const control of [opponent, $("human-seat"), $("level")])
   control.addEventListener("change", reset);
@@ -621,3 +636,8 @@ if (params.has("challenge")) {
 }
 select.value = games.has(requested) ? requested : "gobblers";
 reset();
+// Film discovery is optional so a slow catalog never holds up a move.
+loadFilmCatalog().then(({ problems }) => {
+  filmedProblems = problems.filter(p => p.play && p.videos.length);
+  updateFilms();
+}).catch(() => { $("room-films").hidden = true; });

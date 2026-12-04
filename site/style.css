@@ -1306,51 +1306,24 @@ tbody td a {
   color: var(--band);
 }
 
-/* Video Track Mini-Cards */
-.video-tracks {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-.track-box {
-  padding: 16px;
-  border: 1px solid var(--line-soft);
-  border-radius: 12px;
-  background: var(--ground);
-}
-.track-box strong {
-  display: block;
-  font-size: var(--sz-body);
-  color: var(--ink);
-  margin-bottom: 4px;
-}
-.track-box p {
-  font-size: var(--sz-small);
-  line-height: 1.45;
-}
-
-.stone-replies {
-  list-style: none;
-  padding: 0;
-  margin: 12px 0 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-.stone-replies li {
-  padding: 12px;
-  border: 1px solid var(--line-soft);
-  border-radius: 12px;
-  background: var(--gold-soft);
-  font-size: var(--sz-small);
-  font-weight: 600;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.stone-replies b {
-  color: var(--band);
-}
+/* Film links use the same release metadata on the screen and beside the board. */
+.film-group { padding: clamp(16px, 3vw, 32px); margin-block: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper-card); scroll-margin-top: 6rem; }
+.film-group h3 { margin: 0 0 18px; font: 600 var(--sz-item)/1.2 var(--font-display); }
+.film-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 20px; }
+.film-card { min-width: 0; overflow-wrap: anywhere; }
+.film-watch { display: block; font-weight: 700; color: var(--band-deep); text-underline-offset: .16em; }
+.film-poster { display: block; position: relative; }
+.film-play { position: absolute; bottom: 8px; left: 8px; padding: 3px 10px; border-radius: 20px; font-size: var(--sz-small); background: var(--band-deep); color: white; }
+.film-watch img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--paper-tint); border-radius: 8px; margin-bottom: 8px; }
+.film-card small { display: block; color: var(--ink-soft); font-size: var(--sz-small); }
+.film-group .q-actions { margin-top: 18px; align-items: center; }
+.room-films { margin-block: 16px; }
+.room-films summary { cursor: pointer; font-weight: 700; color: var(--band-deep); }
+.room-films .film-group { margin: 8px 0; padding: 12px; }
+.film-player { width: min(52rem, 95vw); max-height: 95vh; padding: 12px; border: 0; border-radius: 12px; background: var(--paper-card); }
+.film-player::backdrop { background: rgb(25 20 17 / 82%); }
+.film-player iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #161616; }
+.film-controls { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
 .guide {
   border: 1px solid var(--line-soft);
   border-radius: 12px;
@@ -1753,8 +1726,6 @@ tbody td a {
     flex-direction: column;
     align-items: flex-start;
   }
-  .video-tracks,
-  .stone-replies,
   .tool-grid {
     grid-template-columns: 1fr;
   }
