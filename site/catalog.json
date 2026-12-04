@@ -20,7 +20,8 @@
    ],
    "ai_assisted": "",
    "videos": [],
-   "points": 100
+   "points": 100,
+   "art": null
   },
   {
    "id": "CapSet/Dim2Exact",
@@ -40,7 +41,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 2
+   "points": 2,
+   "art": null
   },
   {
    "id": "CapSet/Dim3Exact",
@@ -60,7 +62,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 5
+   "points": 5,
+   "art": null
   },
   {
    "id": "CapSet/Dim4Exact",
@@ -82,7 +85,8 @@
    ],
    "ai_assisted": "",
    "videos": [],
-   "points": 15
+   "points": 15,
+   "art": null
   },
   {
    "id": "CapSet/Dim5Exact",
@@ -102,7 +106,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 40
+   "points": 40,
+   "art": null
   },
   {
    "id": "CapSet/Dim6Exact",
@@ -124,7 +129,8 @@
    ],
    "ai_assisted": "",
    "videos": [],
-   "points": 40
+   "points": 40,
+   "art": null
   },
   {
    "id": "CapSet/Dim7UpperBound",
@@ -147,7 +153,8 @@
    ],
    "ai_assisted": "",
    "videos": [],
-   "points": 100
+   "points": 100,
+   "art": null
   },
   {
    "id": "Carcassonne/MeepleLock",
@@ -171,7 +178,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 15
+   "points": 15,
+   "art": null
   },
   {
    "id": "Checkers/Draw",
@@ -193,7 +201,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 100
+   "points": 100,
+   "art": null
   },
   {
    "id": "Chess/KQKMateIn10",
@@ -215,7 +224,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 15
+   "points": 15,
+   "art": null
   },
   {
    "id": "Chess/KRKMateIn16",
@@ -237,7 +247,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 15
+   "points": 15,
+   "art": null
   },
   {
    "id": "Chess/Value",
@@ -257,7 +268,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 100
+   "points": 100,
+   "art": null
   },
   {
    "id": "Chomp/FirstPlayerWins",
@@ -279,7 +291,8 @@
    ],
    "ai_assisted": "",
    "videos": [],
-   "points": 5
+   "points": 5,
+   "art": null
   },
   {
    "id": "Chomp/GaleTopElementConjecture",
@@ -302,7 +315,8 @@
    ],
    "ai_assisted": "",
    "videos": [],
-   "points": 100
+   "points": 100,
+   "art": null
   },
   {
    "id": "Chomp/ThreeByNUniqueOpening",
@@ -325,7 +339,8 @@
    ],
    "ai_assisted": "",
    "videos": [],
-   "points": 40
+   "points": 40,
+   "art": null
   },
   {
    "id": "CockroachPoker/BluffRateUnique",
@@ -349,7 +364,8 @@
    ],
    "ai_assisted": "",
    "videos": [],
-   "points": 5
+   "points": 5,
+   "art": null
   },
   {
    "id": "CockroachPoker/Cascade",
@@ -374,7 +390,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 40
+   "points": 40,
+   "art": null
   },
   {
    "id": "CockroachPoker/SinglePass",
@@ -400,7 +417,8 @@
    ],
    "ai_assisted": "Claude Opus 5.5",
    "videos": [],
-   "points": 2
+   "points": 2,
+   "art": null
   },
   {
    "id": "Codenames/CatchUp",
@@ -422,7 +440,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 5
+   "points": 5,
+   "art": null
   },
   {
    "id": "ConnectFour/Board4x4Draw",
@@ -442,7 +461,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 5
+   "points": 5,
+   "art": null
   },
   {
    "id": "ConnectFour/Board6x4SecondWins",
@@ -462,7 +482,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 40
+   "points": 40,
+   "art": null
   },
   {
    "id": "ConnectFour/FirstPlayerWins",
@@ -483,7 +504,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 40
+   "points": 40,
+   "art": null
   },
   {
    "id": "Coup/ChallengeEquilibrium",
@@ -501,7 +523,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 5
+   "points": 5,
+   "art": null
   },
   {
    "id": "Coup/HonestPlayIsExploitable",
@@ -521,7 +544,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 15
+   "points": 15,
+   "art": null
   },
   {
    "id": "Coup/ThreePlayerCorrelatedEq",
@@ -544,7 +568,8 @@
    ],
    "ai_assisted": "",
    "videos": [],
-   "points": 15
+   "points": 15,
+   "art": null
   },
   {
    "id": "ExplodingKittens/DrawOnlyOdds",
@@ -564,7 +589,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 2
+   "points": 2,
+   "art": null
   },
   {
    "id": "ExplodingKittens/SkipTiming",
@@ -584,7 +610,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 15
+   "points": 15,
+   "art": null
   },
   {
    "id": "Go/Go19",
@@ -604,7 +631,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 100
+   "points": 100,
+   "art": null
   },
   {
    "id": "Go/Go5x5",
@@ -626,7 +654,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 40
+   "points": 40,
+   "art": null
   },
   {
    "id": "GobbletGobblers/FirstPlayerWins",
@@ -646,7 +675,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 15
+   "points": 15,
+   "art": null
   },
   {
    "id": "GobbletGobblers/OptimalWinPly",
@@ -668,7 +698,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 15
+   "points": 15,
+   "art": null
   },
   {
    "id": "Hanabi/TwoPlayerOptimalScore",
@@ -689,7 +720,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 100
+   "points": 100,
+   "art": null
   },
   {
    "id": "Hex/Board3x3Win",
@@ -709,7 +741,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 5
+   "points": 5,
+   "art": null
   },
   {
    "id": "Hex/FirstPlayerWins",
@@ -731,7 +764,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 15
+   "points": 15,
+   "art": null
   },
   {
    "id": "Hex/NoDraws",
@@ -751,7 +785,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 15
+   "points": 15,
+   "art": null
   },
   {
    "id": "KInARow/BreakerWins6",
@@ -773,7 +808,8 @@
    ],
    "ai_assisted": "",
    "videos": [],
-   "points": 100
+   "points": 100,
+   "art": null
   },
   {
    "id": "KInARow/BreakerWins7",
@@ -796,7 +832,8 @@
    ],
    "ai_assisted": "",
    "videos": [],
-   "points": 100
+   "points": 100,
+   "art": null
   },
   {
    "id": "KInARow/BreakerWins8",
@@ -818,7 +855,8 @@
    ],
    "ai_assisted": "",
    "videos": [],
-   "points": 40
+   "points": 40,
+   "art": null
   },
   {
    "id": "KInARow/BreakerWins9",
@@ -840,7 +878,8 @@
    ],
    "ai_assisted": "",
    "videos": [],
-   "points": 15
+   "points": 15,
+   "art": null
   },
   {
    "id": "Kalah/Kalah64",
@@ -862,7 +901,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 40
+   "points": 40,
+   "art": null
   },
   {
    "id": "Kalah/SmallBoards",
@@ -884,7 +924,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 5
+   "points": 5,
+   "art": null
   },
   {
    "id": "KuhnPoker/Value",
@@ -904,7 +945,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 15
+   "points": 15,
+   "art": null
   },
   {
    "id": "KuhnPoker3/ExactNashEquilibrium",
@@ -927,7 +969,8 @@
    ],
    "ai_assisted": "",
    "videos": [],
-   "points": 40
+   "points": 40,
+   "art": null
   },
   {
    "id": "KuhnPoker3/NonInterchangeableNash",
@@ -949,7 +992,8 @@
    ],
    "ai_assisted": "",
    "videos": [],
-   "points": 40
+   "points": 40,
+   "art": null
   },
   {
    "id": "LeducPoker/ExactNashEquilibrium",
@@ -970,7 +1014,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 40
+   "points": 40,
+   "art": null
   },
   {
    "id": "MNK/Board2x2Win",
@@ -988,7 +1033,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 2
+   "points": 2,
+   "art": null
   },
   {
    "id": "MNK/Board4x3Win",
@@ -1008,7 +1054,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 5
+   "points": 5,
+   "art": null
   },
   {
    "id": "MNK/CornerFork",
@@ -1028,7 +1075,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 2
+   "points": 2,
+   "art": null
   },
   {
    "id": "MNK/Gomoku",
@@ -1048,7 +1096,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 100
+   "points": 100,
+   "art": null
   },
   {
    "id": "MNK/StrategyStealing",
@@ -1068,7 +1117,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 15
+   "points": 15,
+   "art": null
   },
   {
    "id": "MNK/TicTacToeDraw",
@@ -1090,7 +1140,8 @@
    "formalized_by": [],
    "ai_assisted": "OpenAI Codex",
    "videos": [],
-   "points": 5
+   "points": 5,
+   "art": null
   },
   {
    "id": "MatrixClassics/MatchingPenniesEquilibrium",
@@ -1110,7 +1161,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 2
+   "points": 2,
+   "art": null
   },
   {
    "id": "MatrixClassics/PenaltyKickEquilibrium",
@@ -1130,7 +1182,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 2
+   "points": 2,
+   "art": null
   },
   {
    "id": "MatrixClassics/RPSLSUniformEquilibrium",
@@ -1150,7 +1203,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 5
+   "points": 5,
+   "art": null
   },
   {
    "id": "Nim/Bouton",
@@ -1170,7 +1224,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 5
+   "points": 5,
+   "art": null
   },
   {
    "id": "Nim/TwoEqualHeaps",
@@ -1190,7 +1245,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 2
+   "points": 2,
+   "art": null
   },
   {
    "id": "Othello/Othello4",
@@ -1210,7 +1266,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 15
+   "points": 15,
+   "art": null
   },
   {
    "id": "Othello/Othello6",
@@ -1230,7 +1287,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 40
+   "points": 40,
+   "art": null
   },
   {
    "id": "Othello/Othello8",
@@ -1250,7 +1308,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 100
+   "points": 100,
+   "art": null
   },
   {
    "id": "RockPaperScissors/UniformEquilibrium",
@@ -1270,7 +1329,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 2
+   "points": 2,
+   "art": null
   },
   {
    "id": "RockPaperScissors/UniqueEquilibrium",
@@ -1290,7 +1350,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 5
+   "points": 5,
+   "art": null
   },
   {
    "id": "RubiksCube/GodsNumber",
@@ -1310,7 +1371,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 100
+   "points": 100,
+   "art": null
   },
   {
    "id": "RubiksCube/PocketGodsNumber",
@@ -1330,7 +1392,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 40
+   "points": 40,
+   "art": null
   },
   {
    "id": "RubiksCube/PreserveCrossEdge",
@@ -1351,7 +1414,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 2
+   "points": 2,
+   "art": null
   },
   {
    "id": "RubiksCube/SingleCornerTwist",
@@ -1371,7 +1435,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 5
+   "points": 5,
+   "art": null
   },
   {
    "id": "RubiksCube/SingleEdgeFlip",
@@ -1391,7 +1456,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 5
+   "points": 5,
+   "art": null
   },
   {
    "id": "RubiksCube/SuperflipTwenty",
@@ -1411,7 +1477,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 40
+   "points": 40,
+   "art": null
   },
   {
    "id": "RubiksCube/TwoEdgeSwap",
@@ -1431,7 +1498,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 5
+   "points": 5,
+   "art": null
   },
   {
    "id": "Saboteur/Deduction",
@@ -1455,7 +1523,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 15
+   "points": 15,
+   "art": null
   },
   {
    "id": "SecretHitler/DeductionCertificate",
@@ -1477,7 +1546,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 15
+   "points": 15,
+   "art": null
   },
   {
    "id": "Skull/OwnStackFirst",
@@ -1501,7 +1571,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 15
+   "points": 15,
+   "art": null
   },
   {
    "id": "Splendor/FifteenPointRace",
@@ -1523,7 +1594,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 40
+   "points": 40,
+   "art": null
   },
   {
    "id": "SpragueGrundy/Theorem",
@@ -1545,7 +1617,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 15
+   "points": 15,
+   "art": null
   },
   {
    "id": "Sprouts/Sprouts63",
@@ -1567,7 +1640,8 @@
    ],
    "ai_assisted": "",
    "videos": [],
-   "points": 100
+   "points": 100,
+   "art": null
   },
   {
    "id": "Sprouts/SproutsConjecture",
@@ -1591,7 +1665,8 @@
    ],
    "ai_assisted": "",
    "videos": [],
-   "points": 100
+   "points": 100,
+   "art": null
   },
   {
    "id": "SubtractionGame/Bachet",
@@ -1611,7 +1686,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 2
+   "points": 2,
+   "art": null
   },
   {
    "id": "SubtractionGame/Mod4",
@@ -1633,7 +1709,8 @@
    "formalized_by": [],
    "ai_assisted": "Claude Opus 5.5",
    "videos": [],
-   "points": 2
+   "points": 2,
+   "art": null
   },
   {
    "id": "SylverCoinage/HutchingsTheorem",
@@ -1655,7 +1732,8 @@
    ],
    "ai_assisted": "",
    "videos": [],
-   "points": 15
+   "points": 15,
+   "art": null
   },
   {
    "id": "SylverCoinage/NoCompositeWinningOpening",
@@ -1677,7 +1755,8 @@
    ],
    "ai_assisted": "",
    "videos": [],
-   "points": 100
+   "points": 100,
+   "art": null
   },
   {
    "id": "SylverCoinage/Opening16",
@@ -1700,7 +1779,8 @@
    ],
    "ai_assisted": "",
    "videos": [],
-   "points": 100
+   "points": 100,
+   "art": null
   },
   {
    "id": "Taki/OpenHandSolver",
@@ -1720,7 +1800,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 15
+   "points": 15,
+   "art": null
   },
   {
    "id": "TicketToRide/CutThreshold",
@@ -1744,7 +1825,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 15
+   "points": 15,
+   "art": null
   },
   {
    "id": "Uno/OpenHandPlayout",
@@ -1764,7 +1846,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 5
+   "points": 5,
+   "art": null
   },
   {
    "id": "Uno/SinglePlayerNPComplete",
@@ -1786,7 +1869,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 40
+   "points": 40,
+   "art": null
   },
   {
    "id": "UnstableUnicorns/DeadlockFreedom",
@@ -1810,7 +1894,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 15
+   "points": 15,
+   "art": null
   },
   {
    "id": "UnstableUnicorns/NeighWar",
@@ -1836,7 +1921,8 @@
    ],
    "ai_assisted": "Claude Opus 5.5",
    "videos": [],
-   "points": 2
+   "points": 2,
+   "art": null
   },
   {
    "id": "UnstableUnicorns/SuperNeighWar",
@@ -1860,7 +1946,8 @@
    ],
    "ai_assisted": "",
    "videos": [],
-   "points": 5
+   "points": 5,
+   "art": null
   },
   {
    "id": "Werewolf/RoleIdentifiability",
@@ -1884,7 +1971,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 15
+   "points": 15,
+   "art": null
   },
   {
    "id": "Wythoff/BeattyCharacterization",
@@ -1904,7 +1992,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 15
+   "points": 15,
+   "art": null
   },
   {
    "id": "Wythoff/Cold12",
@@ -1924,7 +2013,8 @@
    "formalized_by": [],
    "ai_assisted": "",
    "videos": [],
-   "points": 2
+   "points": 2,
+   "art": null
   }
  ],
  "leaderboard": [

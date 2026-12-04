@@ -65,7 +65,7 @@ def check_seed(goal, base, head, diff, paths):
                                   for line in new - old):
             raise ValueError("A seed may only add import lines to Games.lean.")
     for path in paths:
-        if path.startswith("catalog/") and tomllib.loads(content(head, path)).get("videos"):
+        if path.startswith("catalog/") and path.endswith(".toml") and tomllib.loads(content(head, path)).get("videos"):
             raise ValueError("Submit the video separately.")
     return f"seed {goal}"
 
@@ -121,7 +121,7 @@ def check(title, base, head):
                    for line in (old - new) + (new - old)):
                 allowed.add("Games.lean")
     elif kind == "formalization":
-        allowed = {statement, catalog}
+        allowed = {statement, catalog, f"catalog/{target}.svg"}
         if not (paths & allowed) or any(diff[p] not in ("A", "M") for p in paths & allowed):
             raise ValueError("A problem PR must propose or formalize the named target.")
     elif kind in ("solution", "golf"):
