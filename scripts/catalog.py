@@ -29,6 +29,7 @@ import tomllib
 import xml.etree.ElementTree as ET
 from functools import cache
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog"
@@ -582,6 +583,19 @@ def activity(entries: list[dict], limit: int = 40) -> list[dict]:
     return feed[:limit]
 
 
+def youtube_id(href: str) -> str | None:
+    url = urlsplit(href)
+    video_id = ""
+    if url.hostname == "youtu.be":
+        video_id = url.path.lstrip("/")
+    elif url.hostname in {"youtube.com", "www.youtube.com", "m.youtube.com"}:
+        if url.path == "/watch":
+            video_id = parse_qs(url.query).get("v", [""])[0]
+        elif url.path.startswith("/shorts/"):
+            video_id = url.path.removeprefix("/shorts/")
+    return video_id if re.fullmatch(r"[a-zA-Z0-9_-]{11}", video_id) else None
+
+
 def gen_site_json(entries: list[dict]) -> str:
     problems = [{
         "id": e["id"], "game": e["id"].split("/")[0], "title": e["title"],
@@ -590,7 +604,7 @@ def gen_site_json(entries: list[dict]) -> str:
         **({"purpose": e["purpose"].strip()} if e.get("purpose") else {}),
         "references": e["references"], "needs": e["needs"], "solved_by": e["solved_by"],
         "proposed_by": e.get("proposed_by", []), "formalized_by": e.get("formalized_by", []),
-        "ai_assisted": e["ai_assisted"], "videos": e.get("videos", []),
+        "ai_assisted": e["ai_assisted"], "videos": [{**v, "youtube_id": youtube_id(v["url"])} for v in e.get("videos", [])],
         "points": POINTS_SOLVE[e["tier"]],
         "art": f"catalog/{e['id']}.svg" if art_file(e["id"]).exists() else None,
         "play": play_url(e),

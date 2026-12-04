@@ -57,8 +57,10 @@ def read(path: Path) -> str | None:
     return path.read_text(encoding="utf-8") if path.exists() else None
 
 
-def page(title: str, description: str, depth: int, canonical: str, body: str, image: str | None = None) -> str:
-    up = "../" * depth
+def page(title: str, description: str, depth: int, canonical: str, body: str, image: str | None = None,
+         *, site_root: str | None = None, asset_root: str | None = None) -> str:
+    up = site_root or "../" * depth
+    assets = asset_root or up
     og_image = f'\n    <meta property="og:image" content="{esc(SITE_URL + image)}" />' if image else ""
     return f"""<!doctype html>
 <html lang="en">
@@ -73,9 +75,9 @@ def page(title: str, description: str, depth: int, canonical: str, body: str, im
     <meta property="og:title" content="{esc(title)}" />
     <meta property="og:description" content="{esc(description)}" />
     <meta property="og:url" content="{esc(SITE_URL + canonical)}" />{og_image}
-    <link rel="stylesheet" href="{up}drip-base.css" />
-    <link rel="stylesheet" href="{up}style.css" />
-    <link rel="stylesheet" href="{up}challenge-page.css" />
+    <link rel="stylesheet" href="{assets}drip-base.css" />
+    <link rel="stylesheet" href="{assets}style.css" />
+    <link rel="stylesheet" href="{assets}challenge-page.css" />
   </head>
   <body class="challenge-page">
     <a class="skip" href="#main">Skip to content</a>

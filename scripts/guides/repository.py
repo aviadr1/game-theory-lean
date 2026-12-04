@@ -11,13 +11,18 @@ from markdown.treeprocessors import Treeprocessor
 from mkdocs.structure.files import File
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from build_site import film_links
-from catalog import load as load_catalog
+from build_site import SITE_URL, game_name, page as site_page, people
+from catalog import load as load_catalog, youtube_id
 
 
 def github_heading(text, separator):
     # Keep existing fragment links usable on both GitHub and Pages.
     return re.sub(r"[^\w -]", "", text.lower()).replace(" ", separator)
+
+
+def on_startup(command, dirty):
+    global standalone_preview
+    standalone_preview = command == "serve"
 
 
 def on_config(config):
@@ -28,17 +33,47 @@ def on_config(config):
     return config
 
 
-def film_directory(entries):
-    lines = ["# Game films", "",
-             "Watch a strategy unfold, then try the position or read the proof in its screening room.", ""]
+FILM_INTRO = "Watch a winning strategy unfold, then explore the proof behind it."
+
+
+def film_card(video, art):
+    video_id = youtube_id(video["url"])
+    poster = f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg" if video_id else art
+    return f'''<article class="film-card">
+<a class="film-watch" data-youtube-id="{video_id or ''}" href="{escape(video["url"])}">
+<span class="film-poster"><img src="{poster}" data-fallback="{art}" alt="" width="480" height="270">
+<span class="film-play" aria-hidden="true">▶ Watch</span></span>
+<span class="film-title">{escape(video["title"])}</span></a>
+<small>Film by {people(video["by"])}</small></article>'''
+
+
+def film_directory(entries, site_root, asset_root):
+    lines = ['title: Game films', '',
+             '<header class="film-marquee"><h1 id="game-films">Game films</h1>',
+             f'<p>{FILM_INTRO}</p></header>']
     screenings = [entry for entry in entries if entry.get("videos")]
     for entry in screenings:
-        challenge = entry["id"]
-        lines.extend([f"## {challenge}", "", f'<ul>{film_links(entry["videos"])}</ul>', "",
-                      f'<p><a href="../../#film/{challenge}">Open the screening for {escape(entry["title"])}</a></p>', ""])
+        challenge = escape(entry["id"])
+        art = f"{asset_root}catalog/{challenge}.svg"
+        cards = "".join(film_card(video, art) for video in entry["videos"])
+        name = escape(game_name(entry["id"].split("/")[0]))
+        lines.extend([f'<section class="film-collection" id="{github_heading(challenge, "-")}">',
+                      f'<h2>{name}</h2><p>{escape(entry["title"])}</p>',
+                      f'<div class="film-cards">{cards}</div>',
+                      f'<div class="cp-actions"><a class="btn btn-sm" href="{site_root}c/{challenge}/">Explore the challenge</a>',
+                      f'<a class="btn btn-sm" href="{site_root}#film/{challenge}">Open the screening room</a></div></section>'])
     if not screenings:
-        lines.append("The first film will appear here when its catalog entry is merged.")
+        lines.append("<p>The first film will appear here when its catalog entry is merged.</p>")
     return "\n".join(lines)
+
+
+def on_post_page(output, page, config):
+    if page.file.src_uri == "films.md":
+        asset_root = "../tabletop/" if standalone_preview else "../../"
+        body = page.content + f'<script type="module" src="{asset_root}film-directory.mjs"></script>'
+        return site_page("Game films", FILM_INTRO, 2, "guides/films/", body,
+                         site_root=SITE_URL if standalone_preview else None, asset_root=asset_root)
+    return output
 
 
 def on_files(files, config):
@@ -55,7 +90,23 @@ def on_files(files, config):
 
     if files.get_file_from_path("films.md"):
         raise ValueError("The films.md guide path is reserved for catalog screenings")
-    files.append(File.generated(config, "films.md", content=film_directory(load_catalog())))
+    entries = load_catalog()
+    site_root = asset_root = "../../"
+    if standalone_preview:
+        # The MkDocs dev server only serves files below /guides/. Mount the native theme here too.
+        site_root, asset_root = SITE_URL, "../tabletop/"
+        site = root / "site"
+        assets = [site / name for name in ("style.css", "drip-base.css", "challenge-page.css",
+                                            "films.mjs", "film-directory.mjs")]
+        assets.extend((site / "fonts").glob("*.woff2"))
+        for path in assets:
+            files.append(File.generated(config, "tabletop/" + path.relative_to(site).as_posix(), abs_src_path=str(path)))
+        for entry in entries:
+            if entry.get("videos"):
+                art = "catalog/" + entry["id"] + ".svg"
+                files.append(File.generated(config, "tabletop/" + art, abs_src_path=str(root / art)))
+    films = film_directory(entries, site_root, asset_root)
+    files.append(File.generated(config, "films.md", content=films))
     if not files.get_file_from_path("index.md"):
         files.append(File.generated(config, "index.md", content="# Guides and research questions\n"))
     links.published = {Path(f.abs_src_path): f.src_uri for f in files if f.abs_src_path}

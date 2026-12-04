@@ -35,7 +35,9 @@ class GuidePublishingTest(unittest.TestCase):
                 film = ["First screening", "Renamed screening"][revision]
                 (catalog / "Opening.toml").write_text(
                     f'title = "Opening"\n[[videos]]\ntitle = "{film}"\n'
-                    'url = "https://example.org/watch"\nby = ["director"]\n')
+                    'url = "https://example.org/watch"\nby = ["director"]\n'
+                    '[[videos]]\ntitle = "Film with a poster"\n'
+                    'url = "https://youtu.be/123456789ab"\nby = ["director"]\n')
                 source.write_text(f"# A new game\n\n## {question}\n\n"
                                   "[Proof](Rules.lean) · [More](../../docs/games/example.md)\n"
                                   "\n```lean\n-- ## Is this a heading?\n```\n")
@@ -50,7 +52,12 @@ class GuidePublishingTest(unittest.TestCase):
                 self.assertIn('href="../../games/example/"', guide)
                 docs = json.loads((output / "guides/search/search_index.json").read_text())["docs"]
                 screenings = (output / "guides/films/index.html").read_text()
-                self.assertIn(f'href="https://example.org/watch">{film}</a>', screenings)
+                self.assertIn('href="https://example.org/watch"', screenings)
+                self.assertIn(f'<span class="film-title">{film}</span>', screenings)
+                self.assertIn('src="../../catalog/Example/Opening.svg"', screenings)
+                self.assertIn('src="https://i.ytimg.com/vi/123456789ab/hqdefault.jpg"', screenings)
+                self.assertIn('data-youtube-id="123456789ab"', screenings)
+                self.assertIn('href="../../drip-base.css"', screenings)
                 self.assertIn("@director", screenings)
                 self.assertIn('href="../../#film/Example/Opening"', screenings)
                 self.assertTrue(any(film in d["text"] for d in docs))
