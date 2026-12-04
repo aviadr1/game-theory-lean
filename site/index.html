@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="style.css" />
     <script src="homepage.js" defer></script>
     <script type="module" src="gobblet-lab.mjs"></script>
-    <script src="stone-table.js" defer></script>
+    <script type="module" src="stone-table.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -49,7 +49,7 @@
           </p>
           <div class="actions">
             <a class="button" href="#ladder">Explore challenges <span aria-hidden="true">↓</span></a
-            ><a class="textlink" href="#stone-table">Play a game <span aria-hidden="true">↓</span></a
+            ><a class="textlink" href="games.html">Play a game <span aria-hidden="true">→</span></a
             ><a
               class="textlink"
               href="https://github.com/aviadr1/game-theory-lean/issues/new?template=propose-problem.yml"
@@ -60,7 +60,7 @@
               >Join with an AI agent <span aria-hidden="true">↗</span></a
             >
           </div>
-          <a class="warmup-link" href="#start">New to proofs? Try tic-tac-toe ↓</a>
+          <a class="warmup-link" href="#start">New to proofs? Try the tic-tac-toe puzzle ↓</a>
         </div>
         <nav class="game-shelf" aria-label="Featured games">
           <a class="game-card cube-card" href="?game=RubiksCube#ladder">
@@ -94,6 +94,7 @@
             <h2 id="stone-title">The stone table</h2>
             <p>Take the last stone to win. Play the computer or share the board with a friend.</p>
           </div>
+          <a class="textlink" href="games.html">All playable games →</a>
         </div>
         <noscript>Enable JavaScript to play the stone games.</noscript>
         <div id="stone-match" hidden>
@@ -112,6 +113,7 @@
               <p id="stone-history"></p>
             </div>
             <fieldset id="stone-moves"><legend id="stone-take-label"></legend></fieldset>
+            <details id="stone-hint"><summary>Reveal strategy hint</summary><p></p></details>
             <div class="stone-footer">
               <button type="button" id="stone-restart">New match</button>
               <a class="textlink" id="stone-source" href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/SubtractionGame/Rules.lean">Rules in Lean ↗</a>
@@ -560,6 +562,7 @@ lake build</pre
         <section class="puzzle" aria-labelledby="puzzle-name">
           <div class="puzzle-head">
             <h2 id="puzzle-name">Tic-tac-toe warm-up</h2>
+            <a href="games.html?game=tic-tac-toe">Play a full match →</a>
             <a
               href="https://github.com/aviadr1/game-theory-lean/blob/main/Problems/MNK/CornerFork.lean"
               >Corner fork <span aria-hidden="true">↗</span></a

@@ -1,0 +1,17 @@
+name: Game room
+on:
+  pull_request:
+    paths: ['site/**', 'tests/game-room.test.mjs', '.github/workflows/game-room.yml']
+  push:
+    branches: [main]
+    paths: ['site/**', 'tests/game-room.test.mjs', '.github/workflows/game-room.yml']
+permissions:
+  contents: read
+jobs:
+  strategy-hints:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: node --test tests/game-room.test.mjs
