@@ -1,12 +1,12 @@
 title = "Wythoff's Theorem: losing positions are golden-ratio Beatty pairs"
 category = "combinatorics"
 tier = 2
-status = "formalized"
+status = "solved"
 literature = "known"
 references = ["W. A. Wythoff, 'A modification of the game of Nim', Nieuw Arch. Wiskunde 7 (1907)."]
 needs = []
-solved_by = []
-ai_assisted = ""
+solved_by = ["aviadr1"]
+ai_assisted = "OpenAI Codex"
 purpose = "Use the losing-pair formula to choose between taking from one pile and taking equally from both."
 description = """
 Prove Wythoff's 1907 characterization of all losing (P-)positions of Wythoff's Nim
