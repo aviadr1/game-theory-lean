@@ -108,7 +108,7 @@ p {
 .mast {
   border-bottom: 1px solid var(--line);
 }
-nav,
+.mast nav,
 footer > .wrap {
   display: flex;
   align-items: center;
@@ -640,7 +640,7 @@ footer .brand-mark {
   .wrap {
     width: calc(100% - 48px);
   }
-  nav {
+  .mast nav {
     gap: 16px;
   }
   .navlinks {
@@ -666,7 +666,7 @@ footer .brand-mark {
   .wrap {
     width: calc(100% - 36px);
   }
-  nav {
+  .mast nav {
     min-height: 0;
     flex-wrap: wrap;
     gap: 0;
@@ -794,55 +794,114 @@ footer .brand-mark {
   width: 44px;
   height: 44px;
 }
+.warmup-link {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.game-shelf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--green);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.game-card {
+  display: grid;
+  grid-template-rows: 52px auto 1fr;
+  align-content: start;
+  gap: 5px;
+  padding: clamp(14px, 1.8vw, 26px);
+  text-decoration: none;
+  line-height: 1.3;
+}
+.game-card strong {
+  font: clamp(26px, 2.4vw, 38px)/1.1 var(--display);
+}
+.game-card > span:last-child {
+  font-size: 14px;
+}
+.game-card:hover strong,
+.game-card:focus-visible strong {
+  text-decoration: underline;
+}
+.game-card:focus-visible {
+  outline: 3px dashed currentColor;
+  outline-offset: -6px;
+}
+.cube-card { background: #e7e8d2; }
+.coup-card { background: #603b46; color: #fff3da; }
+.othello-card { background: var(--green); color: var(--paper); }
+.chess-card { background: #efc6a2; }
+.game-piece {
+  display: block;
+  align-self: center;
+  justify-self: start;
+}
+.cube-face {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--ink);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 10px, var(--ink) 10px 12px),
+    repeating-linear-gradient(0deg, #eca16c 0 10px, var(--ink) 10px 12px);
+  box-shadow: 4px 4px var(--ink);
+  transform: skewY(-8deg);
+}
+.coup-hand {
+  margin-left: 9px;
+  width: 28px;
+  height: 38px;
+  border-radius: 3px;
+  background: #f7e9c9;
+  color: #813f46;
+  border: 2px solid #40292c;
+  text-align: center;
+  line-height: 32px;
+  transform: rotate(12deg);
+  box-shadow: -6px 3px #df9169, -8px 4px #40292c;
+}
+.othello-discs {
+  width: 42px;
+  height: 42px;
+  background:
+    radial-gradient(circle at 25% 25%, #f7e9c9 0 8px, transparent 9px),
+    radial-gradient(circle at 75% 75%, #f7e9c9 0 8px, transparent 9px),
+    radial-gradient(circle at 25% 75%, #121a18 0 8px, transparent 9px),
+    radial-gradient(circle at 75% 25%, #121a18 0 8px, transparent 9px),
+    #557e62;
+}
+.chess-queen { font: 48px/1 Georgia, serif; }
+.filters { display: flex; flex-wrap: wrap; gap: 12px; }
+.filters label { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+#start { align-items: start; }
+.build-project { margin-top: 32px; }
 .film-example {
   margin: 22px 0 0;
-}
-.film-frames {
-  display: flex;
-  justify-content: space-around;
-  gap: 12px;
-  padding: 22px 10px 12px;
-  color: #f8edc9;
-  background-color: var(--green);
-  background-image: repeating-linear-gradient(
-    90deg,
-    transparent 0 10px,
-    #e9ecdf 10px 16px,
-    transparent 16px 27px
-  );
-  background-size: 100% 4px;
-  background-position: 0 6px;
-  background-repeat: no-repeat;
+  padding: 22px;
+  background: var(--green);
+  color: var(--paper);
   border-radius: 4px;
 }
-.film-frames > div {
-  display: grid;
-  justify-items: center;
-  gap: 7px;
-  font-size: 13px;
-}
-.mini-board {
+.film-example figcaption { font: 29px/1.1 var(--display); }
+.film-example p { color: #e5ecdf; }
+.film-example a { display: inline-block; margin-top: 12px; }
+.stone-replies {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(3, 1fr);
-  width: 64px;
-  aspect-ratio: 1;
-  gap: 1px;
-  background: #a0b59b;
-}
-.mini-board span {
-  display: grid;
-  place-items: center;
-  background: var(--green);
-  font: 700 15px/1 var(--sans);
-}
-.mini-x {
-  color: var(--orange);
-}
-figcaption {
+  list-style: none;
+  padding: 10px 0;
+  margin: 16px 0;
+  border-block: 1px solid #779283;
   font-size: 14px;
-  color: var(--muted);
-  margin-top: 8px;
+  text-align: center;
+}
+.stone-replies li + li { border-left: 1px solid #779283; }
+.stone-replies span { display: block; color: #ffbf91; }
+@media (max-width: 850px) {
+  .filters { width: 100%; }
+  .filter-row { flex-direction: column; align-items: start; }
 }
 .story {
   margin-top: 22px;

@@ -26,28 +26,6 @@ function link(text, href) {
 // Position after s0, s1, s4, s8 in Problems/MNK/CornerFork.lean.
 const forkPosition = ["X", "O", "", "", "X", "", "", "", "O"];
 
-function renderStoryboard() {
-  const board = forkPosition.slice();
-  for (const [label, moves] of [
-    ["Position", []],
-    ["Fork", [[6, "X"]]],
-    [
-      "Finish",
-      [
-        [3, "O"],
-        [2, "X"],
-      ],
-    ],
-  ]) {
-    for (const [square, player] of moves) board[square] = player;
-    const frame = element("div");
-    const cells = element("div", undefined, "mini-board");
-    board.forEach((mark) => cells.append(element("span", mark, mark === "X" ? "mini-x" : "")));
-    frame.append(cells, element("span", label));
-    byId("film-frames").append(frame);
-  }
-}
-
 function initPuzzle() {
   const lines = [
     [0, 1, 2],
@@ -109,12 +87,25 @@ function initPuzzle() {
   draw();
 }
 
+function gameName(id) {
+  const names = {
+    MNK: "Grid games (tic-tac-toe and gomoku)",
+    Othello: "Othello / Reversi",
+    RubiksCube: "Rubik’s Cube",
+    Kalah: "Kalah (mancala)",
+    KuhnPoker3: "Three-player Kuhn poker",
+    KInARow: "K-in-a-row",
+    Uno: "UNO",
+  };
+  return names[id] || id.replace(/([a-z])([A-Z])/g, "$1 $2");
+}
+
 function problemRow(p, catalog) {
   const row = element("details", undefined, "question");
   const summary = element("summary");
   const line = element("div", undefined, "question-line");
   const title = element("div");
-  const game = p.game === "MNK" ? "Grid games" : p.game.replace(/([a-z])([A-Z])/g, "$1 $2");
+  const game = gameName(p.game);
   title.append(element("span", game, "game-name"), element("span", p.title, "question-title"));
   const end = element("div", undefined, "row-end");
   const plus = element("span", "+", "plus");
@@ -160,35 +151,63 @@ function problemRow(p, catalog) {
 
 function initCatalog(catalog) {
   const problems = catalog.problems;
-  let tier = 0;
+  const game = byId("game");
+  const games = [...new Set(problems.map((p) => p.game))];
+  games.sort((a, b) => gameName(a).localeCompare(gameName(b)));
+  games.forEach((id) => game.add(new Option(gameName(id), id)));
+  const featuredGame = new URLSearchParams(location.search).get("game");
+  if (games.includes(featuredGame)) game.value = featuredGame;
+  let tier = game.value === "all" ? "0" : "all";
+  const tierNames = { all: "All difficulties" };
+  for (const [value, name] of Object.entries(catalog.tiers))
+    tierNames[value] = withoutEmoji(name);
   const topic = byId("topic");
   const totals = (key) => problems.filter((p) => p.status === key).length;
-  byId("t-games").textContent = new Set(problems.map((p) => p.game)).size;
+  byId("t-games").textContent = games.length;
   byId("t-open").textContent = totals("formalized");
   byId("t-prop").textContent = totals("proposed");
   byId("t-solved").textContent = totals("solved") + totals("disproved");
   Object.entries(catalog.categories).forEach(([id, name]) => topic.add(new Option(name, id)));
   function filter() {
     const items = problems.filter(
-      (p) => p.tier === tier && (topic.value === "all" || p.category === topic.value),
+      (p) =>
+        (game.value === "all" || p.game === game.value) &&
+        (tier === "all" || String(p.tier) === tier) &&
+        (topic.value === "all" || p.category === topic.value),
     );
-    const name = withoutEmoji(catalog.tiers[tier]);
+    const name =
+      game.value === "all" ? tierNames[tier] : gameName(game.value) + " · " + tierNames[tier];
     byId("result-count").textContent =
       name + " · " + items.length + (items.length === 1 ? " challenge" : " challenges");
     byId("questions").replaceChildren(...items.map((p) => problemRow(p, catalog)));
     if (!items.length) byId("questions").append(element("p", "Try another topic or difficulty."));
     for (const button of byId("tiers").children)
-      button.setAttribute("aria-pressed", Number(button.value) === tier);
+      button.setAttribute("aria-pressed", button.value === tier);
   }
-  for (const [value, name] of Object.entries(catalog.tiers)) {
-    const button = element("button", withoutEmoji(name), "tier");
+  for (const [value, name] of Object.entries(tierNames)) {
+    const button = element("button", name, "tier");
     button.type = "button";
     button.value = value;
     button.addEventListener("click", () => {
-      tier = Number(value);
+      tier = value;
       filter();
     });
     byId("tiers").append(button);
+  }
+  game.addEventListener("change", () => {
+    tier = "all";
+    filter();
+  });
+  // Following the current page’s featured link only scrolls to the ladder.
+  // Restore that game even if the visitor has since changed the filters.
+  for (const card of document.querySelectorAll(".game-card")) {
+    if (new URL(card.href).search !== location.search) continue;
+    card.addEventListener("click", () => {
+      game.value = featuredGame;
+      topic.value = "all";
+      tier = "all";
+      filter();
+    });
   }
   topic.addEventListener("change", filter);
   filter();
@@ -241,7 +260,6 @@ function initCatalog(catalog) {
 }
 
 initPuzzle();
-renderStoryboard();
 byId("copy").addEventListener("click", async (event) => {
   const button = event.currentTarget;
   try {

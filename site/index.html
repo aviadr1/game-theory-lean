@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#153d32" />
     <meta
       name="description"
-      content="A community of players proving real game strategies in Lean. Try a tic-tac-toe puzzle, explore the challenge ladder, or propose your own game."
+      content="Explore games from Coup to chess. Learn the math behind play, propose a challenge, or contribute a proof in Lean."
     />
     <title>Game Theory Lean · The challenge ladder</title>
     <link
@@ -39,10 +39,10 @@
     <main id="main">
       <section class="hero wrap" aria-labelledby="headline">
         <div class="intro">
-          <h1 id="headline">Play the game.<br /><em>Prove the move.</em></h1>
+          <h1 id="headline">Pick a game.<br /><em>Find a pattern.</em></h1>
           <p>
-            Find a winning strategy, show why it works, and let Lean check the proof. A community
-            challenge for anyone who likes a good game.
+            What stays the same when you turn a cube? How often should you bluff? Join players
+            turning questions like these into proofs that Lean can check.
           </p>
           <div class="actions">
             <a class="button" href="#ladder">Explore challenges <span aria-hidden="true">↓</span></a
@@ -52,35 +52,26 @@
               >Propose a game <span aria-hidden="true">↗</span></a
             >
           </div>
+          <a class="warmup-link" href="#start">New to proofs? Try tic-tac-toe ↓</a>
         </div>
-        <section class="puzzle" aria-labelledby="puzzle-name">
-          <div class="puzzle-head">
-            <h2 id="puzzle-name">Tic-tac-toe</h2>
-            <a
-              href="https://github.com/aviadr1/game-theory-lean/blob/main/Problems/MNK/CornerFork.lean"
-              >Corner fork <span aria-hidden="true">↗</span></a
-            >
-          </div>
-          <div class="surface" data-visual="Playable tic-tac-toe board">
-            <div class="board-shell">
-              <div class="coords col-coords" aria-hidden="true">
-                <span>A</span><span>B</span><span>C</span>
-              </div>
-              <div class="coords row-coords" aria-hidden="true">
-                <span>1</span><span>2</span><span>3</span>
-              </div>
-              <div id="puzzle-grid" role="group" aria-label="Tic-tac-toe board, X to move"></div>
-            </div>
-          </div>
-          <div class="puzzle-foot">
-            <p id="move-feedback" aria-live="polite">
-              Play X in an empty square to make two threats.
-            </p>
-            <button id="reset" type="button" aria-label="Reset puzzle" title="Reset puzzle">
-              ↺
-            </button>
-          </div>
-        </section>
+        <nav class="game-shelf" aria-label="Featured games">
+          <a class="game-card cube-card" href="?game=RubiksCube#ladder">
+            <span class="game-piece cube-face" aria-hidden="true"></span>
+            <strong>Rubik’s Cube</strong><span>Can you flip just one edge?</span>
+          </a>
+          <a class="game-card coup-card" href="?game=Coup#ladder">
+            <span class="game-piece coup-hand" aria-hidden="true">♦</span>
+            <strong>Coup</strong><span>When should you call a bluff?</span>
+          </a>
+          <a class="game-card othello-card" href="?game=Othello#ladder">
+            <span class="game-piece othello-discs" aria-hidden="true"></span>
+            <strong>Othello</strong><span>Who can force a win on a 4×4 board?</span>
+          </a>
+          <a class="game-card chess-card" href="?game=Chess#ladder">
+            <span class="game-piece chess-queen" aria-hidden="true">♛</span>
+            <strong>Chess</strong><span>How quickly can king and queen force mate?</span>
+          </a>
+        </nav>
       </section>
       <div class="stats wrap" aria-label="Live catalog totals">
         <div><strong id="t-games">—</strong><span>Games</span></div>
@@ -93,7 +84,7 @@
         <div class="section-head">
           <div>
             <h2 id="ladder-title">The challenge ladder</h2>
-            <p>Pick a difficulty. Open a question to see the rules, statement, and proof.</p>
+            <p>Browse by game, difficulty, or topic. Open a question to find its rules and any Lean proof.</p>
           </div>
           <a
             class="textlink"
@@ -104,12 +95,10 @@
         <div id="tiers" class="tiers" role="group" aria-label="Challenge difficulty"></div>
         <div class="filter-row">
           <p id="result-count" aria-live="polite"></p>
-          <label
-            >Topic
-            <select id="topic">
-              <option value="all">All topics</option>
-            </select></label
-          >
+          <div class="filters">
+            <label>Game <select id="game"><option value="all">All games</option></select></label>
+            <label>Topic <select id="topic"><option value="all">All topics</option></select></label>
+          </div>
         </div>
         <div id="questions"><p>Loading challenges…</p></div>
         <noscript
@@ -163,7 +152,7 @@
             <article>
               <span class="points">5 points</span>
               <h3>Film</h3>
-              <p>Show someone the moment a winning strategy starts to make sense.</p>
+              <p>Teach a winning strategy, a property players can use, or a piece of math behind a game.</p>
               <a href="#film">Explore films ↓</a>
             </article>
           </div>
@@ -205,14 +194,21 @@
           <div>
             <h2>The screening room</h2>
             <p>
-              Turn one good move into a short film. Start at the table, show the key idea, and
-              finish with the theorem Lean checked.
+              What can someone take back to the table? Teach a strategy that handles every reply,
+              a property that helps players decide, or a proof that reveals how a game works.
             </p>
-            <figure class="film-example" data-visual="Three-frame corner fork storyboard">
-              <div class="film-frames" id="film-frames" aria-hidden="true"></div>
-              <figcaption>
-                One possible line. X forks at A3, O blocks at A2, and X wins on the diagonal at C1.
-              </figcaption>
+            <figure class="film-example">
+              <figcaption>Sample storyboard · Why leave four stones?</figcaption>
+              <p>Take turns removing 1, 2, or 3 stones. The last stone wins. Leave your opponent
+                eight stones and you have an answer to every choice.</p>
+              <ul class="stone-replies" aria-label="All replies from eight stones">
+                <li>They take <b>1</b><span>You take <b>3</b></span></li>
+                <li>They take <b>2</b><span>You take <b>2</b></span></li>
+                <li>They take <b>3</b><span>You take <b>1</b></span></li>
+              </ul>
+              <p>Each pair removes four. Now they face four stones. Repeat the rule and you take
+                the last one. The same argument works from any positive multiple of four.</p>
+              <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/blob/main/Solutions/SubtractionGame/Mod4.lean">Read the Lean proof ↗</a>
             </figure>
             <div id="vids"></div>
           </div>
@@ -235,8 +231,8 @@
                 <li><b>Hook.</b> Ask the question at the table.</li>
                 <li><b>Game.</b> Play just enough moves to explain the rules.</li>
                 <li><b>Twist.</b> Show where the obvious strategy fails.</li>
-                <li><b>Key idea.</b> Demonstrate the invariant or winning reply.</li>
-                <li><b>Proof.</b> Show the Lean theorem and its successful check.</li>
+                <li><b>Key idea.</b> Show why the strategy covers every reply or why a property survives every legal move.</li>
+                <li><b>Proof.</b> Name the result the proof establishes. For an open question, identify the step still to prove.</li>
                 <li><b>Next challenge.</b> Leave viewers with a position they can try.</li>
               </ol>
             </details>
@@ -247,7 +243,7 @@
         <div>
           <h2>Your first Lean proof</h2>
           <p>
-            Play the paper exercise or pick up a cube. Both walkthroughs finish with a small
+            Try the fork on the board here, or pick up a cube. Both walkthroughs finish with a small
             challenge you can submit.
           </p>
           <div class="links">
@@ -259,27 +255,55 @@
               >Rubik’s Cube walkthrough ↗</a
             >
           </div>
-        </div>
-        <div>
-          <h3>Build the project</h3>
-          <p>
-            Install <a href="https://lean-lang.org/install/">Lean with elan</a>, then run these
-            commands.
-          </p>
-          <div class="terminal">
-            <pre id="commands">
+          <div class="build-project">
+            <h3>Build the project</h3>
+            <p>
+              Install <a href="https://lean-lang.org/install/">Lean with elan</a>, then run these
+              commands.
+            </p>
+            <div class="terminal">
+              <pre id="commands">
 git clone https://github.com/aviadr1/game-theory-lean
 cd game-theory-lean
 lake build</pre
+              >
+              <button id="copy" type="button">Copy</button>
+            </div>
+            <a
+              class="textlink"
+              href="https://github.com/aviadr1/game-theory-lean/blob/main/CONTRIBUTING.md"
+              >Contributor guide ↗</a
             >
-            <button id="copy" type="button">Copy</button>
           </div>
-          <a
-            class="textlink"
-            href="https://github.com/aviadr1/game-theory-lean/blob/main/CONTRIBUTING.md"
-            >Contributor guide ↗</a
-          >
         </div>
+        <section class="puzzle" aria-labelledby="puzzle-name">
+          <div class="puzzle-head">
+            <h2 id="puzzle-name">Tic-tac-toe warm-up</h2>
+            <a
+              href="https://github.com/aviadr1/game-theory-lean/blob/main/Problems/MNK/CornerFork.lean"
+              >Corner fork <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="surface" data-visual="Playable tic-tac-toe board">
+            <div class="board-shell">
+              <div class="coords col-coords" aria-hidden="true">
+                <span>A</span><span>B</span><span>C</span>
+              </div>
+              <div class="coords row-coords" aria-hidden="true">
+                <span>1</span><span>2</span><span>3</span>
+              </div>
+              <div id="puzzle-grid" role="group" aria-label="Tic-tac-toe board, X to move"></div>
+            </div>
+          </div>
+          <div class="puzzle-foot">
+            <p id="move-feedback" aria-live="polite">
+              Play X in an empty square to make two threats.
+            </p>
+            <button id="reset" type="button" aria-label="Reset puzzle" title="Reset puzzle">
+              ↺
+            </button>
+          </div>
+        </section>
       </section>
     </main>
     <footer>
