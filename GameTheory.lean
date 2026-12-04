@@ -4,4 +4,6 @@ import GameTheory.Forcing
 import GameTheory.Solver
 import GameTheory.MatrixGame
 import GameTheory.ZeroSumGame
+import GameTheory.MakerBreaker
+import GameTheory.MultiPlayerGame
 import GameTheory.Audit

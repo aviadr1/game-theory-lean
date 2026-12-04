@@ -1,0 +1,18 @@
+title = "Exact rational behavioral Nash equilibrium in 3-player 4-card Kuhn Poker"
+category = "imperfect-information"
+tier = 3
+status = "formalized"
+literature = "known"
+references = [
+  "N. Abou Risk, D. Szafron, 'Using Counterfactual Regret Minimization to create competitive multiplayer poker agents', AAMAS (2010).",
+  "D. Szafron, R. Gibson, N. Sturtevant, 'A parameterized family of equilibrium profiles for three-player Kuhn poker', AAMAS (2013).",
+]
+needs = []
+formalized_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+Construct and kernel-verify an exact rational behavioral Nash equilibrium across
+all 48 information sets and 24 deals of 3-player Kuhn Poker — a flagship testbed
+for rational-snapped LP/CFR duality certificates in Lean 4.
+"""

@@ -1,0 +1,15 @@
+title = "Hales–Jewett Theorem: Breaker wins 9-in-a-row on the infinite grid Z^2"
+category = "combinatorics"
+tier = 2
+status = "formalized"
+literature = "known"
+references = ["A. W. Hales, R. I. Jewett, 'Regularity and positional games', Trans. AMS 106 (1963)."]
+needs = []
+formalized_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+Breaker blocks every 9-in-a-row on Z^2 via an explicit periodic 8×8 toroidal
+pairing strategy. Directly attackable using GameTheory.breaker_wins_of_pairing
+already proved in GameTheory/MakerBreaker.lean!
+"""

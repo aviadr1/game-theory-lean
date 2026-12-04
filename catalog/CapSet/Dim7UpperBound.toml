@@ -1,0 +1,18 @@
+title = "Break the F_3^7 cap set upper bound: prove r_3(7) ≤ 287 (or exhibit a 288-cap)"
+category = "combinatorics"
+tier = 4
+status = "formalized"
+literature = "open"
+references = [
+  "A. R. Calderbank, P. C. Fishburn, 'Maximal three-independent subsets of {0,1,2}^n', Des. Codes Cryptogr. 4 (1994).",
+  "H. R. Thackeray, 'A new upper bound on the size of a cap set in AG(7, 3)', arXiv:2206.09804 (2022).",
+]
+needs = []
+formalized_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+Dimension 7 is the smallest unresolved cap set dimension, with best-known bounds
+236 ≤ r_3(7) ≤ 288. Proving NoCapSet 7 288 sets a new world record upper bound;
+a disproof exhibits a 288-cap and solves r_3(7) = 288.
+"""

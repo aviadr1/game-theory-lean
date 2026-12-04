@@ -1,0 +1,18 @@
+title = "Open problem: Breaker wins Maker–Breaker 7-in-a-row on the infinite grid Z^2"
+category = "combinatorics"
+tier = 4
+status = "formalized"
+literature = "open"
+references = [
+  "A. Csernenszky, 'The Picker–Chooser diameter game / 7-in-a-row', Theor. Comput. Sci. (2010).",
+  "D. Czifra, E. Csóka, Z. Zombori, G. Makay, 'Towards solving the 7-in-a-row game', arXiv:2103.00520 (2021).",
+]
+needs = []
+formalized_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+One of the most famous open problems in positional game theory: Maker wins
+5-in-a-row and Breaker wins 8-in-a-row on Z^2, leaving 6 and 7 open. Widely
+conjectured to be a Breaker win via finite rectangular tiling reductions.
+"""

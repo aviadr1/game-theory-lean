@@ -1,0 +1,15 @@
+title = "Breakdown of minimax interchangeability in 3-player zero-sum Kuhn Poker"
+category = "imperfect-information"
+tier = 3
+status = "formalized"
+literature = "known"
+references = ["D. Szafron, R. Gibson, N. Sturtevant, 'A parameterized family of equilibrium profiles for three-player Kuhn poker', AAMAS (2013)."]
+needs = []
+formalized_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+In 2-player zero-sum games, Nash equilibria are always interchangeable. Exhibit
+two verified behavioral Nash equilibria (s1, s2, s3) and (t1, t2, t3) of 3-player
+Kuhn Poker such that mixing them into (s1, t2, t3) is strictly exploitable!
+"""
