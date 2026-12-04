@@ -6,7 +6,9 @@ build/
 .DS_Store
 __pycache__/
 *.pyc
+# Built by `python3 scripts/catalog.py generate` from catalog/; never committed.
 site/catalog.json
+site/challenge-setups.json
 # Built by scripts/build_site.py (Pages deploy); never committed.
 site/c/
 site/api/

@@ -71,23 +71,20 @@ PLAY_RE = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*|index\.html#[\w-]+")
 SITE = "https://aviadr1.github.io/game-theory-lean/"
 
 
-@cache
-@cache
-def legacy_setups() -> dict:
-    path = ROOT / "site/challenge-setups.json"
-    return json.loads(path.read_text()) if path.exists() else {}
-
-
 def setup_of(entry: dict) -> dict | None:
     """The challenge's starting position as the Game room reads it: {"game": <room id>,
-    "prompt": …, …}. `[setup]` in the catalog entry wins over the older site/challenge-setups.json."""
+    "prompt": …, …}, from `[setup]` in its catalog entry."""
     if isinstance(entry.get("setup"), dict):
         return {"game": entry.get("play"), **entry["setup"]}
-    return legacy_setups().get(entry["id"])
+    return None
 
 
 def challenge_setups(entries: list[dict]) -> dict:
     return {e["id"]: setup for e in entries if (setup := setup_of(e))}
+
+
+def gen_setups_json(entries: list[dict]) -> str:
+    return json.dumps(challenge_setups(entries), ensure_ascii=False, indent=2) + "\n"
 
 
 def play_url(entry: dict) -> str | None:
@@ -628,6 +625,7 @@ GENERATED = {
 # committed (.gitignore). The site therefore always reflects main, and PRs never conflict here.
 BUILT = {
     "site/catalog.json": gen_site_json,
+    "site/challenge-setups.json": gen_setups_json,  # read by site/game-room.mjs
 }
 
 
