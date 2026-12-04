@@ -1,0 +1,177 @@
+/* Styles for the "Bluffing and betting" room games (site/rooms/poker-*.mjs). */
+#board-cells.plugin :is(.pk-seats, .pk-row, .pk-panel, .pk-boardcard, .pk-curtain) {
+  margin: 0 0 14px;
+}
+#board-cells.plugin .pk-seats {
+  display: grid;
+  gap: 10px;
+}
+#board-cells.plugin .pk-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#board-cells.plugin .pk-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#board-cells.plugin .pk-seat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 6px;
+  text-align: center;
+  border: 1px solid #85a093;
+  border-radius: 6px;
+  background: #1f4637;
+  overflow-wrap: anywhere;
+}
+#board-cells.plugin .pk-seat small {
+  font-size: 0.8rem;
+  color: #e8dcc0;
+}
+#board-cells.plugin .pk-active {
+  border-color: #ffd27a;
+  box-shadow: 0 0 0 2px #ffd27a inset;
+}
+#board-cells.plugin .pk-out {
+  opacity: 0.6;
+}
+#board-cells.plugin .pk-chips {
+  font-weight: 700;
+}
+#board-cells.plugin .pk-delta {
+  color: #ffd27a !important;
+  font-weight: 700;
+}
+#board-cells.plugin .pk-card {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 64px;
+  margin: 4px 0;
+  border-radius: 6px;
+  background: #fffaf0;
+  color: #3a2518;
+  border: 1px solid #c8b48c;
+  font: 700 1.5rem/1 var(--sans, sans-serif);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+#board-cells.plugin .pk-card.pk-wide {
+  width: auto;
+  min-width: 64px;
+  max-width: 100%;
+  padding: 0 6px;
+  font-size: 0.95rem;
+}
+#board-cells.plugin .pk-card.pk-good {
+  color: #1f6b55;
+}
+#board-cells.plugin .pk-down {
+  background: repeating-linear-gradient(45deg, #a93712 0 6px, #c9542a 6px 12px);
+  border-color: #fff0c9;
+}
+#board-cells.plugin .pk-boardcard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+#board-cells.plugin .pk-panel {
+  padding: 10px 12px;
+  border: 1px solid #85a093;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.15);
+}
+#board-cells.plugin .pk-panel :is(p, li) {
+  margin: 0 0 6px;
+}
+#board-cells.plugin :is(.pk-panel, .pk-curtain) :is(p, li) {
+  color: #fff7dd;
+}
+#board-cells.plugin .pk-h {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: #ffd27a;
+}
+#board-cells.plugin .pk-log ol {
+  margin: 0;
+  padding-left: 1.3em;
+  font-size: 0.9rem;
+}
+#board-cells.plugin .pk-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+#board-cells.plugin .pk-select {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+}
+#board-cells.plugin .pk-select select {
+  max-width: 100%;
+  min-height: 44px;
+  color: #3a2518;
+  background: #fffaf0;
+  border-radius: 4px;
+}
+#board-cells.plugin button.pk-inline {
+  color: #3a2518;
+  background: #fff0c9;
+  border: 1px solid #c8b48c;
+}
+#board-cells.plugin button.pk-inline:disabled {
+  opacity: 0.6;
+}
+#board-cells.plugin .pk-curtain {
+  padding: 30px 12px;
+  text-align: center;
+  border: 2px dashed #ffd27a;
+  border-radius: 8px;
+}
+#board-cells.plugin .pk-big {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+#board-cells.plugin .pk-stack {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  min-height: 40px;
+}
+#board-cells.plugin .pk-disc {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #6b3a1f 0 55%, #4a2714 56%);
+  border: 2px solid #c8b48c;
+  color: #fff7dd;
+  font-size: 1.2rem;
+}
+#board-cells.plugin .pk-disc.pk-peek {
+  opacity: 0.75;
+  border-style: dashed;
+}
+#board-cells.plugin .pk-disc.pk-flipped.pk-flower {
+  background: #fffaf0;
+  color: #c9542a;
+}
+#board-cells.plugin .pk-disc.pk-flipped.pk-skull {
+  background: #2b2b2b;
+  color: #fff;
+  border-color: #ff8a6a;
+}
+@media (max-width: 480px) {
+  #board-cells.plugin .pk-three {
+    gap: 6px;
+  }
+  #board-cells.plugin .pk-seat {
+    padding: 8px 3px;
+  }
+}
