@@ -9,6 +9,10 @@ To stay dependency-free (no Mathlib, no `ℚ`), a mixed strategy is a vector of
 natural-number **weights**; the probability of action `i` is `w i / total w`.
 All inequalities between expected payoffs are stated after clearing denominators,
 so every statement here is a statement about integers.
+
+New statements should use `GameTheory/ZeroSumGame.lean`, whose Nash-equilibrium
+certificates (`checkNash`, `checkNoPureNash`) are proved sound. This module is kept
+because accepted problem statements use it.
 -/
 
 import GameTheory.ZeroSumGame

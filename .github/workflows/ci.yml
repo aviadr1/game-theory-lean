@@ -4,36 +4,184 @@ on:
   push:
     branches: [main]
   pull_request:
-    # `labeled` re-runs the statement-freeze check when a maintainer adds `statement-change`.
+    # `labeled`/`unlabeled` re-evaluates statement-freeze and `test:full` without
+    # rebuilding unchanged Lean proofs (CI-esta reuses matching completion receipts).
     types: [opened, synchronize, reopened, labeled, unlabeled]
+  schedule:
+    # Weekly full checkpoint to catch toolchain or environment drift.
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Execution mode (auto, full, single-shard)'
+        type: choice
+        default: full
+        options: [auto, full, single-shard]
 
 permissions:
   contents: read
+  actions: read
+  checks: read
+  pull-requests: read
 
 concurrency:
-  group: proof-ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: proof-ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  plan:
+    name: Plan CI work
+    runs-on: ubuntu-latest
+    outputs:
+      lanes: ${{ steps.finalize.outputs.lanes }}
+      lean-shards: ${{ steps.finalize.outputs.lean-shards }}
+      catalog-receipt: ${{ steps.catalog-evidence.outputs.receipt }}
+      ci-tests-receipt: ${{ steps.ci-tests-evidence.outputs.receipt }}
+      lean-receipt: ${{ steps.lean-evidence.outputs.receipt }}
+      lean-mode: ${{ steps.plan.outputs.lean-mode }}
+    steps:
+      # Ownership marker required by CI-esta's reuse-after-merge resolver.
+      - name: "PR evidence #${{ github.event.pull_request.number }} head ${{ github.event.pull_request.head.sha }}"
+        if: github.event_name == 'pull_request'
+        run: 'true'
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Collect complete PR changes
+        id: pr-changes
+        if: github.event_name == 'pull_request'
+        uses: gigaverse-app/ci-esta/actions/collect-pr-changes@1c8d122752c6c3607be9f450fed3dd6b0acb9cb3 # v1.41.3
+
+      - name: Plan lanes and Lean module shards
+        id: plan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_COMPLETE: ${{ github.event_name == 'pull_request' && steps.pr-changes.outputs.complete || 'true' }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          DISPATCH_MODE: ${{ inputs.mode || 'auto' }}
+        run: |
+          CHANGED_FILE=""
+          if [[ "$EVENT_NAME" == "pull_request" && "$PR_COMPLETE" == "true" ]]; then
+            CHANGED_FILE="complete-pr-paths.txt"
+          fi
+          python3 scripts/ci_plan.py plan \
+            --event-name "$EVENT_NAME" \
+            --changed-files-file "$CHANGED_FILE" \
+            --collection-complete "$PR_COMPLETE" \
+            --base-sha "$BASE_SHA" \
+            --head-sha "$HEAD_SHA" \
+            --labels "$PR_LABELS" \
+            --mode "$DISPATCH_MODE" \
+            --plan-out "${RUNNER_TEMP}/ci-plan.json"
+
+      - name: Resolve Catalog lane evidence
+        id: catalog-evidence
+        if: fromJSON(steps.plan.outputs.planned-lanes).catalog
+        uses: gigaverse-app/ci-esta/actions/resolve-lane-evidence@1c8d122752c6c3607be9f450fed3dd6b0acb9cb3 # v1.41.3
+        with:
+          lanes: '{"catalog":"Catalog"}'
+          planned-lanes: ${{ steps.plan.outputs.planned-lanes }}
+          lane-keys: '{"catalog":["catalog"]}'
+          allow-reuse: ${{ steps.plan.outputs.allow-reuse }}
+          input-paths: '["catalog","Problems","Solutions","PROBLEMS.md","Verify.lean","site/catalog.json","scripts/catalog.py","tests",".github/workflows/ci.yml"]'
+          reuse-after-merge: 'true'
+
+      - name: Resolve CI tests lane evidence
+        id: ci-tests-evidence
+        if: fromJSON(steps.plan.outputs.planned-lanes).ci_tests
+        uses: gigaverse-app/ci-esta/actions/resolve-lane-evidence@1c8d122752c6c3607be9f450fed3dd6b0acb9cb3 # v1.41.3
+        with:
+          lanes: '{"ci_tests":"CI tests"}'
+          planned-lanes: ${{ steps.catalog-evidence.outputs.admitted-lanes || steps.plan.outputs.planned-lanes }}
+          lane-keys: '{"ci_tests":["ci_tests"]}'
+          allow-reuse: ${{ steps.plan.outputs.allow-reuse }}
+          input-paths: '["scripts/ci_plan.py","scripts/test_ci_plan.py","scripts/verify-proofs.py","scripts/audit-proofs.lean","scripts/catalog.py",".github/workflows/ci.yml"]'
+          reuse-after-merge: 'true'
+
+      - name: Resolve Lean proofs lane evidence
+        id: lean-evidence
+        if: steps.plan.outputs.lean-enabled == 'true'
+        uses: gigaverse-app/ci-esta/actions/resolve-lane-evidence@1c8d122752c6c3607be9f450fed3dd6b0acb9cb3 # v1.41.3
+        with:
+          lanes: ${{ steps.plan.outputs.lean-evidence-lanes }}
+          planned-lanes: ${{ steps.ci-tests-evidence.outputs.admitted-lanes || steps.catalog-evidence.outputs.admitted-lanes || steps.plan.outputs.planned-lanes }}
+          lane-keys: ${{ steps.plan.outputs.lean-lane-keys }}
+          allow-reuse: ${{ steps.plan.outputs.allow-reuse }}
+          execution-context: ${{ steps.plan.outputs.lean-context }}
+          input-paths: '["lean-toolchain","lakefile.toml","lake-manifest.json","GameTheory.lean","GameTheory","Games.lean","Games","Problems","Solutions","Verify.lean","scripts/verify-proofs.py","scripts/audit-proofs.lean","scripts/ci_plan.py",".github/workflows/ci.yml"]'
+          reuse-after-merge: 'true'
+
+      - name: Finalize admitted lanes and work-selection report
+        id: finalize
+        env:
+          ADMITTED_LANES: ${{ steps.lean-evidence.outputs.admitted-lanes || steps.ci-tests-evidence.outputs.admitted-lanes || steps.catalog-evidence.outputs.admitted-lanes || steps.plan.outputs.planned-lanes }}
+          CATALOG_REUSED: ${{ steps.catalog-evidence.outputs.reused || '{}' }}
+          CATALOG_RECEIPT: ${{ steps.catalog-evidence.outputs.receipt || '' }}
+          CI_TESTS_REUSED: ${{ steps.ci-tests-evidence.outputs.reused || '{}' }}
+          CI_TESTS_RECEIPT: ${{ steps.ci-tests-evidence.outputs.receipt || '' }}
+          LEAN_REUSED: ${{ steps.lean-evidence.outputs.reused || '{}' }}
+          LEAN_RECEIPT: ${{ steps.lean-evidence.outputs.receipt || '' }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          TESTED_SHA: ${{ github.sha }}
+        run: |
+          python3 scripts/ci_plan.py finalize \
+            --plan-in "${RUNNER_TEMP}/ci-plan.json" \
+            --admitted-lanes "$ADMITTED_LANES" \
+            --catalog-reused "$CATALOG_REUSED" \
+            --catalog-receipt "$CATALOG_RECEIPT" \
+            --ci-tests-reused "$CI_TESTS_REUSED" \
+            --ci-tests-receipt "$CI_TESTS_RECEIPT" \
+            --lean-reused "$LEAN_REUSED" \
+            --lean-receipt "$LEAN_RECEIPT" \
+            --run-id "${{ github.run_id }}" \
+            --run-attempt "${{ github.run_attempt }}" \
+            --head-sha "$HEAD_SHA" \
+            --input-identity "commit ${TESTED_SHA}" \
+            --work-selection-out "${RUNNER_TEMP}/lean-work-selection.json"
+
+      - name: Upload CI-esta work-selection report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lean-work-selection
+          path: ${{ runner.temp }}/lean-work-selection.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+
   catalog:
+    name: Catalog
+    needs: plan
+    if: ${{ fromJSON(needs.plan.outputs.lanes).catalog }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          python-version: '3.12'
-      - name: Validate catalog and generated files (PROBLEMS.md, Verify.lean)
+          persist-credentials: false
+      - name: Validate catalog and generated files (PROBLEMS.md, Verify.lean, site/catalog.json)
         run: python3 scripts/catalog.py check
+      - name: Test scoring rules
+        run: python3 -m unittest discover -s tests -v
+      - name: ${{ needs.plan.outputs.catalog-receipt }}
+        if: ${{ needs.plan.outputs.catalog-receipt != '' }}
+        run: 'true'
 
   # Problem statements are the trust root: once merged they are frozen, so a
   # solution PR can never "solve" a problem by quietly changing what it says.
   statement-freeze:
-    if: github.event_name == 'pull_request'
+    name: Statement freeze
+    needs: plan
+    if: ${{ fromJSON(needs.plan.outputs.lanes).statement_freeze }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Refuse edits to merged statements unless labelled `statement-change`
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
@@ -48,25 +196,186 @@ jobs:
             exit 1
           fi
 
-  lean-build:
+  ci-tests:
+    name: CI tests
+    needs: plan
+    if: ${{ fromJSON(needs.plan.outputs.lanes).ci_tests }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Run CI planner and verifier unit tests
+        run: python3 -m unittest discover -s scripts -p "test_*.py" -v
+      - name: ${{ needs.plan.outputs.ci-tests-receipt }}
+        if: ${{ needs.plan.outputs.ci-tests-receipt != '' }}
+        run: 'true'
+
+  lean:
+    name: Lean proofs (${{ matrix.shard.id }})
+    needs: plan
+    if: ${{ fromJSON(needs.plan.outputs.lanes).lean }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.lean-shards) }}
+    env:
+      LAKE_CACHE_DIR: ${{ github.workspace }}/.lake/cache
+      LAKE_ARTIFACT_CACHE: 'true'
+      LAKE_RESTORE_ARTIFACTS: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Compute Lake cache keys
+        id: cache-meta
+        env:
+          SHARD_ID: ${{ matrix.shard.id }}
+          SHARD_MODULES: ${{ toJSON(matrix.shard.modules) }}
+          EVENT_NAME: ${{ github.event_name }}
+          PR_NUMBER: ${{ github.event.pull_request.number || '' }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re
+          from pathlib import Path
+
+          shard_id = os.environ["SHARD_ID"]
+          modules = json.loads(os.environ["SHARD_MODULES"])
+          h = hashlib.sha256()
+          for meta in ("lean-toolchain", "lakefile.toml", "lake-manifest.json"):
+              p = Path(meta)
+              if p.is_file():
+                  h.update(meta.encode()); h.update(b"\0"); h.update(p.read_bytes())
+          # Hash all repository .lean files that this shard can transitively depend on.
+          import sys
+          sys.path.insert(0, "scripts")
+          import ci_plan
+          graph = ci_plan.ModuleGraph(Path("."))
+          closure = set(modules)
+          for m in modules:
+              closure.update(graph.trans_imports.get(m, ()))
+          for m in sorted(closure):
+              p = graph.paths.get(m)
+              if p and p.is_file():
+                  h.update(m.encode()); h.update(b"\0"); h.update(p.read_bytes())
+          content_hash = h.hexdigest()[:20]
+
+          event = os.environ["EVENT_NAME"]
+          pr_num = os.environ["PR_NUMBER"]
+          ref_name = re.sub(r"[^a-zA-Z0-9._-]+", "-", os.environ["REF_NAME"])[:40]
+          scope = "main" if (event == "push" and ref_name == "main") else (f"pr-{pr_num}" if pr_num else f"ref-{ref_name}")
+          # Map shards and single-game PRs to main's matching shard bucket for warm Lake cache hits.
+          if "gobblet" in shard_id:
+              bucket = "gobblet-gobblers"
+          elif shard_id.startswith("games-"):
+              bucket = shard_id
+          else:
+              bucket = "core-and-games"
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"scope={scope}\n")
+              fh.write(f"bucket={bucket}\n")
+              fh.write(f"hash={content_hash}\n")
+          PY
 
       - name: Install elan
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - uses: actions/cache@v4
+      - name: Restore elan toolchain cache
+        id: elan-restore
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.elan/toolchains
           key: elan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}
 
+      - name: Restore Lake artifact cache
+        id: lake-restore
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .lake/cache
+          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-${{ steps.cache-meta.outputs.scope }}-${{ steps.cache-meta.outputs.bucket }}-${{ steps.cache-meta.outputs.hash }}
+          restore-keys: |
+            lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-${{ steps.cache-meta.outputs.scope }}-${{ steps.cache-meta.outputs.bucket }}-
+            lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-main-${{ steps.cache-meta.outputs.bucket }}-
+            lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-main-core-and-games-
+            lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-main-
+
       - name: Measure proof build CPU with ci-esta
         uses: gigaverse-app/ci-esta/actions/measure-runner-cpu@1c8d122752c6c3607be9f450fed3dd6b0acb9cb3 # v1.41.3
 
-      - name: Build and verify proofs
-        run: python3 scripts/verify-proofs.py
+      - name: Build and verify shard proofs
+        env:
+          SHARD_ID: ${{ matrix.shard.id }}
+          SHARD_MODULES: ${{ toJSON(matrix.shard.modules) }}
+          VERIFY_FULL: ${{ matrix.shard.verify_full }}
+        run: |
+          ARGS=(--modules-json "$SHARD_MODULES" --timings-out "${RUNNER_TEMP}/lean-timings-${SHARD_ID}.json")
+          if [[ "$VERIFY_FULL" == "true" ]]; then
+            ARGS+=(--include-default-targets)
+          fi
+          python3 scripts/verify-proofs.py "${ARGS[@]}"
+
+      - name: Save elan toolchain cache
+        if: steps.elan-restore.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.elan/toolchains
+          key: ${{ steps.elan-restore.outputs.cache-primary-key }}
+
+      - name: Save Lake artifact cache
+        if: steps.lake-restore.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .lake/cache
+          key: ${{ steps.lake-restore.outputs.cache-primary-key }}
+
+      - name: Report elan cache telemetry
+        if: always()
+        uses: gigaverse-app/ci-esta/actions/report-cache@1c8d122752c6c3607be9f450fed3dd6b0acb9cb3 # v1.41.3
+        with:
+          name: elan-toolchain
+          kind: tool
+          job-name: Lean proofs (${{ matrix.shard.id }})
+          restore-outcome: ${{ steps.elan-restore.outcome }}
+          cache-hit: ${{ steps.elan-restore.outputs.cache-hit }}
+          primary-key: ${{ steps.elan-restore.outputs.cache-primary-key }}
+          matched-key: ${{ steps.elan-restore.outputs.cache-matched-key }}
+          restore-step: Restore elan toolchain cache
+          save-step: Save elan toolchain cache
+
+      - name: Report Lake artifact cache telemetry
+        if: always()
+        uses: gigaverse-app/ci-esta/actions/report-cache@1c8d122752c6c3607be9f450fed3dd6b0acb9cb3 # v1.41.3
+        with:
+          name: lake-artifacts
+          kind: build
+          job-name: Lean proofs (${{ matrix.shard.id }})
+          restore-outcome: ${{ steps.lake-restore.outcome }}
+          cache-hit: ${{ steps.lake-restore.outputs.cache-hit }}
+          primary-key: ${{ steps.lake-restore.outputs.cache-primary-key }}
+          matched-key: ${{ steps.lake-restore.outputs.cache-matched-key }}
+          restore-step: Restore Lake artifact cache
+          save-step: Save Lake artifact cache
+
+      - name: ${{ needs.plan.outputs.lean-receipt }}
+        if: ${{ needs.plan.outputs.lean-receipt != '' }}
+        run: 'true'
+
+  validation-gate:
+    name: Validation gate
+    needs: [plan, catalog, statement-freeze, ci-tests, lean]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: gigaverse-app/ci-esta/actions/validation-gate@1c8d122752c6c3607be9f450fed3dd6b0acb9cb3 # v1.41.3
+        with:
+          needs: ${{ toJSON(needs) }}
+          planner: plan
+          lanes: ${{ needs.plan.outputs.lanes || '{}' }}
+          lane-jobs: '{"catalog":["catalog"],"statement-freeze":["statement_freeze"],"ci-tests":["ci_tests"],"lean":["lean"]}'

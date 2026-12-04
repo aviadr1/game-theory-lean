@@ -12,9 +12,12 @@ a proof simplification, and a film as separate PRs when they are separate delive
 | `[golf] Nim/Bouton replace the case split with a lemma` | Simplify one existing solution or its certificate. Identify the size reduction or explain the clearer argument. |
 | `[tooling] Show the last proof run on the homepage` | One repository-tooling improvement with its implementation, tests, and usage docs. Submit website features separately from changes to issue intake or review automation. |
 | `[video] Nim/Bouton explain the XOR strategy` | Add or revise one film in one existing catalog entry. |
+| `[seed] Party games: Neigh wars and Cockroach Poker` | Maintainer-approved batch of **new** games, statements, solutions and proposals that would otherwise be a chain of dependent PRs. It may only add files under `Games/`, `Problems/`, `Solutions/` and `catalog/`, plus import lines in `Games.lean`; it cannot touch existing statements, rules, credits, videos, tooling or docs. Every statement still needs the same review as a `[formalization]`. |
 
 Regenerate the catalog when a contribution changes its source. Its three generated
-outputs travel with the change. The catalog check verifies their contents. Shared
+outputs (`PROBLEMS.md`, `Verify.lean`, `site/catalog.json`) travel with the change.
+If they conflict after you merge `main`, take either side and run
+`python3 scripts/catalog.py generate` again. The catalog check verifies their contents. Shared
 infrastructure improvements can go first as tooling. A solution can include a
 game-specific helper it imports, while the accepted statement and rules stay fixed.
 
@@ -114,9 +117,11 @@ What makes a good problem:
 Statements are the only part of the repository that isn't checked by a machine, so
 they need care:
 
-- State it with the shared vocabulary in `GameTheory/Forcing.lean`
-  (`FirstPlayerWins`, `IsDraw`, `ValueIs`, …) or `GameTheory/MatrixGame.lean`, not
-  ad-hoc definitions.
+- State it with the shared vocabulary, not ad-hoc definitions:
+  `GameTheory/Forcing.lean` (`FirstPlayerWins`, `IsDraw`, `ValueIs`, …) for sequential
+  games, and `GameTheory/ZeroSumGame.lean` (`IsNashEquilibrium`, `PayoffEqRat`, …) for
+  matrix games. `GameTheory/MatrixGame.lean` is the older matrix model, kept only
+  because accepted statements use it.
 - Put the rules in `Games/<Game>/Rules.lean` with kernel-checked sanity examples:
   move counts, known positions, known move orders. The Rubik's cube model, for
   example, checks that `R U` has order 105.

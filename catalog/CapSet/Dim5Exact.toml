@@ -1,0 +1,14 @@
+title = "5D Cap Set (243-card SET): maximum cap set in F_3^5 has size exactly 45"
+category = "certified-solver"
+tier = 3
+status = "formalized"
+literature = "known"
+references = ["Y. Edel, S. Ferret, I. Landjev & L. Storme, 'The classification of the largest caps in AG(5, 3)', J. Combin. Theory Ser. A 99 (2002)."]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+Prove that the maximum cap set in `F_3^5` (243 points) has size exactly `45`:
+exhibit an explicit 45-cap and prove no 46-cap exists. Forms the critical bridge
+between 4D SET (`CapSet/Dim4Exact`, 20) and 6D (`CapSet/Dim6Exact`, 112).
+"""

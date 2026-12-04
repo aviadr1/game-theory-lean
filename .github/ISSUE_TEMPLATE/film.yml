@@ -1,0 +1,30 @@
+name: 🎬 Claim a film
+description: Plan a video about a game, a solved problem, or the math behind it
+title: "[film] <Game>/<Name>: <idea>"
+labels: ["video"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Films score 5 points and the 🎬 Director badge. See VIDEOS.md for the beats that work and the recommended engine ([drip](https://github.com/8bitgfx/drip)); any tool is welcome.
+        Anything the film presents as proved must be a Lean theorem in this repository.
+  - type: input
+    id: target
+    attributes:
+      label: Catalog entry
+      description: The problem the film is about, as `<Game>/<Name>`.
+      placeholder: SubtractionGame/Mod4
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: The one idea
+      description: The hook, and the strategy, invariant or certificate the viewer should walk away with.
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Tool
+      placeholder: drip, Manim, Remotion, a whiteboard, …

@@ -39,8 +39,15 @@
   --sky: #cfeaff;
   --blue: #2a8fd6;         /* blue piece */
   --mint: #2eb872;
-  --line: #34211a;
+  --line: rgba(80, 45, 20, 0.22);
   --line-soft: rgba(80, 45, 20, 0.13);
+  /* Aliases for the game lab, stone table and game room stylesheets */
+  --paper: #fff6ec;
+  --green: var(--band);
+  --orange: #ff9a5c;
+  --muted: var(--ink-soft);
+  --display: var(--font-display);
+  --sans: var(--font-text);
   --press: rgba(90, 45, 15, 0.22);   /* the underside of a pressable piece */
 
   /* ---- Type roles: 7 roles strictly, floor 14px ---- */

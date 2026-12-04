@@ -1,0 +1,14 @@
+title = "Two-heap Nim: equal heaps [n, n] are always a second-player win"
+category = "forced-lines"
+tier = 0
+status = "formalized"
+literature = "known"
+references = ["C. L. Bouton, 'Nim, a game with a complete mathematical theory', Ann. Math. 3 (1901)."]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+Before proving Bouton's full XOR theorem for arbitrary heap lists, prove the iconic
+two-heap mirror strategy: whatever the first player removes from one heap, the second
+player mirrors from the other, winning by induction on `n`.
+"""

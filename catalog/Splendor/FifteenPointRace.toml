@@ -1,0 +1,16 @@
+title = "Splendor: the fastest possible race to 15 points"
+category = "certified-solver"
+tier = 3
+status = "proposed"
+literature = "open"
+references = ["Splendor (Marc André, Space Cowboys, 2014)."]
+needs = []
+proposed_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+A solitaire resource-conversion engine: take gems, buy cards that give permanent
+discounts. Over all deals of the standard deck, prove the minimum number of turns to
+reach 15 points (an upper bound by an explicit line, a lower bound by a counting
+argument), plus the token-conservation invariants of the bank.
+"""

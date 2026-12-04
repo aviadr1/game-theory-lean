@@ -1,10 +1,10 @@
 title = "Hex is a first-player win on every n×n board"
 category = "forced-lines"
 tier = 2
-status = "proposed"
+status = "formalized"
 literature = "known"
 references = ["J. Nash, 1949; see Gale 1979."]
-needs = ["rules formalization", "Hex/NoDraws"]
+needs = ["Hex/NoDraws"]
 solved_by = []
 ai_assisted = ""
 description = """

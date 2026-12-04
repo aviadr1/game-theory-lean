@@ -1,0 +1,45 @@
+name: CI Observability
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: read
+  checks: read
+
+jobs:
+  report:
+    name: CI observability report
+    if: github.event.workflow_run.conclusion != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Collect CI-esta observability and critical-path report
+        uses: gigaverse-app/ci-esta/actions/ci-observability@1c8d122752c6c3607be9f450fed3dd6b0acb9cb3 # v1.41.3
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+          run-attempt: ${{ github.event.workflow_run.run_attempt }}
+          commit-sha: ${{ github.event.workflow_run.head_sha }}
+          required-gates-json: '[{"kind":"actions_job","job_name":"Validation gate"}]'
+          analyze-critical-path: 'true'
+          runner-cpu-log-steps: Measure proof build CPU with ci-esta
+          work-selection-artifact: lean-work-selection
+          lane-selection-artifact: ''
+          test-selection-artifact: ''
+          full-suite-reference-artifact: ''
+          post-sticky: 'false'
+
+      - name: Upload CI observability artifacts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ci-report-${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
+          path: |
+            ci-observability.json
+            ci-observability.md
+            ci-observability.prom
+          if-no-files-found: warn
+          retention-days: 14

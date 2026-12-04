@@ -5,6 +5,7 @@ import Games.GobbletGobblers.Strategy
 import Games.GobbletGobblers.LowerBound
 import Games.Coup.Rules
 import Games.Coup.Endgame
+import Games.CockroachPoker.Rules
 import Games.ConnectFour.Rules
 import Games.MNK.Rules
 import Games.Nim.Rules
@@ -20,3 +21,11 @@ import Games.SylverCoinage.Rules
 import Games.Sprouts.Rules
 import Games.KInARow.Rules
 import Games.KuhnPoker3.Rules
+import Games.UnstableUnicorns.NeighWar
+import Games.MatrixClassics.Rules
+import Games.Coup.Challenge
+import Games.Hex.Rules
+import Games.Wythoff.Rules
+import Games.KuhnPoker.Rules
+import Games.LeducPoker.Rules
+import Games.Hanabi.Rules

@@ -1,10 +1,10 @@
 title = "Kuhn poker: the game value is −1/18 for the first player"
 category = "imperfect-information"
 tier = 2
-status = "proposed"
+status = "formalized"
 literature = "known"
 references = ["H. W. Kuhn, 'A simplified two-person poker', Contributions to the Theory of Games I (1950)."]
-needs = ["extensive-form games with information sets"]
+needs = []
 solved_by = []
 ai_assisted = ""
 description = """

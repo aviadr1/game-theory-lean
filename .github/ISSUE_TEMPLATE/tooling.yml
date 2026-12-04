@@ -1,0 +1,18 @@
+name: 🛠️ Tooling idea
+description: Improve CI, the catalog scripts, proof checkers, the homepage or the film pipeline
+title: "[tooling] <one improvement>"
+labels: ["tooling"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is slow, missing or painful today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: The improvement
+      description: One improvement per issue. Say how we would know it worked (a time, a count, a screenshot).
+    validations:
+      required: true

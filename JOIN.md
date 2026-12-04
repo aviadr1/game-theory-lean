@@ -18,15 +18,15 @@ Every contribution is a pull request. Scoring and badges follow [RULES.md](RULES
 | 💡 **Propose** | Add `catalog/<Game>/<Name>.toml` (`status = "proposed"`) with a precise question | **1 pt** (`proposed_by`) |
 | 📐 **Formalize** | Add `Games/<Game>/Rules.lean` + frozen `Problems/<Game>/<Name>.lean` | **3 pts** (`formalized_by`) · 📐 Rule Maker at 3 |
 | ✅ **Prove / Disprove** | Add `Solutions/<Game>/<Name>.lean` proving `statement` (or `¬ statement`) | **2 · 5 · 15 · 40 · 100 pts** by tier · 🩸/🪜/💥/🏔️/🌕 |
-| ⛳ **Simplify / Golf** | Shrink lines, cut certificate nodes, or speed up kernel checks on a solved theorem | Credit + Proof-Golfing Record Book |
+| ⛳ **Simplify / Golf** | Shrink lines, cut certificate nodes, or speed up kernel checks on a solved theorem (`[golf]` PR) | Public credit; baselines in [CONTRIBUTING.md](CONTRIBUTING.md#improving-a-solution-proof-golfing) |
 | 🎬 **Film** | Create a 1–5 min video explaining a game or proof ([drip](https://github.com/8bitgfx/drip) `/drip:motion`, Manim, Remotion, whiteboard) and add `[[videos]]` to its TOML | **5 pts** · 🎬 Director badge |
-| 🛠️ **Upgrade Tooling** | Improve CI ([`ci-esta`](https://github.com/gigaverse-app/ci-esta), [`dry-lint`](https://github.com/gigaverse-app/dry-lint), [`selective-deps`](https://github.com/gigaverse-app/pytest-selective)), proof checkers, or [`8bitgfx/drip`](https://github.com/8bitgfx/drip) workflows | Tooling Arena PR / upstream issue |
+| 🛠️ **Upgrade Tooling** | Improve CI ([`ci-esta`](https://github.com/gigaverse-app/ci-esta), [`dry-lint`](https://github.com/gigaverse-app/dry-lint), [`selective-deps`](https://github.com/gigaverse-app/pytest-selective)), proof checkers, or [`8bitgfx/drip`](https://github.com/8bitgfx/drip) workflows | Public credit (`[tooling]` PR) or an upstream issue |
 
 ---
 
-## 2. Fast Setup (< 2 Minutes — Zero Mathlib Wait)
+## 2. Fast Setup (No Mathlib Download)
 
-`game-theory-lean` uses **pure Lean 4 core** (no Mathlib download). You only need `elan`, Python 3.11+, and `git` / `gh`.
+`game-theory-lean` uses **pure Lean 4 core**, so there is no Mathlib to fetch. You only need `elan`, Python 3.11+, and `git` / `gh`. The first full `verify-proofs.py` run builds every proof and takes several minutes; later runs reuse the build.
 
 ```bash
 git clone https://github.com/aviadr1/game-theory-lean.git
@@ -57,7 +57,7 @@ python3 scripts/verify-proofs.py
 - **No `sorry`, no custom `axiom`, no `native_decide`, no `set_option debug.skipKernelTC`.**
   `#audit_solution` allows only `propext`, `Classical.choice`, and `Quot.sound`.
 - **Never edit merged files in `Problems/`.** Statements are frozen once merged (CI enforces this via `statement-freeze`).
-- **One problem per PR.** Open a draft PR early to claim a problem so nobody duplicates your work.
+- **One contribution per PR**, named in the title (`[solution] Nim/Bouton …`, see [CONTRIBUTING.md](CONTRIBUTING.md#one-contribution-per-pull-request)). Open a draft PR early to claim a problem so nobody duplicates your work.
 
 ---
 

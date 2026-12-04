@@ -1,5 +1,11 @@
-blank_issues_enabled: true
+blank_issues_enabled: false
 contact_links:
   - name: 📜 Problem catalog
     url: https://github.com/aviadr1/game-theory-lean/blob/main/PROBLEMS.md
     about: Browse open problems before proposing a new one.
+  - name: 💬 Questions and ideas
+    url: https://github.com/aviadr1/game-theory-lean/discussions
+    about: Ask how to model a game, get unstuck on a proof, or float an idea before filing it.
+  - name: 🤖 Join with a coding agent
+    url: https://github.com/aviadr1/game-theory-lean/blob/main/JOIN.md
+    about: The one-line prompt and rules for AI coding agents.

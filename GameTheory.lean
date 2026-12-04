@@ -6,4 +6,5 @@ import GameTheory.MatrixGame
 import GameTheory.ZeroSumGame
 import GameTheory.MakerBreaker
 import GameTheory.MultiPlayerGame
+import GameTheory.Rational
 import GameTheory.Audit

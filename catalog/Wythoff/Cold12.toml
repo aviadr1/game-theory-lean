@@ -1,0 +1,14 @@
+title = "Wythoff's Nim: (1, 2) is a second-player win"
+category = "forced-lines"
+tier = 0
+status = "formalized"
+literature = "known"
+references = ["W. A. Wythoff, 'A modification of the game of Nim', Nieuw Arch. Wiskunde 7 (1907)."]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+Prove that `(1, 2)` is the first non-trivial losing (P-)position of Wythoff's Nim:
+every legal move leaves a position from which the second player wins immediately on
+the next turn. A bite-sized stepping stone to the full Beatty characterization.
+"""

@@ -1,10 +1,10 @@
 title = "Hex cannot end in a draw"
 category = "combinatorics"
 tier = 2
-status = "proposed"
+status = "formalized"
 literature = "known"
 references = ["D. Gale, 'The game of Hex and the Brouwer fixed-point theorem', Amer. Math. Monthly 86 (1979)."]
-needs = ["rules formalization"]
+needs = []
 solved_by = []
 ai_assisted = ""
 description = """

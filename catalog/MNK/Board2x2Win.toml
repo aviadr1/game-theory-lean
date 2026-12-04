@@ -1,0 +1,14 @@
+title = "2×2 Tic-Tac-Toe (2-in-a-row): first player wins"
+category = "certified-solver"
+tier = 0
+status = "formalized"
+literature = "known"
+references = []
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+On a 2×2 board where 2-in-a-row wins, the first player wins in 3 plies regardless
+of the opponent's reply. A compact warm-up for writing your first `Game.Forces`
+or `GameTheory.Solver` certificate before tackling full 3×3 tic-tac-toe.
+"""

@@ -20,6 +20,8 @@
     <link rel="stylesheet" href="drip-base.css" />
     <link rel="stylesheet" href="style.css" />
     <script src="homepage.js" defer></script>
+    <script type="module" src="gobblet-lab.mjs"></script>
+    <script type="module" src="stone-table.js"></script>
   </head>
   <body>
     <canvas id="fx-canvas" aria-hidden="true"></canvas>
@@ -37,6 +39,7 @@
           <a href="#how">How it works</a>
           <a href="#play">Ways to play</a>
           <a href="#arena">Try it</a>
+          <a href="games.html">Game room</a>
           <a href="#ladder">Challenges</a>
           <a href="#golf-films">Golf &amp; films</a>
           <a href="#board">Leaderboard</a>
@@ -371,33 +374,17 @@
           <div>
             <h2 id="arena-title">Warm up in your browser</h2>
             <p>
-              No setup. Each puzzle below is a theorem someone already proved in this repo. Solve
-              all three, then go prove a new one.
+              No setup. Every game and lesson below follows a theorem already proved in this repo.
+              Play, ask for a hint, then go prove a new one.
             </p>
           </div>
           <a
             class="btn btn-sm"
-            href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/GobbletGobblers/Strategy.lean"
+            href="games.html"
           >
-            Read Strategy.lean
+            All playable games
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
           </a>
-        </div>
-
-        <div class="streak-bar" aria-live="polite">
-          <div class="streak-left">
-            <span class="streak-label">
-              Arena Streak: <code id="streak-count">0 / 3</code> theorems cracked
-            </span>
-            <div class="streak-segments" aria-hidden="true">
-              <span class="streak-seg"></span>
-              <span class="streak-seg"></span>
-              <span class="streak-seg"></span>
-            </div>
-          </div>
-          <div class="streak-status" id="streak-status">
-            <span class="streak-placeholder">Solve all 3 to stamp Q.E.D.</span>
-          </div>
         </div>
 
         <div class="arena-grid">
@@ -441,108 +428,178 @@
               <p id="move-feedback" aria-live="polite">
                 Play X in an empty square to create two simultaneous threats.
               </p>
-              <button id="reset" class="btn btn-sm" type="button">Reset</button>
+              <div class="station-actions">
+                <a class="station-link" href="games.html?game=tic-tac-toe">Full match</a>
+                <button id="reset" class="btn btn-sm" type="button">Reset</button>
+              </div>
             </div>
           </article>
 
-          <!-- Station 2: Gobblet Gobblers 13-Ply -->
-          <article class="station-card" id="station-gobblet" aria-labelledby="gob-title">
+          <!-- Station 2: The stone table (Nim and take-away) -->
+          <article class="station-card" id="station-stones" aria-labelledby="stone-title">
             <div class="station-head">
               <div class="station-title-wrap">
-                <span class="station-badge">02 · 55-node DAG</span>
-                <h3 id="gob-title">Gobblet Gobblers · 13-ply win</h3>
+                <span class="station-badge">Play a match</span>
+                <h3 id="stone-title">The stone table</h3>
               </div>
-              <a
-                class="station-link"
-                href="https://github.com/aviadr1/game-theory-lean/blob/main/Problems/GobbletGobblers/OptimalWinPly.lean"
-              >
-                OptimalWinPly.lean
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-              </a>
             </div>
             <div class="station-body">
-              <div class="gob-controls">
-                <span>P1 opens Large at B2. Test P2’s piece &amp; square:</span>
-                <div class="seg" id="gob-size" role="group" aria-label="Player 2 piece size">
-                  <button type="button" data-sz="L" aria-pressed="true">Large</button>
-                  <button type="button" data-sz="M" aria-pressed="false">Medium</button>
-                  <button type="button" data-sz="S" aria-pressed="false">Small</button>
-                </div>
-              </div>
-              <div class="gob-stage" data-visual="Interactive Gobblet Gobblers 3x3 strategy board">
-                <div
-                  class="gob-grid"
-                  id="gob-grid"
-                  role="group"
-                  aria-label="Gobblet Gobblers 3 by 3 board"
-                ></div>
-              </div>
+              <p>Take the last stone to win. Play the computer or share the board with a friend.</p>
+              <noscript>Enable JavaScript to play the stone games.</noscript>
+        <div id="stone-match" hidden>
+          <div class="stone-felt">
+            <div class="stone-score"><h3 id="stone-game-name">Take-away</h3><span id="stone-total"></span></div>
+            <div id="stone-heaps" role="group" aria-label="Stone piles"></div>
+          </div>
+          <div class="stone-panel">
+            <div class="stone-settings">
+              <label>Game <select id="stone-game"><option value="takeaway">Take-away</option><option value="nim">Nim</option></select></label>
+              <label>Opponent <select id="stone-opponent"><option value="computer">Computer</option><option value="friend">Friend on this device</option></select></label>
             </div>
-            <div class="station-foot" id="gob-foot">
-              <p id="gob-out" aria-live="polite"></p>
+            <p id="stone-rules"></p>
+            <div role="status" aria-atomic="true">
+              <h3 id="stone-turn"></h3>
+              <p id="stone-history"></p>
+            </div>
+            <fieldset id="stone-moves"><legend id="stone-take-label"></legend></fieldset>
+            <details id="stone-hint"><summary>Reveal strategy hint</summary><p></p></details>
+            <div class="stone-footer">
+              <button type="button" id="stone-restart">New match</button>
+              <a class="textlink" id="stone-source" href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/SubtractionGame/Rules.lean">Rules in Lean ↗</a>
+            </div>
+          </div>
+        </div>
             </div>
           </article>
 
-          <!-- Station 3: Coup Bayes & Coin Race (Wide Console) -->
-          <article
-            class="station-card station-wide"
-            id="station-coup"
-            aria-labelledby="coup-title"
-          >
+          <!-- Station 3: Strategy lab (Gobblet match + two Coup lessons) -->
+          <article class="station-card station-wide" id="lab" aria-labelledby="lab-title">
             <div class="station-head">
               <div class="station-title-wrap">
-                <span class="station-badge">03 · Bayes &amp; Nash</span>
-                <h3 id="coup-title">Coup! · Contessa bluff threshold &amp; 1v1 coin race</h3>
+                <span class="station-badge">Strategy lab</span>
+                <h3 id="lab-title">Learn a game strategy</h3>
               </div>
-              <a
-                class="station-link"
-                href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/Coup/Endgame.lean"
-              >
-                Endgame.lean
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-              </a>
             </div>
             <div class="station-body">
-              <div class="coup-layout" data-visual="Interactive Coup Bayes bluff calculator">
-                <div>
-                  <p>
-                    In a 1-influence endgame, bluffing Contessa dominates passing. Slide
-                    <code>p_C</code> across the exact proved cutoff
-                    <code>p_C &lt; (1 − c) / 2</code> (fresh 15-card deck:
-                    <code>3/15 = 20%</code>) to flip the verdict!
-                  </p>
-                  <div class="range-row">
-                    <label for="coup-p">
-                      <span>Contessa probability <code>p_C</code></span>
-                      <strong id="coup-pv">20%</strong>
-                    </label>
-                    <input id="coup-p" type="range" min="0" max="100" value="20" />
-                  </div>
-                  <div class="range-row">
-                    <label for="coup-c">
-                      <span>Opportunity cost <code>c</code></span>
-                      <strong id="coup-cv">0.00</strong>
-                    </label>
-                    <input id="coup-c" type="range" min="0" max="80" value="0" />
-                  </div>
-                  <div class="verdict pos" id="coup-ev" aria-live="polite"></div>
-                </div>
-
-                <div class="race-box">
-                  <div class="race-head">
-                    <strong>1v1 Coin-Race Endgame</strong>
-                    <div class="seg" id="race-mode" role="group" aria-label="Coin race rule">
-                      <button type="button" data-rm="duke" aria-pressed="true">Duke (+1)</button>
-                      <button type="button" data-rm="open" aria-pressed="false">Open (+2)</button>
-                    </div>
-                  </div>
-                  <div class="race-inputs">
-                    <label>P1 coins <input id="rc1" type="number" min="0" max="12" value="4" /></label>
-                    <label>P2 coins <input id="rc2" type="number" min="0" max="12" value="5" /></label>
-                  </div>
-                  <p id="race-out" class="race-out" aria-live="polite"></p>
-                </div>
+              <p>Choose a lesson. Try a move or change the odds, then see why the strategy works.</p>
+              <div class="lesson-picker" role="group" aria-label="Choose a lesson">
+                <button type="button" aria-controls="gob-lesson" aria-pressed="true">Gobblet Gobblers · Play a match</button>
+                <button type="button" aria-controls="bluff-lesson" aria-pressed="false">Coup · Call a bluff</button>
+                <button type="button" aria-controls="race-lesson" aria-pressed="false">Coup · Race to seven</button>
               </div>
+        <section class="lesson" id="gob-lesson" aria-labelledby="gob-title">
+          <div class="lesson-brief">
+            <h3 id="gob-title">Can you beat the Gobblers?</h3>
+            <p><strong>You are Player 1 (orange). The computer is Player 2 (cream).</strong> Get three of your visible pieces
+              in a row, column, or diagonal. Each side has two small, two medium, and two large pieces.</p>
+            <p><strong>Pick up, then place.</strong> Tap a piece in your reserve or one of your
+              orange pieces on the board. Tap a marked square to put it down. A larger piece can
+              cover a smaller one, even your own. Moving it again reveals what’s underneath.</p>
+            <p>Let the computer open to face the proved win, or go first to learn it yourself.
+              You can ask for a hint on any turn.</p>
+            <details class="lesson-proof">
+              <summary>What does the proof guarantee?</summary>
+              <p>From an empty board, the first mover can force a win within 13 turns, counting
+                both sides. Start large in the center. Cover a smaller reply, or take an adjacent
+                corner against a large one. After that, the right move depends on the board.
+                If lifting a piece leaves your opponent with three in a row, they win immediately.</p>
+              <a href="https://github.com/aviadr1/game-theory-lean/blob/main/Solutions/GobbletGobblers/OptimalWinPly.lean">Read the checked result ↗</a>
+            </details>
+          </div>
+          <div class="lesson-table gob-table">
+            <fieldset class="gob-opener">
+              <legend>First move</legend>
+              <label><input type="radio" name="gob-opener" value="computer" checked /><span>Computer</span></label>
+              <label><input type="radio" name="gob-opener" value="human" /><span>Me</span></label>
+            </fieldset>
+            <p id="gob-position" role="status"></p>
+            <fieldset class="gob-reserve">
+              <legend>Your reserve</legend>
+              <div id="gob-tray"></div>
+            </fieldset>
+            <div class="gob-grid" id="gob-grid" role="group" aria-label="Gobblers board"></div>
+            <div class="gob-instruction">
+              <p id="gob-hand" aria-live="polite"></p>
+              <button type="button" class="gob-cancel" id="gob-cancel" hidden>Cancel pickup</button>
+            </div>
+            <p id="gob-hint-text" aria-live="polite"></p>
+            <div class="lesson-choices">
+              <button type="button" class="pill-btn" id="gob-hint">Hint for this turn</button>
+              <button type="button" class="pill-btn" id="gob-back">Undo my turn</button>
+              <button type="button" class="pill-btn" id="gob-reset">New game</button>
+            </div>
+            <details>
+              <summary>Moves and explanations</summary>
+              <ol id="gob-history"></ol>
+            </details>
+          </div>
+        </section>
+
+        <section class="lesson" id="bluff-lesson" aria-labelledby="bluff-title" hidden>
+          <div class="lesson-brief">
+            <h3 id="bluff-title">Should you challenge “I have the Contessa”?</h3>
+            <p><strong>The situation.</strong> You try to assassinate your opponent’s last hidden
+              card. They claim it is the Contessa, which can block an assassination. They could
+              be bluffing.</p>
+            <p><strong>Your choice.</strong> Accept the block and the game continues.
+              Challenge and they must reveal their card. In this endgame you win against a bluff
+              and lose against a real Contessa.</p>
+            <details class="lesson-proof">
+              <summary>Why the odds matter</summary>
+              <p>Score a win as +1 and a loss as −1. If accepting is worth zero, challenge when
+                a bluff is more likely than a real Contessa. At equal odds either choice is worth
+                the same. If continuing already favors you, you need better odds to challenge.</p>
+              <a href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/Coup/Endgame.lean">Read the challenge threshold in Lean ↗</a>
+            </details>
+          </div>
+          <div class="lesson-table">
+            <div class="range-row">
+              <label for="coup-p">Chance their claim is true <strong id="coup-pv">20%</strong></label>
+              <input id="coup-p" type="range" min="0" max="100" value="20" />
+            </div>
+            <details class="lesson-proof">
+              <summary>Change the value of continuing</summary>
+              <p>Zero means an even game if you accept the block. A positive score favors you.</p>
+              <div class="range-row">
+                <label for="coup-c">Score for accepting <strong id="coup-cv">0.00</strong></label>
+                <input id="coup-c" type="range" min="0" max="80" value="0" />
+              </div>
+            </details>
+            <p>With these odds, what would you do?</p>
+            <div class="lesson-choices" role="group" aria-label="Your response to the Contessa claim">
+              <button type="button" class="pill-btn" data-call="challenge">Challenge</button>
+              <button type="button" class="pill-btn" data-call="accept">Accept the block</button>
+            </div>
+            <p id="coup-ev" class="lesson-feedback" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="lesson" id="race-lesson" aria-labelledby="race-title" hidden>
+          <div class="lesson-brief">
+            <h3 id="race-title">Who can pay for a coup first?</h3>
+            <p><strong>How to win.</strong> Each player has one card left. Start your turn with at
+              least seven coins and you can spend seven on a coup, eliminating the other player.
+              Collecting coins uses your whole turn.</p>
+            <p><strong>The strategy.</strong> In this coin-only endgame, take the largest income
+              available each turn and launch a coup as soon as you can. You go first, so you win
+              if you both need the same number of collecting turns.</p>
+            <a href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/Coup/Endgame.lean">Read the coin-race proofs ↗</a>
+          </div>
+          <div class="lesson-table">
+            <p>Start one coin behind. Switch the income rule to see when going first makes
+              up for that gap.</p>
+            <label>Income rule <select id="race-income">
+              <option value="1">Duke blocks aid · collect 1</option>
+              <option value="2">Aid is open · collect up to 2</option>
+            </select></label>
+            <div class="lesson-inputs">
+              <label>Your coins <input id="rc1" type="number" min="0" max="12" value="3" /></label>
+              <label>Their coins <input id="rc2" type="number" min="0" max="12" value="4" /></label>
+            </div>
+            <p id="race-out" class="lesson-feedback" aria-live="polite"></p>
+          </div>
+        </section>
+        <noscript><p>Enable JavaScript to play the lessons, or open the winning strategy above.</p></noscript>
             </div>
           </article>
         </div>
