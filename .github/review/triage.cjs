@@ -1,5 +1,6 @@
-// The bot owns these six scope labels. Approval and review state belong to GitHub reviewers.
+// The bot owns the review labels below. Approval and review state belong to GitHub reviewers.
 const guidance = {
+  'review: video': 'Watch the film signed out. Try its linked position, compare the central claim with the checked proof or open statement, and confirm the creator credits.',
   'review: game': 'Check the rules variant, legal moves, and terminal positions against a playable example.',
   'review: problem': 'Read the question in game terms and compare it with the formal proposition or catalog entry.',
   'review: solution': 'Match the strategy or refutation to its named problem and inspect the proof check.',
@@ -23,6 +24,9 @@ function brief(pr, files) {
   // GitHub caps the files endpoint at 3,000. Never publish a partial classification.
   if (files.length !== pr.changed_files) throw new Error('Incomplete file list. Inspect the full PR diff.');
   const labels = new Set();
+  // The title routes the review. The separate scope check enforces the TOML field-level diff.
+  const film = /^\[video\] ([A-Za-z0-9]+\/[A-Za-z0-9]+)(?:\s|$)/.exec(pr.title || "");
+  const filmCatalog = film && `catalog/${film[1]}.toml`;
   let added = 0, removed = 0;
   let existingStatement = false;
   for (const file of files) {
@@ -33,7 +37,7 @@ function brief(pr, files) {
       if (file.previous_filename && file.filename.split('/')[0] !== file.previous_filename.split('/')[0]) {
         status = path === file.filename ? 'added' : 'removed';
       }
-      const label = scope(path, status);
+      const label = path === filmCatalog && status === "modified" ? "review: video" : scope(path, status);
       if (label) labels.add(label);
       if (path.startsWith('Problems/') && path.endsWith('.lean') && status !== 'added') existingStatement = true;
     }
@@ -60,7 +64,7 @@ async function triage(github, context, core, publish) {
   const { data: before } = await pulls.get(pull);
   const files = await github.paginate(pulls.listFiles, { ...pull, per_page: 100 });
   const { data: pr } = await pulls.get(pull);
-  if (pr.state !== 'open' || pr.base.ref !== 'main' || pr.head.sha !== before.head.sha || pr.base.sha !== before.base.sha) {
+  if (pr.state !== 'open' || pr.base.ref !== 'main' || pr.head.sha !== before.head.sha || pr.base.sha !== before.base.sha || pr.title !== before.title) {
     core.info('PR closed or changed during review. Skipping this snapshot.');
     return;
   }

@@ -30,7 +30,7 @@ maintainer (maintain or admin role) confirms this review by commenting
 sign-off. The sole maintainer can sign off their own PR. The check independently
 rejects mixed targets and categories even when someone signs off.
 
-You can start with a drawing or a question in plain English. [Propose a game](https://github.com/aviadr1/game-theory-lean/issues/new?template=propose-problem.yml) · [Claim a film](https://github.com/aviadr1/game-theory-lean/issues/new?labels=video) · [Propose a tooling upgrade](https://github.com/aviadr1/game-theory-lean/issues/new?labels=tooling) · [Report a statement bug](https://github.com/aviadr1/game-theory-lean/issues/new?template=statement-bug.yml) · [1-line agent onboarding (`JOIN.md`)](JOIN.md)
+You can start with a drawing or a question in plain English. [Propose a game](https://github.com/aviadr1/game-theory-lean/issues/new?template=propose-problem.yml) · [Claim a film](https://github.com/aviadr1/game-theory-lean/issues/new?template=film.yml) · [Propose a tooling upgrade](https://github.com/aviadr1/game-theory-lean/issues/new?labels=tooling) · [Report a statement bug](https://github.com/aviadr1/game-theory-lean/issues/new?template=statement-bug.yml) · [1-line agent onboarding (`JOIN.md`)](JOIN.md)
 
 For a first encounter with Lean, play the five-move paper exercise or try the white cross with a cube in hand. Both walkthroughs include a small proof to contribute. [Tic-tac-toe](Games/TicTacToe/README.md) · [Rubik’s Cube](Games/RubiksCube/README.md)
 

@@ -62,3 +62,13 @@ test('repeat pushes update a single bot note and preserve maintainer labels and 
   assert.equal(human.body, '<!-- game-theory-lean:review-brief -->');
   assert.match(comments[1].body, /No game, problem/);
 });
+
+test('a film gets a watch review and any other changed problem still gets a problem review', () => {
+  const film = { ...pr, title: '[video] Nim/Win how to mirror a move' };
+  const files = [file('catalog/Nim/Win.toml'), file('site/catalog.json'), file('PROBLEMS.md')];
+  const result = brief({ ...film, changed_files: files.length }, files);
+  assert.deepEqual(result.labels, ['review: video']);
+  assert.match(result.body, /Watch the film signed out/);
+  files.push(file('Problems/Nim/Win.lean'));
+  assert.deepEqual(brief({ ...film, changed_files: files.length }, files).labels, ['review: problem', 'review: video']);
+});

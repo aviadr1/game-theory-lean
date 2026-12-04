@@ -16,11 +16,11 @@ Mention kernel time and anything surprising. -->
 
 ## Verification
 
-<!-- Paste the result of `python3 scripts/verify-proofs.py`. -->
+<!-- For a film, paste the signed-out watch link, playable position and checked proof or open statement. For proof work, paste the kernel verification result. -->
 
 ## Checklist
 
-- [ ] `python3 scripts/catalog.py check` and `python3 scripts/verify-proofs.py` pass locally
+- [ ] `python3 scripts/catalog.py check` passes. For proof work, `python3 scripts/verify-proofs.py` also passes.
 - [ ] No edits to existing files in `Problems/` (unless this is an approved `statement-change`)
 - [ ] A new challenge has `play`, `plain` and `math` (see CONTRIBUTING.md, "Explain and link the challenge"), and its `play` game exists
 - [ ] A new challenge includes its card art, `catalog/<Game>/<Name>.svg` (see CONTRIBUTING.md, "Card art")
@@ -28,4 +28,4 @@ Mention kernel time and anything surprising. -->
 
 ## AI assistance
 
-<!-- Which AI systems (model / agent) were used and for what, or "none". Also put them in `ai_assisted`. -->
+<!-- Which AI systems (model / agent) were used and for what, or "none". For a proof contribution, also put them in `ai_assisted`. -->
