@@ -1,0 +1,19 @@
+title = "Gobblers geometry: how many different openings are there?"
+category = "combinatorics"
+tier = 0
+status = "formalized"
+literature = "known"
+references = ["Games/GobbletGobblers/Symmetry.lean (opening orbit theorem)"]
+needs = []
+formalized_by = ["aviadr1"]
+solved_by = []
+ai_assisted = "OpenAI Codex"
+play = "gobblers"
+purpose = "Decide when two moves are the same after turning a board. Explain what prevents two genuinely different moves from matching."
+description = "Draw one opening on a square of paper and rotate it. Sort all openings into groups. Show that each move belongs to a group and that no two groups can be joined."
+plain = "On an empty board, pick one of three sizes and any of nine squares. Can you sort the 27 moves without counting a rotated or reflected copy twice?"
+math = "Under the eight symmetries of a square, the legal openings have exactly nine distinct representatives, one per piece size and square type."
+
+[setup]
+opener = "human"
+prompt = "Pick a piece size and an opening square. On paper, turn or flip the board. Which other openings can you match? What stays the same?"
