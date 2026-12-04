@@ -152,3 +152,20 @@ test("one-round payoffs and both seats’ Kuhn policies satisfy best-response bo
     assert.ok(value(pokerPolicy, response) >= eq - 1e-10);
   }
 });
+
+test("Coup bluff deductions hold across every last card compatible with the visible table", async () => {
+  const { tables, assessBlock } = await import("../site/coup-lab.mjs");
+  const roles = ["Assassin", "Ambassador", "Captain", "Contessa", "Duke"];
+  for (const losses of tables) {
+    const unseen = roles.flatMap(role => Array(3).fill(role));
+    for (const card of ["Assassin", ...losses]) {
+      const index = unseen.indexOf(card);
+      assert.notEqual(index, -1);
+      unseen.splice(index, 1);
+    }
+    assert.equal(unseen.length, 8);
+    const guaranteed = unseen.every(card => card !== "Contessa");
+    for (const guess of ["certain", "possible"])
+      assert.equal(assessBlock(losses, guess).startsWith("Correct."), (guess === "certain") === guaranteed);
+  }
+});
