@@ -818,7 +818,16 @@
    "proposed_by": [],
    "formalized_by": [],
    "ai_assisted": "",
-   "videos": [],
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=MICsSXwhC8g",
+     "title": "Gobblet Gobblers: the opening that always wins",
+     "by": [
+      "aviadr1"
+     ],
+     "tool": "drip"
+    }
+   ],
    "points": 15,
    "art": "catalog/GobbletGobblers/OptimalWinPly.svg",
    "play": "games.html?game=gobblers&challenge=GobbletGobblers/OptimalWinPly",
@@ -2380,15 +2389,16 @@
  "leaderboard": [
   {
    "handle": "aviadr1",
-   "points": 109,
+   "points": 114,
    "solved": 5,
-   "videos": 0,
+   "videos": 1,
    "formalized": 23,
    "proposed": 14,
    "achievements": [
     "first-blood",
     "ladder-climber",
     "rule-maker",
+    "director",
     "pioneer",
     "game-hopper",
     "scout"
