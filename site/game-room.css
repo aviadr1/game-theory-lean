@@ -191,3 +191,11 @@
 #board-cells.chomp button:disabled:first-child {
   color: #ffd196;
 }
+
+.room-settings [hidden] { display: none; }
+#board-cells:is(.reversi,.reversi-practice) button[data-owner="1"] { color: #141815; text-shadow: 0 0 1px white; }
+#board-cells:is(.reversi,.reversi-practice) button[data-owner="-1"] { color: white; }
+#board-cells:is(.reversi,.reversi-practice) button:enabled:empty { border-style: dashed; }
+
+#board-cells .last-disc { outline: 2px solid #ffc494; outline-offset: -2px; }
+#board-cells .flipped-disc { border-color: #ffc494; }

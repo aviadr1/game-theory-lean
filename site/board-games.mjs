@@ -1,3 +1,4 @@
+import { boardAdvice } from "./board-search.mjs";
 // A result is +1 for the first seat, −1 for the second seat, 0 for a draw, or null during play.
 const range = (n) => Array.from({ length: n }, (_, i) => i);
 const empty = (n) => Array(n).fill(0);
@@ -46,6 +47,7 @@ function alignment(
     id,
     name,
     width,
+    gravity,
     source: gravity
       ? "Games/ConnectFour/Rules.lean"
       : maker
@@ -105,9 +107,12 @@ function alignment(
         return "Threaten a line and make your opponent spend a turn defending.";
       return this.reason;
     },
-    reason: maker
-      ? "Keep track of lines that X can still complete."
-      : "Look for a line you can complete and threats your opponent could finish next turn.",
+    reason:
+      id === "mini"
+        ? "Every pair of squares on a 2 × 2 board shares a row, column, or diagonal. The opener wins on their second mark."
+        : maker
+          ? "Keep track of lines that X can still complete."
+          : "Look for a line you can complete and threats your opponent could finish next turn.",
   };
 }
 // A three-point affine line has coordinate sums zero modulo three (including wrapped lines).
@@ -120,26 +125,21 @@ const capSet = {
   rules:
     "Choose four points without completing an affine line. Three points form a line when their row numbers and column numbers each sum to zero modulo three. Lines can wrap across the edges.",
   start: () => empty(9),
-  moves(board) {
-    const chosen = range(9).filter((i) => board[i]);
-    return vacant(board).filter(
-      (i) =>
-        !chosen.some((a, k) =>
-          chosen
-            .slice(k + 1)
-            .some(
-              (b) =>
-                ((i % 3) + (a % 3) + (b % 3)) % 3 === 0 &&
-                (Math.floor(i / 3) + Math.floor(a / 3) + Math.floor(b / 3)) %
-                  3 ===
-                  0,
-            ),
-        ),
-    );
+  moves: vacant,
+  line(board) {
+    const points = range(9).filter((i) => board[i]);
+    for (const a of points)
+      for (const b of points.filter((i) => i > a)) {
+        const x = (6 - (a % 3) - (b % 3)) % 3;
+        const y = (6 - Math.floor(a / 3) - Math.floor(b / 3)) % 3;
+        const c = 3 * y + x;
+        if (c > b && board[c]) return [a, b, c];
+      }
+    return null;
   },
   result(board) {
-    if (board.filter(Boolean).length === 4) return 1;
-    return this.moves(board).length ? null : -1;
+    if (this.line(board)) return -1;
+    return board.filter(Boolean).length === 4 ? 1 : null;
   },
   play: (board, i) => ({ board: board.with(i, 1), turn: 1 }),
   label: (i) => coordinate(i, 3),
@@ -179,50 +179,69 @@ const hex = {
     return null;
   },
 };
-function flips(board, i, turn) {
+function flips(board, i, turn, width) {
   if (board[i] !== 0) return [];
   const captured = [];
   for (const [dx, dy] of directions) {
     const line = [];
-    let j = step(i, dx, dy, 4, 4);
+    let j = step(i, dx, dy, width, width);
     while (board[j] === -turn) {
       line.push(j);
-      j = step(j, dx, dy, 4, 4);
+      j = step(j, dx, dy, width, width);
     }
     if (board[j] === turn) captured.push(...line);
   }
   return captured;
 }
-const reversi = {
-  id: "reversi",
-  name: "Reversi · 4 × 4",
-  width: 4,
-  source: "Games/Othello/Rules.lean",
-  rules:
-    "Place a disc to bracket and flip opposing discs in any straight line. Pass if you have no placement. When neither side can play, most discs wins.",
-  start: () => [0, 0, 0, 0, 0, -1, 1, 0, 0, 1, -1, 0, 0, 0, 0, 0],
-  moves(board, turn) {
-    const spaces = vacant(board),
-      legal = spaces.filter((i) => flips(board, i, turn).length);
-    if (!legal.length && spaces.some((i) => flips(board, i, -turn).length))
-      return [-1];
-    return legal;
-  },
-  play(board, i, turn) {
-    if (i === -1) return { board, turn: -turn };
-    const next = board.with(i, turn);
-    for (const j of flips(board, i, turn)) next[j] = turn;
-    return { board: next, turn: -turn };
-  },
-  result(board, turn) {
-    return this.moves(board, turn).length
-      ? null
-      : Math.sign(board.reduce((a, b) => a + b, 0));
-  },
-  label: (i) => (i === -1 ? "Pass" : coordinate(i, 4)),
-  reason:
-    "Prefer a stable corner when it preserves your result. The final disc count decides the game.",
-};
+function reversi(id, width) {
+  const mid = (width / 2 - 1) * (width + 1);
+  return {
+    id,
+    width,
+    discs: true,
+    name: "Reversi · " + width + " × " + width,
+    source: "Games/Othello/Rules.lean",
+    rules:
+      "Place a disc to bracket and flip opposing discs in any straight line. Pass if you have no placement. When neither side can play, most discs wins.",
+    start() {
+      const b = empty(width * width);
+      b[mid] = b[mid + width + 1] = -1;
+      b[mid + 1] = b[mid + width] = 1;
+      return b;
+    },
+    tile: (b, i) => (b[i] === 1 ? "●" : b[i] === -1 ? "○" : ""),
+    describe: (b) =>
+      "Black ● " +
+      b.filter((v) => v === 1).length +
+      " · White ○ " +
+      b.filter((v) => v === -1).length,
+    flipped: (b, i, t) => (i < 0 ? [] : flips(b, i, t, width)),
+    moves(board, turn) {
+      const spaces = vacant(board),
+        legal = spaces.filter((i) => flips(board, i, turn, width).length);
+      if (
+        !legal.length &&
+        spaces.some((i) => flips(board, i, -turn, width).length)
+      )
+        return [-1];
+      return legal;
+    },
+    play(board, i, turn) {
+      if (i === -1) return { board, turn: -turn };
+      const next = board.with(i, turn);
+      for (const j of flips(board, i, turn, width)) next[j] = turn;
+      return { board: next, turn: -turn };
+    },
+    result(board, turn) {
+      return this.moves(board, turn).length
+        ? null
+        : Math.sign(board.reduce((a, b) => a + b, 0));
+    },
+    label: (i) => (i === -1 ? "Pass" : coordinate(i, width)),
+    reason:
+      "Prefer a stable corner when it preserves your result. The final disc count decides the game.",
+  };
+}
 const chomp = {
   id: "chomp",
   name: "Chomp",
@@ -249,13 +268,58 @@ const gridGames = [
   alignment("tic-tac-toe", "Tic-tac-toe", 3, 3, 3),
   alignment("mini", "Two in a row · 2 × 2", 2, 2, 2),
   alignment("wide", "Three in a row · 4 × 3", 4, 3, 3),
-  alignment("drop", "Four in a row · gravity, 4 × 4", 4, 4, 4, true),
+  alignment("drop-practice", "Four in a row · 4 × 4", 4, 4, 4, true),
   alignment("maker", "Maker–breaker · 3 × 3", 3, 3, 3, false, true),
   hex,
-  reversi,
+  reversi("reversi-practice", 4),
   chomp,
   capSet,
 ];
+
+const drop = alignment("drop", "Four in a row · 7 × 6", 7, 6, 4, true);
+const segments = alignments(7, 6, 4);
+drop.evaluate = (board, turn) => {
+  let score = 0;
+  for (const line of segments) {
+    let own = 0,
+      other = 0;
+    for (const i of line) {
+      if (board[i] === turn) own++;
+      if (board[i] === -turn) other++;
+    }
+    if (!other) score += [0, 1, 6, 35][own];
+    if (!own) score -= [0, 1, 6, 35][other];
+  }
+  return score;
+};
+const fullReversi = reversi("reversi", 8);
+fullReversi.evaluate = (b, side) => {
+  let score = 0;
+  for (const [corner, diagonal] of [
+    [0, 9],
+    [7, 14],
+    [56, 49],
+    [63, 54],
+  ]) {
+    score += 60 * b[corner];
+    if (!b[corner]) score -= 15 * b[diagonal];
+  }
+  const placements = (t) =>
+    fullReversi.moves(b, t).filter((i) => i >= 0).length;
+  return side * score + 4 * (placements(side) - placements(-side));
+};
+fullReversi.reason =
+  "Corners stay yours. Compare how many placements each player has after the exchange.";
+for (const [game, depth, endgame] of [
+  [drop, 5, 7],
+  [fullReversi, 3, 5],
+]) {
+  game.endgame = endgame;
+  game.searchDepth = depth;
+  game.advice = (board, turn, level) =>
+    boardAdvice(game, board, turn, level === "practice" ? 1 : depth);
+}
+export const standardBoards = [fullReversi, drop];
 
 // Search the whole finite game. Values are from the current seat’s perspective, including repeat turns.
 export function solver(game) {

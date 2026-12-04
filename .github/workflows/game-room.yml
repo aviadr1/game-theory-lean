@@ -1,10 +1,10 @@
 name: Game room
 on:
   pull_request:
-    paths: ['site/**', 'tests/game-room.test.mjs', '.github/workflows/game-room.yml']
+    paths: ['site/**', 'scripts/stage_pages.py', 'tests/*.mjs', 'tests/playable_browser.py', '.github/workflows/game-room.yml']
   push:
     branches: [main]
-    paths: ['site/**', 'tests/game-room.test.mjs', '.github/workflows/game-room.yml']
+    paths: ['site/**', 'scripts/stage_pages.py', 'tests/*.mjs', 'tests/playable_browser.py', '.github/workflows/game-room.yml']
 permissions:
   contents: read
 jobs:
@@ -14,4 +14,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: node --test tests/game-room.test.mjs
+      - run: node --test tests/*.test.mjs
+      - name: Check player decisions in Chromium
+        run: |
+          python3 -m venv "$RUNNER_TEMP/game-browser"
+          "$RUNNER_TEMP/game-browser/bin/pip" install playwright==1.58.0
+          CHROMIUM_BIN="$(command -v google-chrome)" "$RUNNER_TEMP/game-browser/bin/python" tests/playable_browser.py

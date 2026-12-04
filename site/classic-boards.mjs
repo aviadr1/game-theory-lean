@@ -169,7 +169,10 @@ const go = {
   result: (b) => (b[25] === 2 ? Math.sign(area(b)) : null),
   label: (i) => (i === pass ? "Pass" : coordinate(i, 5)),
   rank(b, t, i, next) {
-    if (i === pass) return b[25] && area(b) * t > 0 ? 10000 : 0;
+    if (i === pass) {
+      // A losing second pass ends all chances to recover. Any placement is preferable.
+      return b[25] && area(b) * t < 0 ? -Infinity : 0;
+    }
     const captures =
       b.slice(0, pass).filter((v) => v === -t).length -
       next.slice(0, pass).filter((v) => v === -t).length;

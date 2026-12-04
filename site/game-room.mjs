@@ -1,4 +1,9 @@
-import { gridGames, coordinate, solver } from "./board-games.mjs";
+import {
+  standardBoards,
+  gridGames,
+  coordinate,
+  solver,
+} from "./board-games.mjs";
 import { pileGames } from "./pile-games.mjs";
 import { classicBoards } from "./classic-boards.mjs";
 import {
@@ -11,26 +16,86 @@ import {
   randomChoice,
 } from "./hand-games.mjs";
 
+import { purposes } from "./game-purpose.mjs";
+
 const $ = (id) => document.getElementById(id);
 const select = $("game-choice"),
   opponent = $("opponent"),
   boardView = $("board-cells"),
   actions = $("move-list"),
   details = $("strategy");
-const games = new Map();
-for (const [group, list] of [
-  ["Boards", gridGames],
-  ["Piles, seeds and paths", pileGames],
-  ["Secret choices", [...handGames, poker]],
-  ["Larger boards · tactical hints", classicBoards],
+const games = new Map(
+  [
+    ...standardBoards,
+    ...gridGames,
+    ...pileGames,
+    ...classicBoards,
+    ...handGames,
+    poker,
+  ].map((g) => [g.id, g]),
+);
+for (const group of [
+  "Full matches",
+  "Winning strategies",
+  "Mixed strategies",
+  "Puzzles and principles",
+  "Solved practice boards",
 ]) {
   const options = document.createElement("optgroup");
   options.label = group;
-  for (const game of list) {
-    games.set(game.id, game);
-    options.append(new Option(game.name, game.id));
+  for (const game of games.values()) {
+    if (purposes[game.id][0] === group)
+      options.append(new Option(game.name, game.id));
   }
   select.append(options);
+}
+let worker, thinking, prediction, predictionDone, lastDisc, lastFlips;
+let rounds = 0,
+  total = 0,
+  record = [];
+function recordRound(value, description) {
+  rounds++;
+  total += value;
+  record.push(description);
+  record = record.slice(-5);
+  $("series").textContent =
+    "After " +
+    rounds +
+    (rounds === 1 ? " round" : " rounds") +
+    ", first seat has " +
+    total +
+    (game === poker ? " net chips" : " total points") +
+    ". Recent rounds · " +
+    record.join(" / ");
+}
+const human = () => Number($("human-seat").value);
+function cancelSearch() {
+  worker?.terminate();
+  worker = null;
+  thinking = false;
+}
+function requestAdvice(level, callback) {
+  cancelSearch();
+  if (!game.searchDepth) {
+    callback(choose(board, turn));
+    return;
+  }
+  // Pages versions the worker and its static imports alongside the calling page.
+  const url = new URL("./board-worker.mjs", import.meta.url);
+  url.search = new URL(import.meta.url).search;
+  const current = new Worker(url, { type: "module" });
+  worker = current;
+  current.onmessage = ({ data }) => {
+    if (worker !== current) return;
+    cancelSearch();
+    callback(data);
+  };
+  current.onerror = () => {
+    if (worker !== current) return;
+    cancelSearch();
+    callback(game.advice(board, turn, level));
+  };
+  current.postMessage({ id: game.id, board, turn, level });
 }
 let game,
   board,
@@ -49,7 +114,7 @@ function seat(side) {
   if (game?.solo) return "You";
   return friend()
     ? "Player " + (side === 1 ? "1" : "2")
-    : side === 1
+    : side === human()
       ? "You"
       : "Computer";
 }
@@ -66,8 +131,25 @@ function concealHint() {
   $("hint-text").textContent = "";
   boardView.querySelector(".marked")?.classList.remove("marked");
 }
-function reset() {
+function reset(keepSeries = false) {
+  if (keepSeries !== true) {
+    rounds = 0;
+    total = 0;
+    record = [];
+    $("series").textContent = "";
+  }
+  cancelSearch();
   game = games.get(select.value);
+  prediction = null;
+  lastDisc = null;
+  lastFlips = [];
+  predictionDone = !["mini", "sprouts"].includes(game.id);
+  $("series").hidden = !game.options && game !== poker;
+  $("restart-game").textContent =
+    game.options || game === poker ? "Next round" : "New match";
+  $("seat-setting").hidden = friend() || Boolean(game.solo);
+  $("level-setting").hidden = friend() || !game.searchDepth;
+  $("match-purpose").textContent = purposes[game.id].join(" · ");
   turn = 1;
   over = false;
   history = "";
@@ -81,7 +163,7 @@ function reset() {
     const other = [0, 1, 2].filter((c) => c !== first);
     deal = [first, other[Math.floor(Math.random() * 2)]];
   } else if (game.options) {
-    computerChoice = randomChoice(game, -1);
+    computerChoice = randomChoice(game, -human());
   } else {
     board = game.start();
     choose = game.advice ? game.advice.bind(game) : solver(game);
@@ -90,30 +172,65 @@ function reset() {
   $("match-rules").textContent = game.rules;
   $("game-source").href =
     "https://github.com/aviadr1/game-theory-lean/blob/main/" + game.source;
-  render();
+  if (game === poker && !friend() && human() === -1) {
+    pokerMove(Math.random() < pokerPolicy(history, deal[0]) ? 1 : 0);
+  } else if (game.options && !friend()) {
+    turn = human();
+    render();
+  } else if (!game.options && game !== poker && predictionDone) {
+    advanceBoard();
+  } else render();
 }
-function boardMove(move) {
-  const messages = [];
-  function perform(m) {
-    messages.push(seat(turn) + " played " + game.label(m) + ".");
-    ({ board, turn } = game.play(board, m, turn));
+function advanceBoard() {
+  if (game.solo || friend() || turn === human() || over) {
+    render();
+    return;
   }
-  perform(move);
-  while (!friend() && turn === -1 && game.result(board, turn) === null)
-    perform(choose(board, turn).move);
+  thinking = true;
+  render();
+  requestAdvice($("level").value, (answer) => boardMove(answer.move, true));
+  thinking = Boolean(worker);
+}
+function boardMove(move, computer = false) {
+  if (!computer) {
+    cancelSearch();
+    lastAction = "";
+  }
+  const flipped = game.flipped?.(board, move, turn) || [];
+  lastDisc = move;
+  lastFlips = flipped;
+  const flips = flipped.length
+    ? " Flipped " + flipped.map((i) => game.label(i)).join(", ") + "."
+    : "";
+  lastAction +=
+    (lastAction ? " " : "") +
+    seat(turn) +
+    " played " +
+    game.label(move) +
+    "." +
+    flips;
+  ({ board, turn } = game.play(board, move, turn));
   const result = game.result(board, turn);
-  lastAction = messages.join(" ");
+
   over = result !== null;
   if (over && game.solo)
     $("whose-turn").textContent =
-      result === 1 ? "Four points!" : "No legal points remain";
+      result === 1
+        ? "Four points without a line!"
+        : "Line through " + game.line(board).map(game.label).join(" · ");
   else if (over)
     $("whose-turn").textContent =
       result === 0
         ? "Draw"
         : seat(result) + (seat(result) === "You" ? " win!" : " wins!");
+  if (over && prediction !== null) {
+    lastAction +=
+      (prediction === result
+        ? " Your prediction held. "
+        : " Check your prediction. ") + game.reason;
+  }
   sourceSquare = null;
-  render();
+  advanceBoard();
 }
 function matrixMove(choice) {
   if (friend() && turn === 1) {
@@ -123,8 +240,8 @@ function matrixMove(choice) {
     render();
     return;
   }
-  const a = friend() ? firstChoice : choice,
-    b = friend() ? choice : computerChoice,
+  const a = friend() ? firstChoice : human() === 1 ? choice : computerChoice,
+    b = friend() || human() === -1 ? choice : computerChoice,
     payoff = game.payoff(a, b);
   const result =
     game.id === "kicks"
@@ -135,6 +252,7 @@ function matrixMove(choice) {
         ? "Draw"
         : seat(Math.sign(payoff)) +
           (seat(Math.sign(payoff)) === "You" ? " win!" : " wins!");
+  recordRound(payoff, game.options[a] + "–" + game.options[b]);
   $("whose-turn").textContent = result;
   lastAction = `${seat(1)} chose ${game.options[a]}. ${seat(-1)} chose ${game.options[b]}.`;
   over = true;
@@ -148,11 +266,23 @@ function pokerMove(option) {
     turn = -turn;
   }
   perform(option);
-  if (!friend() && pokerResult(history, deal) === null && turn === -1)
-    perform(Math.random() < pokerPolicy(history, deal[1]) ? 1 : 0);
+  if (!friend() && pokerResult(history, deal) === null && turn !== human())
+    perform(
+      Math.random() < pokerPolicy(history, deal[turn === 1 ? 0 : 1]) ? 1 : 0,
+    );
   const result = pokerResult(history, deal);
   if (result !== null) {
     over = true;
+    recordRound(
+      result,
+      [...history]
+        .map((a) => ({ x: "check", b: "bet", f: "fold", c: "call" })[a])
+        .join("–") +
+        " (" +
+        (result > 0 ? "+" : "") +
+        result +
+        ")",
+    );
     const who = seat(Math.sign(result)),
       chips = Math.abs(result);
     $("whose-turn").textContent =
@@ -166,7 +296,8 @@ function pokerMove(option) {
   render();
 }
 function renderBoard() {
-  const moves = over ? [] : game.moves(board, turn);
+  const moves =
+    over || thinking || !predictionDone ? [] : game.moves(board, turn);
   $("board-description").textContent = game.describe
     ? game.describe(board)
     : game.solo
@@ -191,6 +322,8 @@ function renderBoard() {
       b.type = "button";
       b.dataset.cell = i;
       b.dataset.owner = board[i];
+      if (game.discs && i === lastDisc) b.classList.add("last-disc");
+      if (game.discs && lastFlips.includes(i)) b.classList.add("flipped-disc");
       b.style.setProperty("--row", Math.floor(i / width));
       b.textContent = game.tile
         ? game.tile(board, i)
@@ -227,8 +360,11 @@ function renderBoard() {
           }
         };
       } else {
-        b.disabled = !moves.includes(i);
-        b.onclick = () => boardMove(i);
+        const move = game.gravity
+          ? moves.find((m) => m % width === i % width)
+          : i;
+        b.disabled = !moves.includes(move);
+        b.onclick = () => boardMove(move);
       }
       boardView.append(b);
     }
@@ -262,15 +398,31 @@ function render() {
     actions.contains(document.activeElement);
   const oldCell = document.activeElement?.dataset.cell;
   concealHint();
+  $("restart-game").disabled = Boolean(
+    (game.options || game === poker) && !over,
+  );
   boardView.replaceChildren();
   actions.replaceChildren();
   $("board-description").textContent = "";
-  details.hidden = over || privateTurn;
+  details.hidden = over || privateTurn || thinking || !predictionDone;
   if (!over)
     $("whose-turn").textContent =
       seat(turn) === "You" ? "Your turn" : seat(turn) + "’s turn";
   $("last-action").textContent = lastAction;
-  if (privateTurn) {
+  if (!predictionDone) {
+    renderBoard();
+    $("whose-turn").textContent = "Who can force a win?";
+    for (const [label, guess] of [
+      ["First player", 1],
+      ["Second player", -1],
+    ]) {
+      action(label, () => {
+        prediction = guess;
+        predictionDone = true;
+        advanceBoard();
+      });
+    }
+  } else if (privateTurn) {
     $("board-description").textContent =
       "Pass the device to " + seat(turn) + ".";
     action("Show my turn", () => {
@@ -323,22 +475,29 @@ function showHint() {
       " This equilibrium uses only your card and the public bets. It protects your average return across deals.";
   } else if (game.options) hint = game.hint;
   else {
-    const recommendation = choose(board, turn),
-      outcome = recommendation.score;
-    const verdict = game.solo
-      ? "This keeps a four-point solution available. "
-      : outcome === 1
-        ? "This move can force a win. "
-        : outcome === 0
-          ? "Best play from here draws. "
-          : outcome === -1
-            ? "Perfect opposition wins from here. "
-            : "";
-    hint = `${game.label(recommendation.move)}. ${verdict}${recommendation.reason || game.explain?.(board, turn, recommendation.move) || game.reason || ""}`;
-    const target = Array.isArray(recommendation.move)
-      ? recommendation.move[0]
-      : recommendation.move;
-    boardView.querySelector(`[data-cell="${target}"]`)?.classList.add("marked");
+    $("hint-text").textContent = "Checking replies…";
+    requestAdvice("strong", (recommendation) => {
+      if (!details.open || over || privateTurn) return;
+      const outcome = recommendation.score;
+      const verdict = game.solo
+        ? "This keeps a four-point solution available. "
+        : outcome === 1
+          ? "This move can force a win. "
+          : outcome === 0
+            ? "Best play from here draws. "
+            : outcome === -1
+              ? "Perfect opposition wins from here. "
+              : "";
+      hint = `${game.label(recommendation.move)}. ${verdict}${recommendation.reason || game.explain?.(board, turn, recommendation.move) || game.reason || ""}`;
+      const target = Array.isArray(recommendation.move)
+        ? recommendation.move[0]
+        : recommendation.move;
+      boardView
+        .querySelector(`[data-cell="${target}"]`)
+        ?.classList.add("marked");
+      $("hint-text").textContent = hint;
+    });
+    return;
   }
   $("hint-text").textContent = hint;
 }
@@ -349,8 +508,9 @@ select.addEventListener("change", () => {
   if (location.protocol !== "file:") window.history.replaceState(null, "", url);
   reset();
 });
-opponent.addEventListener("change", reset);
-$("restart-game").addEventListener("click", reset);
+for (const control of [opponent, $("human-seat"), $("level")])
+  control.addEventListener("change", reset);
+$("restart-game").addEventListener("click", () => reset(over));
 const requested = new URL(location.href).searchParams.get("game");
 select.value = games.has(requested) ? requested : "tic-tac-toe";
 reset();
