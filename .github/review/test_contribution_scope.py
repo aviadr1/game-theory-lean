@@ -108,6 +108,13 @@ class ScopeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             check("[formalization] Nim/Win", self.base, self.commit({"catalog/Nim/Old.svg": svg}))
 
+    def test_seed_may_fill_guide_fields_of_existing_entries(self):
+        head = self.commit({
+            "catalog/Nim/Win.toml": 'status = "formalized"\nplay = "nim"\nplain = "Take stones."\nmath = "x"\n',
+            "catalog/Nim/Old.toml": 'status = "solved"\nplay = "nim"\n',
+        })
+        self.assertEqual(check("[seed] explain every challenge", self.base, head), "seed explain every challenge")
+
     def test_seed_cannot_change_existing_work(self):
         video = 'status="proposed"\n[[videos]]\nurl="https://example.org/1"'
         cases = [
@@ -115,6 +122,7 @@ class ScopeTests(unittest.TestCase):
             {"Games/Nim/Rules.lean": "-- different rules"},
             {"Solutions/Nim/Old.lean": "-- other proof"},
             {"catalog/Nim/Win.toml": 'status="solved"'},
+            {"catalog/Nim/Win.toml": 'status="solved"\nplay="nim"'},
             {"catalog/Hex/New.toml": video},
             {"Games/Hex/Rules.lean": "-- rules", "scripts/catalog.py": "# tooling"},
             {"Games/Hex/Rules.lean": "-- rules", "README.md": "docs"},

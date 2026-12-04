@@ -54,7 +54,19 @@ REQUIRED = {
     "title": str, "category": str, "tier": int, "status": str, "literature": str,
     "references": list, "needs": list, "solved_by": list, "ai_assisted": str, "description": str,
 }
-OPTIONAL = {"purpose": str, "proposed_by": list, "formalized_by": list, "videos": list}
+OPTIONAL = {"purpose": str, "proposed_by": list, "formalized_by": list, "videos": list,
+            "play": str, "plain": str, "math": str}
+# Guide fields: `play` names the game that plays the challenge (a game-room id, opened at
+# games.html?game=<id>, or a homepage anchor such as index.html#lab); `plain` explains it
+# for a newcomer; `math` states it precisely.
+GUIDE = ("play", "plain", "math")
+GUIDE_REQUIRED = False
+PLAY_RE = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*|index\.html#[\w-]+")
+SITE = "https://aviadr1.github.io/game-theory-lean/"
+
+
+def play_url(play: str) -> str:
+    return play if play.startswith("index.html") else f"games.html?game={play}"
 VIDEO_FIELDS = {"url": str, "title": str, "by": list, "tool": str}
 
 # ------------------------------------------------------------------ scoring
@@ -170,6 +182,11 @@ def validate(entries: list[dict]) -> list[str]:
         for key, typ in OPTIONAL.items():
             if key in e and not isinstance(e[key], typ):
                 errors.append(f"{where}: field `{key}` must be {typ.__name__}")
+        for key in GUIDE:
+            if GUIDE_REQUIRED and not str(e.get(key, "")).strip():
+                errors.append(f"{where}: add `{key}` (see CONTRIBUTING.md, \"Explain and link the challenge\")")
+        if isinstance(e.get("play"), str) and not PLAY_RE.fullmatch(e["play"]):
+            errors.append(f"{where}: play must be a game-room id like \"hex-7\" or a homepage anchor like \"index.html#lab\"")
         unknown = set(e) - set(REQUIRED) - set(OPTIONAL) - {"id"}
         if unknown:
             errors.append(f"{where}: unknown fields {sorted(unknown)}")
@@ -353,7 +370,14 @@ def gen_problems_md(entries: list[dict]) -> str:
             for v in e.get("videos", []):
                 who += f" · [🎬]({v['url']})"
             lit = "📖" if e["literature"] == "known" else "❓"
-            out.append(f"| {md_escape(e['title'])}<br>{link} | {STATUSES[e['status']]} | "
+            if e.get("play"):
+                link += f" · [▶ play]({SITE}{play_url(e['play'])})"
+            guide = ""
+            if e.get("plain"):
+                guide += f"<br>{md_escape(e['plain'].strip())}"
+            if e.get("math"):
+                guide += f"<details><summary>The math</summary>{md_escape(e['math'].strip())}</details>"
+            out.append(f"| **{md_escape(e['title'])}**{guide}<br>{link} | {STATUSES[e['status']]} | "
                        f"`{e['category']}` | {lit} | {who} |")
         out.append("")
     needs: dict[str, list[str]] = {}
@@ -477,6 +501,9 @@ def gen_site_json(entries: list[dict]) -> str:
         "ai_assisted": e["ai_assisted"], "videos": e.get("videos", []),
         "points": POINTS_SOLVE[e["tier"]],
         "art": f"catalog/{e['id']}.svg" if art_file(e["id"]).exists() else None,
+        "play": play_url(e["play"]) if e.get("play") else None,
+        "plain": e.get("plain", "").strip(),
+        "math": e.get("math", "").strip(),
     } for e in entries]
     data = {
         "problems": problems,
