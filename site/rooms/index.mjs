@@ -5,6 +5,7 @@ import { chessGames } from "./chess.mjs";
 import { cubeGames } from "./cube.mjs";
 import { tables } from "./tables.mjs";
 import { reactionGames } from "./reactions.mjs";
+import { pokerGames } from "./poker.mjs";
 
 export const roomGroups = [
   ["Sums and theory", [grundySum]],
@@ -12,4 +13,5 @@ export const roomGroups = [
   ["Cube puzzles", cubeGames],
   ["Tables, roles and races", tables],
   ["Bluffs, counters and bombs", reactionGames],
+  ["Bluffing and betting", pokerGames],
 ];
