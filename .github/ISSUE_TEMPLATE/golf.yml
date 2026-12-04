@@ -1,0 +1,19 @@
+name: ⛳ Golf a proof
+description: Make an existing solution smaller, faster or clearer without changing its statement
+title: "[golf] <Game>/<Name>: <what gets simpler>"
+labels: ["proof-golf"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Solved problem
+      placeholder: GobbletGobblers/OptimalWinPly
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What becomes simpler
+      description: The current size (lines, certificate nodes, kernel time) and the idea that shrinks it, such as a symmetry lemma replacing a case split.
+    validations:
+      required: true
