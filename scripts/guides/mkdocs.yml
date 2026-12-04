@@ -1,0 +1,22 @@
+site_name: Game Theory Lean · Guides and questions
+docs_dir: ../../docs
+site_url: https://aviadr1.github.io/game-theory-lean/guides/
+repo_url: https://github.com/aviadr1/game-theory-lean
+edit_uri: edit/main/
+hooks:
+  - repository.py
+plugins:
+  - search
+markdown_extensions:
+  - tables
+  - fenced_code
+validation:
+  links:
+    not_found: warn
+    anchors: warn
+watch:
+  - ../../Games
+theme:
+  name: mkdocs
+  custom_dir: theme
+  highlightjs: false

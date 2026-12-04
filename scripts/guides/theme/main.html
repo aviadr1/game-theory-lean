@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block site_name %}
+  <a class="navbar-brand" href="{{ '../' | url }}">Game Theory Lean</a>
+{% endblock %}
+{% block content %}
+  {{ super() }}
+  {% if page.is_homepage %}
+    <ul>
+      {% for guide in nav.pages if not guide.is_homepage %}
+        <li><a href="{{ guide.url | url }}">{{ guide.title | e }}</a></li>
+      {% endfor %}
+    </ul>
+    <a href="{{ config.repo_url }}/new/main/docs">Write a guide on GitHub</a>
+  {% endif %}
+{% endblock %}
