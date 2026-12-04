@@ -1,0 +1,26 @@
+name: dry-lint
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+
+jobs:
+  dry-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run dry-lint
+        uses: gigaverse-app/dry-lint@v1.25.1
+        with:
+          typesafe-api-key: ${{ secrets.TYPESAFE_API_KEY }}
+          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}

@@ -1,0 +1,9 @@
+name = "game-theory-lean"
+version = "0.1.0"
+defaultTargets = ["GameTheory", "Games"]
+
+[[lean_lib]]
+name = "GameTheory"
+
+[[lean_lib]]
+name = "Games"

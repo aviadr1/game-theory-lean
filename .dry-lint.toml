@@ -1,0 +1,5 @@
+# dry-lint configuration — keeps Lean proofs and shared game-theory modules DRY.
+# See https://github.com/gigaverse-app/dry-lint
+
+[budget]
+usd = 0.25
