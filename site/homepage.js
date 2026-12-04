@@ -394,6 +394,33 @@ function gameThumb(id) {
   return thumb;
 }
 
+/* The challenge's own card art (catalog/<Game>/<Name>.svg); the game icon if it can't load */
+function challengeThumb(p) {
+  if (!p.art) return gameThumb(p.game);
+  const thumb = element("span", undefined, "q-thumb q-art");
+  const img = document.createElement("img");
+  img.src = p.art;
+  img.alt = "";
+  img.width = 56;
+  img.height = 56;
+  img.loading = "lazy";
+  img.addEventListener("error", () => thumb.replaceWith(gameThumb(p.game)));
+  thumb.append(img);
+  return thumb;
+}
+
+function challengeArt(p) {
+  const img = document.createElement("img");
+  img.className = "q-card-art";
+  img.src = p.art;
+  img.alt = p.title;
+  img.width = 160;
+  img.height = 160;
+  img.loading = "lazy";
+  img.addEventListener("error", () => img.remove());
+  return img;
+}
+
 const isProved = (p) => p.status === "solved" || p.status === "disproved";
 
 function setRowOpen(row, open) {
@@ -422,10 +449,11 @@ function problemRow(p, catalog) {
   const plus = element("span", "+", "plus");
   plus.setAttribute("aria-hidden", "true");
   end.append(element("span", statuses[p.status] || p.status, "status " + p.status), plus);
-  trigger.append(gameThumb(p.game), main, end);
+  trigger.append(challengeThumb(p), main, end);
 
   const body = element("div", undefined, "question-body");
   body.hidden = true;
+  if (p.art) body.append(challengeArt(p));
   body.append(
     element("p", p.description),
     element(
