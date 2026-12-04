@@ -15,6 +15,7 @@ import {
   pokerPolicy,
   pokerResult,
   randomChoice,
+  payoffAgainstMix,
 } from "./hand-games.mjs";
 
 import { purposes } from "./game-purpose.mjs";
@@ -125,6 +126,7 @@ let game,
   sourceSquare,
   controller;
 const friend = () => opponent.value === "friend";
+const opponentMix = () => friend() ? null : setup?.mix?.[human() === 1 ? 1 : 0];
 function seat(side) {
   if (game?.solo) return "You";
   return friend()
@@ -227,11 +229,11 @@ function reset(keepSeries = false) {
   }
   privateTurn = friend() && game === poker;
   if (game === poker) {
-    const first = Math.floor(Math.random() * 3);
+    const first = (rounds === 0 ? setup?.privateRank : undefined) ?? Math.floor(Math.random() * 3);
     const other = [0, 1, 2].filter((c) => c !== first);
     deal = [first, other[Math.floor(Math.random() * 2)]];
   } else if (game.options) {
-    computerChoice = randomChoice(game, -human());
+    computerChoice = randomChoice(game, -human(), opponentMix());
   } else {
     board = setup?.heaps ? [...setup.heaps] : game.start();
     choose = game.advice ? game.advice.bind(game) : solver(game);
@@ -323,6 +325,7 @@ function matrixMove(choice) {
   recordRound(payoff, game.options[a] + "–" + game.options[b]);
   $("whose-turn").textContent = result;
   lastAction = `${seat(1)} chose ${game.options[a]}. ${seat(-1)} chose ${game.options[b]}.`;
+  if (opponentMix()) lastAction += ` Expected net payoff for your choice: ${payoffAgainstMix(game, human(), opponentMix(), choice)} per round.`;
   over = true;
   render();
 }
@@ -510,6 +513,11 @@ function render() {
       ? lastAction
       : "Choose in secret. Both choices are revealed at the end of the round.";
     if (!over) showTokens(game.options, matrixMove);
+    if (!over && opponentMix()) {
+      const weights = opponentMix();
+      const total = weights.reduce((sum, w) => sum + w, 0);
+      $("board-description").textContent = "Computer’s mix: " + game.options.map((name, i) => `${name} ${weights[i]}/${total}`).join(", ");
+    }
   } else renderBoard();
   if (game === poker && !over && !privateTurn)
     showTokens([cards[deal[turn === 1 ? 0 : 1]]]);
@@ -545,7 +553,10 @@ function showHint() {
         : `Mix ${labels[1].toLowerCase()} ${(rate * 3).toFixed(0)} ${rate === 1 / 3 ? "time" : "times"} in three and ${labels[0].toLowerCase()} otherwise.`;
     hint +=
       " This equilibrium uses only your card and the public bets. It protects your average return across deals.";
-  } else if (game.options) hint = game.hint;
+  } else if (game.options) {
+    hint = opponentMix() ? "Expected net payoff per round: " + game.options
+      .map((name, i) => `${name} ${payoffAgainstMix(game, human(), opponentMix(), i)}`).join(", ") + "." : game.hint;
+  }
   else {
     $("hint-text").textContent = "Checking replies…";
     requestAdvice("strong", (recommendation) => {

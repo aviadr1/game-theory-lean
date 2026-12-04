@@ -1,7 +1,7 @@
 // Maps and drawings: tile placement with feature merges, route cutting on a small
 // map (max-flow = min-cut), and freehand Sprouts. Rules are pure functions; mount()
 // only wires them to the page.
-import { el, range, shuffle, useStyles } from "./kit.mjs";
+import { el, range, rng, shuffle, useStyles } from "./kit.mjs";
 
 const SVG = "http://www.w3.org/2000/svg";
 function svg(tag, attrs = {}, text) {
@@ -193,7 +193,10 @@ export const tileFarms = {
     "When the tiles run out, each feature scores its tile count (towns double) for whoever has most markers in it.",
   mount(view) {
     useStyles(import.meta.url, "tables-maps.css");
-    let { state } = settle(newTiles());
+    let { state } = settle(newTiles(view.setup ? rng(view.setup.seed) : Math.random));
+    for (const [cell, rotation, side] of view.setup?.placements ?? []) {
+      state = settle(placeTile(state, cell, rotate(state.deck[0], rotation), side)).state;
+    }
     let rot = 0,
       pending = null,
       log = "";
@@ -546,7 +549,12 @@ export const W = 400,
   SNAP = 18,
   CLEAR = 6;
 export function newSprouts(n) {
+  const columns = Math.ceil(Math.sqrt(n * W / H));
   const spots = range(n).map((i) => {
+    if (n > 5) {
+      const rows = Math.ceil(n / columns);
+      return { x: (i % columns + 0.5) * W / columns, y: (Math.floor(i / columns) + 0.5) * H / rows, lives: 3 };
+    }
     const angle = (2 * Math.PI * i) / n - Math.PI / 2;
     return { x: W / 2 + 110 * Math.cos(angle), y: H / 2 + 95 * Math.sin(angle), lives: 3 };
   });
@@ -656,7 +664,7 @@ export const sproutsDraw = {
     "No spot may touch more than 3 lines. Players alternate, and whoever cannot draw a line loses.",
   mount(view) {
     useStyles(import.meta.url, "tables-maps.css");
-    let n = 2,
+    let n = view.setup?.spots ?? 2,
       state = newSprouts(n),
       turn = 0,
       loser = null,
@@ -740,7 +748,7 @@ export const sproutsDraw = {
           draw();
         });
       }
-      for (const k of [2, 3, 4, 5]) {
+      for (const k of new Set([2, 3, 4, 5, n])) {
         const b = view.button(`New game: ${k} spots`, () => {
           n = k;
           state = newSprouts(k);
@@ -759,7 +767,8 @@ export const sproutsDraw = {
         return (
           `Each line uses up exactly one life overall (two at its ends, one given to the new spot), so an n-spot game lasts at most 3n − 1 moves: ${3 * n - 1} here. That bound is proved in Games/Sprouts/Rules.lean. ` +
           `${lives} lives remain, so at most ${Math.max(0, lives - 1)} more moves. ` +
-          `Computer searches (Applegate–Jacobson–Sleator 1991; up to n = 62 by Čížek–Balko–Schmid 2026) show the first player wins exactly when n mod 6 is 3, 4 or 5, so with ${n} spots the ${[3, 4, 5].includes(n % 6) ? "first" : "second"} player wins with perfect play. ` +
+          (n === 63 ? "The conjecture predicts a first-player win from 63 spots. This position is open. " :
+            `For this small opening, computer searches give a ${[3, 4, 5].includes(n % 6) ? "first" : "second"}-player win with perfect play. `) +
           "Whether that holds for every n is the open Sprouts conjecture; n = 63 is the smallest unsolved case. " +
           "Practical tip: lines that close off a region strand the spots inside from those outside, which changes the parity of the moves left."
         );

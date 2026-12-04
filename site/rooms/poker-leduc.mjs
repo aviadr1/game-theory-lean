@@ -112,8 +112,16 @@ export const leduc = {
     const human = (pl) => view.friend || pl === 0;
 
     function deal() {
-      s = newHand(shuffle(DECK, random).slice(0, 3));
-      log = [];
+      if (hand === 0 && view.setup?.boardRank !== undefined) {
+        const deck = [...DECK];
+        for (const rank of [view.setup.privateRank, view.setup.boardRank]) deck.splice(deck.indexOf(rank), 1);
+        s = newHand([view.setup.privateRank, shuffle(deck, random)[0], view.setup.boardRank]);
+        s = apply(apply(s, "c"), "c");
+        log = ["Both players checked. Board card: " + RANKS[s.cards[2]]];
+      } else {
+        s = newHand(shuffle(DECK, random).slice(0, 3));
+        log = [];
+      }
       advance();
     }
     function record(a) {

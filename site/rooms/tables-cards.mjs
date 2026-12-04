@@ -3,7 +3,7 @@
 //   word-race    · turn economy of "reveal up to k targets" (Codenames/CatchUp)
 //   gem-race     · solitaire token-to-points engine race (Splendor/FifteenPointRace)
 // Rules, bots and solvers are pure functions; mount() only wires them to the page.
-import { el, range, shuffle, useStyles } from "./kit.mjs";
+import { el, range, rng, shuffle, useStyles } from "./kit.mjs";
 
 const css = () => useStyles(import.meta.url, "tables-cards.css");
 const pct = (p) => (p === 1 ? "100%" : p === 0 ? "0%" : (100 * p).toFixed(1) + "%");
@@ -18,16 +18,18 @@ export const HAND = 4,
   MAX_MISTAKES = 3,
   FULL = 31; // bitmask of all five colours / values
 
-export const fullDeck = () =>
-  COLOURS.flatMap((_, c) => COPIES.flatMap((n, i) => range(n).map(() => ({ c, v: i + 1 }))));
+export const fullDeck = (copies = COPIES) =>
+  COLOURS.flatMap((_, c) => copies.flatMap((n, i) => range(n).map(() => ({ c, v: i + 1 }))));
 
 const fresh = (card) => ({ ...card, cm: FULL, vm: FULL });
 
-export function newStacks(random = Math.random) {
-  const deck = shuffle(fullDeck(), random);
+export function newStacks(random = Math.random, standard = false) {
+  const deck = shuffle(fullDeck(standard ? [3, 2, 2, 2, 1] : COPIES), random);
+  const handSize = standard ? 5 : HAND;
+  const maxClues = standard ? 8 : MAX_CLUES;
   const hands = [[], []];
-  for (let r = 0; r < HAND; r++) for (const p of [0, 1]) hands[p].push(fresh(deck.pop()));
-  return { deck, hands, stacks: [0, 0, 0, 0, 0], clues: MAX_CLUES, mistakes: 0, discards: [], turn: 0, finalTurns: null, over: false };
+  for (let r = 0; r < handSize; r++) for (const p of [0, 1]) hands[p].push(fresh(deck.pop()));
+  return { deck, hands, stacks: [0, 0, 0, 0, 0], clues: maxClues, maxClues, mistakes: 0, discards: [], turn: 0, finalTurns: null, over: false };
 }
 
 export const score = (s) => s.stacks.reduce((a, b) => a + b, 0);
@@ -44,7 +46,7 @@ export function legalActions(s) {
   const me = s.hands[s.turn],
     partner = s.hands[1 - s.turn];
   const acts = me.map((_, slot) => ({ type: "play", slot }));
-  if (s.clues < MAX_CLUES) acts.push(...me.map((_, slot) => ({ type: "discard", slot })));
+  if (s.clues < s.maxClues) acts.push(...me.map((_, slot) => ({ type: "discard", slot })));
   if (s.clues > 0)
     for (const kind of ["colour", "value"])
       for (const x of kind === "colour" ? range(5) : [1, 2, 3, 4, 5])
@@ -75,7 +77,7 @@ export function apply(s0, a) {
       text = `discarded ${cardName(card)}`;
     } else if (isPlayable(card, s.stacks)) {
       s.stacks[card.c]++;
-      if (card.v === 5 && s.clues < MAX_CLUES) s.clues++;
+      if (card.v === 5 && s.clues < s.maxClues) s.clues++;
       text = `played ${cardName(card)} onto its stack`;
     } else {
       s.mistakes++;
@@ -135,7 +137,7 @@ export function botAction(s) {
     const half = halfClue(s);
     if (half) return half;
   }
-  if (s.clues < MAX_CLUES) {
+  if (s.clues < s.maxClues) {
     let slot = me.findIndex((c) => knownUseless(c, s.stacks));
     if (slot < 0) slot = me.findIndex((c) => c.cm === FULL && c.vm === FULL);
     if (slot < 0) slot = me.findIndex((c) => c.vm !== 1 << 4); // keep known fives
@@ -165,7 +167,7 @@ export const blindStacks = {
     "Work together to build five colour stacks from 1 up to 5. You see your partner's cards but not your own: spend a clue token to point out all their cards of one colour or one value, play a card (a wrong card is a mistake; 3 mistakes end the game), or discard to regain a token. Once the deck is empty each player has one more turn; your score is the number of cards stacked.",
   mount(view) {
     css();
-    let s = newStacks();
+    let s = newStacks(view.setup ? rng(view.setup.seed) : Math.random, Boolean(view.setup?.standardDeck));
     let covered = view.friend; // friend mode: hide the board until the right player is ready
     const who = (p) => (view.friend ? `Player ${p + 1}` : p === 0 ? "You" : "Partner");
     function cardEl(card, show, label) {
@@ -178,7 +180,7 @@ export const blindStacks = {
       view.board.replaceChildren();
       view.clearActions();
       const info = el("p", "bs-info",
-        `Score ${score(s)}/25 · clue tokens ${s.clues}/${MAX_CLUES} · mistakes ${s.mistakes}/${MAX_MISTAKES} · deck ${s.deck.length}` +
+        `Score ${score(s)}/25 · clue tokens ${s.clues}/${s.maxClues} · mistakes ${s.mistakes}/${MAX_MISTAKES} · deck ${s.deck.length}` +
           (s.finalTurns !== null && !s.over ? ` · final turns left ${s.finalTurns}` : ""));
       const stacks = el("div", "bs-stacks");
       COLOURS.forEach((name, c) => {
@@ -258,7 +260,7 @@ export const blindStacks = {
         if (gain) return `Clue ${clue.kind === "colour" ? COLOURS[clue.x] : "value " + clue.x}: it makes ${gain} of your partner's cards certainly playable.` + tail;
         const playable = s.hands[1 - s.turn].filter((c) => isPlayable(c, s.stacks)).map(cardName);
         if (playable.length && s.clues) return `Your partner holds ${playable.join(", ")}, playable now, but no single clue pins it down; point at it with a colour or value clue.` + tail;
-        return (s.clues < MAX_CLUES ? "Nothing is safe to play: discard your oldest card that has no clues (clued cards are usually worth keeping)." : "Clue tokens are full, so give a clue instead of discarding.") + tail;
+        return (s.clues < s.maxClues ? "Nothing is safe to play: discard your oldest card that has no clues (clued cards are usually worth keeping)." : "Clue tokens are full, so give a clue instead of discarding.") + tail;
       },
     };
   },
@@ -321,7 +323,7 @@ export const wordRace = {
     "Two teams race to reveal all their own targets; the trailing team has 9 left, the leaders 8, and the trailing team moves first. Each turn pick a clue strength from 1 up to the bound k and reveal that many of your targets. With risky clues, each guess after the second has a 1-in-4 chance to reveal an opponent's target instead, which ends your turn.",
   mount(view) {
     css();
-    let k = null,
+    let k = view.setup?.clueBound ?? null,
       risky = false,
       a = TRAIL,
       b = LEAD,

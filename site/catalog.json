@@ -125,7 +125,7 @@
    "videos": [],
    "points": 40,
    "art": "catalog/CapSet/Dim5Exact.svg",
-   "play": "games.html?game=cap-4",
+   "play": "games.html?game=cap-5&challenge=CapSet/Dim5Exact",
    "plain": "Imagine SET with 5 features: 243 cards. Mathematicians showed in 2002 that the largest hand with no SET has exactly 45 cards. The challenge is to show both that 45 is possible and that 46 is not, with a machine-checked proof.",
    "math": "r₃(5) = 45: there is a 45-element cap set in F₃⁵ (no three distinct points with x + y + z = 0), and every cap set in F₃⁵ has fewer than 46 elements (Edel–Ferret–Landjev–Storme 2002)."
   },
@@ -152,7 +152,7 @@
    "videos": [],
    "points": 40,
    "art": "catalog/CapSet/Dim6Exact.svg",
-   "play": "games.html?game=cap-4",
+   "play": "games.html?game=cap-6&challenge=CapSet/Dim6Exact",
    "plain": "With 6 features, the SET deck has 729 cards, and the largest SET-free hand has exactly 112 cards. This is the largest size of deck where the answer is known at all, and it was found by computer search. A checked proof would be a first.",
    "math": "r₃(6) = 112: there is a 112-element cap set in F₃⁶ (no three distinct points with x + y + z = 0), and every cap set in F₃⁶ has fewer than 113 elements (Potechin 2008)."
   },
@@ -180,7 +180,7 @@
    "videos": [],
    "points": 100,
    "art": "catalog/CapSet/Dim7UpperBound.svg",
-   "play": "games.html?game=cap-4",
+   "play": "games.html?game=cap-7&challenge=CapSet/Dim7UpperBound",
    "plain": "With 7 features, the SET deck has 2187 cards, and nobody knows the largest SET-free hand: it is somewhere between 236 and 288. This open challenge asks you to prove that no SET-free hand of 288 cards exists. Either a proof or a 288-card example would be new mathematics.",
    "math": "Open problem: every cap set in F₃⁷ (no three distinct points with x + y + z = 0) has fewer than 288 elements, i.e. r₃(7) ≤ 287. Known: 236 ≤ r₃(7) ≤ 288; a counterexample would show r₃(7) = 288."
   },
@@ -209,7 +209,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/Carcassonne/MeepleLock.svg",
-   "play": "games.html?game=tile-farms",
+   "play": "games.html?game=tile-farms&challenge=Carcassonne/MeepleLock",
    "plain": "In Carcassonne you place tiles so their edges match, and you may only put a follower (meeple) on a road, city or farm that nobody occupies yet. The idea is to describe the tiles precisely and prove that the only way a player can gain a share of an already-occupied feature is by joining two features together. A second goal is to limit how many separate farms a board of a given size can have.",
    "math": "Proposed: formalize Carcassonne base tiles as planar edge matching and prove the invariant that a feature can acquire meeples of a player who had none in it only via a merge of features; also bound the number of distinct farms on an n-tile board. Open."
   },
@@ -427,7 +427,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/CockroachPoker/BluffRateUnique.svg",
-   "play": "games.html?game=bluff-pass",
+   "play": "games.html?game=bluff-pass&challenge=CockroachPoker/BluffRateUnique",
    "plain": "In Cockroach Poker you pass a face-down bug card and name a bug, truthfully or not, and the receiver calls 'true' or 'false'. Whoever is wrong takes the card. In a single pass, every stable way of playing has the passer lying exactly half the time and the receiver calling 'true' exactly half the time. No other balance works.",
    "math": "In the 2×2 zero-sum single-pass game (passer: truth/lie; receiver: call true/false; payoff ±1 to the passer, −1 if the call is correct), every Nash equilibrium (p, q) has p(truth) = 1/2 and q(call true) = 1/2."
   },
@@ -457,7 +457,7 @@
    "videos": [],
    "points": 40,
    "art": "catalog/CockroachPoker/Cascade.svg",
-   "play": "games.html?game=bluff-chain",
+   "play": "games.html?game=bluff-chain&challenge=CockroachPoker/Cascade",
    "plain": "In full Cockroach Poker, the receiver can instead peek at the card and pass it on with a new claim, so each player in a chain has to weigh what everyone before them said. With 3 players and 2 bug types, the goal is to work out and prove how often a perfect player should pass rather than call.",
    "math": "Proposed: in the Cockroach Poker cascade with 3 players and 2 bug types (receivers may call or peek and pass with a new claim), compute and prove the equilibrium pass-versus-call frequencies. Open."
   },
@@ -488,7 +488,7 @@
    "videos": [],
    "points": 2,
    "art": "catalog/CockroachPoker/SinglePass.svg",
-   "play": "games.html?game=bluff-pass",
+   "play": "games.html?game=bluff-pass&challenge=CockroachPoker/SinglePass",
    "plain": "One pass in Cockroach Poker: you slide a bug card, name a bug, and the receiver calls 'true' or 'false'; whoever is wrong takes the card. Any predictable habit can be exploited, so there is no fixed best choice for either side. Lying half the time against someone who calls at random is a stable balance, and on average nobody gains.",
    "math": "In the 2×2 zero-sum single-pass game (payoff to the passer: −1 if the receiver's call is correct, +1 otherwise), no pair of pure strategies is a Nash equilibrium, and (1/2, 1/2) for both players is a Nash equilibrium with value 0."
   },
@@ -515,7 +515,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/Codenames/CatchUp.svg",
-   "play": "games.html?game=word-race",
+   "play": "games.html?game=word-race&challenge=Codenames/CatchUp",
    "plain": "In Codenames, each team tries to get all its words guessed first. If a turn can reveal at most a certain number of words, when can a team that is behind, say 9 words left against 8, still win against a perfect opponent? The goal is to find exactly how strong the clues must be for a comeback.",
    "math": "Proposed: model a Codenames turn as revealing up to k of one's own words; with 9 vs 8 words remaining and clue strength bounded by k, characterize exactly when the trailing team can still win against a perfect leader. Open."
   },
@@ -639,7 +639,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/Coup/HonestPlayIsExploitable.svg",
-   "play": "games.html?game=claim-reduced",
+   "play": "games.html?game=claim-reduced&challenge=Coup/HonestPlayIsExploitable",
    "plain": "Is it ever safe to play Coup completely honestly, only claiming roles you actually hold? The idea is to prove that, in a 2-player game with a reduced deck, an honest player can be beaten more than half the time by a suitable opponent strategy. That would show bluffing is not optional.",
    "math": "Proposed: in 2-player Coup with a reduced deck, from the standard deal, some opponent strategy beats the strategy 'never claim a role you do not hold' with probability > 1/2. Requires an extensive-form imperfect-information framework. Open."
   },
@@ -667,7 +667,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/Coup/ThreePlayerCorrelatedEq.svg",
-   "play": "games.html?game=standoff-3",
+   "play": "games.html?game=standoff-3&challenge=Coup/ThreePlayerCorrelatedEq",
    "plain": "Three Coup players each have one life left, and each can attack the player on the left, attack the one on the right, or lie low. A truce where everyone lies low is unstable, because anyone gains by attacking. This challenge asks for a 'referee' that secretly recommends moves to each player, such that nobody gains by disobeying, everyone gets a fair equal share, and the recommendations are genuinely coordinated rather than independent coin flips.",
    "math": "In the 3-player standoff with actions {attack left, attack right, lay low} and zero-sum payoffs (sole survivor +4, each of two survivors +1, eliminated −2, 0 or 3 survivors 0), there is a correlated equilibrium σ on Fin 3³ with expected payoff 0 for each player such that σ is not the product of any three independent mixed strategies."
   },
@@ -692,7 +692,7 @@
    "videos": [],
    "points": 2,
    "art": "catalog/ExplodingKittens/DrawOnlyOdds.svg",
-   "play": "games.html?game=bomb-draw",
+   "play": "games.html?game=bomb-draw&challenge=ExplodingKittens/DrawOnlyOdds",
    "plain": "Two players take turns drawing from a shuffled deck of n cards, one of which is an Exploding Kitten, and whoever draws it loses. The first player is slightly more likely to explode when n is odd, and exactly as likely as the other player when n is even. The goal is to prove the exact odds, as a first step to handling chance in game proofs.",
    "math": "Proposed: two players alternately draw from a uniformly shuffled deck of n cards containing exactly one Exploding Kitten and no Defuse; the first player draws the kitten with probability ⌈n/2⌉/n."
   },
@@ -717,7 +717,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/ExplodingKittens/SkipTiming.svg",
-   "play": "games.html?game=bomb-skip",
+   "play": "games.html?game=bomb-skip&challenge=ExplodingKittens/SkipTiming",
    "plain": "In a two-player Exploding Kittens game with one kitten in the deck, each player also holds some Skip cards that let them end a turn without drawing. When should you use a Skip? The guess is: only once the chance of drawing the kitten gets high enough. Nobody has worked out the exact rule, so this is an original open question.",
    "math": "Proposed (open): in 2-player Exploding Kittens with one Exploding Kitten, no Defuse, and each player holding some Skip cards, characterize the optimal Skip policy as a function of deck size and Skip counts and prove it optimal; conjectured to be a threshold rule on the kitten's draw probability."
   },
@@ -847,7 +847,7 @@
    "videos": [],
    "points": 100,
    "art": "catalog/Hanabi/TwoPlayerOptimalScore.svg",
-   "play": "games.html?game=blind-stacks",
+   "play": "games.html?game=blind-stacks&challenge=Hanabi/TwoPlayerOptimalScore",
    "plain": "Hanabi is a cooperative card game where you see your partner's cards but never your own, and you build fireworks together using limited hints. The best score is 25. Can two players following a fair, legal strategy average at least 24.8 over every possible shuffle of the deck? The best computer players reach about 24.78, so this is open either way.",
    "math": "Open problem: does there exist a deterministic policy Obs → Action (seeing only the partner's hand, public state and history, never one's own cards or the deck order) for standard 2-player 50-card Hanabi whose average final score over all 50! orderings of the deck (score 0 if all fuses are lost) is ≥ 24.8?"
   },
@@ -951,7 +951,7 @@
    "videos": [],
    "points": 100,
    "art": "catalog/KInARow/BreakerWins6.svg",
-   "play": "games.html?game=breaker-6",
+   "play": "games.html?game=breaker-6&challenge=KInARow/BreakerWins6",
    "plain": "On an endless sheet of graph paper, one player (the Maker) tries to get 6 of their marks in a straight line, while the other (the Breaker) only tries to stop them. For 5 in a row the Maker wins, and for 8 or more the Breaker can block forever. Nobody knows who wins for 6. This open challenge asks you to prove the Breaker wins.",
    "math": "Open problem: in the Maker–Breaker game on ℤ² (Maker moves first; Maker wins by claiming 6 consecutive cells horizontally, vertically or diagonally), Breaker has a strategy that prevents Maker from ever completing such a line."
   },
@@ -979,7 +979,7 @@
    "videos": [],
    "points": 100,
    "art": "catalog/KInARow/BreakerWins7.svg",
-   "play": "games.html?game=breaker-7",
+   "play": "games.html?game=breaker-7&challenge=KInARow/BreakerWins7",
    "plain": "On an endless grid, the Maker tries to place 7 marks in a straight line and the Breaker tries to stop them forever. Most experts believe the Breaker wins, but it has never been proved; it is one of the famous open problems about such games. A proof, or a winning Maker strategy, would settle it.",
    "math": "Open problem: in the Maker–Breaker game on ℤ² (Maker moves first; Maker wins by claiming 7 consecutive cells horizontally, vertically or diagonally), Breaker has a strategy that prevents Maker from ever completing such a line (conjectured true)."
   },
@@ -1006,7 +1006,7 @@
    "videos": [],
    "points": 40,
    "art": "catalog/KInARow/BreakerWins8.svg",
-   "play": "games.html?game=breaker-8",
+   "play": "games.html?game=breaker-8&challenge=KInARow/BreakerWins8",
    "plain": "On an endless grid, the Maker wants 8 marks in a straight line, and the Breaker tries to stop them. The Breaker can block forever, but not with the simple trick of pairing up squares. The known proof cuts the plane into small Z-shaped pieces and defends each piece separately.",
    "math": "In the Maker–Breaker game on ℤ² (Maker moves first; Maker wins by claiming 8 consecutive cells horizontally, vertically or diagonally), Breaker has a strategy that prevents Maker from ever completing such a line (Zetters 1980)."
   },
@@ -1033,7 +1033,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/KInARow/BreakerWins9.svg",
-   "play": "games.html?game=breaker-9",
+   "play": "games.html?game=breaker-9&challenge=KInARow/BreakerWins9",
    "plain": "On an endless grid, the Maker wants 9 marks in a straight line, and the Breaker tries to stop them. The Breaker wins with a neat trick: squares are paired up in a repeating 8 by 8 pattern, and whenever the Maker takes one square of a pair, the Breaker takes the other.",
    "math": "In the Maker–Breaker game on ℤ² (Maker moves first; Maker wins by claiming 9 consecutive cells horizontally, vertically or diagonally), Breaker has a strategy that prevents Maker from ever completing such a line (Hales–Jewett pairing strategy)."
   },
@@ -1112,7 +1112,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/KuhnPoker/Value.svg",
-   "play": "games.html?game=kuhn",
+   "play": "games.html?game=kuhn&challenge=KuhnPoker/Value",
    "plain": "Kuhn poker is the simplest real poker: three cards (jack, queen, king), one card each, one round of betting. It is the smallest game where perfect play includes bluffing. With best play on both sides, the player who acts first loses on average 1/18 of a chip per hand.",
    "math": "Two-player Kuhn poker (cards J<Q<K, ante 1, one betting round with bet size 1, 6 equally likely deals) has value −1/18 for the first player: there is a behavioral Nash equilibrium (s1, s2) with expected payoff to player 1 equal to −1/18."
   },
@@ -1140,7 +1140,7 @@
    "videos": [],
    "points": 40,
    "art": "catalog/KuhnPoker3/ExactNashEquilibrium.svg",
-   "play": "games.html?game=kuhn-3",
+   "play": "games.html?game=kuhn-3&challenge=KuhnPoker3/ExactNashEquilibrium",
    "plain": "Kuhn poker for three players uses just four cards (jack, queen, king, ace); each player gets one card and there is a single round of betting. The challenge is to write down, with exact fractions, a strategy for each player such that nobody can do better by changing only their own play, and to have the computer check it.",
    "math": "There exist rational behavioral strategies (s1, s2, s3) for 3-player Kuhn poker (4-card deck J<Q<K<A, ante 1, one limit betting round with bet size 1, 24 equally likely deals) forming a Nash equilibrium: no player can increase their expected payoff by unilaterally switching to any other behavioral strategy."
   },
@@ -1193,7 +1193,7 @@
    "videos": [],
    "points": 40,
    "art": "catalog/LeducPoker/ExactNashEquilibrium.svg",
-   "play": "games.html?game=leduc",
+   "play": "games.html?game=leduc&challenge=LeducPoker/ExactNashEquilibrium",
    "plain": "Leduc Hold'em is a small poker game used to test poker AIs: six cards, two betting rounds, and one shared card revealed in the middle. Computers can find near-perfect strategies with decimal arithmetic, but nobody has written down an exactly perfect pair of strategies in fractions and had it checked. That is the challenge.",
    "math": "There exist rational behavioral strategies (s1, s2) for 2-player Leduc Hold'em (6 cards: two each of J, Q, K; 120 deals; two betting rounds with bet sizes 2 and 4 and at most 2 bets per round) forming a Nash equilibrium: neither player can improve their expected payoff by any unilateral deviation."
   },
@@ -1316,7 +1316,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/MNK/StrategyStealing.svg",
-   "play": "games.html?game=tic-tac-toe",
+   "play": "games.html?game=wide&challenge=MNK/StrategyStealing",
    "plain": "In any game of 'get k in a row' on any rectangular board, the second player can never have a guaranteed win. The reason is a clever trick: an extra mark of your own never hurts, so the first player could just copy any winning plan of the second player.",
    "math": "For all m, n, k ∈ ℕ, the (m,n,k)-game (board m columns × n rows, first to get k in a row wins, full board draws) is not a forced second-player win."
   },
@@ -1368,7 +1368,7 @@
    "videos": [],
    "points": 2,
    "art": "catalog/MatrixClassics/MatchingPenniesEquilibrium.svg",
-   "play": "games.html?game=pennies",
+   "play": "games.html?game=pennies&challenge=MatrixClassics/MatchingPenniesEquilibrium",
    "plain": "Two players each secretly show a coin as heads or tails; one wins if they match, the other if they differ. No fixed choice is safe. Flipping a fair coin (half heads, half tails) is the stable choice for both: neither can gain by switching.",
    "math": "In Matching Pennies (2×2, row payoff +1 on match and −1 otherwise), the uniform pair ((1/2, 1/2), (1/2, 1/2)) is a Nash equilibrium: no pure deviation improves either player's expected payoff."
   },
@@ -1393,7 +1393,7 @@
    "videos": [],
    "points": 2,
    "art": "catalog/MatrixClassics/PenaltyKickEquilibrium.svg",
-   "play": "games.html?game=kicks",
+   "play": "games.html?game=kicks&challenge=MatrixClassics/PenaltyKickEquilibrium",
    "plain": "A penalty kicker scores 2 points kicking to their strong side and 1 point to their weak side, but nothing if the goalkeeper guesses right. Kicking half-and-half is no longer best. The challenge is to show that the kicker's average score under best play on both sides is exactly 2/3 of a point, using an uneven mix.",
    "math": "The 2×2 zero-sum game with kicker payoffs (L,L)=0, (L,R)=1, (R,L)=2, (R,R)=0 has value 2/3: there is a mixed Nash equilibrium with expected row payoff 2/3 (namely (2/3, 1/3) vs (1/3, 2/3))."
   },
@@ -1418,7 +1418,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/MatrixClassics/RPSLSUniformEquilibrium.svg",
-   "play": "games.html?game=five",
+   "play": "games.html?game=five&challenge=MatrixClassics/RPSLSUniformEquilibrium",
    "plain": "Rock-paper-scissors-lizard-Spock has five choices, and each one beats exactly two others. The only stable way to play is to pick each of the five equally often. Any bias, however small, can be exploited.",
    "math": "In 5×5 Rock–Paper–Scissors–Lizard–Spock (each action beats two and loses to two, payoff ±1, 0 on ties), the uniform pair is a Nash equilibrium, and every Nash equilibrium (x, y) has x = y = (1/5, …, 1/5)."
   },
@@ -1568,7 +1568,7 @@
    "videos": [],
    "points": 2,
    "art": "catalog/RockPaperScissors/UniformEquilibrium.svg",
-   "play": "games.html?game=rps",
+   "play": "games.html?game=rps&challenge=RockPaperScissors/UniformEquilibrium",
    "plain": "In rock-paper-scissors, if both players pick rock, paper and scissors with equal chance, neither can do better by changing their habit. This is the simplest example of a stable mixed strategy, and a good first proof.",
    "math": "In rock–paper–scissors (3×3, payoff +1 win, −1 loss, 0 tie), the uniform pair ((1/3,1/3,1/3), (1/3,1/3,1/3)) is a Nash equilibrium."
   },
@@ -1593,7 +1593,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/RockPaperScissors/UniqueEquilibrium.svg",
-   "play": "games.html?game=rps",
+   "play": "games.html?game=rps&challenge=RockPaperScissors/UniqueEquilibrium",
    "plain": "Playing rock, paper and scissors equally often is not just one stable strategy, it is the only one. If you lean even slightly towards rock, an opponent can exploit it by playing more paper. Bluffing has to be perfectly balanced.",
    "math": "In rock–paper–scissors, every Nash equilibrium (x, y) (non-negative integer weight vectors with positive total) has x₀ = x₁ = x₂ and y₀ = y₁ = y₂, i.e. both players mix uniformly."
   },
@@ -1643,7 +1643,7 @@
    "videos": [],
    "points": 40,
    "art": "catalog/RubiksCube/PocketGodsNumber.svg",
-   "play": "games.html?game=cube-2",
+   "play": "games.html?game=cube-2&challenge=RubiksCube/PocketGodsNumber",
    "plain": "The 2x2x2 'pocket cube' has about 3.7 million positions. Every one of them can be solved in 11 moves or fewer (counting quarter and half turns as one move), and some positions really need all 11.",
    "math": "For the 2×2×2 cube (corners only, generated by the 9 moves U, R, F and their squares and cubes): every reachable state is solvable in ≤ 11 such moves, and some reachable state cannot be solved in fewer than 11."
   },
@@ -1798,7 +1798,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/Saboteur/Deduction.svg",
-   "play": "games.html?game=tunnel-deduction",
+   "play": "games.html?game=tunnel-deduction&challenge=Saboteur/Deduction",
    "plain": "In Saboteur, miners build a tunnel with path cards while hidden saboteurs try to block it. From the public history of who played what, when can the honest players be certain who the saboteur is? The goal is to define exactly what they 'know' and prove how many plays a blocking saboteur can survive before being identified.",
    "math": "Proposed: model the Saboteur tunnel as a grid with path-card placements and broken-tool plays; define common knowledge as truth in every role assignment consistent with the public history, and prove a bound on the number of plays after which a path-blocking saboteur must be identified. Open."
   },
@@ -1825,7 +1825,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/SecretHitler/DeductionCertificate.svg",
-   "play": "games.html?game=vote-deduction",
+   "play": "games.html?game=vote-deduction&challenge=SecretHitler/DeductionCertificate",
    "plain": "In hidden-role games like Secret Hitler or Avalon, players try to deduce the traitors from votes and missions. The idea is a checker, proved correct, that accepts a short 'certificate' of logical clues proving that a given player must be a traitor, and then to show how short such certificates can be in 5-player games.",
    "math": "Proposed: encode vote and mission histories as Boolean constraints on the hidden role assignment; build a checker, proved sound, that accepts small certificates proving 'player X is a fascist/spy', and prove a size bound for minimal certificates in 5-player games. Open."
   },
@@ -1854,7 +1854,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/Skull/OwnStackFirst.svg",
-   "play": "games.html?game=skull-bid",
+   "play": "games.html?game=skull-bid&challenge=Skull/OwnStackFirst",
    "plain": "In Skull, players secretly stack roses and skulls, then bid on how many roses they can reveal without hitting a skull, and must flip their own stack first. If your own stack has no skull and your bid is no more than the roses you can count on, you cannot lose. The second goal is the two-player bidding question: at what point is raising better than passing?",
    "math": "Proposed: formalize Skull's challenge phase (challenger flips own stack first); prove the forced-line facts (a skull-free own stack and a bid ≤ the roses one can guarantee wins), and determine the two-player bidding equilibrium threshold at which raising beats passing. Open."
   },
@@ -1935,7 +1935,7 @@
    "videos": [],
    "points": 100,
    "art": "catalog/Sprouts/Sprouts63.svg",
-   "play": "games.html?game=sprouts-draw",
+   "play": "games.html?game=sprouts-draw&challenge=Sprouts/Sprouts63",
    "plain": "Sprouts is a pencil-and-paper game: start with some dots, and players take turns drawing a curve between dots and adding a new dot on it; no dot may have more than 3 lines, and whoever cannot move loses. Computers have solved every game with up to 62 starting dots. With 63 dots, the first player is expected to win, but nobody has proved it.",
    "math": "Open problem: in normal-play Sprouts starting from 63 spots, the first player has a winning strategy (conjectured, since 63 ≡ 3 mod 6)."
   },
@@ -1964,7 +1964,7 @@
    "videos": [],
    "points": 100,
    "art": "catalog/Sprouts/SproutsConjecture.svg",
-   "play": "games.html?game=sprouts-draw",
+   "play": "games.html?game=sprouts-draw&challenge=Sprouts/SproutsConjecture",
    "plain": "In Sprouts with n starting dots, a famous 1991 guess says the first player wins exactly when n divided by 6 leaves remainder 3, 4 or 5. Computers have confirmed it for all n up to 62 and dozens of larger cases, but nobody knows why it should hold in general.",
    "math": "Open problem (Applegate–Jacobson–Sleator conjecture): for all n ≥ 1, the first player wins normal-play n-spot Sprouts if and only if n mod 6 ∈ {3, 4, 5}."
   },
@@ -2123,7 +2123,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/Taki/OpenHandSolver.svg",
-   "play": "games.html?game=shed-runs",
+   "play": "games.html?game=shed-runs&challenge=Taki/OpenHandSolver",
    "plain": "Taki is an Israeli card game similar to UNO, with extra cards such as Stop, Plus, King, and the Taki card that lets you play a whole run of one colour. The idea is to write down the rules exactly and prove who wins small two-player endgames where both hands are visible.",
    "math": "Proposed: formalize Taki (Stop, Plus, Change Direction, Change Colour, King, Taki/Super-Taki) and determine, with kernel-checked proofs, the winner of small open-hand 2-player endgames. Open."
   },
@@ -2177,7 +2177,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/Uno/OpenHandPlayout.svg",
-   "play": "games.html?game=shed-two-colour",
+   "play": "games.html?game=shed-two-colour&challenge=Uno/OpenHandPlayout",
    "plain": "Can you play out an entire UNO hand in one go, each card matching the previous one in colour or number? In general this is a hard puzzle, but in special cases, such as a hand with only one or two colours, there should be a simple rule. The goal is to find and prove that rule.",
    "math": "Proposed: for hands of UNO cards using a single colour, or only two colours, characterize exactly when the cards can be ordered so that consecutive cards share colour or number, and prove the characterization (a polynomial-time special case)."
   },
@@ -2204,7 +2204,7 @@
    "videos": [],
    "points": 40,
    "art": "catalog/Uno/SinglePlayerNPComplete.svg",
-   "play": "games.html?game=shed-solo",
+   "play": "games.html?game=shed-solo&challenge=Uno/SinglePlayerNPComplete",
    "plain": "Can a single player lay down their whole UNO hand in one sequence, each card matching the previous card's colour or number? It sounds simple, but deciding this is NP-complete, which means it is as hard as famously difficult puzzles like Sudoku in general. The goal is to formalize that reduction.",
    "math": "Proposed: deciding whether a given hand of UNO cards (colour, number) can be ordered so that each card matches the previous one in colour or number is NP-complete; formalize the reduction."
   },
@@ -2264,7 +2264,7 @@
    "videos": [],
    "points": 2,
    "art": "catalog/UnstableUnicorns/NeighWar.svg",
-   "play": "games.html?game=counter-war",
+   "play": "games.html?game=counter-war&challenge=UnstableUnicorns/NeighWar",
    "plain": "In Unstable Unicorns, when you play a card an opponent can cancel it with a Neigh card; you can cancel that Neigh with a Neigh of your own, and so on. If you hold a Neighs and your opponent holds b, your card goes through exactly when you have at least as many as they do. Ties go to you. The same holds for Nope chains in Exploding Kittens.",
    "math": "For all a, b ∈ ℕ, in the two-player Neigh war (opponent answers first; each Neigh cancels the one below; passing resolves the stack) where the card's owner holds a Neighs and the opponent b, the owner can force the card to resolve iff b ≤ a."
   },
@@ -2293,7 +2293,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/UnstableUnicorns/SuperNeighWar.svg",
-   "play": "games.html?game=counter-war-super",
+   "play": "games.html?game=counter-war-super&challenge=UnstableUnicorns/SuperNeighWar",
    "plain": "Add Super Neighs to an Unstable Unicorns Neigh war: a Super Neigh cannot be cancelled, so it ends the exchange. Your card goes through exactly when your opponent has no Super Neigh, and you either have a Super Neigh yourself or at least as many ordinary Neighs as they do.",
    "math": "For all a, b, sa, sb ∈ ℕ, in the Neigh war where the card's owner holds a Neighs and sa Super Neighs and the opponent (who answers first) holds b and sb, the owner can force the card to resolve iff sb = 0 ∧ (sa > 0 ∨ b ≤ a)."
   },
@@ -2322,7 +2322,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/Werewolf/RoleIdentifiability.svg",
-   "play": "games.html?game=night-swap",
+   "play": "games.html?game=night-swap&challenge=Werewolf/RoleIdentifiability",
    "plain": "In One Night Ultimate Werewolf, night-time roles secretly swap or look at cards, so by morning nobody is sure who they are. With 3 players and 3 cards in the middle, if everyone reports honestly what they did, which final roles can be worked out for certain? Bonus: show that a lying Werewolf can always make two different situations look the same.",
    "math": "Proposed: model the night (Robber swap, Troublemaker swap, Seer peek) as permutations of the role vector for the 3-player base set plus 3 centre cards, and prove which final roles are uniquely determined under truthful reports; bonus: a lying Werewolf can always make two worlds indistinguishable. Open."
   },

@@ -1,4 +1,5 @@
 // "Boards and puzzles · bigger": larger boards and puzzles for the catalog challenges.
+import { capConstructions } from "./cap-constructions.mjs";
 import { cap3, cap4 } from "./boards-cap.mjs";
 import { hex5, hex7 } from "./boards-hex.mjs";
 import { reversi6 } from "./boards-reversi.mjs";
@@ -11,6 +12,7 @@ import { chomp46, sylverOpen, fork, nimPairs, wythoff12 } from "./boards-small.m
 export const boardsGames = [
   cap3,
   cap4,
+  ...capConstructions,
   hex5,
   hex7,
   reversi6,
@@ -47,4 +49,4 @@ const purposes = {
   "nim-pairs": "Mirror every move to win from two equal heaps.",
   "wythoff-12": "Learn the golden-ratio losing pairs, starting from (1, 2).",
 };
-for (const g of boardsGames) g.purpose = purposes[g.id];
+for (const g of boardsGames) g.purpose ??= purposes[g.id];

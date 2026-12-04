@@ -225,7 +225,9 @@ export const tunnelDeduction = {
     "You and three computer miners lay path tiles from the start (left) toward the goal (right); one miner is secretly a saboteur. Honest miners never make the tunnel longer and only break the tool of someone who already did. Accuse the saboteur at any time; you must once the tunnel is done or after 8 rounds.",
   mount(view) {
     styles();
-    const s = newTunnel();
+    const s = newTunnel(view.setup?.seed);
+    for (let i = 0; i < (view.setup?.historyTurns ?? 0) && !tunnelOver(s); i++)
+      applyTunnel(s, s.turn, tunnelBot(s, s.turn));
     let selected = 0,
       ended = null;
     // You know you are honest, so the worlds are "saboteur = Miner 1, 2 or 3".
@@ -307,8 +309,8 @@ export const tunnelDeduction = {
       }
       side.append(table);
       const log = el("ol", "td-log");
-      log.setAttribute("aria-label", "Recent plays");
-      s.history.slice(-5).forEach((e) => log.append(el("li", "", describeEvent(e))));
+      log.setAttribute("aria-label", "Public move history");
+      s.history.forEach((e) => log.append(el("li", "", describeEvent(e))));
       side.append(log);
       wrap.append(grid, side);
       view.board.append(wrap);
@@ -416,7 +418,7 @@ export const voteDeduction = {
     "Five players A–E; two are secretly bad. Good players never sabotage a mission and report checks truthfully; bad players always approve a team that holds a bad player. Mark the facts that prove someone is bad, then accuse: the checker accepts only if your marked facts rule out every world where that player is good.",
   mount(view) {
     styles();
-    const { bad, facts } = generateHistory(rng(Date.now()));
+    const { bad, facts } = generateHistory(rng(view.setup?.seed));
     const marked = new Set();
     let verdict = null;
     function draw() {
@@ -602,7 +604,7 @@ export const nightSwap = {
     "Six cards (2 Shadow, Peeker, Thief, Switcher, Plain): one to each of three players, three face down in the centre. At night the Peeker looks, then the Thief swaps with another player and looks, then the Switcher swaps the other two players' cards. Read the reports and name each player's card at dawn, or say it can't be determined.",
   mount(view) {
     styles();
-    const random = rng(Date.now()),
+    const random = rng(view.setup?.seed),
       worlds = allWorlds();
     let liar = false,
       puzzle,

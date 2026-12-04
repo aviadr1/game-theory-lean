@@ -50,6 +50,36 @@ def check(page, base):
     for pid, setup in setups.items():
         assert setup["game"] in game_ids and setup["prompt"].strip(), pid
         assert links[pid] == f"games.html?game={setup['game']}&challenge={pid}", pid
+        page.goto(base + links[pid])
+        expect(page.locator("#game-choice")).to_have_value(setup["game"])
+        expect(page.locator("#room-intro")).to_have_text(setup["prompt"])
+        if setup["game"] != "gobblers":
+            expect(page.locator("#whose-turn")).not_to_be_empty()
+
+    page.goto(base + links["CapSet/Dim7UpperBound"])
+    expect(page.locator("#whose-turn")).to_have_text("Verified cap of 180 points")
+    page.get_by_role("textbox", name="Candidate points").fill("0000000 0000001 0000002")
+    page.get_by_role("button", name="Check construction").click()
+    expect(page.locator("#board-description")).to_contain_text("Line found")
+    page.goto(base + links["Sprouts/Sprouts63"])
+    expect(page.get_by_role("img", name="Sprouts paper: 63 spots, 0 lines drawn, 189 lives left.")).to_be_visible()
+    page.locator("#strategy summary").click()
+    expect(page.locator("#hint-text")).to_contain_text("This position is open")
+    page.goto(base + links["RockPaperScissors/UniqueEquilibrium"])
+    expect(page.locator("#board-description")).to_contain_text("Rock 2/4")
+    page.get_by_role("button", name="Paper", exact=True).click()
+    expect(page.locator("#last-action")).to_contain_text("1/4 per round")
+    page.goto(base + links["UnstableUnicorns/SuperNeighWar"])
+    page.get_by_role("button", name="Play a final counter (1 left)").click()
+    expect(page.locator("#board-description")).to_contain_text("is cancelled")
+    page.goto(base + links["Hanabi/TwoPlayerOptimalScore"])
+    expect(page.locator(".bs-info")).to_contain_text("clue tokens 8/8")
+    expect(page.locator(".bs-info")).to_contain_text("deck 40")
+    page.goto(base + links["Saboteur/Deduction"])
+    expect(page.locator(".td-log li")).to_have_count(8)
+    page.goto(base + links["RubiksCube/PocketGodsNumber"])
+    page.locator("#strategy summary").click()
+    expect(page.locator("#hint-text")).to_contain_text("Optimal: 11 more turns")
 
     page.goto(base + links["GobbletGobblers/OptimalWinPly"])
     expect(page.get_by_role("radio", name="Me", exact=True)).to_be_checked()
