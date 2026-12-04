@@ -1,0 +1,240 @@
+/* "Bluffs, counters and bombs" plug-ins (site/rooms/reactions-*.mjs). Every class starts with rx-. */
+.rx-table,
+.rx-setup {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.rx-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.rx-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #f6d5aa;
+}
+.rx-label {
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+#board-cells.plugin .rx-toggle[aria-pressed="true"] {
+  background: #ffd196;
+  color: #1d3a2f;
+}
+/* steppers */
+.rx-stepper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px 3ch 44px;
+  align-items: center;
+  gap: 6px;
+}
+.rx-stepper-label {
+  font-size: 0.92rem;
+  min-width: 0;
+}
+.rx-stepper-value {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+#board-cells.plugin .rx-step {
+  min-width: 44px;
+  font-size: 1.3rem;
+}
+/* cards */
+.rx-card {
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 2px solid #fff7dd;
+  background: #fff7dd;
+  color: #1d3a2f;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+}
+.rx-bug {
+  width: 110px;
+  height: 150px;
+  gap: 4px;
+  align-content: center;
+}
+.rx-bug svg {
+  width: 64px;
+  height: 64px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.rx-beetle {
+  color: #6b3d1f;
+  background: #f4dfb7;
+}
+.rx-moth {
+  color: #3c3a6b;
+  background: #dcd8f2;
+}
+.rx-card-name {
+  font-weight: 700;
+}
+.rx-down {
+  color: #ffd196;
+  background: repeating-linear-gradient(45deg, #6a3a2a 0 8px, #7d4836 8px 16px);
+  border-color: #ffd196;
+}
+.rx-card-back {
+  font: 700 2.4rem/1 var(--display, serif);
+}
+.rx-slot {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.rx-claim {
+  margin: 0;
+  color: #fff7dd;
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+.rx-mini {
+  width: 44px;
+  height: 56px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.rx-counter {
+  background: #cfe6f6;
+  color: #12344d;
+}
+.rx-final {
+  background: #ffd196;
+  color: #5a2a00;
+}
+.rx-bomb {
+  background: #c8402f;
+  color: #fff;
+  border-color: #ffd5cc;
+}
+.rx-safe {
+  background: #d8ead9;
+  color: #1d3a2f;
+  opacity: 0.65;
+}
+.rx-dim {
+  opacity: 0.6;
+}
+/* stats */
+.rx-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.rx-stat {
+  padding: 8px 10px;
+  border: 1px solid #85a093;
+  border-radius: 6px;
+  background: #275142;
+}
+.rx-stat dt {
+  font-size: 0.78rem;
+  color: #f6d5aa;
+}
+.rx-stat dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+/* seats and hands */
+.rx-seats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 8px;
+}
+.rx-seat,
+.rx-hand {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 10px;
+  border: 1px solid #85a093;
+  border-radius: 8px;
+  background: #275142;
+  min-width: 0;
+}
+.rx-active {
+  box-shadow: inset 0 0 0 3px #ffd196;
+}
+.rx-fan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-height: 52px;
+  align-items: center;
+}
+.rx-chain {
+  margin: 0;
+  padding-left: 1.4em;
+  display: grid;
+  gap: 4px;
+}
+/* the stack */
+.rx-stack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+}
+.rx-stack .rx-card {
+  width: min(100%, 300px);
+  padding: 8px 10px;
+  grid-template-columns: 1fr;
+  gap: 2px;
+  text-align: center;
+}
+.rx-stack .rx-card span {
+  font-size: 0.85rem;
+}
+.rx-action {
+  background: #f4dfb7;
+}
+.rx-free {
+  border-style: dashed;
+}
+.rx-cancelled {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+/* deck */
+.rx-deck {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+/* DP table */
+.rx-dp {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.rx-dp caption {
+  text-align: left;
+  margin-bottom: 4px;
+  color: #f6d5aa;
+}
+.rx-dp th,
+.rx-dp td {
+  padding: 4px 6px;
+  border-bottom: 1px solid #4e7666;
+  text-align: center;
+}
+.rx-dp .rx-now td {
+  background: #416951;
+  font-weight: 700;
+}
