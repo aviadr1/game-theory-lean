@@ -35,6 +35,14 @@ Points are counted by [`scripts/catalog.py`](scripts/catalog.py) from the catalo
 so the leaderboard in [PROBLEMS.md](PROBLEMS.md) and on the homepage is always
 up to date. Co-authors each get the full points: teaming up is encouraged.
 
+### Other ways to play
+
+Some contributions don't score points but earn public credit in the PR and its
+review: **golfing** a proof (same theorem, smaller or clearer proof), **tooling**
+(CI, checkers, the homepage), and **reviewing** other people's PRs. Each kind of
+PR and its title prefix is described in
+[CONTRIBUTING.md](CONTRIBUTING.md#one-contribution-per-pull-request).
+
 ## Achievements
 
 | Badge | How to earn it |
