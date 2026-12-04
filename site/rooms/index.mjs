@@ -2,8 +2,10 @@
 // Each module under site/rooms/ exports its games; see kit.mjs for the contract.
 import { grundySum } from "./grundy.mjs";
 import { chessGames } from "./chess.mjs";
+import { cubeGames } from "./cube.mjs";
 
 export const roomGroups = [
   ["Sums and theory", [grundySum]],
   ["Chess", chessGames],
+  ["Cube puzzles", cubeGames],
 ];
