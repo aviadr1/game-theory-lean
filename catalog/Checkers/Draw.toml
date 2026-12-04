@@ -1,0 +1,14 @@
+title = "Checkers (8×8 English draughts) is a draw"
+category = "certified-solver"
+tier = 4
+status = "proposed"
+literature = "known"
+references = ["J. Schaeffer et al., 'Checkers is solved', Science 317 (2007)."]
+needs = ["rules formalization"]
+solved_by = []
+ai_assisted = ""
+description = """
+Schaeffer et al. weakly solved checkers in 2007 (Chinook, ~10¹⁴ positions
+searched, 18 years of computation). First milestone: formalize the rules (forced
+captures, multi-jumps, kings, a finite draw rule). Then: small endgame databases.
+"""

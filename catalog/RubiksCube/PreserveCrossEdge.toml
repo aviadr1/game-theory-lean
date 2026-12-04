@@ -1,0 +1,14 @@
+title = "Rubik’s Cube: keep the down-right white cross edge in place"
+category = "combinatorics"
+tier = 0
+status = "formalized"
+literature = "known"
+references = ["https://rubiks.com/solve-guide", "Games/RubiksCube/README.md (white cross exercise)"]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+After matching a daisy petal with the front center, turn F2. Prove that a
+previously solved down-right edge stays solved. The theorem alignedPetal in
+Games/RubiksCube/Moves.lean shows the corresponding calculation for the front edge.
+"""

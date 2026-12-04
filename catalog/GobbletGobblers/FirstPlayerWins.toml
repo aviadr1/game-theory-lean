@@ -1,0 +1,14 @@
+title = "Gobblet Gobblers is a first-player win"
+category = "certified-solver"
+tier = 2
+status = "proposed"
+literature = "known"
+references = []
+needs = ["bridge theorem SymmetricGame.WinsIn → Game.Forces"]
+solved_by = []
+ai_assisted = ""
+description = """
+In progress in `Games/GobbletGobblers` (the `WinsIn` proof-DAG certificate for
+the opening Large → Center). Promote it to a catalog problem by stating it with
+`Game.FirstPlayerWins`, or with a bridge theorem from `SymmetricGame.WinsIn`.
+"""

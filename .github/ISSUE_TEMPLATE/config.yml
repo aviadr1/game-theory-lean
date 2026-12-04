@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 📜 Problem catalog
+    url: https://github.com/aviadr1/game-theory-lean/blob/main/PROBLEMS.md
+    about: Browse open problems before proposing a new one.

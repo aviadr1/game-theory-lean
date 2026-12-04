@@ -1,0 +1,13 @@
+title = "{1,2,3} subtraction game: second player wins iff n ≡ 0 (mod 4)"
+category = "forced-lines"
+tier = 0
+status = "solved"
+literature = "known"
+references = ["Folklore (the '21 game')."]
+needs = []
+solved_by = ["aviadr1"]
+ai_assisted = "Claude Opus 5.5"
+description = """
+Worked example showing the whole loop: rules → frozen statement → proof → audit.
+Read `Solutions/SubtractionGame/Mod4.lean` before your first contribution.
+"""

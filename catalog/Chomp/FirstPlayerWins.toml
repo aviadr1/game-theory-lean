@@ -1,0 +1,13 @@
+title = "Chomp on any rectangle larger than 1×1 is a first-player win"
+category = "forced-lines"
+tier = 1
+status = "proposed"
+literature = "known"
+references = ["D. Gale, 'A curious Nim-type game', Amer. Math. Monthly 81 (1974)."]
+needs = ["rules formalization"]
+solved_by = []
+ai_assisted = ""
+description = """
+The textbook strategy-stealing argument, in a setting simple enough to formalize
+from scratch. Fun twist: the winning strategy is unknown for general rectangles.
+"""

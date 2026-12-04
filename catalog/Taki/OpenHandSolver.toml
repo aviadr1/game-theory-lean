@@ -1,0 +1,14 @@
+title = "Taki: certified solutions for open-hand 2-player endgames"
+category = "certified-solver"
+tier = 2
+status = "proposed"
+literature = "open"
+references = []
+needs = ["rules formalization"]
+solved_by = []
+ai_assisted = ""
+description = """
+Formalize Taki (the Israeli shedding game: Stop, Plus, Change Direction, Change
+Colour, King, Taki/Super-Taki) and prove who wins small open-hand 2-player endgames.
+The Taki card (play a run of one colour) makes this richer than UNO.
+"""

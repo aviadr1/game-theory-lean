@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Theory Lean</title>
+<meta name="description" content="A community ladder of games to solve, with every answer checked by the Lean 4 kernel. Prove it, then film it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a games-night poster for a maths club, loud but tidy
+   IDEA the lid and board of a classic games compendium: a track you climb, one piece per problem
+   PICTURE the ladder board itself, five tier lanes from warm-up to the bosses, a token per problem
+   COLOUR sunflower yellow ground, ink, checker red accent, tier colours on the board lanes
+   TYPE Rubik 800 (the cube's namesake) for display + Inter for text
+   LAYOUT laptop: title across the top with tallies at its right, board full width beneath; phone: title, board, details */
+:root{color-scheme:light;--sun:#ffcc29;--ink:#17121f;--red:#e2362b;--blue:#2357d9;--paper:#fffdf6;--mute:#5d566a;--line:#17121f22}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,64px);font-weight:800}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+pre,.scroll{overflow-x:auto}
+code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav b{font-family:Rubik;font-weight:800;font-size:18px;margin-right:auto;display:flex;align-items:center;gap:10px}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:6px 0}
+nav a:hover{color:var(--sun)}
+.logo{width:22px;height:22px;border-radius:50%;background:var(--sun);box-shadow:inset 0 0 0 4px var(--ink),0 0 0 2px var(--sun)}
+.hero{background:var(--sun)}
+.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:28px}
+.lead{font-size:18px;max-width:60ch;margin:16px 0 22px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:3px solid var(--ink);font-weight:700;text-decoration:none;background:var(--ink);color:#fff;font-family:Rubik;font-size:16px}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.tally{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tally div{background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:10px 14px}
+.tally b{display:block;font:800 clamp(30px,3.4vw,42px)/1 Rubik;font-variant-numeric:tabular-nums}
+.tally span{font-size:14px;color:var(--mute)}
+.board{background:var(--paper);border:4px solid var(--ink);border-radius:20px;box-shadow:10px 10px 0 var(--ink);overflow:hidden}
+.bhead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:4px solid var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--ink);background:#fff;font:600 14px Inter;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);align-items:center}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:6px}
+.lane{display:grid;grid-template-columns:170px minmax(0,1fr);border-bottom:2px solid var(--ink)}
+.lane:last-child{border-bottom:0}
+.lname{padding:14px 16px;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.lname b{font:800 18px/1.1 Rubik}
+.lname span{font-size:13px;opacity:.92}
+.toks{display:flex;flex-wrap:wrap;gap:10px;padding:14px 16px;align-content:center}
+.tok{width:58px;height:58px;border-radius:50%;border:3px solid var(--ink);background:#fff;font:800 13px/1 Rubik;color:var(--ink);cursor:pointer;position:relative;transition:transform .15s,opacity .2s}
+.tok:hover{transform:translateY(-3px)}
+.tok.solved,.tok.disproved{background:var(--ink);color:var(--sun);box-shadow:inset 0 0 0 5px var(--ink),inset 0 0 0 7px var(--sun)}
+.tok.proposed{border-style:dashed;background:transparent;color:var(--mute)}
+.tok.long{font-size:11px;letter-spacing:-.02em}
+.tok.dim{opacity:.18}
+.tok.sel{outline:4px solid var(--red);outline-offset:3px}
+.tok.solved::after{content:"";position:absolute;right:-4px;top:-4px;width:18px;height:18px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5' fill='none' stroke='white' stroke-width='2.4'/%3E%3C/svg%3E") center/14px no-repeat;border:2px solid var(--paper)}
+.detail{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px 32px;padding:20px 22px;border-top:4px solid var(--ink);background:#fff}
+.detail p{margin:8px 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:#17121f12}
+.links{display:flex;flex-wrap:wrap;gap:10px;align-content:start}
+.links a{font-weight:600}
+.small{font-size:14px;color:var(--mute)}
+.moves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:28px}
+.card{border:3px solid var(--ink);border-radius:16px;padding:18px;background:#fff;position:relative;display:flex;flex-direction:column;gap:8px;min-height:230px}
+.card .pts{font:800 44px/1 Rubik;color:var(--c)}
+.card .pts small{font-size:16px;color:var(--ink);margin-left:4px}
+.card h3{color:var(--c)}
+.card p{margin:0}
+.card .corner{position:absolute;right:14px;bottom:12px;font:800 14px Rubik;color:var(--c);transform:rotate(180deg)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:24px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 8px;border-bottom:2px solid var(--line)}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.ach{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px}
+.ach div{border:2px solid var(--ink);border-radius:12px;padding:10px 12px;background:#fff}
+.ach b{font-family:Rubik}
+.film{background:var(--ink);color:#fff}
+.film .small{color:#cfc8da}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:26px;border-block:14px solid #000;background:#000;position:relative}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,transparent 0 10px,#fff8 10px 20px)}
+.strip::before{top:-10px}.strip::after{bottom:-10px}
+.frame{background:#2a2335;margin:0 3px;padding:14px;min-height:170px;display:flex;flex-direction:column;gap:6px}
+.frame b{font:800 17px Rubik;color:var(--sun)}
+.frame span{font-size:12px;color:#cfc8da}
+.frame p{margin:0;font-size:14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px}
+.vid{display:block;border:2px solid #fff4;border-radius:14px;padding:14px;text-decoration:none}
+.vid:hover{border-color:var(--sun)}
+.empty{border:2px dashed #fff6;border-radius:14px;padding:18px}
+.term{background:#000;color:#e9e4f2;border-radius:12px;padding:14px 16px;position:relative;margin:10px 0}
+.term pre{margin:0}
+.copy{position:absolute;right:8px;top:8px;min-height:32px;border-radius:8px;border:1px solid #fff5;background:#2a2335;color:#fff;font:600 13px Inter;cursor:pointer;padding:0 10px}
+.tools{display:grid;gap:8px;margin-top:12px}
+.tools a{font-weight:600;color:var(--sun)}
+.ref{background:#fff;border-top:4px solid var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+.steps .term{background:var(--ink)}
+footer{background:var(--sun);border-top:4px solid var(--ink)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+@media(max-width:900px){.moves{grid-template-columns:repeat(2,minmax(0,1fr))}.strip{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.top,.detail,.two{grid-template-columns:minmax(0,1fr)}.lane{grid-template-columns:minmax(0,1fr)}.lname{flex-direction:row;align-items:baseline;gap:10px;padding:10px 14px}.tok{width:50px;height:50px;font-size:12px}}
+@media(max-width:600px){.hero>.wrap{display:flex;flex-direction:column}.top{display:contents}.top>div:first-child{margin-bottom:20px}.tally{order:3;margin-top:28px}.lead{font-size:16px}nav a{font-size:14px}.moves{grid-template-columns:minmax(0,1fr)}.card{min-height:0}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}}
+@media(prefers-reduced-motion:reduce){.tok,.btn{transition:none}.tok:hover,.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <b><span class="logo" aria-hidden="true"></span>game-theory-lean</b>
+  <a href="#ladder">The ladder</a><a href="#play">How to play</a><a href="#board">Leaderboard</a><a href="#film">Films</a>
+  <a href="https://github.com/aviadr1/game-theory-lean">GitHub</a>
+</div></nav>
+
+<header class="hero band" id="ladder"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Beat the games. Prove it in Lean. Then film it.</h1>
+      <p class="lead">A community ladder of real game questions, from rock–paper–scissors and Nim to Othello, the Rubik's Cube, checkers, chess and Go. Every answer is checked by the Lean kernel; every proof deserves a video that shows why it's true.</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/aviadr1/game-theory-lean/blob/main/CONTRIBUTING.md">Make your first move</a>
+        <a class="btn alt" href="https://github.com/aviadr1/game-theory-lean/blob/main/RULES.md">Read the rules</a>
+      </div>
+    </div>
+    <div class="tally" id="tally" aria-live="polite">
+      <div><b id="t-solved">–</b><span>solved by the kernel</span></div>
+      <div><b id="t-open">–</b><span>open: stated, waiting for a proof</span></div>
+      <div><b id="t-prop">–</b><span>proposed: waiting for a statement</span></div>
+      <div><b id="t-games">–</b><span>games on the board</span></div>
+    </div>
+  </div>
+
+  <section class="board" aria-label="The ladder of problems">
+    <div class="bhead">
+      <div class="chips" id="chips" role="group" aria-label="Filter by kind of mathematics"></div>
+      <div class="legend"><span><i style="background:var(--ink);box-shadow:inset 0 0 0 2px var(--sun)"></i>solved</span><span><i style="border:3px solid var(--ink)"></i>open</span><span><i style="border:2px dashed var(--ink)"></i>proposed</span></div>
+    </div>
+    <div id="lanes"><p class="small" style="padding:18px">Loading the board…</p></div>
+    <div class="detail" id="detail" hidden></div>
+  </section>
+</div></header>
+
+<section class="band" id="play"><div class="wrap">
+  <h2>Four moves, every one a pull request</h2>
+  <p class="lead">The Lean kernel is the referee and it cannot be bribed: no <code>sorry</code>, no extra axioms, no <code>native_decide</code>, and statements are frozen once merged. Co-authors each score in full.</p>
+  <div class="moves">
+    <div class="card" style="--c:var(--blue)"><div class="pts">1<small>point</small></div><h3>Propose</h3><p>Bring a precise question about a game you love: a board size, a rule variant, a claim.</p><a href="https://github.com/aviadr1/game-theory-lean/issues/new?template=propose-problem.yml">Propose a problem</a><span class="corner">1</span></div>
+    <div class="card" style="--c:#7a3fd1"><div class="pts">3<small>points</small></div><h3>Formalize</h3><p>Write the rules and the frozen Lean statement, with sanity checks a sceptic would accept.</p><a href="https://github.com/aviadr1/game-theory-lean/blob/main/CONTRIBUTING.md#formalizing-a-problem-writing-a-statement">How statements work</a><span class="corner">3</span></div>
+    <div class="card" style="--c:var(--red)"><div class="pts">2–100<small>points</small></div><h3>Prove</h3><p>Warm-up 2, Classic 5, Challenge 15, Frontier 40, Moonshot 100. Disproofs count too.</p><a href="https://github.com/aviadr1/game-theory-lean/blob/main/PROBLEMS.md">Pick a problem</a><span class="corner">♛</span></div>
+    <div class="card" style="--c:var(--ink)"><div class="pts">5<small>points</small></div><h3>Film</h3><p>Make the video that makes someone say “oh, that's clever”. Any tool; drip recommended.</p><a href="#film">Make a film</a><span class="corner">5</span></div>
+  </div>
+</div></section>
+
+<section class="band ref" id="board"><div class="wrap">
+  <h2>Leaderboard</h2>
+  <div class="two">
+    <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Player</th><th class="n">Points</th><th class="n">Solved</th><th class="n">Films</th><th>Badges</th></tr></thead><tbody id="lb"></tbody></table>
+      <p class="small">Computed from the catalog by <code>scripts/catalog.py</code> on every merge.</p></div>
+    <div><h3 style="margin-bottom:12px">Achievements</h3><div class="ach" id="ach"></div></div>
+  </div>
+</div></section>
+
+<section class="band film" id="film"><div class="wrap">
+  <h2>Prove it, then make it beautiful</h2>
+  <p class="lead">A proof convinces the kernel. A film makes people understand. Each video scores 5 points and the Director badge. Aim for one to five minutes, built around one idea.</p>
+  <div class="strip" aria-label="Storyboard for a great video">
+    <div class="frame"><b>Hook</b><span>5–10 s</span><p>The question, at the table. “Can the second player ever win?”</p></div>
+    <div class="frame"><b>The game</b><span>10–20 s</span><p>The rules, played out on a real or animated board.</p></div>
+    <div class="frame"><b>The twist</b><span>10–30 s</span><p>Why it's hard: the obvious move loses, or 4·10¹⁹ positions.</p></div>
+    <div class="frame"><b>Key idea</b><span>30 s – 3 min</span><p>The invariant, the stolen strategy, the XOR trick.</p></div>
+    <div class="frame"><b>Proof moment</b><span>5–15 s</span><p>The theorem name and the kernel's green tick.</p></div>
+    <div class="frame"><b>Next rung</b><span>5 s</span><p>The open problem one step up the ladder.</p></div>
+  </div>
+  <div class="two">
+    <div><h3 style="margin-bottom:12px">Films</h3><div class="vids" id="vids"></div></div>
+    <div>
+      <h3>Recommended engine: drip</h3>
+      <p class="small"><a href="https://github.com/8bitgfx/drip" style="color:var(--sun)">drip</a> is a design plugin for coding agents. Its <code>/drip:motion</code> command makes films in code and renders MP4 on your machine: describe the scene, your agent builds it.</p>
+      <div class="term"><button class="copy" data-copy="i1">Copy</button><pre><code id="i1">npx -y github:8bitgfx/drip install</code></pre></div>
+      <div class="term"><button class="copy" data-copy="i2">Copy</button><pre><code id="i2">/drip:motion a 60-second film: players take 1–3 stones
+from a pile of 21; show that leaving a multiple of 4
+always wins; end on the Lean theorem
+Solutions.SubtractionGame.Mod4.proof, kernel-checked</code></pre></div>
+      <div class="tools"><span class="small">Or use anything:</span>
+        <a href="https://www.manim.community/">Manim: maths animation in Python</a>
+        <a href="https://motioncanvas.io/">Motion Canvas: animation in TypeScript</a>
+        <a href="https://www.remotion.dev/">Remotion: videos as React components</a>
+        <a href="https://github.com/aviadr1/game-theory-lean/blob/main/VIDEOS.md">A camera and a real board count too: the video guide</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="start"><div class="wrap">
+  <h2>Your first proof tonight</h2>
+  <div class="steps">
+    <div><h3>1 · Get Lean</h3><p class="small">One installer, then the whole ladder builds and audits itself.</p><div class="term"><button class="copy" data-copy="s1">Copy</button><pre><code id="s1">curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh
+git clone https://github.com/aviadr1/game-theory-lean
+cd game-theory-lean && lake build</code></pre></div></div>
+    <div><h3>2 · Pick a warm-up</h3><p class="small">Read the worked example, then choose a Tier 0 problem.</p><div class="term"><button class="copy" data-copy="s2">Copy</button><pre><code id="s2">python3 scripts/catalog.py list --tier 0 --status formalized</code></pre></div></div>
+    <div><h3>3 · Win the audit</h3><p class="small">Your PR is green when the kernel says so.</p><div class="term"><pre><code>✔ Solutions.SubtractionGame.Mod4.proof
+  proves Problems.SubtractionGame.Mod4.statement</code></pre></div></div>
+  </div>
+  <p class="small">AI agents are welcome players too: a human owns each PR, and the AI is named in the credits. See <a href="https://github.com/aviadr1/game-theory-lean/blob/main/AGENTS.md">AGENTS.md</a>.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <b style="font:800 20px Rubik">Will we solve chess? Let's find out how far we get.</b>
+  <span><a href="https://github.com/aviadr1/game-theory-lean">GitHub</a> · <a href="https://github.com/aviadr1/game-theory-lean/blob/main/PROBLEMS.md">Catalog</a> · <a href="https://github.com/aviadr1/game-theory-lean/blob/main/RULES.md">Rules</a> · <a href="https://github.com/aviadr1/game-theory-lean/blob/main/VIDEOS.md">Videos</a></span>
+</div></footer>
+
+<script>
+{
+const GH = 'https://github.com/aviadr1/game-theory-lean/blob/main/';
+const TIER = {0:['Warm-up','#2f9e5b','#e3f4e8'],1:['Classic','#2357d9','#e2eafc'],2:['Challenge','#7a3fd1','#efe5fc'],3:['Frontier','#d96a10','#ffead6'],4:['Moonshot','#e2362b','#fde3df']};
+const CAT = {'forced-lines':'Forced lines','imperfect-information':'Bluffing','combinatorics':'Combinatorics','certified-solver':'Certified solvers'};
+const STAT = {proposed:'Proposed',formalized:'Open',solved:'Solved',disproved:'Disproved'};
+const ABBR = {SubtractionGame:'21',Nim:'NIM',MNK:'XO',ConnectFour:'C4',Othello:'OTH',RockPaperScissors:'RPS',RubiksCube:'CUBE',GobbletGobblers:'GOB',Checkers:'CHK',Kalah:'KAL',ExplodingKittens:'EK',Coup:'COUP',Uno:'UNO',Taki:'TAKI',Chess:'CHESS',Go:'GO',Hex:'HEX',Chomp:'CHMP',SpragueGrundy:'SG',KuhnPoker:'KUHN'};
+const ABBR_ID = {'MNK/Gomoku':'GMK','MNK/StrategyStealing':'STEAL','MNK/CornerFork':'FORK','RubiksCube/SingleEdgeFlip':'FLIP','RubiksCube/SingleCornerTwist':'TWIST','RubiksCube/TwoEdgeSwap':'SWAP','RubiksCube/PocketGodsNumber':'2×2','RubiksCube/SuperflipTwenty':'SF20','RubiksCube/GodsNumber':'GOD','Othello/Othello4':'OTH4','Othello/Othello6':'OTH6','Othello/Othello8':'OTH8','Chess/KRKMateIn16':'KRK','Chess/KQKMateIn10':'KQK','Go/Go5x5':'GO5','Go/Go19':'GO19','Hex/NoDraws':'HEX=','Coup/ChallengeEquilibrium':'BLUFF','Kalah/Kalah64':'KAL64','ExplodingKittens/SkipTiming':'SKIP','SubtractionGame/Bachet':'BACH','RockPaperScissors/UniqueEquilibrium':'RPS1','Uno/SinglePlayerNPComplete':'NP'};
+const label = p => ABBR_ID[p.id] || ABBR[p.game] || p.game.slice(0,4).toUpperCase();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+let data = null, cat = 'all', sel = null;
+
+function chips() {
+  const opts = [['all','All']].concat(Object.entries(CAT));
+  $('chips').innerHTML = opts.map(([k,v]) => `<button class="chip" data-cat="${k}" aria-pressed="${k===cat}">${esc(v)}</button>`).join('');
+}
+function lanes() {
+  $('lanes').innerHTML = [4,3,2,1,0].map(t => {
+    const ps = data.problems.filter(p => p.tier === t);
+    const [name, col, tint] = TIER[t];
+    return `<div class="lane" style="background:${tint}"><div class="lname" style="background:${col}"><b>${t === 4 ? 'Bosses' : esc(name)}</b><span>Tier ${t} · ${data.rules.solve[t]} pts a solve</span></div>
+      <div class="toks">${ps.map(p => `<button class="tok ${p.status}${cat!=='all'&&p.category!==cat?' dim':''}${sel===p.id?' sel':''}${label(p).length > 4 ? ' long' : ''}" data-id="${esc(p.id)}" title="${esc(p.title)}" aria-label="${esc(p.title)}, ${STAT[p.status]}">${esc(label(p))}</button>`).join('')}</div></div>`;
+  }).join('');
+}
+function detail() {
+  const p = data.problems.find(q => q.id === sel);
+  const d = $('detail');
+  if (!p) { d.hidden = true; return; }
+  d.hidden = false;
+  const links = [`<a href="${GH}catalog/${esc(p.id)}.toml">Catalog entry</a>`];
+  if (p.status !== 'proposed') links.push(`<a href="${GH}Problems/${esc(p.id)}.lean">Lean statement</a>`);
+  if (p.status === 'solved' || p.status === 'disproved') links.push(`<a href="${GH}Solutions/${esc(p.id)}.lean">The proof</a>`);
+  p.videos.forEach(v => links.push(`<a href="${esc(v.url)}">Film: ${esc(v.title)}</a>`));
+  const who = p.solved_by.length ? `Solved by ${p.solved_by.map(h => '@' + esc(h)).join(', ')}${p.ai_assisted ? ' with ' + esc(p.ai_assisted) : ''}.` :
+    p.status === 'proposed' ? 'Waiting for someone to write the Lean statement.' : 'Open. Be the first to prove it.';
+  d.innerHTML = `<div><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p><div class="meta">
+      <span class="tag" style="background:${TIER[p.tier][2]}">Tier ${p.tier} · ${TIER[p.tier][0]} · ${p.points} pts</span>
+      <span class="tag">${STAT[p.status]}</span><span class="tag">${esc(CAT[p.category] || p.category)}</span>
+      <span class="tag">${p.literature === 'known' ? 'Answer known in the literature' : 'Nobody knows the answer'}</span></div></div>
+    <div><p class="small">${who}</p><div class="links">${links.join('')}</div>${p.needs.length ? `<p class="small">Needs: ${p.needs.map(esc).join('; ')}</p>` : ''}</div>`;
+}
+function tally() {
+  const n = s => data.problems.filter(p => p.status === s).length;
+  $('t-solved').textContent = n('solved') + n('disproved');
+  $('t-open').textContent = n('formalized');
+  $('t-prop').textContent = n('proposed');
+  $('t-games').textContent = new Set(data.problems.map(p => p.game)).size;
+}
+function board() {
+  const A = data.rules.achievements;
+  $('lb').innerHTML = data.leaderboard.length ? data.leaderboard.map((q, i) => `<tr><td>${i + 1}</td><td><a href="https://github.com/${esc(q.handle)}">@${esc(q.handle)}</a></td><td class="n">${q.points}</td><td class="n">${q.solved}</td><td class="n">${q.videos}</td><td>${q.achievements.map(a => esc(A[a].name.replace(/^\S+\s/, ''))).join(', ')}</td></tr>`).join('')
+    : '<tr><td colspan="6">Nobody on the board yet. The first solve earns First Blood.</td></tr>';
+  $('ach').innerHTML = Object.values(A).map(a => `<div><b>${esc(a.name.replace(/^\S+\s/, ''))}</b><br><span class="small">${esc(a.how)}</span></div>`).join('');
+}
+function films() {
+  const vs = data.problems.flatMap(p => p.videos.map(v => ({...v, p})));
+  $('vids').innerHTML = vs.length ? vs.map(v => `<a class="vid" href="${esc(v.url)}"><b>${esc(v.title)}</b><br><span class="small">${esc(v.p.title)} · by ${v.by.map(h => '@' + esc(h)).join(', ')} · ${esc(v.tool)}</span></a>`).join('')
+    : `<div class="empty"><b>The screening room is empty.</b><p class="small">No films yet. The first one earns the Director badge. Good first subjects: why one Rubik's edge can't be flipped, Nim as binary, why the second player never wins tic-tac-toe.</p></div>`;
+}
+function render() { chips(); lanes(); detail(); }
+
+document.addEventListener('click', e => {
+  const c = e.target.closest('.chip'); if (c) { cat = c.dataset.cat; render(); return; }
+  const t = e.target.closest('.tok'); if (t) { sel = t.dataset.id; render(); $('detail').scrollIntoView({block:'nearest', behavior:'smooth'}); return; }
+  const b = e.target.closest('.copy');
+  if (b) {
+    const txt = $(b.dataset.copy).textContent;
+    navigator.clipboard.writeText(txt).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500); }).catch(() => { b.textContent = 'Select & copy'; });
+  }
+});
+
+fetch('catalog.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  data = d;
+  const firstSolved = d.problems.find(p => p.status === 'solved');
+  sel = firstSolved ? firstSolved.id : (d.problems[0] || {}).id;
+  tally(); render(); board(); films();
+}).catch(() => {
+  $('lanes').innerHTML = `<p class="small" style="padding:18px">The board couldn't load <code>catalog.json</code>. Browse the catalog on <a href="${GH}PROBLEMS.md">GitHub</a> instead.</p>`;
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+title = "Connect Four (7×6) is a first-player win"
+category = "certified-solver"
+tier = 3
+status = "formalized"
+literature = "known"
+references = ["J. D. Allen, 1988; L. V. Allis, 'A knowledge-based approach of Connect-Four', MSc thesis, 1988.", "J. Tromp, John's Connect Four Playground (database of small-board results)."]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+Solved in 1988 (Allen; Allis, with the knowledge-based program VICTOR). ~4.5·10¹²
+positions: needs Allis-style rule-based certificates (claimeven, baseinverse, …)
+proved sound in Lean, plus a search for the remaining positions.
+"""

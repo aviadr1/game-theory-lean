@@ -1,0 +1,13 @@
+title = "Strategy stealing: no m,n,k-game is a second-player win"
+category = "forced-lines"
+tier = 2
+status = "formalized"
+literature = "known"
+references = ["J. Nash (Hex, 1949); see Berlekamp–Conway–Guy, Winning Ways, ch. 22."]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+A pure-reasoning proof for *all* m, n, k at once. You need a monotonicity lemma
+('an extra own stone never hurts') and the classic strategy-stealing argument.
+"""

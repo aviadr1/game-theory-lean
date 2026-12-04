@@ -1,0 +1,13 @@
+title = "6×6 Othello is a second-player win"
+category = "certified-solver"
+tier = 3
+status = "formalized"
+literature = "known"
+references = ["J. Feinstein, British Othello Federation newsletter, July 1993."]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+Feinstein (1993) found perfect play gives white a 16–20 win. Needs a compact,
+checkable proof tree.
+"""

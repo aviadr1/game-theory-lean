@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-label="game-theory-lean: beat the games, prove it in Lean, then film it">
+  <defs>
+    <style>
+      .t{font-family:'Rubik','Arial Black','Helvetica Neue',Arial,sans-serif;font-weight:900;fill:#17121f;letter-spacing:-1.5px}
+      .s{font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-weight:600;fill:#17121f}
+      .l{font-family:'Rubik','Arial Black',Arial,sans-serif;font-weight:800;fill:#fff;font-size:15px}
+      .k{font-family:'Rubik','Arial Black',Arial,sans-serif;font-weight:800;font-size:11px;text-anchor:middle;dominant-baseline:central}
+    </style>
+    <g id="open"><circle r="19" fill="#fff" stroke="#17121f" stroke-width="3"/></g>
+    <g id="prop"><circle r="19" fill="none" stroke="#17121f" stroke-width="2.5" stroke-dasharray="5 4" opacity=".55"/></g>
+    <g id="won"><circle r="19" fill="#17121f"/><circle r="14" fill="none" stroke="#ffcc29" stroke-width="2"/><circle cx="15" cy="-15" r="8" fill="#e2362b" stroke="#ffcc29" stroke-width="2"/><path d="M11 -15 l3 3 l5 -6" fill="none" stroke="#fff" stroke-width="2"/></g>
+  </defs>
+  <rect width="1280" height="420" fill="#ffcc29"/>
+  <text class="t" x="56" y="132" font-size="70">Beat the games.</text>
+  <text class="t" x="56" y="210" font-size="70">Prove it in Lean.</text>
+  <text class="t" x="56" y="288" font-size="70">Then film it.</text>
+  <text class="s" x="58" y="346" font-size="20">From Nim to chess. Every answer checked by the kernel.</text>
+
+  <!-- the ladder board -->
+  <g transform="translate(726 40)">
+    <rect x="10" y="10" width="500" height="340" rx="18" fill="#17121f"/>
+    <rect width="500" height="340" rx="18" fill="#fffdf6" stroke="#17121f" stroke-width="4"/>
+    <clipPath id="b"><rect width="500" height="340" rx="18"/></clipPath>
+    <g clip-path="url(#b)">
+      <rect y="0" width="500" height="68" fill="#fde3df"/><rect y="0" width="118" height="68" fill="#e2362b"/>
+      <rect y="68" width="500" height="68" fill="#ffead6"/><rect y="68" width="118" height="68" fill="#d96a10"/>
+      <rect y="136" width="500" height="68" fill="#efe5fc"/><rect y="136" width="118" height="68" fill="#7a3fd1"/>
+      <rect y="204" width="500" height="68" fill="#e2eafc"/><rect y="204" width="118" height="68" fill="#2357d9"/>
+      <rect y="272" width="500" height="68" fill="#e3f4e8"/><rect y="272" width="118" height="68" fill="#2f9e5b"/>
+      <g stroke="#17121f" stroke-width="2"><path d="M0 68H500M0 136H500M0 204H500M0 272H500"/></g>
+    </g>
+    <text class="l" x="16" y="40">Bosses</text>
+    <text class="l" x="16" y="108">Frontier</text>
+    <text class="l" x="16" y="176">Challenge</text>
+    <text class="l" x="16" y="244">Classic</text>
+    <text class="l" x="16" y="312">Warm-up</text>
+    <!-- bosses -->
+    <g transform="translate(152 34)"><use href="#prop"/><text class="k" fill="#5d566a" font-size="9.5">CHESS</text></g>
+    <g transform="translate(204 34)"><use href="#prop"/><text class="k" fill="#5d566a">GO</text></g>
+    <g transform="translate(256 34)"><use href="#prop"/><text class="k" fill="#5d566a">CHK</text></g>
+    <g transform="translate(308 34)"><use href="#open"/><text class="k" fill="#17121f">GOD</text></g>
+    <g transform="translate(360 34)"><use href="#open"/><text class="k" fill="#17121f">OTH8</text></g>
+    <!-- frontier -->
+    <g transform="translate(152 102)"><use href="#open"/><text class="k" fill="#17121f">C4</text></g>
+    <g transform="translate(204 102)"><use href="#open"/><text class="k" fill="#17121f">2×2</text></g>
+    <g transform="translate(256 102)"><use href="#open"/><text class="k" fill="#17121f">SF20</text></g>
+    <g transform="translate(308 102)"><use href="#prop"/><text class="k" fill="#5d566a">KAL</text></g>
+    <!-- challenge -->
+    <g transform="translate(152 170)"><use href="#open"/><text class="k" fill="#17121f">OTH4</text></g>
+    <g transform="translate(204 170)"><use href="#prop"/><text class="k" fill="#5d566a">HEX</text></g>
+    <g transform="translate(256 170)"><use href="#prop"/><text class="k" fill="#5d566a">KUHN</text></g>
+    <g transform="translate(308 170)"><use href="#prop"/><text class="k" fill="#5d566a">COUP</text></g>
+    <g transform="translate(360 170)"><use href="#prop"/><text class="k" fill="#5d566a">TAKI</text></g>
+    <g transform="translate(412 170)"><use href="#prop"/><text class="k" fill="#5d566a">EK</text></g>
+    <!-- classic -->
+    <g transform="translate(152 238)"><use href="#won"/><text class="k" fill="#ffcc29">XO</text></g>
+    <g transform="translate(204 238)"><use href="#open"/><text class="k" fill="#17121f">NIM</text></g>
+    <g transform="translate(256 238)"><use href="#open"/><text class="k" fill="#17121f">FLIP</text></g>
+    <g transform="translate(308 238)"><use href="#open"/><text class="k" fill="#17121f">SWAP</text></g>
+    <g transform="translate(360 238)"><use href="#prop"/><text class="k" fill="#5d566a">UNO</text></g>
+    <!-- warm-up -->
+    <g transform="translate(152 306)"><use href="#won"/><text class="k" fill="#ffcc29">21</text></g>
+    <g transform="translate(204 306)"><use href="#open"/><text class="k" fill="#17121f">RPS</text></g>
+    <g transform="translate(256 306)"><use href="#open"/><text class="k" fill="#17121f">BACH</text></g>
+    <g transform="translate(308 306)"><use href="#open"/><text class="k" fill="#17121f">FORK</text></g>
+  </g>
+</svg>

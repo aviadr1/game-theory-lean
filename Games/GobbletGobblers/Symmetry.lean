@@ -90,7 +90,7 @@ theorem actBoard_swap (g : D4) (b : Board) :
 
 theorem actBoard_countP1 (g : D4) (b : Board) (sz : Size) :
     (actBoard g b).countP1 sz = b.countP1 sz := by
-  cases g <;> cases b <;> simp only [actBoard, Board.countP1] <;> omega
+  cases g <;> cases b <;> simp only [actBoard, Board.countP1] <;> ac_rfl
 
 private theorem lineOwned_rev (a b c : Cell) (o : Owner) :
     Board.lineOwned c b a o = Board.lineOwned a b c o := by
@@ -138,7 +138,7 @@ theorem actBoard_applyMove (g : D4) (b : Board) (m : Move) :
     cases (b.get f).topSize with
     | none => rfl
     | some sz =>
-      simp only [actBoard_set, ← actBoard_set, get_actBoard]
+      simp only [← actBoard_set, get_actBoard]
 
 /-- `D4` is a full `GameSymmetry` of Gobblet Gobblers, unlocking `WinsIn.act` and
 symmetry-reduced winning strategy certificates! -/
@@ -172,12 +172,20 @@ theorem opening_raw_count : (allLegalMoves initialBoard).length = 27 := by
 /-- There are 9 canonical opening representatives. -/
 theorem canonicalOpenings_length : canonicalOpenings.length = 9 := rfl
 
+private instance (p : D4 → Prop) [DecidablePred p] : Decidable (∃ g, p g) :=
+  decidable_of_iff (∃ g ∈ D4.all, p g)
+    ⟨fun ⟨g, _, h⟩ => ⟨g, h⟩, fun ⟨g, h⟩ => ⟨g, D4.mem_all g, h⟩⟩
+
+private instance (p : Square → Prop) [DecidablePred p] : Decidable (∀ s, p s) :=
+  decidable_of_iff (∀ s ∈ Square.all, p s)
+    ⟨fun h s => h s (Square.mem_all s), fun h s _ => h s⟩
+
 /-- Every legal opening move is `D4`-equivalent to one of the 9 canonical openings. -/
 theorem opening_covered_by_canonical (m : Move) (h : isLegal initialBoard m = true) :
     ∃ g : D4, ∃ c ∈ canonicalOpenings, actMove g c = m := by
   have hmem : m ∈ allLegalMoves initialBoard := allLegalMoves_complete initialBoard m h
-  revert m h hmem
-  decide
+  exact (by decide : ∀ m ∈ allLegalMoves initialBoard,
+    ∃ g : D4, ∃ c ∈ canonicalOpenings, actMove g c = m) m hmem
 
 /-- The 9 canonical openings lie in pairwise distinct `D4`-orbits (none is equivalent to another). -/
 theorem canonicalOpenings_distinct :
@@ -220,17 +228,30 @@ theorem d4_isLineAut (g : D4) : IsLineAut (D4.actSq g) := by
   · intro a b c
     cases g <;> cases a <;> cases b <;> cases c <;> decide
 
-/-- Helper: check whether a tuple of 9 squares is a winning-line automorphism. -/
-private def tupleIsAut (x0 x1 x2 x3 x4 x5 x6 x7 x8 : Square) : Bool :=
-  let f : Square → Square
-    | .s0 => x0 | .s1 => x1 | .s2 => x2
-    | .s3 => x3 | .s4 => x4 | .s5 => x5
-    | .s6 => x6 | .s7 => x7 | .s8 => x8
-  let vals := [x0, x1, x2, x3, x4, x5, x6, x7, x8]
-  Square.all.all (fun s => vals.contains s) &&
-  isWinTriple x0 x1 x2 && isWinTriple x3 x4 x5 && isWinTriple x6 x7 x8 &&
-  isWinTriple x0 x3 x6 && isWinTriple x1 x4 x7 && isWinTriple x2 x5 x8 &&
-  isWinTriple x0 x4 x8 && isWinTriple x2 x4 x6
+/-- The square itself and all squares with which it shares a winning line. -/
+private def neighbors (c : Square) : List Square :=
+  Square.all.filter fun x => x == c || Square.all.any fun y => isWinTriple c x y
+
+private theorem center_fixed (f : Square → Square) (hf : IsLineAut f) : f .s4 = .s4 := by
+  -- The images of all nine squares must lie in the neighborhood of the image
+  -- of the center. Only the center has a neighborhood that large.
+  have distinct : (Square.all.map f).Nodup := by
+    apply List.pairwise_map.mpr
+    exact (by decide : Square.all.Nodup).imp (fun h eq => h (hf.1 _ _ eq))
+  have sub : Square.all.map f ⊆ neighbors (f .s4) := by
+    intro x hx
+    obtain ⟨s, _, rfl⟩ := List.mem_map.mp hx
+    apply List.mem_filter.mpr
+    refine ⟨Square.mem_all _, ?_⟩
+    have hc : ∀ s ∈ Square.all, s = .s4 ∨ ∃ t ∈ Square.all, isWinTriple .s4 s t = true := by decide
+    rcases hc s (Square.mem_all s) with rfl | ⟨t, _, ht⟩
+    · simp only [Bool.or_eq_true]
+      exact Or.inl (by cases f Square.s4 <;> rfl)
+    · simp only [Bool.or_eq_true, List.any_eq_true]
+      exact Or.inr ⟨f t, Square.mem_all _, hf.2 _ _ _ ht⟩
+  have h := distinct.length_le_of_subset sub
+  have onlyCenter : ∀ c : Square, 9 ≤ (neighbors c).length → c = .s4 := by decide
+  exact onlyCenter _ (by simpa [Square.all_length] using h)
 
 /-- **Hypergraph Automorphism Classification Theorem**:
 Every winning-line automorphism of the 3×3 board is uniquely an element of `D4`.
@@ -249,93 +270,10 @@ theorem lineAut_eq_d4 (f : Square → Square) (hf : IsLineAut f) :
   have h258 : isWinTriple (f .s2) (f .s5) (f .s8) = true := hwin .s2 .s5 .s8 rfl
   have h048 : isWinTriple (f .s0) (f .s4) (f .s8) = true := hwin .s0 .s4 .s8 rfl
   have h246 : isWinTriple (f .s2) (f .s4) (f .s6) = true := hwin .s2 .s4 .s6 rfl
-  -- Step 1: Show f s4 = s4! Because f s4 lies on 4 distinct lines whose other 8 squares are all distinct!
-  have hs4 : f .s4 = .s4 := by
-    -- If f s4 ≠ s4, it lies on at most 3 winning lines, so among the 4 pairs
-    -- (f s3, f s5), (f s1, f s7), (f s0, f s8), (f s2, f s6) forming lines with f s4,
-    -- two of those 8 distinct images must collide — impossible by injectivity!
-    have hne : ∀ x y : Square, x ≠ y → f x ≠ f y := fun x y hxy hfeq => hxy (hinj x y hfeq)
-    -- Every square except s4 is contained in at most 3 winning triples (so at most 6 distinct partners).
-    -- We check by cases on f s4 that 4 disjoint partner pairs is impossible unless f s4 = s4.
-    have partnerBound : ∀ c : Square, c ≠ .s4 →
-        ∀ a1 b1 a2 b2 a3 b3 a4 b4 : Square,
-          isWinTriple a1 c b1 = true → isWinTriple a2 c b2 = true →
-          isWinTriple a3 c b3 = true → isWinTriple a4 c b4 = true →
-          a1 ≠ a2 → a1 ≠ b2 → a1 ≠ a3 → a1 ≠ b3 → a1 ≠ a4 → a1 ≠ b4 →
-          b1 ≠ a2 → b1 ≠ b2 → b1 ≠ a3 → b1 ≠ b3 → b1 ≠ a4 → b1 ≠ b4 →
-          a2 ≠ a3 → a2 ≠ b3 → a2 ≠ a4 → a2 ≠ b4 →
-          b2 ≠ a3 → b2 ≠ b3 → b2 ≠ a4 → b2 ≠ b4 →
-          a3 ≠ a4 → a3 ≠ b4 → b3 ≠ a4 → b3 ≠ b4 → False := by
-      intro c hc a1 b1 a2 b2 a3 b3 a4 b4 l1 l2 l3 l4
-      -- Each valid partner of c ≠ s4 belongs to the 6-element set of squares sharing a line with c;
-      -- actually simpler: check the 8 values of c ≠ s4 by tracking line indices!
-      -- Every winning line containing c is one of at most 3 lines, so by pigeonhole two of l1..l4
-      -- must be the SAME line, forcing a collision among their endpoints!
-      let lineId (x y z : Square) : Nat :=
-        if isWinTriple x y z then
-          if (x == .s0 || y == .s0 || z == .s0) && (x == .s1 || y == .s1 || z == .s1) then 0
-          else if (x == .s3 || y == .s3 || z == .s3) && (x == .s4 || y == .s4 || z == .s4) then 1
-          else if (x == .s6 || y == .s6 || z == .s6) && (x == .s7 || y == .s7 || z == .s7) then 2
-          else if (x == .s0 || y == .s0 || z == .s0) && (x == .s3 || y == .s3 || z == .s3) then 3
-          else if (x == .s1 || y == .s1 || z == .s1) && (x == .s4 || y == .s4 || z == .s4) then 4
-          else if (x == .s2 || y == .s2 || z == .s2) && (x == .s5 || y == .s5 || z == .s5) then 5
-          else if (x == .s0 || y == .s0 || z == .s0) && (x == .s4 || y == .s4 || z == .s4) then 6
-          else 7
-        else 99
-      have sameLine : ∀ x1 y1 x2 y2 : Square,
-          isWinTriple x1 c y1 = true → isWinTriple x2 c y2 = true →
-          lineId x1 c y1 = lineId x2 c y2 →
-          x1 = x2 ∨ x1 = y2 ∨ y1 = x2 ∨ y1 = y2 := by
-        intro x1 y1 x2 y2 hx hy heq
-        revert c x1 y1 x2 y2 hx hy heq
-        decide
-      have threeLines : ∀ x y : Square, isWinTriple x c y = true →
-          (match c with
-           | .s0 => lineId x c y = 0 ∨ lineId x c y = 3 ∨ lineId x c y = 6
-           | .s1 => lineId x c y = 0 ∨ lineId x c y = 4
-           | .s2 => lineId x c y = 0 ∨ lineId x c y = 5 ∨ lineId x c y = 7
-           | .s3 => lineId x c y = 1 ∨ lineId x c y = 3
-           | .s4 => True
-           | .s5 => lineId x c y = 1 ∨ lineId x c y = 5
-           | .s6 => lineId x c y = 2 ∨ lineId x c y = 3 ∨ lineId x c y = 7
-           | .s7 => lineId x c y = 2 ∨ lineId x c y = 4
-           | .s8 => lineId x c y = 2 ∨ lineId x c y = 5 ∨ lineId x c y = 6) := by
-        intro x y hxy
-        revert c x y hxy
-        decide
-      intro h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24
-      have t1 := threeLines a1 b1 l1
-      have t2 := threeLines a2 b2 l2
-      have t3 := threeLines a3 b3 l3
-      have t4 := threeLines a4 b4 l4
-      have d12 : lineId a1 c b1 ≠ lineId a2 c b2 := fun e => by
-        rcases sameLine a1 b1 a2 b2 l1 l2 e with rfl | rfl | rfl | rfl <;> contradiction
-      have d13 : lineId a1 c b1 ≠ lineId a3 c b3 := fun e => by
-        rcases sameLine a1 b1 a3 b3 l1 l3 e with rfl | rfl | rfl | rfl <;> contradiction
-      have d14 : lineId a1 c b1 ≠ lineId a4 c b4 := fun e => by
-        rcases sameLine a1 b1 a4 b4 l1 l4 e with rfl | rfl | rfl | rfl <;> contradiction
-      have d23 : lineId a2 c b2 ≠ lineId a3 c b3 := fun e => by
-        rcases sameLine a2 b2 a3 b3 l2 l3 e with rfl | rfl | rfl | rfl <;> contradiction
-      have d24 : lineId a2 c b2 ≠ lineId a4 c b4 := fun e => by
-        rcases sameLine a2 b2 a4 b4 l2 l4 e with rfl | rfl | rfl | rfl <;> contradiction
-      have d34 : lineId a3 c b3 ≠ lineId a4 c b4 := fun e => by
-        rcases sameLine a3 b3 a4 b4 l3 l4 e with rfl | rfl | rfl | rfl <;> contradiction
-      cases c <;> simp_all <;> omega
-    by_cases hc : f .s4 = .s4
-    · exact hc
-    · exfalso
-      exact partnerBound (f .s4) hc
-        (f .s3) (f .s5) (f .s1) (f .s7) (f .s0) (f .s8) (f .s2) (f .s6)
-        h345 h147 h048 h246
-        (hne _ _ (by decide)) (hne _ _ (by decide)) (hne _ _ (by decide)) (hne _ _ (by decide))
-        (hne _ _ (by decide)) (hne _ _ (by decide)) (hne _ _ (by decide)) (hne _ _ (by decide))
-        (hne _ _ (by decide)) (hne _ _ (by decide)) (hne _ _ (by decide)) (hne _ _ (by decide))
-        (hne _ _ (by decide)) (hne _ _ (by decide)) (hne _ _ (by decide)) (hne _ _ (by decide))
-        (hne _ _ (by decide)) (hne _ _ (by decide)) (hne _ _ (by decide)) (hne _ _ (by decide))
-        (hne _ _ (by decide)) (hne _ _ (by decide)) (hne _ _ (by decide)) (hne _ _ (by decide))
+  have hs4 := center_fixed f ⟨hinj, hwin⟩
   -- Step 2: With f s4 = s4, every opposite pair (x, y) on a line through s4 is uniquely determined!
   have opp_det : ∀ x y : Square, isWinTriple x .s4 y = true → y = D4.r180.actSq x := by
-    decide
+    decide +kernel
   rw [hs4] at h345 h147 h048 h246
   have hs8 : f .s8 = D4.r180.actSq (f .s0) := opp_det _ _ h048
   have hs6 : f .s6 = D4.r180.actSq (f .s2) := opp_det _ _ h246
@@ -352,7 +290,7 @@ theorem lineAut_eq_d4 (f : Square → Square) (hf : IsLineAut f) :
       isWinTriple x2 (D4.r180.actSq x3) (D4.r180.actSq x0) = true →
       ∃ g : D4,
         x0 = g.actSq .s0 ∧ x1 = g.actSq .s1 ∧ x2 = g.actSq .s2 ∧ x3 = g.actSq .s3 := by
-    decide
+    decide +kernel
   have hne : ∀ x y : Square, x ≠ y → f x ≠ f y := fun x y hxy hfeq => hxy (hinj x y hfeq)
   rw [hs6] at h036
   rw [hs6, hs7, hs8] at h678

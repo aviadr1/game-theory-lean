@@ -1,0 +1,931 @@
+{
+ "problems": [
+  {
+   "id": "Checkers/Draw",
+   "game": "Checkers",
+   "title": "Checkers (8×8 English draughts) is a draw",
+   "category": "certified-solver",
+   "tier": 4,
+   "status": "proposed",
+   "literature": "known",
+   "description": "Schaeffer et al. weakly solved checkers in 2007 (Chinook, ~10¹⁴ positions\nsearched, 18 years of computation). First milestone: formalize the rules (forced\ncaptures, multi-jumps, kings, a finite draw rule). Then: small endgame databases.",
+   "references": [
+    "J. Schaeffer et al., 'Checkers is solved', Science 317 (2007)."
+   ],
+   "needs": [
+    "rules formalization"
+   ],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 100
+  },
+  {
+   "id": "Chess/KQKMateIn10",
+   "game": "Chess",
+   "title": "Chess: king and queen mate a lone king within 10 moves",
+   "category": "certified-solver",
+   "tier": 2,
+   "status": "proposed",
+   "literature": "known",
+   "description": "As KRK, with a queen: maximum distance-to-mate is 10 moves.",
+   "references": [
+    "Endgame tablebases (Thompson, Nalimov)."
+   ],
+   "needs": [
+    "chess rules formalization"
+   ],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 15
+  },
+  {
+   "id": "Chess/KRKMateIn16",
+   "game": "Chess",
+   "title": "Chess: king and rook mate a lone king within 16 moves",
+   "category": "certified-solver",
+   "tier": 2,
+   "status": "proposed",
+   "literature": "known",
+   "description": "From every legal KRK position with White to move, White mates in at most 16 moves,\nand this is tight. First milestone towards chess: a rules formalization restricted to\nfew pieces.",
+   "references": [
+    "K. Thompson's endgame databases; see Haworth's DTM tables."
+   ],
+   "needs": [
+    "chess rules formalization"
+   ],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 15
+  },
+  {
+   "id": "Chess/Value",
+   "game": "Chess",
+   "title": "Chess: is it a win for White, a draw, or a win for Black?",
+   "category": "certified-solver",
+   "tier": 4,
+   "status": "proposed",
+   "literature": "open",
+   "description": "The moonshot. Generally believed to be a draw. Everything in this catalog is a\nstep towards making this question even approachable.",
+   "references": [],
+   "needs": [
+    "chess rules formalization"
+   ],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 100
+  },
+  {
+   "id": "Chomp/FirstPlayerWins",
+   "game": "Chomp",
+   "title": "Chomp on any rectangle larger than 1×1 is a first-player win",
+   "category": "forced-lines",
+   "tier": 1,
+   "status": "proposed",
+   "literature": "known",
+   "description": "The textbook strategy-stealing argument, in a setting simple enough to formalize\nfrom scratch. Fun twist: the winning strategy is unknown for general rectangles.",
+   "references": [
+    "D. Gale, 'A curious Nim-type game', Amer. Math. Monthly 81 (1974)."
+   ],
+   "needs": [
+    "rules formalization"
+   ],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 5
+  },
+  {
+   "id": "ConnectFour/FirstPlayerWins",
+   "game": "ConnectFour",
+   "title": "Connect Four (7×6) is a first-player win",
+   "category": "certified-solver",
+   "tier": 3,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Solved in 1988 (Allen; Allis, with the knowledge-based program VICTOR). ~4.5·10¹²\npositions: needs Allis-style rule-based certificates (claimeven, baseinverse, …)\nproved sound in Lean, plus a search for the remaining positions.",
+   "references": [
+    "J. D. Allen, 1988; L. V. Allis, 'A knowledge-based approach of Connect-Four', MSc thesis, 1988.",
+    "J. Tromp, John's Connect Four Playground (database of small-board results)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 40
+  },
+  {
+   "id": "Coup/ChallengeEquilibrium",
+   "game": "Coup",
+   "title": "Coup: equilibrium of the single-claim challenge subgame",
+   "category": "imperfect-information",
+   "tier": 1,
+   "status": "proposed",
+   "literature": "open",
+   "description": "Model one Coup interaction as a small Bayesian game: a player claims a role (truthfully\nor as a bluff), the opponent decides whether to challenge; losing a challenge costs an\ninfluence. Compute the equilibrium bluffing and challenging frequencies as a function of\nthe prior that the role is held, and prove it in Lean (`GameTheory.MatrixGame`).",
+   "references": [],
+   "needs": [
+    "Bayesian / prior-dependent matrix games"
+   ],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 5
+  },
+  {
+   "id": "Coup/HonestPlayIsExploitable",
+   "game": "Coup",
+   "title": "Coup: never bluffing is strictly dominated",
+   "category": "imperfect-information",
+   "tier": 2,
+   "status": "proposed",
+   "literature": "open",
+   "description": "In 2-player Coup with a reduced deck, prove that the strategy 'never claim a role you\ndon't hold' is beaten by some opponent strategy with probability > 1/2 from the\nstandard deal. Needs an extensive-form, imperfect-information framework.",
+   "references": [],
+   "needs": [
+    "extensive-form games with information sets"
+   ],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 15
+  },
+  {
+   "id": "ExplodingKittens/DrawOnlyOdds",
+   "game": "ExplodingKittens",
+   "title": "Exploding Kittens: odds of exploding in the draw-only 2-player game",
+   "category": "imperfect-information",
+   "tier": 0,
+   "status": "proposed",
+   "literature": "known",
+   "description": "Two players, a shuffled deck of n cards with exactly one Exploding Kitten and no\nDefuse, players alternate drawing. Prove the first player explodes with probability\n⌈n/2⌉/n. First milestone for chance nodes in the framework.",
+   "references": [],
+   "needs": [
+    "chance nodes (random deals/draws) in GameTheory"
+   ],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 2
+  },
+  {
+   "id": "ExplodingKittens/SkipTiming",
+   "game": "ExplodingKittens",
+   "title": "Exploding Kittens: when should you play a Skip?",
+   "category": "imperfect-information",
+   "tier": 2,
+   "status": "proposed",
+   "literature": "open",
+   "description": "In a 2-player game with one Exploding Kitten, no Defuse, and each player holding\nsome Skip cards, characterise the optimal policy (as a function of deck size and\nSkip counts) and prove it optimal. Expected: Skip only when the kitten's\nprobability exceeds a threshold. Original problem: the answer is not known to us.",
+   "references": [],
+   "needs": [
+    "chance nodes (random deals/draws) in GameTheory"
+   ],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 15
+  },
+  {
+   "id": "Go/Go19",
+   "game": "Go",
+   "title": "Go (19×19): who wins with optimal play?",
+   "category": "certified-solver",
+   "tier": 4,
+   "status": "proposed",
+   "literature": "open",
+   "description": "The other moonshot.",
+   "references": [],
+   "needs": [
+    "Go rules formalization (superko, scoring)"
+   ],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 100
+  },
+  {
+   "id": "Go/Go5x5",
+   "game": "Go",
+   "title": "5×5 Go is a win for Black by 25 points",
+   "category": "certified-solver",
+   "tier": 3,
+   "status": "proposed",
+   "literature": "known",
+   "description": "Solved with area scoring and positional superko.",
+   "references": [
+    "E. van der Werf, J. Uiterwijk, E. Postma, J. van den Herik, 'Solving Go on small boards', ICGA Journal 26 (2003)."
+   ],
+   "needs": [
+    "Go rules formalization (superko, scoring)"
+   ],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 40
+  },
+  {
+   "id": "GobbletGobblers/FirstPlayerWins",
+   "game": "GobbletGobblers",
+   "title": "Gobblet Gobblers is a first-player win",
+   "category": "certified-solver",
+   "tier": 2,
+   "status": "proposed",
+   "literature": "known",
+   "description": "In progress in `Games/GobbletGobblers` (the `WinsIn` proof-DAG certificate for\nthe opening Large → Center). Promote it to a catalog problem by stating it with\n`Game.FirstPlayerWins`, or with a bridge theorem from `SymmetricGame.WinsIn`.",
+   "references": [],
+   "needs": [
+    "bridge theorem SymmetricGame.WinsIn → Game.Forces"
+   ],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 15
+  },
+  {
+   "id": "Hex/FirstPlayerWins",
+   "game": "Hex",
+   "title": "Hex is a first-player win on every n×n board",
+   "category": "forced-lines",
+   "tier": 2,
+   "status": "proposed",
+   "literature": "known",
+   "description": "Strategy stealing plus no draws: a non-constructive proof. (Explicit winning\nstrategies are only known for small boards.)",
+   "references": [
+    "J. Nash, 1949; see Gale 1979."
+   ],
+   "needs": [
+    "rules formalization",
+    "Hex/NoDraws"
+   ],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 15
+  },
+  {
+   "id": "Hex/NoDraws",
+   "game": "Hex",
+   "title": "Hex cannot end in a draw",
+   "category": "combinatorics",
+   "tier": 2,
+   "status": "proposed",
+   "literature": "known",
+   "description": "A full Hex board always has exactly one winner. Gale showed this is equivalent to\nthe 2-D Brouwer fixed-point theorem. A beautiful formalization target.",
+   "references": [
+    "D. Gale, 'The game of Hex and the Brouwer fixed-point theorem', Amer. Math. Monthly 86 (1979)."
+   ],
+   "needs": [
+    "rules formalization"
+   ],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 15
+  },
+  {
+   "id": "Kalah/Kalah64",
+   "game": "Kalah",
+   "title": "Kalah(6,4) is a first-player win",
+   "category": "certified-solver",
+   "tier": 3,
+   "status": "proposed",
+   "literature": "known",
+   "description": "Kalah with 6 pits per side and 4 seeds per pit. Watch the rule variants (empty\ncapture, end-of-game sweep): state which one you formalize. Kalah grants extra\nturns, which `GameTheory.Game` supports (turn is part of the position).",
+   "references": [
+    "G. Irving, J. Donkers, J. Uiterwijk, 'Solving Kalah', ICGA Journal 23 (2000)."
+   ],
+   "needs": [
+    "rules formalization"
+   ],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 40
+  },
+  {
+   "id": "Kalah/SmallBoards",
+   "game": "Kalah",
+   "title": "Solve Kalah(m,n) for small m, n",
+   "category": "certified-solver",
+   "tier": 1,
+   "status": "proposed",
+   "literature": "known",
+   "description": "Formalize Kalah and prove the value of Kalah(2,2), Kalah(3,3), … by kernel\nsearch. Good practice before Kalah(6,4).",
+   "references": [
+    "G. Irving, J. Donkers, J. Uiterwijk, 'Solving Kalah', ICGA Journal 23 (2000)."
+   ],
+   "needs": [
+    "rules formalization"
+   ],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 5
+  },
+  {
+   "id": "KuhnPoker/Value",
+   "game": "KuhnPoker",
+   "title": "Kuhn poker: the game value is −1/18 for the first player",
+   "category": "imperfect-information",
+   "tier": 2,
+   "status": "proposed",
+   "literature": "known",
+   "description": "Three-card poker with one betting round: the smallest game where bluffing appears\nin equilibrium. Prove the value and the family of equilibria (first player bluffs\nwith the Jack with probability α ∈ [0, 1/3]).",
+   "references": [
+    "H. W. Kuhn, 'A simplified two-person poker', Contributions to the Theory of Games I (1950)."
+   ],
+   "needs": [
+    "extensive-form games with information sets"
+   ],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 15
+  },
+  {
+   "id": "MNK/CornerFork",
+   "game": "MNK",
+   "title": "Tic-tac-toe: turn two threats into a forced win",
+   "category": "forced-lines",
+   "tier": 0,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Play s0, s1, s4, s8 in row-major numbering. Find X's fork, then show what X\ndoes after each legal reply. A proof can also use the verified minimax solver.",
+   "references": [
+    "Games/TicTacToe/README.md (worked board and exercise)"
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 2
+  },
+  {
+   "id": "MNK/Gomoku",
+   "game": "MNK",
+   "title": "Freestyle gomoku (15×15, five or more) is a first-player win",
+   "category": "certified-solver",
+   "tier": 4,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Solved by Allis with threat-space search and proof-number search. A kernel\nproof needs a certificate format for threat sequences far beyond brute force.",
+   "references": [
+    "L. V. Allis, Searching for Solutions in Games and Artificial Intelligence, PhD thesis, 1994."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 100
+  },
+  {
+   "id": "MNK/StrategyStealing",
+   "game": "MNK",
+   "title": "Strategy stealing: no m,n,k-game is a second-player win",
+   "category": "forced-lines",
+   "tier": 2,
+   "status": "formalized",
+   "literature": "known",
+   "description": "A pure-reasoning proof for *all* m, n, k at once. You need a monotonicity lemma\n('an extra own stone never hurts') and the classic strategy-stealing argument.",
+   "references": [
+    "J. Nash (Hex, 1949); see Berlekamp–Conway–Guy, Winning Ways, ch. 22."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 15
+  },
+  {
+   "id": "MNK/TicTacToeDraw",
+   "game": "MNK",
+   "title": "Tic-tac-toe is a draw",
+   "category": "certified-solver",
+   "tier": 1,
+   "status": "solved",
+   "literature": "known",
+   "description": "From the empty 3×3 board, X and O can each guarantee at least a draw.\nThe proof produces a strategy for each side. Lean checks the score at each leaf,\nthe chosen move at each friendly turn and all legal moves at each opposing turn.",
+   "references": [
+    "Folklore."
+   ],
+   "needs": [],
+   "solved_by": [
+    "aviadr1"
+   ],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "OpenAI Codex",
+   "videos": [],
+   "points": 5
+  },
+  {
+   "id": "Nim/Bouton",
+   "game": "Nim",
+   "title": "Bouton's theorem: the player to move loses Nim iff the nim-sum is 0",
+   "category": "forced-lines",
+   "tier": 1,
+   "status": "formalized",
+   "literature": "known",
+   "description": "The founding theorem of combinatorial game theory. Needs XOR lemmas\n(`Nat.xor` is in core) and the P/N-position technique from `SubtractionGame/Mod4`.",
+   "references": [
+    "C. L. Bouton, 'Nim, a game with a complete mathematical theory', Ann. of Math. 3 (1901)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 5
+  },
+  {
+   "id": "Othello/Othello4",
+   "game": "Othello",
+   "title": "4×4 Othello is a second-player win",
+   "category": "certified-solver",
+   "tier": 2,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Small enough for a well-engineered kernel search: try `Game.valueIs_of_solve`\nfirst, then add move ordering / transpositions if it is too slow.",
+   "references": [
+    "Folklore; see J. Feinstein, 'Amenor wins world 6x6 championships!', British Othello Federation newsletter, 1993."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 15
+  },
+  {
+   "id": "Othello/Othello6",
+   "game": "Othello",
+   "title": "6×6 Othello is a second-player win",
+   "category": "certified-solver",
+   "tier": 3,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Feinstein (1993) found perfect play gives white a 16–20 win. Needs a compact,\ncheckable proof tree.",
+   "references": [
+    "J. Feinstein, British Othello Federation newsletter, July 1993."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 40
+  },
+  {
+   "id": "Othello/Othello8",
+   "game": "Othello",
+   "title": "8×8 Othello is a draw",
+   "category": "certified-solver",
+   "tier": 4,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Weakly solved by computer in 2023 (Takizawa). Turning that computation into a\nkernel-checkable certificate is a moonshot.",
+   "references": [
+    "H. Takizawa, 'Othello is Solved', arXiv:2310.19387, 2023."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 100
+  },
+  {
+   "id": "RockPaperScissors/UniformEquilibrium",
+   "game": "RockPaperScissors",
+   "title": "Uniform mixing is a Nash equilibrium of rock–paper–scissors",
+   "category": "imperfect-information",
+   "tier": 0,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Your first Lean proof. Hint: unfold the statement and let the kernel compute.",
+   "references": [
+    "J. von Neumann, 'Zur Theorie der Gesellschaftsspiele', 1928."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 2
+  },
+  {
+   "id": "RockPaperScissors/UniqueEquilibrium",
+   "game": "RockPaperScissors",
+   "title": "The uniform equilibrium of rock–paper–scissors is unique",
+   "category": "imperfect-information",
+   "tier": 1,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Why bluffing must be balanced: any bias is exploitable. Prove that equilibrium\nweights must be equal, using the pure-deviation inequalities (linear arithmetic\nover `Int`; `omega` cannot multiply variables, so you will need some\n`Int.mul_le_mul` lemmas).",
+   "references": [
+    "J. von Neumann, 1928."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 5
+  },
+  {
+   "id": "RubiksCube/GodsNumber",
+   "game": "RubiksCube",
+   "title": "God's number is 20: every cube position is solvable in ≤ 20 face turns",
+   "category": "certified-solver",
+   "tier": 4,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Proved in 2010 with ~35 CPU-years of computation. A kernel proof needs new ideas\nfor compressing the certificate (cosets of ⟨U,D,R2,L2,F2,B2⟩, symmetry, …).",
+   "references": [
+    "T. Rokicki, H. Kociemba, M. Davidson, J. Dethridge, 'The diameter of the Rubik's Cube group is twenty', SIAM J. Discrete Math. 27 (2013)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 100
+  },
+  {
+   "id": "RubiksCube/PocketGodsNumber",
+   "game": "RubiksCube",
+   "title": "2×2×2 cube: God's number is 11 (half-turn metric)",
+   "category": "certified-solver",
+   "tier": 3,
+   "status": "formalized",
+   "literature": "known",
+   "description": "3,674,160 positions. The upper bound needs a checkable distance table; the\nlower bound needs a position plus a proof that no ≤10-move sequence solves it.",
+   "references": [
+    "Well known; see e.g. Jaap's Puzzle Page, 'Pocket Cube'."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 40
+  },
+  {
+   "id": "RubiksCube/PreserveCrossEdge",
+   "game": "RubiksCube",
+   "title": "Rubik’s Cube: keep the down-right white cross edge in place",
+   "category": "combinatorics",
+   "tier": 0,
+   "status": "formalized",
+   "literature": "known",
+   "description": "After matching a daisy petal with the front center, turn F2. Prove that a\npreviously solved down-right edge stays solved. The theorem alignedPetal in\nGames/RubiksCube/Moves.lean shows the corresponding calculation for the front edge.",
+   "references": [
+    "https://rubiks.com/solve-guide",
+    "Games/RubiksCube/README.md (white cross exercise)"
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 2
+  },
+  {
+   "id": "RubiksCube/SingleCornerTwist",
+   "game": "RubiksCube",
+   "title": "Rubik's cube: a single twisted corner is unreachable",
+   "category": "combinatorics",
+   "tier": 1,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Invariant: sum of corner orientations mod 3.",
+   "references": [
+    "D. Singmaster, Notes on Rubik's Magic Cube, 1981."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 5
+  },
+  {
+   "id": "RubiksCube/SingleEdgeFlip",
+   "game": "RubiksCube",
+   "title": "Rubik's cube: a single flipped edge is unreachable",
+   "category": "combinatorics",
+   "tier": 1,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Find the invariant (sum of edge orientations mod 2), show every face turn\npreserves it, and conclude.",
+   "references": [
+    "D. Singmaster, Notes on Rubik's Magic Cube, 1981."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 5
+  },
+  {
+   "id": "RubiksCube/SuperflipTwenty",
+   "game": "RubiksCube",
+   "title": "The superflip needs at least 20 face turns",
+   "category": "certified-solver",
+   "tier": 3,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Reid (1995) proved the lower bound with a computer search using symmetry.",
+   "references": [
+    "M. Reid, 'Superflip requires 20 face turns', Cube Lovers mailing list, 1995."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 40
+  },
+  {
+   "id": "RubiksCube/TwoEdgeSwap",
+   "game": "RubiksCube",
+   "title": "Rubik's cube: swapping exactly two edges is impossible",
+   "category": "combinatorics",
+   "tier": 1,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Invariant: parity(corner permutation) = parity(edge permutation). You will\nneed a definition of permutation parity and its behaviour under composition.",
+   "references": [
+    "D. Singmaster, Notes on Rubik's Magic Cube, 1981."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 5
+  },
+  {
+   "id": "SpragueGrundy/Theorem",
+   "game": "SpragueGrundy",
+   "title": "Sprague–Grundy: every impartial game is equivalent to a Nim heap",
+   "category": "combinatorics",
+   "tier": 2,
+   "status": "proposed",
+   "literature": "known",
+   "description": "Needs disjunctive sums of games and game equivalence on top of `GameTheory.Game`.\nUnlocks a large family of problems (Kayles, Dawson's chess, Grundy's game, …).",
+   "references": [
+    "R. Sprague, 1935; P. M. Grundy, 1939."
+   ],
+   "needs": [
+    "game sums in GameTheory"
+   ],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 15
+  },
+  {
+   "id": "SubtractionGame/Bachet",
+   "game": "SubtractionGame",
+   "title": "Bachet's game: removing 1..m stones, second player wins iff (m+1) ∣ n",
+   "category": "forced-lines",
+   "tier": 0,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Generalise the worked example `SubtractionGame/Mod4` from `{1,2,3}` to `{1,…,m}`.\nA perfect first PR: copy the structure of the Mod4 solution.",
+   "references": [
+    "C. G. Bachet, Problèmes plaisans et délectables, 1612."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 2
+  },
+  {
+   "id": "SubtractionGame/Mod4",
+   "game": "SubtractionGame",
+   "title": "{1,2,3} subtraction game: second player wins iff n ≡ 0 (mod 4)",
+   "category": "forced-lines",
+   "tier": 0,
+   "status": "solved",
+   "literature": "known",
+   "description": "Worked example showing the whole loop: rules → frozen statement → proof → audit.\nRead `Solutions/SubtractionGame/Mod4.lean` before your first contribution.",
+   "references": [
+    "Folklore (the '21 game')."
+   ],
+   "needs": [],
+   "solved_by": [
+    "aviadr1"
+   ],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "Claude Opus 5.5",
+   "videos": [],
+   "points": 2
+  },
+  {
+   "id": "Taki/OpenHandSolver",
+   "game": "Taki",
+   "title": "Taki: certified solutions for open-hand 2-player endgames",
+   "category": "certified-solver",
+   "tier": 2,
+   "status": "proposed",
+   "literature": "open",
+   "description": "Formalize Taki (the Israeli shedding game: Stop, Plus, Change Direction, Change\nColour, King, Taki/Super-Taki) and prove who wins small open-hand 2-player endgames.\nThe Taki card (play a run of one colour) makes this richer than UNO.",
+   "references": [],
+   "needs": [
+    "rules formalization"
+   ],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 15
+  },
+  {
+   "id": "Uno/OpenHandPlayout",
+   "game": "Uno",
+   "title": "UNO: playing out a single-colour-or-number hand",
+   "category": "combinatorics",
+   "tier": 1,
+   "status": "proposed",
+   "literature": "known",
+   "description": "Polynomial special case: if all cards in a hand share one colour, or there are only two\ncolours, characterise exactly when the hand can be played out in one sequence, and prove it.",
+   "references": [
+    "E. Demaine et al., 'UNO is hard, even for a single player', FUN 2010 (tractable cases)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 5
+  },
+  {
+   "id": "Uno/SinglePlayerNPComplete",
+   "game": "Uno",
+   "title": "UNO is hard, even for a single player",
+   "category": "combinatorics",
+   "tier": 3,
+   "status": "proposed",
+   "literature": "known",
+   "description": "Deciding whether one player can play out an entire open hand (each card matching the\nprevious one in colour or number) is NP-complete. Formalize the reduction.",
+   "references": [
+    "E. Demaine, M. Demaine, R. Uehara, T. Uno, Y. Uno, 'UNO is hard, even for a single player', FUN 2010."
+   ],
+   "needs": [
+    "a small complexity-theory layer (reductions)"
+   ],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 40
+  }
+ ],
+ "leaderboard": [
+  {
+   "handle": "aviadr1",
+   "points": 7,
+   "solved": 2,
+   "videos": 0,
+   "formalized": 0,
+   "proposed": 0,
+   "achievements": [
+    "first-blood"
+   ]
+  }
+ ],
+ "rules": {
+  "propose": 1,
+  "formalize": 3,
+  "solve": {
+   "0": 2,
+   "1": 5,
+   "2": 15,
+   "3": 40,
+   "4": 100
+  },
+  "video": 5,
+  "achievements": {
+   "first-blood": {
+    "name": "🩸 First Blood",
+    "how": "Solve your first problem"
+   },
+   "ladder-climber": {
+    "name": "🪜 Ladder Climber",
+    "how": "Solve problems in three different tiers"
+   },
+   "myth-buster": {
+    "name": "💥 Myth Buster",
+    "how": "Disprove a statement"
+   },
+   "frontier": {
+    "name": "🏔️ Frontier",
+    "how": "Solve a Tier 3 problem"
+   },
+   "moonshot": {
+    "name": "🌕 Moonshot",
+    "how": "Solve a Tier 4 problem"
+   },
+   "rule-maker": {
+    "name": "📐 Rule Maker",
+    "how": "Formalize three problems"
+   },
+   "director": {
+    "name": "🎬 Director",
+    "how": "Make a video for a solved problem"
+   },
+   "full-stack": {
+    "name": "🧩 Full Stack",
+    "how": "Propose, formalize, solve and film the same problem"
+   },
+   "polymath": {
+    "name": "🎓 Polymath",
+    "how": "Solve problems in all four categories"
+   }
+  }
+ },
+ "tiers": {
+  "0": "🟢 Warm-up",
+  "1": "🔵 Classic",
+  "2": "🟣 Challenge",
+  "3": "🟠 Frontier",
+  "4": "🔴 Moonshot"
+ },
+ "categories": {
+  "forced-lines": "Strategic dominance & forced lines",
+  "imperfect-information": "Imperfect information, bluffing & epistemic logic",
+  "combinatorics": "Combinatorial & geometric bounds",
+  "certified-solver": "Certified solvers & witness checking"
+ }
+}

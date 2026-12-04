@@ -1,0 +1,13 @@
+title = "8×8 Othello is a draw"
+category = "certified-solver"
+tier = 4
+status = "formalized"
+literature = "known"
+references = ["H. Takizawa, 'Othello is Solved', arXiv:2310.19387, 2023."]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+Weakly solved by computer in 2023 (Takizawa). Turning that computation into a
+kernel-checkable certificate is a moonshot.
+"""
