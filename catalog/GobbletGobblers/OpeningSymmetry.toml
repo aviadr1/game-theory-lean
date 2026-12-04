@@ -1,12 +1,12 @@
 title = "Gobblers geometry: how many different openings are there?"
 category = "combinatorics"
 tier = 0
-status = "formalized"
+status = "solved"
 literature = "known"
 references = ["Games/GobbletGobblers/Symmetry.lean (opening orbit theorem)"]
 needs = []
 formalized_by = ["aviadr1"]
-solved_by = []
+solved_by = ["aviadr1"]
 ai_assisted = "OpenAI Codex"
 play = "gobblers"
 purpose = "Decide when two moves are the same after turning a board. Explain what prevents two genuinely different moves from matching."
