@@ -740,15 +740,13 @@
    "title": "Hex cannot end in a draw",
    "category": "combinatorics",
    "tier": 2,
-   "status": "proposed",
+   "status": "formalized",
    "literature": "known",
    "description": "A full Hex board always has exactly one winner. Gale showed this is equivalent to\nthe 2-D Brouwer fixed-point theorem. A beautiful formalization target.",
    "references": [
     "D. Gale, 'The game of Hex and the Brouwer fixed-point theorem', Amer. Math. Monthly 86 (1979)."
    ],
-   "needs": [
-    "rules formalization"
-   ],
+   "needs": [],
    "solved_by": [],
    "proposed_by": [],
    "formalized_by": [],
@@ -2138,8 +2136,8 @@
    "game": "Hex",
    "total": 3,
    "settled": 0,
-   "open": 1,
-   "proposed": 2
+   "open": 2,
+   "proposed": 1
   },
   {
    "game": "MatrixClassics",
