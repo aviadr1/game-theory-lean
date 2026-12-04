@@ -1,13 +1,10 @@
-## What this PR does
+## One contribution
 
-- [ ] ✅ Solves / ❌ disproves `<Game>/<Name>`
-- [ ] Improves an existing solution (describe what became smaller or clearer)
-- [ ] 💡 Proposes a problem
-- [ ] 📜 Formalizes a problem (new frozen statement: needs maintainer review)
-- [ ] 🎬 Adds a film (`[[videos]]` entry, see VIDEOS.md)
-- [ ] 🎲 Adds or changes game rules / `GameTheory/` infrastructure
+<!-- Start the title with [formalization], [solution], [golf], [tooling], or [video].
+For a game use Game; for a catalog entry use Game/Problem immediately after the prefix.
+For tooling, name the single improvement. See CONTRIBUTING.md. -->
 
-Link the issue or Lean statement and describe the claim in game terms.
+What one result does this PR deliver? Link the target. Explain how any supporting files serve that result.
 
 ## Argument
 

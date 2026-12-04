@@ -1,5 +1,5 @@
 # Statements, rules and foundations are the trust root: a maintainer must review them.
-# Solutions only need green CI (the kernel and #audit_solution do the reviewing).
+# All PRs also require a maintainer scope sign-off on the current head.
 /Problems/      @aviadr1
 /Games/         @aviadr1
 /GameTheory/    @aviadr1
