@@ -9,6 +9,7 @@
    "status": "formalized",
    "literature": "open",
    "description": "Ellenberg and Gijswijt proved r_3(n) = O(c^n) with base c ≈ 2.7551046. Tightening\nthe exponential base strictly below 2.7551 (stated purely in Nat arithmetic as\n1000^n * |S| ≤ C * 2755^n) is a major open problem in additive combinatorics.",
+   "purpose": "Bound how fast the largest set-free collection can grow as new attributes are added.",
    "references": [
     "J. S. Ellenberg, D. Gijswijt, 'On large subsets of F_q^n with no three-term arithmetic progression', Ann. of Math. 185 (2017)."
    ],
@@ -32,6 +33,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "In the 9-point affine plane `F_3^2`, the 4 corners `{(0,0), (0,1), (1,0), (1,1)}`\ncontain no affine line (no SET), while any 5 points must contain a collinear triple\n(each of the 4 lines through one chosen point can hold at most 1 other point).\nWarm-up rung on the cap set ladder leading to `F_3^3` (9), `F_3^4` (20), `F_3^6` (112), and `F_3^7`.",
+   "purpose": "Build four cards without a set. Why does adding any fifth card force one?",
    "references": [
     "P. Pellegrino, 'Sul massimo ordine delle calotte in S_{4,3}', Matematiche 25 (1970)."
    ],
@@ -53,6 +55,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "In the 3-attribute, 27-card SET deck (`F_3^3`), exhibit a 9-card cap set and prove\nthat any 10 cards must contain a SET (an affine line). Stepping stone between the\n2D warm-up (`CapSet/Dim2Exact`) and full 81-card SET (`CapSet/Dim4Exact`).",
+   "purpose": "Build a collection of nine and account for every possible tenth card.",
    "references": [
     "R. C. Bose, 'Mathematical theory of the symmetrical factorial design', Sankhyā 8 (1947)."
    ],
@@ -74,6 +77,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "An explicit 20-card cap set in F_3^4 (two paraboloids plus two apex points) is\nalready kernel-verified in Games/CapSet/Rules.lean. The challenge is proving the\nmatching upper bound NoCapSet 4 21 (e.g. via affine symmetry reduction or a\nverified SAT/DRAT certificate).",
+   "purpose": "The twenty-card construction supplies a lower bound. Rule out every twenty-one-card hand.",
    "references": [
     "G. Pellegrino, 'Sul massimo ordine delle calotte in S_{4,3}', Le Matematiche 25 (1970)."
    ],
@@ -97,6 +101,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Prove that the maximum cap set in `F_3^5` (243 points) has size exactly `45`:\nexhibit an explicit 45-cap and prove no 46-cap exists. Forms the critical bridge\nbetween 4D SET (`CapSet/Dim4Exact`, 20) and 6D (`CapSet/Dim6Exact`, 112).",
+   "purpose": "Find a forty-five-point construction and a matching argument that the next point is impossible.",
    "references": [
     "Y. Edel, S. Ferret, I. Landjev & L. Storme, 'The classification of the largest caps in AG(5, 3)', J. Combin. Theory Ser. A 99 (2002)."
    ],
@@ -118,6 +123,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Dimension 6 is the largest dimension where the exact maximum cap set size\nr_3(6) = 112 is known. It was established via computer search and has never been\nformally verified in Lean — an ideal benchmark for verified SAT/DRAT or\nsymmetry-quotiented certificate checkers.",
+   "purpose": "Turn a large search for a set-free collection into evidence a small checker can verify.",
    "references": [
     "A. Potechin, 'Maximal caps in AG(6, 3)', Des. Codes Cryptogr. 46 (2008)."
    ],
@@ -141,6 +147,7 @@
    "status": "formalized",
    "literature": "open",
    "description": "Dimension 7 is the smallest unresolved cap set dimension, with best-known bounds\n236 ≤ r_3(7) ≤ 288. Proving NoCapSet 7 288 sets a new world record upper bound;\na disproof exhibits a 288-cap and solves r_3(7) = 288.",
+   "purpose": "Rule out 288 points or give coordinates that anyone can check.",
    "references": [
     "A. R. Calderbank, P. C. Fishburn, 'Maximal three-independent subsets of {0,1,2}^n', Des. Codes Cryptogr. 4 (1994).",
     "H. R. Thackeray, 'A new upper bound on the size of a cap set in AG(7, 3)', arXiv:2206.09804 (2022)."
@@ -165,6 +172,7 @@
    "status": "proposed",
    "literature": "open",
    "description": "Tile placement is planar edge matching. Formalize the base tiles, then prove the\ninvariant behind the meeple rule: a feature can never come to hold meeples of a\nplayer who had none in it except through a merge. Also bound the number of distinct\nfarms on an n-tile board.",
+   "purpose": "Trace when two occupied features can legally become one. A merge can bring rivals onto a feature neither could enter directly.",
    "references": [
     "Carcassonne (Klaus-Jürgen Wrede, Hans im Glück, 2000)."
    ],
@@ -190,6 +198,7 @@
    "status": "proposed",
    "literature": "known",
    "description": "Schaeffer et al. weakly solved checkers in 2007 (Chinook, ~10¹⁴ positions\nsearched, 18 years of computation). First milestone: formalize the rules (forced\ncaptures, multi-jumps, kings, a finite draw rule). Then: small endgame databases.",
+   "purpose": "Certify a defense for both colors from the starting position, including forced jumps and the chosen draw rule.",
    "references": [
     "J. Schaeffer et al., 'Checkers is solved', Science 317 (2007)."
    ],
@@ -213,6 +222,7 @@
    "status": "proposed",
    "literature": "known",
    "description": "As KRK, with a queen: maximum distance-to-mate is 10 moves.",
+   "purpose": "Use a tablebase to distinguish forced mate from stalemate and check the worst-case distance under the stated starting conditions.",
    "references": [
     "Endgame tablebases (Thompson, Nalimov)."
    ],
@@ -236,6 +246,7 @@
    "status": "proposed",
    "literature": "known",
    "description": "From every legal KRK position with White to move, White mates in at most 16 moves,\nand this is tight. First milestone towards chess: a rules formalization restricted to\nfew pieces.",
+   "purpose": "Test a rook-mate method against every defense. Check the starting-position restrictions, including whether the rook can be lost.",
    "references": [
     "K. Thompson's endgame databases; see Haworth's DTM tables."
    ],
@@ -259,6 +270,7 @@
    "status": "proposed",
    "literature": "open",
    "description": "The moonshot. Generally believed to be a draw. Everything in this catalog is a\nstep towards making this question even approachable.",
+   "purpose": "Classify the initial position under an explicit draw rule. A complete answer needs a defense against every legal reply.",
    "references": [],
    "needs": [
     "chess rules formalization"
@@ -280,6 +292,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "The textbook strategy-stealing argument, formalized on Games/Chomp/Rules.lean\n(with 1×1 and 2×2 sanity checks verified). Fun twist: the winning strategy is\nunknown for general rectangles.",
+   "purpose": "Use the far-corner bite to show a winning opening must exist, even before identifying it.",
    "references": [
     "D. Gale, 'A curious Nim-type game', Amer. Math. Monthly 81 (1974)."
    ],
@@ -303,6 +316,7 @@
    "status": "formalized",
    "literature": "open",
    "description": "Open problem in combinatorial game theory: on any rectangular m×n Chomp board\nwith m, n ≥ 3, eating only the single furthest corner (m-1, n-1) is conjectured\nnever to be a winning opening move.",
+   "purpose": "Test the tempting smallest bite. A single rectangle where that opening wins would refute the claim.",
    "references": [
     "D. Gale, 'A curious Nim-type game', Amer. Math. Monthly 81 (1974).",
     "A. E. Brouwer et al., 'On three-rowed Chomp', Integers 5 (2005)."
@@ -327,6 +341,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "David Gale (1974) asked whether rectangular Chomp always has a unique winning\nopening move; while false in general (8×10 fails), every 3×n board has a unique\nwinning opening move. Proving this in Lean requires mastering the Brouwer et al.\ntwo-variable P-position recurrence.",
+   "purpose": "Find which first bite wins on a three-row board and explain why every other bite fails.",
    "references": [
     "A. E. Brouwer, G. Horváth, I. Molnár-Sáska, C. Szabó, 'On three-rowed Chomp', Integers 5 (2005).",
     "E. Sheiner, 'Unique Winning Opening Move in Three-Row Chomp', arXiv:2605.23837 (2026)."
@@ -351,6 +366,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Uniqueness, not just existence: in *every* Nash equilibrium of one pass, the passer\nlies with probability exactly 1/2 and the receiver calls \"true\" with probability 1/2.\nTest the equilibrium against both pure deviations and use the weights' sum. The\ninequalities are linear in each player's weights once the other is fixed.",
+   "purpose": "Try a biased mix and find the caller or passer who profits from it.",
    "references": [
     "J. von Neumann, 1928 (minimax); Cockroach Poker (2004)."
    ],
@@ -376,6 +392,7 @@
    "status": "proposed",
    "literature": "open",
    "description": "In the full game a receiver may peek and pass the card on with a new claim, so\ninformation cascades along a chain of players who each update on the claims before\nthem. With 3 players and 2 bug types, compute and prove the equilibrium\npass-vs-call frequencies.",
+   "purpose": "Track what a receiver learns from peeking and passing. An equilibrium needs the deal, permitted reports and scoring for everyone in the chain.",
    "references": [
     "Cockroach Poker (2004)."
    ],
@@ -402,6 +419,7 @@
    "status": "solved",
    "literature": "known",
    "description": "Slide a bug, name a bug, the receiver calls \"true\" or \"false\". As a zero-sum game it has\nno pure equilibrium, and lying half the time against a random caller is an equilibrium\nworth 0. Both facts are kernel-checked certificates (`checkNoPureNash`, `checkNash`).",
+   "purpose": "In a single two-outcome pass, see why any predictable claim or call has a counter.",
    "references": [
     "Cockroach Poker (Drei Magier Spiele, 2004)."
    ],
@@ -429,6 +447,7 @@
    "status": "proposed",
    "literature": "open",
    "description": "Abstract a turn as \"reveal up to k of your words\". With 9 vs 8 words left and clue\nstrengths bounded by k, prove exactly when the trailing team can still win against a\nperfect leader, and how much clue strength a comeback needs.",
+   "purpose": "Study a turn budget. This abstraction needs a source for the clue-size limit before it can guide a choice between actual clues.",
    "references": [
     "Codenames (Vlaada Chvátil, Czech Games Edition, 2015)."
    ],
@@ -452,6 +471,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "The smallest non-trivial stepping stone to full 7×6 Connect Four: on a 4-column,\n4-row board, prove that neither player can force four-in-a-row under perfect play.",
+   "purpose": "Build defenses for both seats. One drawn replay cannot establish the opening value.",
    "references": [
     "L. V. Allis, 'A Knowledge-Based Approach of Connect-Four' (1988); J. Tromp, 'Solving Connect-4 on Medium Board Sizes' (2008)."
    ],
@@ -473,6 +493,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Surprisingly, 6-column × 4-row Connect Four is a forced **second-player** win\n(even-height boards of width 6 favor Player 2 by Zugzwang!). A rich intermediate\nproof-certificate target between `ConnectFour/Board4x4Draw` (Tier 1) and full 7×6\n`ConnectFour/FirstPlayerWins` (Tier 3).",
+   "purpose": "Find where gravity forces the opener to provide a landing square for the second player.",
    "references": [
     "J. Tromp, 'Solving Connect-4 on Medium Board Sizes', ICGA Journal 31 (2008)."
    ],
@@ -494,6 +515,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Solved in 1988 (Allen; Allis, with the knowledge-based program VICTOR). ~4.5·10¹²\npositions: needs Allis-style rule-based certificates (claimeven, baseinverse, …)\nproved sound in Lean, plus a search for the remaining positions.",
+   "purpose": "Certify a winning first move on the standard board against all seven possible reply columns that remain legal.",
    "references": [
     "J. D. Allen, 1988; L. V. Allis, 'A knowledge-based approach of Connect-Four', MSc thesis, 1988.",
     "J. Tromp, John's Connect Four Playground (database of small-board results)."
@@ -516,6 +538,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Model one Coup interaction as a prior-parametrised Bayesian challenge game\n(`Games/Coup/Challenge.lean`): a player holds the claimed role with prior `p / q`\n(`0 < p < q`), gains `gain > 0` if the claim succeeds, and a challenge puts `penalty > 0`\nat stake. Whenever `p * (gain + 2 * penalty) < q * (gain + penalty)`, prove the exact\nmixed-strategy Nash equilibrium value `p * gain * (gain + 2 * penalty) / (gain + penalty)`\n(scaled by `q`).",
+   "purpose": "Derive a policy for the stated single-claim model. Applying it at a table also requires the remaining role counts, claim behavior and consequences of letting the claim stand.",
    "references": [],
    "needs": [],
    "solved_by": [],
@@ -535,6 +558,7 @@
    "status": "proposed",
    "literature": "open",
    "description": "In 2-player Coup with a reduced deck, prove that the strategy 'never claim a role you\ndon't hold' is beaten by some opponent strategy with probability > 1/2 from the\nstandard deal. Needs an extensive-form, imperfect-information framework.",
+   "purpose": "Specify the reduced deck and honest policy, then find an opponent who profits from its predictable claims. Beating one policy and proving strict dominance are distinct goals.",
    "references": [],
    "needs": [
     "extensive-form games with information sets"
@@ -556,6 +580,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "In the 3-player 1-influence Coup! Standoff (where mutual truce is unstable due to\nkingmaker attacks), construct and verify a non-product Aumann correlated equilibrium\nusing GameTheory.MultiPlayerGame achieving symmetric 1/3 survival equity (zero payoff).",
+   "purpose": "Check whether following a private recommendation can benefit all three players in the standoff. Explain how recommendations reach players before applying it to play.",
    "references": [
     "R. J. Aumann, 'Subjectivity and correlation in randomized strategies', J. Math. Econ. 1 (1974).",
     "Games/Coup/ThreePlayer.lean"
@@ -580,6 +605,7 @@
    "status": "proposed",
    "literature": "known",
    "description": "Two players, a shuffled deck of n cards with exactly one Exploding Kitten and no\nDefuse, players alternate drawing. Prove the first player explodes with probability\n⌈n/2⌉/n. First milestone for chance nodes in the framework.",
+   "purpose": "As a probability exercise, count which positions in the shuffled deck land on your turns. There is no player decision in this variant.",
    "references": [],
    "needs": [
     "chance nodes (random deals/draws) in GameTheory"
@@ -601,6 +627,7 @@
    "status": "proposed",
    "literature": "open",
    "description": "In a 2-player game with one Exploding Kitten, no Defuse, and each player holding\nsome Skip cards, characterise the optimal policy (as a function of deck size and\nSkip counts) and prove it optimal. Expected: Skip only when the kitten's\nprobability exceeds a threshold. Original problem: the answer is not known to us.",
+   "purpose": "Decide when to spend a scarce Skip using the cards left and whose turn follows. Compare saving it with playing it now.",
    "references": [],
    "needs": [
     "chance nodes (random deals/draws) in GameTheory"
@@ -622,6 +649,7 @@
    "status": "proposed",
    "literature": "open",
    "description": "The other moonshot.",
+   "purpose": "Determine the result of perfect play from the standard opening. Pin down scoring, komi and repetition rules before comparing answers.",
    "references": [],
    "needs": [
     "Go rules formalization (superko, scoring)"
@@ -643,6 +671,7 @@
    "status": "proposed",
    "literature": "known",
    "description": "Solved with area scoring and positional superko.",
+   "purpose": "Find the margin Black can guarantee under the specified scoring and ko rules. A tactical browser hint supplies a move to investigate.",
    "references": [
     "E. van der Werf, J. Uiterwijk, E. Postma, J. van den Herik, 'Solving Go on small boards', ICGA Journal 26 (2003)."
    ],
@@ -666,6 +695,7 @@
    "status": "proposed",
    "literature": "known",
    "description": "The win itself is proved in `SymmetricGame.WinsIn` form (see the solved problem\n`GobbletGobblers/OptimalWinPly`). What's left is to restate it as\n`Game.FirstPlayerWins` and prove a bridge theorem from `SymmetricGame.WinsIn` to\n`Game.Forces`. The bridge would also let other `WinsIn` results join the shared vocabulary.",
+   "purpose": "Turn a bounded winning plan into a reusable theorem about forcing a result.",
    "references": [],
    "needs": [
     "bridge theorem SymmetricGame.WinsIn → Game.Forces"
@@ -687,6 +717,7 @@
    "status": "solved",
    "literature": "known",
    "description": "From the empty board the first player forces a win within 13 plies (open with a\nLarge in the centre), and no strategy wins within 11. Both halves are checked\ncertificates quotiented by the D4 symmetry of the board.",
+   "purpose": "Follow the opening win against every defense, then exhibit a defense that rules out a faster guarantee.",
    "references": [
     "Games/GobbletGobblers/Strategy.lean (55-node winning strategy) and LowerBound.lean (1,671-node defense DAG)"
    ],
@@ -710,6 +741,7 @@
    "status": "formalized",
    "literature": "open",
    "description": "In standard 2-player 50-card Hanabi (`Games/Hanabi/Rules.lean`), players see their\npartner's hand and complete public history, never their own cards or the unseen deck.\nDetermining the optimal legal expected score across all `50!` deck shuffles is open:\nas of 2026, the strongest legal self-play AI reaches ~24.78 while open-hand cheating\nheuristics reach ~24.91 (and `< 25` because some deals are unwinnable). Prove that a\nlegal policy achieves expected score `≥ 24.8`, or disprove it with an information-theoretic\nupper bound `< 24.8`.",
+   "purpose": "Design a hinting convention that each partner can execute using only their own observations, and evaluate it over shuffled deals.",
    "references": [
     "N. Bard et al., 'The Hanabi Challenge: A New Frontier for AI Research', Artificial Intelligence 280 (2020).",
     "A. Lerer et al., 'Improving Policies via Search in Cooperative Partially Observable Games', AAAI (2020)."
@@ -732,6 +764,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Prove constructively that the first player has a winning strategy on the 3×3 Hex\nboard (for instance by opening in the center cell and pairing virtual bridges).\nA concrete stepping stone before the non-constructive `Hex/FirstPlayerWins` theorem.",
+   "purpose": "Find a bridge and supply its repair move if either connecting cell is taken.",
    "references": [
     "M. Gardner, 'Hexaflexagons and Other Mathematical Diversions' (1959)."
    ],
@@ -753,6 +786,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Strategy stealing plus no draws: a non-constructive proof. (Explicit winning\nstrategies are only known for small boards.)",
+   "purpose": "Use the connection theorem to prove that a winning strategy exists for the opener on every square board.",
    "references": [
     "J. Nash, 1949; see Gale 1979."
    ],
@@ -776,6 +810,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "A full Hex board always has exactly one winner. Gale showed this is equivalent to\nthe 2-D Brouwer fixed-point theorem. A beautiful formalization target.",
+   "purpose": "Trace the boundary between the colors to explain why a filled board must connect one pair of sides.",
    "references": [
     "D. Gale, 'The game of Hex and the Brouwer fixed-point theorem', Amer. Math. Monthly 86 (1979)."
    ],
@@ -797,6 +832,7 @@
    "status": "formalized",
    "literature": "open",
    "description": "The sharpest unresolved case of k-in-a-row on Z^2: Maker wins k = 5 (via Allis\n1994), Breaker wins k ≥ 8 (via Zetters 1980), and both k = 6 and k = 7 remain open.",
+   "purpose": "Try to cover every six-cell threat, or construct a Maker counterstrategy to the proposed defense.",
    "references": [
     "J. Beck, 'Combinatorial Games: Tic-Tac-Toe Theory', Cambridge University Press (2008)."
    ],
@@ -820,6 +856,7 @@
    "status": "formalized",
    "literature": "open",
    "description": "One of the most famous open problems in positional game theory: Maker wins\n5-in-a-row and Breaker wins 8-in-a-row on Z^2, leaving 6 and 7 open. Widely\nconjectured to be a Breaker win via finite rectangular tiling reductions.",
+   "purpose": "Can local defenses be combined so that every seven-cell segment is covered, including across tile boundaries?",
    "references": [
     "A. Csernenszky, 'The Picker–Chooser diameter game / 7-in-a-row', Theor. Comput. Sci. (2010).",
     "D. Czifra, E. Csóka, Z. Zombori, G. Makay, 'Towards solving the 7-in-a-row game', arXiv:2103.00520 (2021)."
@@ -844,6 +881,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "No pairing strategy can block 8-in-a-row on Z^2. Brouwer (as T. G. L. Zetters)\nproved Breaker still wins by tiling Z^2 with disjoint 12-cell Z-shaped sub-boards\nand solving a local auxiliary game on each tile — never formalized in Lean 4.",
+   "purpose": "Verify a defense whose local replies depend on the position within a tile.",
    "references": [
     "T. G. L. Zetters (A. E. Brouwer), 'Solution to Problem S10', Amer. Math. Monthly 87 (1980)."
    ],
@@ -867,6 +905,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Breaker blocks every 9-in-a-row on Z^2 via an explicit periodic 8×8 toroidal\npairing strategy. Directly attackable using GameTheory.breaker_wins_of_pairing\nalready proved in GameTheory/MakerBreaker.lean!",
+   "purpose": "Pair cells so each nine-cell threat contains an entire pair. Then describe Breaker’s reply to a move anywhere.",
    "references": [
     "A. W. Hales, R. I. Jewett, 'Regularity and positional games', Trans. AMS 106 (1963)."
    ],
@@ -890,6 +929,7 @@
    "status": "proposed",
    "literature": "known",
    "description": "Kalah with 6 pits per side and 4 seeds per pit. Watch the rule variants (empty\ncapture, end-of-game sweep): state which one you formalize. Kalah grants extra\nturns, which `GameTheory.Game` supports (turn is part of the position).",
+   "purpose": "On the six-pit board, certify replies through extra turns and sweeps under the chosen capture rule.",
    "references": [
     "G. Irving, J. Donkers, J. Uiterwijk, 'Solving Kalah', ICGA Journal 23 (2000)."
    ],
@@ -913,6 +953,7 @@
    "status": "proposed",
    "literature": "known",
    "description": "Formalize Kalah and prove the value of Kalah(2,2), Kalah(3,3), … by kernel\nsearch. Good practice before Kalah(6,4).",
+   "purpose": "Test how landing in your store changes the move order before building a search on more pits.",
    "references": [
     "G. Irving, J. Donkers, J. Uiterwijk, 'Solving Kalah', ICGA Journal 23 (2000)."
    ],
@@ -936,6 +977,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Three-card poker with one betting round: the smallest game where bluffing appears\nin equilibrium. Prove the value and the family of equilibria (first player bluffs\nwith the Jack with probability α ∈ [0, 1/3]).",
+   "purpose": "Decide when to bluff a Jack or call with a Queen using just the private card and public bets. Check the average over actual deals.",
    "references": [
     "H. W. Kuhn, 'A simplified two-person poker', Contributions to the Theory of Games I (1950)."
    ],
@@ -957,6 +999,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Construct and kernel-verify an exact rational behavioral Nash equilibrium across\nall 48 information sets and 24 deals of 3-player Kuhn Poker — a flagship testbed\nfor rational-snapped LP/CFR duality certificates in Lean 4.",
+   "purpose": "Find a betting policy for each seat and test whether any one player can profit by deviating.",
    "references": [
     "N. Abou Risk, D. Szafron, 'Using Counterfactual Regret Minimization to create competitive multiplayer poker agents', AAMAS (2010).",
     "D. Szafron, R. Gibson, N. Sturtevant, 'A parameterized family of equilibrium profiles for three-player Kuhn poker', AAMAS (2013)."
@@ -981,6 +1024,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "In 2-player zero-sum games, Nash equilibria are always interchangeable. Exhibit\ntwo verified behavioral Nash equilibria (s1, s2, s3) and (t1, t2, t3) of 3-player\nKuhn Poker such that mixing them into (s1, t2, t3) is strictly exploitable!",
+   "purpose": "Take policies from two different equilibria and show exactly how a third player can exploit the combination.",
    "references": [
     "D. Szafron, R. Gibson, N. Sturtevant, 'A parameterized family of equilibrium profiles for three-player Kuhn poker', AAMAS (2013)."
    ],
@@ -1004,6 +1048,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Exhibit an exact rational behavioral Nash equilibrium `(s1, s2)` for standard 2-player\n6-card Leduc Hold'em (`Games/LeducPoker/Rules.lean`, 120 deals, 2 betting rounds, 288\nreduced information sets) and prove neither player can improve against the other.\nFloating-point sequence-form LP gives `V₁ ≈ -0.085606424078`, but an exact rational\nLP-duality / CFR-snapping certificate has never been machine-checked in Lean.",
+   "purpose": "Account for how a public card changes a betting decision while keeping actions identical at histories the player cannot distinguish.",
    "references": [
     "F. Southey et al., 'Bayes' Bluff: Opponent Modelling in Poker', UAI (2005).",
     "M. Lanctot et al., 'A Unified Game-Theoretic Approach to Multiagent Reinforcement Learning', NeurIPS (2017)."
@@ -1026,6 +1071,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "On a 2×2 board where 2-in-a-row wins, the first player wins in 3 plies regardless\nof the opponent's reply. A compact warm-up for writing your first `Game.Forces`\nor `GameTheory.Solver` certificate before tackling full 3×3 tic-tac-toe.",
+   "purpose": "Explain why every possible opening wins on the third ply. Use it as a first forcing proof.",
    "references": [],
    "needs": [],
    "solved_by": [],
@@ -1045,6 +1091,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Standard 3×3 tic-tac-toe is a draw, sitting on a knife-edge: adding a single extra\ncolumn (the `(4, 3, 3)`-game) turns the game into a forced first-player win. Prove\nthis with a compact forcing strategy or certified game-tree witness.",
+   "purpose": "Identify the winning threat made possible by adding one column to ordinary tic-tac-toe.",
    "references": [
     "M. Gardner, 'Wheels, Life and Other Mathematical Amusements' (1983)."
    ],
@@ -1066,6 +1113,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Play s0, s1, s4, s8 in row-major numbering. Find X's fork, then show what X\ndoes after each legal reply. A proof can also use the verified minimax solver.",
+   "purpose": "Find the fork, then name the winning square after each possible block.",
    "references": [
     "Games/TicTacToe/README.md (worked board and exercise)"
    ],
@@ -1087,6 +1135,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Solved by Allis with threat-space search and proof-number search. A kernel\nproof needs a certificate format for threat sequences far beyond brute force.",
+   "purpose": "Build a chain of threats on the full board and check each defensive reply.",
    "references": [
     "L. V. Allis, Searching for Solutions in Games and Artificial Intelligence, PhD thesis, 1994."
    ],
@@ -1108,6 +1157,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "A pure-reasoning proof for *all* m, n, k at once. You need a monotonicity lemma\n('an extra own stone never hurts') and the classic strategy-stealing argument.",
+   "purpose": "Identify the precise rule that makes an extra friendly mark harmless, then use it to rule out a second-player forced win.",
    "references": [
     "J. Nash (Hex, 1949); see Berlekamp–Conway–Guy, Winning Ways, ch. 22."
    ],
@@ -1129,6 +1179,7 @@
    "status": "solved",
    "literature": "known",
    "description": "From the empty 3×3 board, X and O can each guarantee at least a draw.\nThe proof produces a strategy for each side. Lean checks the score at each leaf,\nthe chosen move at each friendly turn and all legal moves at each opposing turn.",
+   "purpose": "Supply a drawing defense for either seat against an opponent free to deviate.",
    "references": [
     "Folklore."
    ],
@@ -1152,6 +1203,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Matching Pennies is the smallest 2×2 zero-sum game with no pure-strategy Nash\nequilibrium. Prove that both players mixing uniformly (`50%` Heads, `50%` Tails)\nis a Nash equilibrium — a great first Lean proof in `GameTheory.MatrixGame`.",
+   "purpose": "Compare the payoff of always matching with playing either side equally often.",
    "references": [
     "J. von Neumann & O. Morgenstern, 'Theory of Games and Economic Behavior' (1944)."
    ],
@@ -1173,6 +1225,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "When a kicker scores `2` on their stronger side and `1` on their weaker side (and\n`0` if the goalkeeper guesses correctly), uniform mixing is no longer optimal.\nExhibit the exact non-uniform mixed equilibrium (`(2/3, 1/3)` vs `(1/3, 2/3)`) and\nprove the game value is `2/3`.",
+   "purpose": "Derive each mix from this variant’s published scoring table. An actual football recommendation would need measured scoring rates.",
    "references": [
     "M. J. Osborne & A. Rubinstein, 'A Course in Game Theory' (1994)."
    ],
@@ -1194,6 +1247,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "In the 5-action cyclic tournament Rock–Paper–Scissors–Lizard–Spock, prove that\nmixing uniformly `(1/5, 1/5, 1/5, 1/5, 1/5)` is not only a Nash equilibrium,\nbut the **unique** Nash equilibrium (extending `RockPaperScissors/UniqueEquilibrium`).",
+   "purpose": "Count the two wins and two losses of each gesture, then test whether any biased mixture is also safe.",
    "references": [
     "S. Kass & K. Bryla (1995); M. J. Osborne, 'An Introduction to Game Theory' (2004)."
    ],
@@ -1215,6 +1269,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "The founding theorem of combinatorial game theory. Needs XOR lemmas\n(`Nat.xor` is in core) and the P/N-position technique from `SubtractionGame/Mod4`.",
+   "purpose": "Read a position from the binary pile sizes and construct the move that restores a zero nim-sum.",
    "references": [
     "C. L. Bouton, 'Nim, a game with a complete mathematical theory', Ann. of Math. 3 (1901)."
    ],
@@ -1236,6 +1291,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Before proving Bouton's full XOR theorem for arbitrary heap lists, prove the iconic\ntwo-heap mirror strategy: whatever the first player removes from one heap, the second\nplayer mirrors from the other, winning by induction on `n`.",
+   "purpose": "Mirror the opponent’s move in the other pile and explain who gets the last stone.",
    "references": [
     "C. L. Bouton, 'Nim, a game with a complete mathematical theory', Ann. Math. 3 (1901)."
    ],
@@ -1257,6 +1313,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Small enough for a well-engineered kernel search: try `Game.valueIs_of_solve`\nfirst, then add move ordering / transpositions if it is too slow.",
+   "purpose": "Verify White’s defense through every Black reply and forced pass on the small board.",
    "references": [
     "Folklore; see J. Feinstein, 'Amenor wins world 6x6 championships!', British Othello Federation newsletter, 1993."
    ],
@@ -1278,6 +1335,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Feinstein (1993) found perfect play gives white a 16–20 win. Needs a compact,\ncheckable proof tree.",
+   "purpose": "Compress a defense for White into a certificate that still covers every legal reply.",
    "references": [
     "J. Feinstein, British Othello Federation newsletter, July 1993."
    ],
@@ -1299,6 +1357,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Weakly solved by computer in 2023 (Takizawa). Turning that computation into a\nkernel-checkable certificate is a moonshot.",
+   "purpose": "Establish what each color can guarantee from the standard opening. Midgame tactical recommendations alone cannot settle it.",
    "references": [
     "H. Takizawa, 'Othello is Solved', arXiv:2310.19387, 2023."
    ],
@@ -1320,6 +1379,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Your first Lean proof. Hint: unfold the statement and let the kernel compute.",
+   "purpose": "Test each fixed counter against a uniform opponent to see why none gains an advantage.",
    "references": [
     "J. von Neumann, 'Zur Theorie der Gesellschaftsspiele', 1928."
    ],
@@ -1341,6 +1401,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Why bluffing must be balanced: any bias is exploitable. Prove that equilibrium\nweights must be equal, using the pure-deviation inequalities (linear arithmetic\nover `Int`; `omega` cannot multiply variables, so you will need some\n`Int.mul_le_mul` lemmas).",
+   "purpose": "Start with a biased opponent and derive which gesture exploits the imbalance.",
    "references": [
     "J. von Neumann, 1928."
    ],
@@ -1362,6 +1423,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Proved in 2010 with ~35 CPU-years of computation. A kernel proof needs new ideas\nfor compressing the certificate (cosets of ⟨U,D,R2,L2,F2,B2⟩, symmetry, …).",
+   "purpose": "Certify an upper bound covering every legal scramble and a lower bound from a hardest position.",
    "references": [
     "T. Rokicki, H. Kociemba, M. Davidson, J. Dethridge, 'The diameter of the Rubik's Cube group is twenty', SIAM J. Discrete Math. 27 (2013)."
    ],
@@ -1383,6 +1445,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "3,674,160 positions. The upper bound needs a checkable distance table; the\nlower bound needs a position plus a proof that no ≤10-move sequence solves it.",
+   "purpose": "Build and check a distance table for the pocket cube using a fixed move-count convention.",
    "references": [
     "Well known; see e.g. Jaap's Puzzle Page, 'Pocket Cube'."
    ],
@@ -1404,6 +1467,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "After matching a daisy petal with the front center, turn F2. Prove that a\npreviously solved down-right edge stays solved. The theorem alignedPetal in\nGames/RubiksCube/Moves.lean shows the corresponding calculation for the front edge.",
+   "purpose": "Place a white edge with a half turn and check the previously solved edge survives.",
    "references": [
     "https://rubiks.com/solve-guide",
     "Games/RubiksCube/README.md (white cross exercise)"
@@ -1426,6 +1490,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Invariant: sum of corner orientations mod 3.",
+   "purpose": "Diagnose a physically twisted corner by tracking the sum of orientations under legal moves.",
    "references": [
     "D. Singmaster, Notes on Rubik's Magic Cube, 1981."
    ],
@@ -1447,6 +1512,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Find the invariant (sum of edge orientations mod 2), show every face turn\npreserves it, and conclude.",
+   "purpose": "Use edge orientation to detect a cube reassembled with one edge flipped.",
    "references": [
     "D. Singmaster, Notes on Rubik's Magic Cube, 1981."
    ],
@@ -1468,6 +1534,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Reid (1995) proved the lower bound with a computer search using symmetry.",
+   "purpose": "Rule out all shorter solutions to one specified scramble.",
    "references": [
     "M. Reid, 'Superflip requires 20 face turns', Cube Lovers mailing list, 1995."
    ],
@@ -1489,6 +1556,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Invariant: parity(corner permutation) = parity(edge permutation). You will\nneed a definition of permutation parity and its behaviour under composition.",
+   "purpose": "Compare edge and corner permutation parity to diagnose an impossible swap.",
    "references": [
     "D. Singmaster, Notes on Rubik's Magic Cube, 1981."
    ],
@@ -1510,6 +1578,7 @@
    "status": "proposed",
    "literature": "open",
    "description": "The tunnel is a grid whose connectivity changes with every path card. Given a public\nhistory of placements and broken-tool plays, define what the honest miners *know*\n(true in every role assignment consistent with the history) and prove a bound: after\nhow many plays must a saboteur who blocks the path be identified?",
+   "purpose": "Try two different role assignments against the same public history. An unusual tunnel move identifies someone only if one assignment is ruled out.",
    "references": [
     "Saboteur (Frederic Moyersoen, Amigo, 2004)."
    ],
@@ -1535,6 +1604,7 @@
    "status": "proposed",
    "literature": "open",
    "description": "Encode a vote and mission history as boolean constraints on the hidden role\nassignment. Build a checker, proved sound, that accepts a certificate (a small set of\nconstraints) proving \"player X is a fascist/spy\". Then prove a size bound for\nminimal certificates on 5-player games.",
+   "purpose": "Choose one rule set and find a public history that excludes every innocent assignment for a player. Votes that either side could legally cast leave ambiguity.",
    "references": [
     "Secret Hitler (Goat, Wolf & Cabbage, 2016); The Resistance: Avalon (2012)."
    ],
@@ -1558,6 +1628,7 @@
    "status": "proposed",
    "literature": "open",
    "description": "A challenger must flip their own stack first. Prove the forced-line facts (with a\nskull-free own stack and a bid no larger than the roses you can see, you win) and\nthen the two-player bidding equilibrium: the threshold at which raising beats passing.",
+   "purpose": "Use the roses you placed yourself to bound a safe bid. A bid beyond those known roses needs additional evidence.",
    "references": [
     "Skull (Hervé Marly, Lui-même, 2011)."
    ],
@@ -1583,6 +1654,7 @@
    "status": "proposed",
    "literature": "open",
    "description": "A solitaire resource-conversion engine: take gems, buy cards that give permanent\ndiscounts. Over all deals of the standard deck, prove the minimum number of turns to\nreach 15 points (an upper bound by an explicit line, a lower bound by a counting\nargument), plus the token-conservation invariants of the bank.",
+   "purpose": "Construct a fast purchase order and prove why discounts and turn costs prevent a faster one on the specified deals.",
    "references": [
     "Splendor (Marc André, Space Cowboys, 2014)."
    ],
@@ -1606,6 +1678,7 @@
    "status": "proposed",
    "literature": "known",
    "description": "Needs disjunctive sums of games and game equivalence on top of `GameTheory.Game`.\nUnlocks a large family of problems (Kayles, Dawson's chess, Grundy's game, …).",
+   "purpose": "Replace a component game by its equivalent Nim heap to choose a move in a sum of games.",
    "references": [
     "R. Sprague, 1935; P. M. Grundy, 1939."
    ],
@@ -1629,6 +1702,7 @@
    "status": "formalized",
    "literature": "open",
    "description": "As of 2026, all Sprouts positions 1 ≤ n ≤ 62 have been solved computationally;\nn = 63 (≡ 3 mod 6) is the smallest open starting position. Proving or refuting\nSproutsWins (initialState 63) breaks the current computational frontier.",
+   "purpose": "Represent the faces and remaining line ends so a verifier can check the winner from 63 starting spots.",
    "references": [
     "T. Čížek, M. Balko, M. Schmid, 'SPOTS: Solving Sprouts up to n = 62', AAAI (2026)."
    ],
@@ -1652,6 +1726,7 @@
    "status": "formalized",
    "literature": "open",
    "description": "Formalized via the exact planar combinatorial-map (boundary-region) representation\nin Games/Sprouts/Rules.lean (with 3n-1 termination and n=1 verified). Verified\ncomputationally for 89 values up to n=104 (including all n ≤ 62), open for general n.",
+   "purpose": "Explain a proposed pattern across starting sizes or produce a certified counterexample.",
    "references": [
     "D. Applegate, G. Jacobson, D. Sleator, 'Computer analysis of Sprouts', CMU-CS-91-144 (1991).",
     "J. Lemoine, S. Viennot, 'Nimbers are inevitable', Theor. Comput. Sci. 462 (2012).",
@@ -1677,6 +1752,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Generalise the worked example `SubtractionGame/Mod4` from `{1,2,3}` to `{1,…,m}`.\nA perfect first PR: copy the structure of the Mod4 solution.",
+   "purpose": "Derive the target pile size as the move limit changes and supply the reply restoring it.",
    "references": [
     "C. G. Bachet, Problèmes plaisans et délectables, 1612."
    ],
@@ -1698,6 +1774,7 @@
    "status": "solved",
    "literature": "known",
    "description": "Worked example showing the whole loop: rules → frozen statement → proof → audit.\nRead `Solutions/SubtractionGame/Mod4.lean` before your first contribution.",
+   "purpose": "Pair your move with your opponent’s so each pair takes four stones and leaves you the last.",
    "references": [
     "Folklore (the '21 game')."
    ],
@@ -1721,6 +1798,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Opening with any prime p ≥ 5 wins Sylver Coinage by a non-constructive\nstrategy-stealing argument via the Frobenius number p*q - p - q. Finding an\nexplicit constructive strategy for p = 5 or 7 remains open.",
+   "purpose": "Prove that a prime opening admits a winning continuation even when the argument gives no explicit next move.",
    "references": [
     "E. R. Berlekamp, J. H. Conway, R. K. Guy, 'Winning Ways for Your Mathematical Plays', Vol. 3."
    ],
@@ -1744,6 +1822,7 @@
    "status": "formalized",
    "literature": "open",
    "description": "Every composite opening with a prime factor p ≥ 5 loses (Player 2 plays p), and\nevery 3-smooth opening below 16 loses. By Dickson's Lemma at most finitely many\ncomposite openings can win, but it is open whether any composite winning opening exists.",
+   "purpose": "Identify when answering with a prime factor refutes a composite opening and handle the remaining cases.",
    "references": [
     "R. K. Guy, 'Twenty questions concerning Conway's sylver coinage', Amer. Math. Monthly 83 (1976)."
    ],
@@ -1767,6 +1846,7 @@
    "status": "formalized",
    "literature": "open",
    "description": "16 is the smallest starting move in Sylver Coinage whose winner under optimal\nplay is unknown (all smaller openings 1..15 are resolved). Either a proof\n(OpeningWins 16) or a disproof (¬ OpeningWins 16) resolves Conway's famous prize.",
+   "purpose": "Give a verifiable winning plan for one side after 16 is named.",
    "references": [
     "E. R. Berlekamp, J. H. Conway, R. K. Guy, 'Winning Ways for Your Mathematical Plays', Vol. 3.",
     "R. K. Guy, 'Twenty questions concerning Conway's sylver coinage', Amer. Math. Monthly 83 (1976)."
@@ -1791,6 +1871,7 @@
    "status": "proposed",
    "literature": "open",
    "description": "Formalize Taki (the Israeli shedding game: Stop, Plus, Change Direction, Change\nColour, King, Taki/Super-Taki) and prove who wins small open-hand 2-player endgames.\nThe Taki card (play a run of one colour) makes this richer than UNO.",
+   "purpose": "With both hands visible, choose when to spend a color run and verify the endgame against every reply.",
    "references": [],
    "needs": [
     "rules formalization"
@@ -1812,6 +1893,7 @@
    "status": "proposed",
    "literature": "open",
    "description": "Blocking a destination ticket is a minimum cut. For the USA map, prove the minimum\nnumber of trains an opponent must spend to disconnect a given ticket (e.g. Los\nAngeles–New York) and the shortest completion length, with certificates checked in\nthe kernel.",
+   "purpose": "Exhibit a blocking set of routes and a lower bound on its train cost. Check double-route rules and player count for the chosen map.",
    "references": [
     "Ticket to Ride (Alan R. Moon, Days of Wonder, 2004)."
    ],
@@ -1837,6 +1919,7 @@
    "status": "proposed",
    "literature": "known",
    "description": "Polynomial special case: if all cards in a hand share one colour, or there are only two\ncolours, characterise exactly when the hand can be played out in one sequence, and prove it.",
+   "purpose": "Find a legal ordering of a restricted hand or identify the mismatch that prevents one.",
    "references": [
     "E. Demaine et al., 'UNO is hard, even for a single player', FUN 2010 (tractable cases)."
    ],
@@ -1858,6 +1941,7 @@
    "status": "proposed",
    "literature": "known",
    "description": "Deciding whether one player can play out an entire open hand (each card matching the\nprevious one in colour or number) is NP-complete. Formalize the reduction.",
+   "purpose": "Explain why finding a shedding order can be computationally difficult even with all cards visible.",
    "references": [
     "E. Demaine, M. Demaine, R. Uehara, T. Uno, Y. Uno, 'UNO is hard, even for a single player', FUN 2010."
    ],
@@ -1881,6 +1965,7 @@
    "status": "proposed",
    "literature": "open",
    "description": "Multi-player interrupt stacks with passive modifiers (\"whenever a card is played…\").\nState the resolution procedure formally and prove it always terminates with a unique\noutcome (no deadlock, no infinite trigger loop) for a defined card set. Or find a\ncombination of real cards that loops, and disprove it.",
+   "purpose": "Follow a concrete chain of triggers and show what must decrease at every step, or exhibit a legal loop.",
    "references": [
     "Here to Slay rulebook (Unstable Games, 2020): challenges and modifiers."
    ],
@@ -1906,6 +1991,7 @@
    "status": "solved",
    "literature": "open",
    "description": "A played card can be answered with a Neigh, which can be Neighed, and so on: a LIFO\nstack where each reaction cancels the one below. With `a` Neighs for the card's owner\nand `b` for the opponent, the card resolves exactly when `b ≤ a`. Proved for all hand\nsizes by induction on the Neighs left. The same proof covers Exploding Kittens' Nope chains.",
+   "purpose": "Decide whether you can keep a card in play through the last available counter.",
    "references": [
     "Unstable Unicorns rulebook (TeeTurtle, 2017): Neigh cards."
    ],
@@ -1933,6 +2019,7 @@
    "status": "formalized",
    "literature": "open",
    "description": "A Super Neigh cannot be Neighed, so it ends the exchange. Prove the exact winning\ncondition: the owner wins iff the opponent has no Super Neigh and the owner either\nholds one or has at least as many Neighs. The formula was checked against the\nminimax solver for all hands up to 4 Neighs and 2 Super Neighs each.\nHint: generalise `Solutions/UnstableUnicorns/NeighWar.lean`.",
+   "purpose": "Compare two counter wars that differ by a single unanswerable card.",
    "references": [
     "Unstable Unicorns rulebook (TeeTurtle, 2017): Super Neigh."
    ],
@@ -1958,6 +2045,7 @@
    "status": "proposed",
    "literature": "open",
    "description": "The night is a fixed pipeline of permutations (Robber swaps, Troublemaker swaps,\nSeer peeks). Model it as permutations of the role vector, and prove which final roles\nare uniquely determined if everyone reports truthfully, for the 3-player base set\n(+3 centre cards). Bonus: show a lying Werewolf can always make two worlds look alike.",
+   "purpose": "Track cards through the night actions. Compare different hidden assignments that fit the same reports under the stated truthfulness assumption.",
    "references": [
     "One Night Ultimate Werewolf (Bézier Games, 2014)."
    ],
@@ -1983,6 +2071,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Prove Wythoff's 1907 characterization of all losing (P-)positions of Wythoff's Nim\nin pure natural-number arithmetic: `(a, b)` is a second-player win iff `x = min a b`\nand `k = max a b - x` satisfy `k ≤ x` and `(2x - k)² ≤ 5k² < (2x - k + 2)²`,\nequivalently `(x, y) = (⌊k·φ⌋, ⌊k·φ²⌋)` for the golden ratio `φ = (1 + √5) / 2`.",
+   "purpose": "Use the losing-pair formula to choose between taking from one pile and taking equally from both.",
    "references": [
     "W. A. Wythoff, 'A modification of the game of Nim', Nieuw Arch. Wiskunde 7 (1907)."
    ],
@@ -2004,6 +2093,7 @@
    "status": "formalized",
    "literature": "known",
    "description": "Prove that `(1, 2)` is the first non-trivial losing (P-)position of Wythoff's Nim:\nevery legal move leaves a position from which the second player wins immediately on\nthe next turn. A bite-sized stepping stone to the full Beatty characterization.",
+   "purpose": "Try every move from piles of one and two and find the opponent’s immediate finish.",
    "references": [
     "W. A. Wythoff, 'A modification of the game of Nim', Nieuw Arch. Wiskunde 7 (1907)."
    ],

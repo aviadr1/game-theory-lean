@@ -399,6 +399,7 @@ function problemRow(p, catalog) {
   const body = element("div", undefined, "question-body");
   body.hidden = true;
   if (p.art) body.append(challengeArt(p));
+  if (p.purpose) body.append(element("p", p.purpose, "challenge-purpose"));
   body.append(
     element("p", p.description),
     element(

@@ -54,7 +54,7 @@ REQUIRED = {
     "title": str, "category": str, "tier": int, "status": str, "literature": str,
     "references": list, "needs": list, "solved_by": list, "ai_assisted": str, "description": str,
 }
-OPTIONAL = {"proposed_by": list, "formalized_by": list, "videos": list}
+OPTIONAL = {"purpose": str, "proposed_by": list, "formalized_by": list, "videos": list}
 VIDEO_FIELDS = {"url": str, "title": str, "by": list, "tool": str}
 
 # ------------------------------------------------------------------ scoring
@@ -97,11 +97,14 @@ HANDLE_RE = re.compile(r"^[A-Za-z0-9-]+$")
 
 
 def load() -> list[dict]:
+    # Backfill the existing ladder without rewriting accepted contribution records.
+    legacy_purposes = json.loads((ROOT / "scripts/challenge_purposes.json").read_text())
     entries = []
     for path in sorted(CATALOG.rglob("*.toml"), key=lambda p: p.relative_to(CATALOG).as_posix()):
         pid = path.relative_to(CATALOG).with_suffix("").as_posix()
         with path.open("rb") as f:
             data = tomllib.load(f)
+        data.setdefault("purpose", legacy_purposes.get(pid, ""))
         data["id"] = pid
         entries.append(data)
     return entries
@@ -172,6 +175,8 @@ def validate(entries: list[dict]) -> list[str]:
             errors.append(f"{where}: unknown fields {sorted(unknown)}")
         if errors and errors[-1].startswith(where):
             continue
+        if not e.get("purpose", "").strip():
+            errors.append(f"{where}: explain what a player or solver learns in the purpose field")
         if e["category"] not in CATEGORIES:
             errors.append(f"{where}: category must be one of {sorted(CATEGORIES)}")
         if e["tier"] not in TIERS:
@@ -466,6 +471,7 @@ def gen_site_json(entries: list[dict]) -> str:
         "id": e["id"], "game": e["id"].split("/")[0], "title": e["title"],
         "category": e["category"], "tier": e["tier"], "status": e["status"],
         "literature": e["literature"], "description": e["description"].strip(),
+        **({"purpose": e["purpose"].strip()} if e.get("purpose") else {}),
         "references": e["references"], "needs": e["needs"], "solved_by": e["solved_by"],
         "proposed_by": e.get("proposed_by", []), "formalized_by": e.get("formalized_by", []),
         "ai_assisted": e["ai_assisted"], "videos": e.get("videos", []),
