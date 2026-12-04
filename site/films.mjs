@@ -7,16 +7,6 @@ function anchor(label, href, className) {
   return a;
 }
 
-function youtubeId(href) {
-  let url;
-  try { url = new URL(href); } catch { return null; }
-  const id = url.hostname === "youtu.be" ? url.pathname.slice(1)
-    : ["youtube.com", "www.youtube.com", "m.youtube.com"].includes(url.hostname)
-      ? url.pathname === "/watch" ? url.searchParams.get("v") : url.pathname.match(/^\/shorts\/([^/]+)$/)?.[1]
-      : null;
-  return /^[\w-]{11}$/.test(id || "") ? id : null;
-}
-
 function showPlayer(film, id) {
   const dialog = document.createElement("dialog");
   dialog.className = "film-player";
@@ -41,11 +31,19 @@ function showPlayer(film, id) {
   dialog.showModal();
 }
 
+export function enableFilmPlayer(watch, film) {
+  if (film.youtube_id) watch.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    showPlayer(film, film.youtube_id);
+  });
+}
+
 function filmCard(film, art, compact) {
   const card = document.createElement("div");
   card.className = "film-card";
   const watch = anchor(film.title, film.url, "film-watch");
-  const id = youtubeId(film.url);
+  const id = film.youtube_id;
   if (!compact && (art || id)) {
     const image = new Image();
     image.loading = "lazy";
@@ -63,11 +61,7 @@ function filmCard(film, art, compact) {
   }
   watch.target = "_blank";
   watch.rel = "noopener";
-  if (id) watch.addEventListener("click", event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    showPlayer(film, id);
-  });
+  enableFilmPlayer(watch, film);
   const credits = document.createElement("small");
   credits.append("Film by ");
   film.by.forEach((handle, i) => {

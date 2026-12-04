@@ -154,3 +154,33 @@
     display: none;
   }
 }
+
+/* Film posters share the screening room's watch control and the catalog's card stock. */
+.film-marquee {
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: 20px;
+  color: var(--paper-card);
+  background: var(--band-deep);
+}
+.film-marquee h1 { margin: 0 0 8px; color: inherit; }
+.film-marquee p { margin: 0; color: var(--paper-card); }
+.film-collection { min-width: 0; }
+.film-collection h2 { margin: 0 0 4px; }
+.film-collection > p { margin: 0; color: var(--ink-soft); }
+.film-collection .film-cards { margin-block: 18px; }
+.film-collection .film-card {
+  padding: 10px 10px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: var(--paper-card);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.film-collection .film-watch { text-decoration: none; }
+.film-collection .film-watch:is(:hover, :focus-visible) .film-title { text-decoration: underline; }
+.film-collection .film-watch img { height: auto; aspect-ratio: 16 / 9; }
+.film-collection .film-title {
+  display: block;
+  padding: 5px 8px 3px;
+  font: 600 clamp(1.15rem, 2vw, 1.5rem)/1.2 var(--font-display);
+}
+.film-collection small { padding-inline: 8px; }
