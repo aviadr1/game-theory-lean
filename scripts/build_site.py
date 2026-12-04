@@ -327,7 +327,8 @@ def build(out: Path) -> int:
         print("\n".join(errors), file=sys.stderr)
         return 1
     data = json.loads(catalog.gen_site_json(entries))
-    (out / "catalog.json").write_text(catalog.gen_site_json(entries), encoding="utf-8")
+    for name, gen in catalog.BUILT.items():  # catalog.json, challenge-setups.json
+        (out / Path(name).relative_to("site")).write_text(gen(entries), encoding="utf-8")
     for svg in catalog.CATALOG.rglob("*.svg"):  # card art, at the paths catalog.json names
         target = out / "catalog" / svg.relative_to(catalog.CATALOG)
         target.parent.mkdir(parents=True, exist_ok=True)
