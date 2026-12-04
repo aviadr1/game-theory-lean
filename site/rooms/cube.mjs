@@ -80,7 +80,8 @@ function cubePuzzle(spec) {
       const solvedCheck = n === 2 ? C.cornersSolved : C.isSolved;
       let game;
       function fresh() {
-        const st = spec.start();
+        const scramble = view.setup?.scramble;
+        const st = scramble ? { state: C.applyAll(C.solved(), scramble), scramble } : spec.start();
         game = { state: st.state, start: st.state, scramble: st.scramble || [], history: [], states: [], cheats: 0, violations: 0, done: false };
       }
       fresh();
@@ -143,7 +144,7 @@ function cubePuzzle(spec) {
             if (won()) game.done = true;
             draw();
           });
-        if (spec.scrambleAgain)
+        if (spec.scrambleAgain && !view.setup?.scramble)
           view.button(game.done ? "Scramble again" : "Scramble", () => {
             fresh();
             view.say(`Scrambled: ${say(game.scramble)}`);

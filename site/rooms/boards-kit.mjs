@@ -98,7 +98,7 @@ export function grid(parent, { cols, count, className = "", cell, onPick, rowCla
 export function duel(view, spec) {
   const alive = liveness(view, spec.id);
   let s = spec.start(),
-    human = 1,
+    human = spec.turn(s),
     moved = 0,
     timer = null,
     recent = [];

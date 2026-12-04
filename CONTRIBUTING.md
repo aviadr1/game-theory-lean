@@ -86,6 +86,14 @@ which the same idea changes a decision. For a puzzle or research challenge, stat
 how to check an answer. A small board earns its place when it makes a tactic, counterexample,
 or proof accessible.
 
+When a challenge has a playable position, add its catalog ID to
+`site/challenge-setups.json` in a tooling PR. Set `game` to the Game room ID and
+`prompt` to the decision the player faces. Use the game's opening when it matches
+the statement, or specify the required setup (for example, two equal heaps for
+`Nim/TwoEqualHeaps`). For a theorem about a family of positions, name the
+instance the player will try. Run `python3 scripts/catalog.py generate` to
+update the ladder and the GitHub problem list.
+
 Show what the player can observe before asking for a decision. Derive odds and payoffs from
 the rules, a deal, public history, or a stated opponent policy. If several hidden hands fit the
 evidence, let “the evidence leaves both possible” be an answer. Describe what a simplified

@@ -48,7 +48,7 @@
    "videos": [],
    "points": 2,
    "art": "catalog/CapSet/Dim2Exact.svg",
-   "play": "games.html?game=cap",
+   "play": "games.html?game=cap&challenge=CapSet/Dim2Exact",
    "plain": "Take a mini SET deck with only 2 features, so 9 cards. What is the largest hand with no SET in it? The answer is 4: four 'corner' cards avoid every SET, but any 5 cards are forced to contain one. It is the warm-up rung of a ladder that quickly becomes very hard.",
    "math": "r₃(2) = 4: there is a 4-element cap set in F₃² (no three distinct points with x + y + z = 0), and every cap set in F₃² has fewer than 5 elements."
   },
@@ -73,7 +73,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/CapSet/Dim3Exact.svg",
-   "play": "games.html?game=cap-3",
+   "play": "games.html?game=cap-3&challenge=CapSet/Dim3Exact",
    "plain": "A SET deck with 3 features has 27 cards. The claim is that you can hold 9 cards with no SET among them, but any 10 cards must contain a SET. The next rung after the 9-card warm-up, on the way to the real 81-card game.",
    "math": "r₃(3) = 9: there is a 9-element cap set in F₃³ (no three distinct points with x + y + z = 0), and every cap set in F₃³ has fewer than 10 elements."
   },
@@ -100,7 +100,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/CapSet/Dim4Exact.svg",
-   "play": "games.html?game=cap-4",
+   "play": "games.html?game=cap-4&challenge=CapSet/Dim4Exact",
    "plain": "In the real game of SET (81 cards, 4 features), what is the largest number of cards that can be on the table with no SET? The answer is 20: there is a 20-card layout with no SET, and any 21 cards always contain one. Finding the 20 is easy for a computer; proving 21 is impossible is the hard part.",
    "math": "r₃(4) = 20: there is a 20-element cap set in F₃⁴ (no three distinct points with x + y + z = 0), and every cap set in F₃⁴ has fewer than 21 elements (Pellegrino 1970)."
   },
@@ -236,7 +236,7 @@
    "videos": [],
    "points": 100,
    "art": "catalog/Checkers/Draw.svg",
-   "play": "games.html?game=checkers",
+   "play": "games.html?game=checkers&challenge=Checkers/Draw",
    "plain": "Checkers (8x8 draughts) was solved in 2007 after 18 years of computer work: with perfect play by both sides, the game is a draw. The first goal here is to write down the full rules exactly (forced captures, multi-jumps, kings, a draw rule), then verify small endgames, on the long road to a checked proof.",
    "math": "Proposed: in 8×8 English draughts (forced captures, multi-jumps, kings, a finite draw rule), both players can force at least a draw from the initial position (Schaeffer et al. 2007)."
   },
@@ -263,7 +263,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/Chess/KQKMateIn10.svg",
-   "play": "games.html?game=chess-kqk",
+   "play": "games.html?game=chess-kqk&challenge=Chess/KQKMateIn10",
    "plain": "With a king and a queen against a lone king, the stronger side can always force checkmate. Endgame databases show it never takes more than 10 moves with best play. The challenge is to prove this with the full chess rules for these three pieces.",
    "math": "Proposed: from every legal KQK position with White (K+Q) to move, White can force checkmate in at most 10 moves, and 10 is attained (maximal distance-to-mate)."
   },
@@ -290,7 +290,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/Chess/KRKMateIn16.svg",
-   "play": "games.html?game=chess-krk",
+   "play": "games.html?game=chess-krk&challenge=Chess/KRKMateIn16",
    "plain": "A king and a rook can always checkmate a lone king, and endgame tables say it never takes more than 16 moves with best play, with some positions needing all 16. Proving this formally is the first step towards reasoning about real chess.",
    "math": "Proposed: from every legal KRK position with White (K+R) to move, White can force checkmate in at most 16 moves, and this bound is tight."
   },
@@ -315,7 +315,7 @@
    "videos": [],
    "points": 100,
    "art": "catalog/Chess/Value.svg",
-   "play": "games.html?game=chess",
+   "play": "games.html?game=chess&challenge=Chess/Value",
    "plain": "The biggest question in board games: if both sides play perfectly, does chess end in a win for White, a win for Black, or a draw? Most people believe it is a draw, but nobody can prove it. Everything else in this collection is a small step towards making this question approachable.",
    "math": "Open problem: determine the game-theoretic value of chess from the initial position (White win, draw, or Black win); conjectured to be a draw."
   },
@@ -342,7 +342,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/Chomp/FirstPlayerWins.svg",
-   "play": "games.html?game=chomp-4x6",
+   "play": "games.html?game=chomp&challenge=Chomp/FirstPlayerWins",
    "plain": "Chomp is played on a chocolate bar whose corner square is poisoned. Players take turns biting a square plus everything above and to the right of it; whoever must eat the poison loses. On any bar bigger than one square, the first player can always win. The surprise: the proof shows a winning strategy exists without telling you what it is.",
    "math": "For all m, n ≥ 1 with (m, n) ≠ (1, 1), the first player has a forced win (in finitely many plies) in Chomp on the m × n rectangle, where leaving only the poisoned square (0,0) wins for the mover."
   },
@@ -370,7 +370,7 @@
    "videos": [],
    "points": 100,
    "art": "catalog/Chomp/GaleTopElementConjecture.svg",
-   "play": "games.html?game=chomp-4x6",
+   "play": "games.html?game=chomp&challenge=Chomp/GaleTopElementConjecture",
    "plain": "In Chomp, one natural first move is the tiniest possible bite: just the single square in the far corner. David Gale conjectured in 1974 that on any bar at least 3 by 3, this smallest bite is never a winning opening. It is still unproved.",
    "math": "Open problem (Gale): for all m, n ≥ 3, biting only the far corner (m−1, n−1) of the m × n Chomp rectangle is not a winning opening move, i.e. after it the second player (now to move) has a forced win."
   },
@@ -398,7 +398,7 @@
    "videos": [],
    "points": 40,
    "art": "catalog/Chomp/ThreeByNUniqueOpening.svg",
-   "play": "games.html?game=chomp",
+   "play": "games.html?game=chomp&challenge=Chomp/ThreeByNUniqueOpening",
    "plain": "On a Chomp bar with 3 rows and any number of columns, there is exactly one winning first bite, never two. This is not true in general: an 8 by 10 bar has more than one. Proving it for every length needs a careful description of the losing positions.",
    "math": "For every n ≥ 1, the 3 × n Chomp rectangle (3 rows of length n) has exactly one winning opening move (r, c): ∃! m such that m is legal and either leaves only the poisoned square or leaves a position from which the opponent has no forced win."
   },
@@ -540,7 +540,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/ConnectFour/Board4x4Draw.svg",
-   "play": "games.html?game=drop-practice",
+   "play": "games.html?game=drop-practice&challenge=ConnectFour/Board4x4Draw",
    "plain": "Connect Four on a small board, 4 columns wide and 4 rows high: drop discs and try to get four in a row. With perfect play neither player can force a win, so the game is a draw. A stepping stone to the full-size game.",
    "math": "Connect-4 with gravity on a board 4 columns wide and 4 rows high (first to get 4 in a row horizontally, vertically or diagonally wins; full board otherwise draws) is a draw: each player can force a result at least as good as a draw."
   },
@@ -565,7 +565,7 @@
    "videos": [],
    "points": 40,
    "art": "catalog/ConnectFour/Board6x4SecondWins.svg",
-   "play": "games.html?game=connect-6x4",
+   "play": "games.html?game=connect-6x4&challenge=ConnectFour/Board6x4SecondWins",
    "plain": "On a Connect Four board 6 columns wide but only 4 rows high, the player who moves second can always win. That is surprising: going first is normally an advantage, but here the first player eventually runs out of safe moves.",
    "math": "Connect-4 with gravity on a board 6 columns wide and 4 rows high (4 in a row wins) is a forced win for the second player (Tromp)."
   },
@@ -591,7 +591,7 @@
    "videos": [],
    "points": 40,
    "art": "catalog/ConnectFour/FirstPlayerWins.svg",
-   "play": "games.html?game=drop",
+   "play": "games.html?game=drop&challenge=ConnectFour/FirstPlayerWins",
    "plain": "Standard Connect Four (7 columns, 6 rows) was solved in 1988: the first player can always win, starting in the middle column. A checked proof is a huge challenge, since there are trillions of positions, so it needs clever certified shortcuts.",
    "math": "Standard Connect Four (7 columns × 6 rows, gravity, 4 in a row) is a forced first-player win (Allen; Allis 1988)."
   },
@@ -742,7 +742,7 @@
    "videos": [],
    "points": 100,
    "art": "catalog/Go/Go19.svg",
-   "play": "games.html?game=go-19",
+   "play": "games.html?game=go-19&challenge=Go/Go19",
    "plain": "The other great board-game question: on the full 19 by 19 Go board, if both players play perfectly, who wins, and by how much? Computers now beat every human, but nobody is anywhere near a proof.",
    "math": "Open problem: determine the game-theoretic value (winner and margin) of 19×19 Go under optimal play."
   },
@@ -769,7 +769,7 @@
    "videos": [],
    "points": 40,
    "art": "catalog/Go/Go5x5.svg",
-   "play": "games.html?game=go",
+   "play": "games.html?game=go&challenge=Go/Go5x5",
    "plain": "On a small 5 by 5 Go board, computer search has shown that Black, moving first, wins by 25 points, that is, Black can claim the whole board. The rules matter: points are counted by area, and repeating any earlier board position is forbidden.",
    "math": "Proposed: 5×5 Go with area scoring and positional superko has value +25 for Black (first player) under optimal play (computer-solved)."
   },
@@ -794,7 +794,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/GobbletGobblers/FirstPlayerWins.svg",
-   "play": "index.html#arena",
+   "play": "games.html?game=gobblers&challenge=GobbletGobblers/FirstPlayerWins",
    "plain": "Gobblet Gobblers is tic-tac-toe where bigger pieces can swallow smaller ones and pieces can be moved. It is already proved here that the first player can force a win. What remains is translating that proof into the standard language used for all the other games in this collection.",
    "math": "Proposed: restate the known first-player win in Gobblet Gobblers as Game.FirstPlayerWins and prove a bridge theorem from SymmetricGame.WinsIn to Game.Forces."
   },
@@ -821,7 +821,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/GobbletGobblers/OptimalWinPly.svg",
-   "play": "index.html#arena",
+   "play": "games.html?game=gobblers&challenge=GobbletGobblers/OptimalWinPly",
    "plain": "Gobblet Gobblers is tic-tac-toe with nesting pieces in three sizes that can cover smaller ones and be moved around. From the empty board, the first player can always win within 13 single moves (7 of their own), starting with a large piece in the center. The defender can always survive at least that long: no plan wins in 11 or fewer.",
    "math": "In Gobblet Gobblers from the empty board, the first player has a strategy that forces a win within 13 plies (WinsIn 13), and no strategy forces a win within 11 plies; so the optimal win length is exactly 13 plies."
   },
@@ -872,7 +872,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/Hex/Board3x3Win.svg",
-   "play": "games.html?game=hex",
+   "play": "games.html?game=hex&challenge=Hex/Board3x3Win",
    "plain": "Hex is played on a diamond-shaped board of hexagons; one player tries to link top to bottom, the other left to right. On a small 3 by 3 board, the first player can always win, for instance by starting in the middle. A concrete warm-up before the general theorem.",
    "math": "Hex on the 3×3 board is a forced first-player win (first player connects top to bottom, second player left to right)."
   },
@@ -899,7 +899,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/Hex/FirstPlayerWins.svg",
-   "play": "games.html?game=hex-7",
+   "play": "games.html?game=hex-7&challenge=Hex/FirstPlayerWins",
    "plain": "In Hex on any square board, of any size, the first player can always force a win. The famous proof (due to John Nash) never says how: if the second player had a winning plan, the first player could steal it, and an extra stone never hurts. Combined with the fact that Hex cannot end in a draw, a first-player win follows.",
    "math": "For every n > 0, Hex on the n × n board is a forced first-player win (first player connects top and bottom rows, second player left and right columns)."
   },
@@ -924,7 +924,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/Hex/NoDraws.svg",
-   "play": "games.html?game=hex-5",
+   "play": "games.html?game=hex-5&challenge=Hex/NoDraws",
    "plain": "When a Hex board is completely filled with stones, exactly one player has a connected chain across: either top-to-bottom for the first player or left-to-right for the second, never both and never neither. That is why Hex can never end in a draw. Surprisingly, this fact is equivalent to a deep theorem in topology.",
    "math": "For every n > 0 and every full n × n Hex board (each cell holding a stone of either player, in any arrangement), exactly one of the following holds: the first player's stones connect the top and bottom rows, or the second player's stones connect the left and right columns."
   },
@@ -1060,7 +1060,7 @@
    "videos": [],
    "points": 40,
    "art": "catalog/Kalah/Kalah64.svg",
-   "play": "games.html?game=kalah-6x4",
+   "play": "games.html?game=kalah-6x4&challenge=Kalah/Kalah64",
    "plain": "Kalah is a classic mancala game where you sow seeds around a board of pits, earning extra turns and captures. With 6 pits per side and 4 seeds in each, computer search showed the first player can always win. The task is to formalize the rules (stating which variant) and prove that result.",
    "math": "Proposed: Kalah(6,4) (6 pits per side, 4 seeds per pit; rule variant for empty-pit capture and end-of-game sweep to be specified) is a forced first-player win."
   },
@@ -1087,7 +1087,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/Kalah/SmallBoards.svg",
-   "play": "games.html?game=sowing",
+   "play": "games.html?game=sowing&challenge=Kalah/SmallBoards",
    "plain": "Before tackling full-size Kalah, start small: write down the rules of this mancala game and let the computer prove who wins on tiny boards, such as 2 pits with 2 seeds or 3 pits with 3 seeds.",
    "math": "Proposed: formalize Kalah(m,n) (m pits per side, n seeds per pit) and determine and prove the game value of small instances such as Kalah(2,2), Kalah(3,3), … by kernel-checked search."
   },
@@ -1216,7 +1216,7 @@
    "videos": [],
    "points": 2,
    "art": "catalog/MNK/Board2x2Win.svg",
-   "play": "games.html?game=mini",
+   "play": "games.html?game=mini&challenge=MNK/Board2x2Win",
    "plain": "Tic-tac-toe on a tiny 2 by 2 board where two in a row wins. The first player always wins: whatever the opponent does, the second mark makes a line. A warm-up for writing a first game proof.",
    "math": "The (2,2,2)-game (2 in a row, horizontally, vertically or diagonally, on a 2×2 board) is a forced first-player win."
   },
@@ -1241,7 +1241,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/MNK/Board4x3Win.svg",
-   "play": "games.html?game=wide",
+   "play": "games.html?game=wide&challenge=MNK/Board4x3Win",
    "plain": "Ordinary tic-tac-toe is a draw. Add just one extra column, making the board 4 wide and 3 high, still needing three in a row, and the first player can always win. A single column tips the balance.",
    "math": "The (4,3,3)-game (3 in a row on a board 4 columns wide and 3 rows high) is a forced first-player win."
   },
@@ -1266,7 +1266,7 @@
    "videos": [],
    "points": 2,
    "art": "catalog/MNK/CornerFork.svg",
-   "play": "games.html?game=fork",
+   "play": "games.html?game=corner-fork&challenge=MNK/CornerFork",
    "plain": "A tic-tac-toe puzzle: X takes a corner, O takes the edge next to it, X takes the center, O blocks the opposite corner. Now X can make a fork, two threats at once, and win whatever O does. The challenge is to prove it.",
    "math": "In 3×3 tic-tac-toe, after the legal opening X:s0, O:s1, X:s4, O:s8 (squares numbered 0–8 row-major), the first player (X, to move) can force a win."
   },
@@ -1291,7 +1291,7 @@
    "videos": [],
    "points": 100,
    "art": "catalog/MNK/Gomoku.svg",
-   "play": "games.html?game=gomoku",
+   "play": "games.html?game=gomoku&challenge=MNK/Gomoku",
    "plain": "Gomoku is five-in-a-row on a 15 by 15 board. In the freestyle version, where six or more in a row also counts, the first player can always win; this was shown by computer search in the 1990s. A checked proof needs a compact way to describe chains of threats.",
    "math": "Freestyle gomoku, the (15,15,5)-game (5 or more in a row on 15×15), is a forced first-player win (Allis 1994)."
   },
@@ -1343,7 +1343,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/MNK/TicTacToeDraw.svg",
-   "play": "games.html?game=tic-tac-toe",
+   "play": "games.html?game=tic-tac-toe&challenge=MNK/TicTacToeDraw",
    "plain": "The game every child figures out: tic-tac-toe ends in a draw if both players play well. X cannot force a win and neither can O. Here this is checked exhaustively by a computer proof.",
    "math": "3×3 tic-tac-toe (the (3,3,3)-game) is a draw: the first player can force a result ≥ 0 and the second player can force a result ≤ 0."
   },
@@ -1443,7 +1443,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/Nim/Bouton.svg",
-   "play": "games.html?game=nim",
+   "play": "games.html?game=nim&challenge=Nim/Bouton",
    "plain": "In Nim there are several heaps of stones, and on your turn you take any number of stones from one heap; whoever takes the last stone wins. Write each heap size in binary and combine them with 'add without carrying'. The player about to move is doomed exactly when the result is zero. This 1901 theorem started the mathematics of games.",
    "math": "For every finite list of heap sizes hs, Nim (normal play) from hs is a second-player win (the player to move loses) iff the nim-sum h₁ ⊕ h₂ ⊕ … ⊕ hₖ (bitwise XOR) equals 0."
   },
@@ -1468,7 +1468,7 @@
    "videos": [],
    "points": 2,
    "art": "catalog/Nim/TwoEqualHeaps.svg",
-   "play": "games.html?game=nim-pairs",
+   "play": "games.html?game=nim&challenge=Nim/TwoEqualHeaps",
    "plain": "Nim with two heaps of the same size, say 7 and 7. The second player always wins by copying: whatever the first player takes from one heap, take the same amount from the other. The heaps stay equal until the second player takes the last stone.",
    "math": "For every n ∈ ℕ, two-heap Nim (normal play) starting from heaps (n, n) is a second-player win."
   },
@@ -1493,7 +1493,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/Othello/Othello4.svg",
-   "play": "games.html?game=reversi-practice",
+   "play": "games.html?game=reversi-practice&challenge=Othello/Othello4",
    "plain": "Othello (Reversi) on a tiny 4 by 4 board: place discs to trap and flip your opponent's discs, and whoever has more discs at the end wins. On this small board, the second player (White) can always win with perfect play.",
    "math": "Othello on the 4×4 board (standard centre start, Black first, forced passes, score = #black − #white when neither side can move) is a forced win for the second player (White)."
   },
@@ -1518,7 +1518,7 @@
    "videos": [],
    "points": 40,
    "art": "catalog/Othello/Othello6.svg",
-   "play": "games.html?game=reversi-6",
+   "play": "games.html?game=reversi-6&challenge=Othello/Othello6",
    "plain": "On a 6 by 6 Othello board, the second player (White) can always win, by 20 discs to 16 with perfect play, as found by computer in 1993. The challenge is a compact proof that a computer can check.",
    "math": "Othello on the 6×6 board (standard centre start, Black first, score = #black − #white) is a forced win for the second player (White) (Feinstein 1993)."
   },
@@ -1543,7 +1543,7 @@
    "videos": [],
    "points": 100,
    "art": "catalog/Othello/Othello8.svg",
-   "play": "games.html?game=reversi",
+   "play": "games.html?game=reversi&challenge=Othello/Othello8",
    "plain": "Standard 8 by 8 Othello was solved by computer in 2023: with perfect play by both sides, the game ends in a draw, 32 discs each. Turning that enormous computation into a proof a computer can check is a moonshot.",
    "math": "Othello on the 8×8 board (standard start, Black first, score = #black − #white) is a draw: Black can force a score ≥ 0 and White can force a score ≤ 0 (Takizawa 2023)."
   },
@@ -1618,7 +1618,7 @@
    "videos": [],
    "points": 100,
    "art": "catalog/RubiksCube/GodsNumber.svg",
-   "play": "games.html?game=cube",
+   "play": "games.html?game=cube-superflip&challenge=RubiksCube/GodsNumber",
    "plain": "However scrambled a Rubik's Cube is, it can always be solved in 20 moves or fewer, counting any turn of a face (quarter or half) as one move. This 'God's number' was proved in 2010 using about 35 years of computer time. A machine-checked proof would need clever new ways to compress that computation.",
    "math": "Every 3×3×3 cube state reachable from solved by face turns can be solved by a sequence of at most 20 half-turn-metric moves (the 18 turns X, X², X³ for X ∈ {U, R, F, D, L, B})."
   },
@@ -1669,7 +1669,7 @@
    "videos": [],
    "points": 2,
    "art": "catalog/RubiksCube/PreserveCrossEdge.svg",
-   "play": "games.html?game=cube-cross",
+   "play": "games.html?game=cube-cross&challenge=RubiksCube/PreserveCrossEdge",
    "plain": "A beginner's Rubik's Cube step: with white on the bottom, you build the white cross by bringing edge pieces down one at a time, using a double turn of the front face. This challenge checks that this double turn never disturbs a white edge already solved at the bottom-right.",
    "math": "For every cube state c (in the cubie model), if the DR edge slot holds the DR edge with orientation 0, then after applying F² the DR slot still holds the DR edge with orientation 0."
   },
@@ -1694,7 +1694,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/RubiksCube/SingleCornerTwist.svg",
-   "play": "games.html?game=cube-corner-twist",
+   "play": "games.html?game=cube-corner-twist&challenge=RubiksCube/SingleCornerTwist",
    "plain": "If you pop out one corner of a Rubik's Cube and put it back twisted, the cube can no longer be solved by turning faces. Equivalently, no sequence of turns twists just one corner in place. The reason is a hidden invariant: the total twist of all corners always stays a multiple of a third of a full turn.",
    "math": "The state that equals solved except that corner URF is twisted clockwise once (co = (1,0,…,0)) is not reachable from solved by face turns."
   },
@@ -1719,7 +1719,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/RubiksCube/SingleEdgeFlip.svg",
-   "play": "games.html?game=cube-edge-flip",
+   "play": "games.html?game=cube-edge-flip&challenge=RubiksCube/SingleEdgeFlip",
    "plain": "No sequence of Rubik's Cube moves can flip just one edge piece in place and leave everything else solved. The reason is a hidden invariant: the number of flipped edges is always even.",
    "math": "The state that equals solved except that edge UF is flipped (eo = (0,1,0,…,0)) is not reachable from solved by face turns."
   },
@@ -1744,7 +1744,7 @@
    "videos": [],
    "points": 40,
    "art": "catalog/RubiksCube/SuperflipTwenty.svg",
-   "play": "games.html?game=cube-superflip",
+   "play": "games.html?game=cube-superflip&challenge=RubiksCube/SuperflipTwenty",
    "plain": "The 'superflip' is a famous Rubik's Cube pattern where every edge piece is flipped in place and everything else is solved. It cannot be solved in fewer than 20 moves, as shown by a computer search in 1995. Since 20 moves always suffice, it is one of the hardest positions there is.",
    "math": "Every sequence of half-turn-metric face turns that takes the superflip (all 12 edges flipped in place, everything else solved) to solved has length ≥ 20."
   },
@@ -1769,7 +1769,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/RubiksCube/TwoEdgeSwap.svg",
-   "play": "games.html?game=cube-edge-swap",
+   "play": "games.html?game=cube-edge-swap&challenge=RubiksCube/TwoEdgeSwap",
    "plain": "On a Rubik's Cube you can never swap just two edge pieces and leave the rest solved. Every face turn shuffles the corners and the edges in a matched way, so you cannot change one without the other.",
    "math": "The state that equals solved except that the UF and UR edges are swapped is not reachable from solved by face turns (corner and edge permutation parities agree)."
   },
@@ -1908,7 +1908,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/SpragueGrundy/Theorem.svg",
-   "play": "games.html?game=grundy-sum",
+   "play": "games.html?game=grundy-sum&challenge=SpragueGrundy/Theorem",
    "plain": "A cornerstone of game theory: in any game where both players have the same moves available, and whoever cannot move loses, every position behaves exactly like a single pile in Nim of some size. This unlocks the analysis of many games, such as Kayles and Grundy's game. The first step is to build the theory of adding games together.",
    "math": "Proposed: every finite impartial game under normal play is equivalent (under disjunctive sum) to a Nim heap of size equal to its Grundy value mex{g(options)}; requires disjunctive sums and game equivalence on top of GameTheory.Game."
   },
@@ -1989,7 +1989,7 @@
    "videos": [],
    "points": 2,
    "art": "catalog/SubtractionGame/Bachet.svg",
-   "play": "games.html?game=bachet",
+   "play": "games.html?game=bachet&challenge=SubtractionGame/Bachet",
    "plain": "There is a pile of n stones, and each turn a player takes between 1 and m stones; whoever takes the last stone wins. The second player can always win exactly when n is a multiple of m+1. For example, with m = 3 and 12 stones, the second player wins by always bringing the pile down to a multiple of 4.",
    "math": "For all m ≥ 1 and n ∈ ℕ, in the subtraction game with move set {1, …, m} from a pile of n (normal play: the player unable to move loses), the second player has a winning strategy iff (m + 1) ∣ n."
   },
@@ -2016,7 +2016,7 @@
    "videos": [],
    "points": 2,
    "art": "catalog/SubtractionGame/Mod4.svg",
-   "play": "games.html?game=takeaway",
+   "play": "games.html?game=takeaway&challenge=SubtractionGame/Mod4",
    "plain": "Start with a pile of counters; players take turns removing 1, 2 or 3, and whoever takes the last one wins. The second player wins exactly when the pile is a multiple of 4. If you start with 12 counters, whatever the first player takes, the second player tops it up to 4. This is the worked example of the collection.",
    "math": "For all n ∈ ℕ, in the subtraction game with move set {1, 2, 3} from a pile of n (normal play), the second player has a winning strategy iff n ≡ 0 (mod 4)."
   },
@@ -2043,7 +2043,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/SylverCoinage/HutchingsTheorem.svg",
-   "play": "games.html?game=sylver-open",
+   "play": "games.html?game=sylver-open&challenge=SylverCoinage/HutchingsTheorem",
    "plain": "In Sylver Coinage, players take turns naming whole numbers that cannot be made by adding up previously named numbers (using each as often as you like); whoever is forced to name 1 loses. Opening with any prime number 5 or larger is a winning first move. Strangely, the proof shows a winning strategy exists without telling you how to play it.",
    "math": "For every prime p ≥ 5, naming p as the opening move of Sylver Coinage is winning for the first player: after every legal reply m₂ (m₂ ≥ 2 not in the numerical semigroup ⟨p⟩), the first player has a forced win (a player with no legal move ≥ 2 loses)."
   },
@@ -2070,7 +2070,7 @@
    "videos": [],
    "points": 100,
    "art": "catalog/SylverCoinage/NoCompositeWinningOpening.svg",
-   "play": "games.html?game=sylver-open",
+   "play": "games.html?game=sylver-open&challenge=SylverCoinage/NoCompositeWinningOpening",
    "plain": "In Sylver Coinage, opening with a prime of 5 or more wins. What about non-prime openings like 4, 6 or 16? Many of them are known to lose, and only finitely many could possibly win. The open question is whether every non-prime opening loses.",
    "math": "Open problem: for every composite m ≥ 4, opening with m in Sylver Coinage is not a winning first move (the second player is not forced to lose)."
   },
@@ -2098,7 +2098,7 @@
    "videos": [],
    "points": 100,
    "art": "catalog/SylverCoinage/Opening16.svg",
-   "play": "games.html?game=sylver-open",
+   "play": "games.html?game=sylver-open&challenge=SylverCoinage/Opening16",
    "plain": "In Sylver Coinage, the fate of every opening number from 1 to 15 is known. 16 is the smallest number for which nobody knows whether it is a winning first move. John Conway offered a 1,000 dollar prize for the answer. This challenge asks you to prove that 16 wins (or show it does not).",
    "math": "Open problem (Conway's prize): opening with 16 in Sylver Coinage is a winning first move: every legal reply m₂ (m₂ ≥ 2, not a multiple of 16) leaves the first player with a forced win."
   },
@@ -2347,7 +2347,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/Wythoff/BeattyCharacterization.svg",
-   "play": "games.html?game=wythoff",
+   "play": "games.html?game=wythoff&challenge=Wythoff/BeattyCharacterization",
    "plain": "Wythoff's game: two heaps of stones, and on your turn you take any number from one heap, or the same number from both; whoever takes the last stone wins. The losing positions follow the golden ratio (about 1.618): (1,2), (3,5), (4,7), (6,10), and so on, where the k-th pair is k times the golden ratio and k times its square, rounded down.",
    "math": "For all a, b ∈ ℕ, Wythoff's Nim from (a, b) is a second-player win iff, with x = min(a,b) and k = max(a,b) − x, we have k ≤ x and (2x − k)² ≤ 5k² < (2x − k + 2)²; equivalently {a, b} = {⌊kφ⌋, ⌊kφ²⌋} with φ = (1 + √5)/2."
   },
@@ -2372,7 +2372,7 @@
    "videos": [],
    "points": 2,
    "art": "catalog/Wythoff/Cold12.svg",
-   "play": "games.html?game=wythoff-12",
+   "play": "games.html?game=wythoff&challenge=Wythoff/Cold12",
    "plain": "In Wythoff's game (take from one heap, or the same amount from both), start with heaps of 1 and 2 stones. Whatever the first player does, the second player can then take everything that is left and win. It is the first interesting losing position.",
    "math": "Wythoff's Nim from heaps (1, 2) is a second-player win."
   }
