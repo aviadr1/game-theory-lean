@@ -167,7 +167,9 @@
   justify-content: center;
   gap: 9px;
 }
-.display-tokens span {
+.display-tokens span,
+#board-cells.display-tokens button {
+  aspect-ratio: auto;
   display: grid;
   place-items: center;
   min-width: 56px;

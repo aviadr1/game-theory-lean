@@ -244,10 +244,14 @@ function renderBoard() {
   } else
     for (const move of moves) action(game.label(move), () => boardMove(move));
 }
-function showTokens(labels) {
+function showTokens(labels, onChoice) {
   boardView.className = "display-tokens";
-  for (const label of labels) {
-    const token = document.createElement("span");
+  for (const [i, label] of labels.entries()) {
+    const token = document.createElement(onChoice ? "button" : "span");
+    if (onChoice) {
+      token.type = "button";
+      token.addEventListener("click", () => onChoice(i));
+    }
     token.textContent = label;
     boardView.append(token);
   }
@@ -285,10 +289,8 @@ function render() {
     $("board-description").textContent = over
       ? lastAction
       : "Choose in secret. Both choices are revealed at the end of the round.";
-    if (!over)
-      game.options.forEach((label, i) => action(label, () => matrixMove(i)));
+    if (!over) showTokens(game.options, matrixMove);
   } else renderBoard();
-  if (game.options && !over && !privateTurn) showTokens(game.options);
   if (game === poker && !over && !privateTurn)
     showTokens([cards[deal[turn === 1 ? 0 : 1]]]);
   if (game.groupPiles) showTokens(board.map((n, i) => `Pile ${i + 1} · ${n}`));
