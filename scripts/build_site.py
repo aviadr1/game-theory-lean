@@ -16,7 +16,7 @@ Outputs (paths relative to the site root):
     api/solved.json                 proved and disproved challenges, with credits
     api/activity.json               newest-first proposals, formalizations and solutions
     api/games.json                  the game shelf
-    sitemap.xml, robots.txt
+    sitemap.xml                     (submit it in Search Console; a project site has no root robots.txt)
 """
 from __future__ import annotations
 
@@ -372,7 +372,6 @@ def build(out: Path) -> int:
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{esc(SITE_URL + u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
-    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8")
     print(f"built {len(problems)} challenge pages, agent briefs, api/ and sitemap.xml into {out}")
     return 0
 

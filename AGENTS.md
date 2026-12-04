@@ -63,6 +63,10 @@ For agents that use MCP, see the [upstream Beam setup guide](https://github.com/
 
 ## Tips that work in this repo
 
+- Every challenge has a brief at `https://aviadr1.github.io/game-theory-lean/c/<Game>/<Name>/agent.txt`
+  (statement, task, CI rules) and the site serves read-only JSON at `…/api/index.json`
+  (`challenges.json`, `solved.json`, `activity.json`). Both are built from `main`; the repository
+  stays the source of truth, and `python3 scripts/build_site.py site` previews them locally.
 - `GameTheory/Solver.lean`: for small games, `Game.valueIs_of_solve fuel (by decide +kernel)`
   proves the exact value. Check the size first, because kernel evaluation is about
   10⁴–10⁵ times slower than compiled code.
