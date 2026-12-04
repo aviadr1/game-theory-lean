@@ -4,6 +4,7 @@ import Games.GobbletGobblers.Symmetry
 import Games.GobbletGobblers.Strategy
 import Games.GobbletGobblers.LowerBound
 import Games.Coup.Rules
+import Games.Coup.OpeningHands
 import Games.Coup.Endgame
 import Games.CockroachPoker.Rules
 import Games.ConnectFour.Rules
