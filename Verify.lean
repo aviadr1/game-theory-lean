@@ -21,6 +21,7 @@ import Problems.CockroachPoker.SinglePass
 import Problems.ConnectFour.Board4x4Draw
 import Problems.ConnectFour.Board6x4SecondWins
 import Problems.ConnectFour.FirstPlayerWins
+import Problems.Coup.ChallengeEquilibrium
 import Problems.Coup.ThreePlayerCorrelatedEq
 import Problems.GobbletGobblers.OptimalWinPly
 import Problems.Hanabi.TwoPlayerOptimalScore
@@ -88,6 +89,7 @@ import Solutions.UnstableUnicorns.NeighWar
 #audit_statement Problems.ConnectFour.Board4x4Draw.statement
 #audit_statement Problems.ConnectFour.Board6x4SecondWins.statement
 #audit_statement Problems.ConnectFour.FirstPlayerWins.statement
+#audit_statement Problems.Coup.ChallengeEquilibrium.statement
 #audit_statement Problems.Coup.ThreePlayerCorrelatedEq.statement
 #audit_statement Problems.GobbletGobblers.OptimalWinPly.statement
 #audit_statement Problems.Hanabi.TwoPlayerOptimalScore.statement

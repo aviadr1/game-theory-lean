@@ -2,7 +2,7 @@
 
 # Problem catalog
 
-**90 problems** — 💡 proposed: 30 · 📜 open: 55 · ✅ solved: 5 · ❌ disproved: 0
+**90 problems** — 💡 proposed: 29 · 📜 open: 56 · ✅ solved: 5 · ❌ disproved: 0
 
 Statuses: 💡 *proposed* (informal; formalizing it is a contribution), 📜 *open* (frozen Lean statement, waiting for a proof), ✅ *solved*, ❌ *disproved*. Literature: 📖 the answer is known (but may never have been machine-checked), ❓ the answer is not known.
 
@@ -25,7 +25,7 @@ Settle every formalized problem of a game to earn 🏁 *Board Cleared*.
 | Chess | `░░░░░░░░░░` | 0 | 0 | 3 |
 | Chomp | `░░░░░░░░░░` | 0 | 3 | 0 |
 | ConnectFour | `░░░░░░░░░░` | 0 | 3 | 0 |
-| Coup | `░░░░░░░░░░` | 0 | 1 | 2 |
+| Coup | `░░░░░░░░░░` | 0 | 2 | 1 |
 | Hex | `░░░░░░░░░░` | 0 | 1 | 2 |
 | MatrixClassics | `░░░░░░░░░░` | 0 | 3 | 0 |
 | Othello | `░░░░░░░░░░` | 0 | 3 | 0 |
@@ -78,13 +78,13 @@ Settle every formalized problem of a game to earn 🏁 *Board Cleared*.
 | Problem | Status | Category | Lit. | Solved by |
 |---|---|---|---|---|
 | Codenames: turn economy and catch-up thresholds<br>[`Codenames/CatchUp`](catalog/Codenames/CatchUp.toml) | 💡 proposed | `combinatorics` | ❓ |  |
-| Coup: equilibrium of the single-claim challenge subgame<br>[`Coup/ChallengeEquilibrium`](catalog/Coup/ChallengeEquilibrium.toml) | 💡 proposed | `imperfect-information` | ❓ |  |
 | Solve Kalah(m,n) for small m, n<br>[`Kalah/SmallBoards`](catalog/Kalah/SmallBoards.toml) | 💡 proposed | `certified-solver` | 📖 |  |
 | UNO: playing out a single-colour-or-number hand<br>[`Uno/OpenHandPlayout`](catalog/Uno/OpenHandPlayout.toml) | 💡 proposed | `combinatorics` | 📖 |  |
 | 3D Cap Set (27-card SET): maximum cap set in F_3^3 has size exactly 9<br>[`CapSet/Dim3Exact`](catalog/CapSet/Dim3Exact.toml) · [statement](Problems/CapSet/Dim3Exact.lean) | 📜 open | `combinatorics` | 📖 |  |
 | Chomp on any rectangle larger than 1×1 is a first-player win<br>[`Chomp/FirstPlayerWins`](catalog/Chomp/FirstPlayerWins.toml) · [statement](Problems/Chomp/FirstPlayerWins.lean) | 📜 open | `forced-lines` | 📖 |  |
 | Cockroach Poker: every equilibrium bluffs exactly half the time<br>[`CockroachPoker/BluffRateUnique`](catalog/CockroachPoker/BluffRateUnique.toml) · [statement](Problems/CockroachPoker/BluffRateUnique.lean) | 📜 open | `imperfect-information` | 📖 |  |
 | 4×4 Connect Four is a draw<br>[`ConnectFour/Board4x4Draw`](catalog/ConnectFour/Board4x4Draw.toml) · [statement](Problems/ConnectFour/Board4x4Draw.lean) | 📜 open | `certified-solver` | 📖 |  |
+| Coup: equilibrium of the single-claim challenge subgame<br>[`Coup/ChallengeEquilibrium`](catalog/Coup/ChallengeEquilibrium.toml) · [statement](Problems/Coup/ChallengeEquilibrium.lean) | 📜 open | `imperfect-information` | 📖 |  |
 | 3×3 Hex is a first-player win<br>[`Hex/Board3x3Win`](catalog/Hex/Board3x3Win.toml) · [statement](Problems/Hex/Board3x3Win.lean) | 📜 open | `certified-solver` | 📖 |  |
 | 4×3 Tic-Tac-Toe (4,3,3-game): adding one column gives the first player a win<br>[`MNK/Board4x3Win`](catalog/MNK/Board4x3Win.toml) · [statement](Problems/MNK/Board4x3Win.lean) | 📜 open | `certified-solver` | 📖 |  |
 | Rock–Paper–Scissors–Lizard–Spock: uniform mixing is the unique equilibrium<br>[`MatrixClassics/RPSLSUniformEquilibrium`](catalog/MatrixClassics/RPSLSUniformEquilibrium.toml) · [statement](Problems/MatrixClassics/RPSLSUniformEquilibrium.lean) | 📜 open | `imperfect-information` | 📖 |  |
