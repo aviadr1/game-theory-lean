@@ -13,6 +13,10 @@ The textbook strategy-stealing argument, formalized on Games/Chomp/Rules.lean
 (with 1×1 and 2×2 sanity checks verified). Fun twist: the winning strategy is
 unknown for general rectangles.
 """
-play = "chomp-4x6"
+play = "chomp"
 plain = "Chomp is played on a chocolate bar whose corner square is poisoned. Players take turns biting a square plus everything above and to the right of it; whoever must eat the poison loses. On any bar bigger than one square, the first player can always win. The surprise: the proof shows a winning strategy exists without telling you what it is."
 math = "For all m, n ≥ 1 with (m, n) ≠ (1, 1), the first player has a forced win (in finitely many plies) in Chomp on the m × n rectangle, where leaving only the poisoned square (0,0) wins for the mover."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Try the strategy-stealing argument on a full 3 × 5 rectangle. Which responses remain after you bite the far corner?"

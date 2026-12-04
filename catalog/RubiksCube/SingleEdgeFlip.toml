@@ -14,3 +14,7 @@ preserves it, and conclude.
 play = "cube-edge-flip"
 plain = "No sequence of Rubik's Cube moves can flip just one edge piece in place and leave everything else solved. The reason is a hidden invariant: the number of flipped edges is always even."
 math = "The state that equals solved except that edge UF is flipped (eo = (0,1,0,…,0)) is not reachable from solved by face turns."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "One edge is flipped. Can a legal turn change the parity of the flip count?"

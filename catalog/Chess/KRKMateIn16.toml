@@ -15,3 +15,7 @@ few pieces.
 play = "chess-krk"
 plain = "A king and a rook can always checkmate a lone king, and endgame tables say it never takes more than 16 moves with best play, with some positions needing all 16. Proving this formally is the first step towards reasoning about real chess."
 math = "Proposed: from every legal KRK position with White (K+R) to move, White can force checkmate in at most 16 moves, and this bound is tight."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "White to move. Use king and rook to force mate within sixteen moves."

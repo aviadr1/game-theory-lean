@@ -15,3 +15,8 @@ is a Nash equilibrium — a great first Lean proof in `GameTheory.MatrixGame`.
 play = "pennies"
 plain = "Two players each secretly show a coin as heads or tails; one wins if they match, the other if they differ. No fixed choice is safe. Flipping a fair coin (half heads, half tails) is the stable choice for both: neither can gain by switching."
 math = "In Matching Pennies (2×2, row payoff +1 on match and −1 otherwise), the uniform pair ((1/2, 1/2), (1/2, 1/2)) is a Nash equilibrium: no pure deviation improves either player's expected payoff."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Play against a fair coin. Compare the expected payoff of committing to heads with committing to tails."
+mix = [[1, 1], [1, 1]]

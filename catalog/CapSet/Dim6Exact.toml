@@ -14,6 +14,10 @@ r_3(6) = 112 is known. It was established via computer search and has never been
 formally verified in Lean — an ideal benchmark for verified SAT/DRAT or
 symmetry-quotiented certificate checkers.
 """
-play = "cap-4"
+play = "cap-6"
 plain = "With 6 features, the SET deck has 729 cards, and the largest SET-free hand has exactly 112 cards. This is the largest size of deck where the answer is known at all, and it was found by computer search. A checked proof would be a first."
 math = "r₃(6) = 112: there is a 112-element cap set in F₃⁶ (no three distinct points with x + y + z = 0), and every cap set in F₃⁶ has fewer than 113 elements (Potechin 2008)."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Start with an 81-point product cap in 6 dimensions. Edit or replace its coordinates and check for a line. Try to reach the known maximum of 112."

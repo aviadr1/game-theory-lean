@@ -13,3 +13,7 @@ The other moonshot.
 play = "go-19"
 plain = "The other great board-game question: on the full 19 by 19 Go board, if both players play perfectly, who wins, and by how much? Computers now beat every human, but nobody is anywhere near a proof."
 math = "Open problem: determine the game-theoretic value (winner and margin) of 19×19 Go under optimal play."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Explore the empty 19 × 19 opening with area scoring, positional superko and 7.5 komi."

@@ -19,3 +19,8 @@ using GameTheory.MultiPlayerGame achieving symmetric 1/3 survival equity (zero p
 play = "standoff-3"
 plain = "Three Coup players each have one life left, and each can attack the player on the left, attack the one on the right, or lie low. A truce where everyone lies low is unstable, because anyone gains by attacking. This challenge asks for a 'referee' that secretly recommends moves to each player, such that nobody gains by disobeying, everyone gets a fair equal share, and the recommendations are genuinely coordinated rather than independent coin flips."
 math = "In the 3-player standoff with actions {attack left, attack right, lay low} and zero-sum payoffs (sole survivor +4, each of two survivors +1, eliminated −2, 0 or 3 survivors 0), there is a correlated equilibrium σ on Fin 3³ with expected payoff 0 for each player such that σ is not the product of any three independent mixed strategies."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Your mediator recommends attacking left. Follow the recommendation, then restart and try holding fire against the same recommendations."
+recommendation = 0

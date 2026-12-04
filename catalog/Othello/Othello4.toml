@@ -14,3 +14,7 @@ first, then add move ordering / transpositions if it is too slow.
 play = "reversi-practice"
 plain = "Othello (Reversi) on a tiny 4 by 4 board: place discs to trap and flip your opponent's discs, and whoever has more discs at the end wins. On this small board, the second player (White) can always win with perfect play."
 math = "Othello on the 4×4 board (standard centre start, Black first, forced passes, score = #black − #white when neither side can move) is a forced win for the second player (White)."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Play out the four-disc opening on the 4 × 4 board. Can White force a win?"

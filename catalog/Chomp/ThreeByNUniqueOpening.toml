@@ -20,3 +20,7 @@ two-variable P-position recurrence.
 play = "chomp"
 plain = "On a Chomp bar with 3 rows and any number of columns, there is exactly one winning first bite, never two. This is not true in general: an 8 by 10 bar has more than one. Proving it for every length needs a careful description of the losing positions."
 math = "For every n ≥ 1, the 3 × n Chomp rectangle (3 rows of length n) has exactly one winning opening move (r, c): ∃! m such that m is legal and either leaves only the poisoned square or leaves a position from which the opponent has no forced win."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Find a winning first bite on the 3 × 5 rectangle. Restart to try a different opening."

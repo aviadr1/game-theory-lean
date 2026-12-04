@@ -17,3 +17,8 @@ worth 0. Both facts are kernel-checked certificates (`checkNoPureNash`, `checkNa
 play = "bluff-pass"
 plain = "One pass in Cockroach Poker: you slide a bug card, name a bug, and the receiver calls 'true' or 'false'; whoever is wrong takes the card. Any predictable habit can be exploited, so there is no fixed best choice for either side. Lying half the time against someone who calls at random is a stable balance, and on average nobody gains."
 math = "In the 2×2 zero-sum single-pass game (payoff to the passer: −1 if the receiver's call is correct, +1 otherwise), no pair of pure strategies is a Nash equilibrium, and (1/2, 1/2) for both players is a Nash equilibrium with value 0."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "You hold a Beetle. Choose a claim against a receiver who mixes evenly between calling true and false. Compare your two possible payoffs."
+card = "Beetle"

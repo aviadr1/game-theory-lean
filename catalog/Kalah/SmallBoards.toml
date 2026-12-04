@@ -14,3 +14,7 @@ search. Good practice before Kalah(6,4).
 play = "sowing"
 plain = "Before tackling full-size Kalah, start small: write down the rules of this mancala game and let the computer prove who wins on tiny boards, such as 2 pits with 2 seeds or 3 pits with 3 seeds."
 math = "Proposed: formalize Kalah(m,n) (m pits per side, n seeds per pit) and determine and prove the game value of small instances such as Kalah(2,2), Kalah(3,3), … by kernel-checked search."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Start with three pits per side and two seeds per pit. Which opening gives another turn?"

@@ -16,3 +16,8 @@ perfect leader, and how much clue strength a comeback needs.
 play = "word-race"
 plain = "In Codenames, each team tries to get all its words guessed first. If a turn can reveal at most a certain number of words, when can a team that is behind, say 9 words left against 8, still win against a perfect opponent? The goal is to find exactly how strong the clues must be for a comeback."
 math = "Proposed: model a Codenames turn as revealing up to k of one's own words; with 9 vs 8 words remaining and clue strength bounded by k, characterize exactly when the trailing team can still win against a perfect leader. Open."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Your team moves first with nine targets to their eight. Safe clues can reveal at most three. Which opening keeps pace against a perfect reply?"
+clueBound = 3

@@ -16,6 +16,10 @@ Open problem in combinatorial game theory: on any rectangular m×n Chomp board
 with m, n ≥ 3, eating only the single furthest corner (m-1, n-1) is conjectured
 never to be a winning opening move.
 """
-play = "chomp-4x6"
+play = "chomp"
 plain = "In Chomp, one natural first move is the tiniest possible bite: just the single square in the far corner. David Gale conjectured in 1974 that on any bar at least 3 by 3, this smallest bite is never a winning opening. It is still unproved."
 math = "Open problem (Gale): for all m, n ≥ 3, biting only the far corner (m−1, n−1) of the m × n Chomp rectangle is not a winning opening move, i.e. after it the second player (now to move) has a forced win."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Test one rectangle in the conjecture. Bite only the far corner of this 3 × 5 bar and investigate the reply."

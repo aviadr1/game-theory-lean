@@ -20,3 +20,9 @@ LP-duality / CFR-snapping certificate has never been machine-checked in Lean.
 play = "leduc"
 plain = "Leduc Hold'em is a small poker game used to test poker AIs: six cards, two betting rounds, and one shared card revealed in the middle. Computers can find near-perfect strategies with decimal arithmetic, but nobody has written down an exactly perfect pair of strategies in fractions and had it checked. That is the challenge."
 math = "There exist rational behavioral strategies (s1, s2) for 2-player Leduc Hold'em (6 cards: two each of J, Q, K; 120 deals; two betting rounds with bet sizes 2 and 4 and at most 2 bets per round) forming a Nash equilibrium: neither player can improve their expected payoff by any unilateral deviation."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Both players checked the first round. You hold a Queen and the public card is a King. Choose between checking and betting four chips."
+privateRank = 1
+boardRank = 2

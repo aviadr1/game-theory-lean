@@ -19,3 +19,8 @@ Hint: generalise `Solutions/UnstableUnicorns/NeighWar.lean`.
 play = "counter-war-super"
 plain = "Add Super Neighs to an Unstable Unicorns Neigh war: a Super Neigh cannot be cancelled, so it ends the exchange. Your card goes through exactly when your opponent has no Super Neigh, and you either have a Super Neigh yourself or at least as many ordinary Neighs as they do."
 math = "For all a, b, sa, sb ∈ ℕ, in the Neigh war where the card's owner holds a Neighs and sa Super Neighs and the opponent (who answers first) holds b and sb, the owner can force the card to resolve iff sb = 0 ∧ (sa > 0 ∨ b ≤ a)."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "The owner has two ordinary counters. You have one ordinary and one final counter. Choose when to end the exchange."
+hands = { a = 2, b = 1, sa = 0, sb = 1 }

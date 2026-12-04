@@ -13,3 +13,7 @@ Reid (1995) proved the lower bound with a computer search using symmetry.
 play = "cube-superflip"
 plain = "The 'superflip' is a famous Rubik's Cube pattern where every edge piece is flipped in place and everything else is solved. It cannot be solved in fewer than 20 moves, as shown by a computer search in 1995. Since 20 moves always suffice, it is one of the hardest positions there is."
 math = "Every sequence of half-turn-metric face turns that takes the superflip (all 12 edges flipped in place, everything else solved) to solved has length ≥ 20."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Start from the superflip, with all twelve edges flipped. Try to solve it in twenty face turns."

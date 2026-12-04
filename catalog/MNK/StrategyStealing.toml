@@ -11,6 +11,10 @@ description = """
 A pure-reasoning proof for *all* m, n, k at once. You need a monotonicity lemma
 ('an extra own stone never hurts') and the classic strategy-stealing argument.
 """
-play = "tic-tac-toe"
+play = "wide"
 plain = "In any game of 'get k in a row' on any rectangular board, the second player can never have a guaranteed win. The reason is a clever trick: an extra mark of your own never hurts, so the first player could just copy any winning plan of the second player."
 math = "For all m, n, k ∈ ℕ, the (m,n,k)-game (board m columns × n rows, first to get k in a row wins, full board draws) is not a forced second-player win."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Explore the extra-mark argument on an empty 4 × 3 board with three in a row to win. Which threats remain available after an extra friendly mark?"

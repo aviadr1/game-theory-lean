@@ -19,3 +19,8 @@ play is unknown (all smaller openings 1..15 are resolved). Either a proof
 play = "sylver-open"
 plain = "In Sylver Coinage, the fate of every opening number from 1 to 15 is known. 16 is the smallest number for which nobody knows whether it is a winning first move. John Conway offered a 1,000 dollar prize for the answer. This challenge asks you to prove that 16 wins (or show it does not)."
 math = "Open problem (Conway's prize): opening with 16 in Sylver Coinage is a winning first move: every legal reply m₂ (m₂ ≥ 2, not a multiple of 16) leaves the first player with a forced win."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Sixteen has already been named. You choose the reply. Explore moves up to 200 here; the open problem allows all positive integers."
+openingNumber = 16

@@ -27,3 +27,8 @@ url = "https://www.youtube.com/watch?v=mUtnqniAH6c"
 title = "Gobblet Gobblers: the math behind the win"
 by = ["aviadr1"]
 tool = "drip"
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "You move first. Can you finish within thirteen individual turns, counting your opponent’s replies?"
+opener = "human"

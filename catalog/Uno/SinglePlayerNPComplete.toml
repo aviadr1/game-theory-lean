@@ -14,3 +14,8 @@ previous one in colour or number) is NP-complete. Formalize the reduction.
 play = "shed-solo"
 plain = "Can a single player lay down their whole UNO hand in one sequence, each card matching the previous card's colour or number? It sounds simple, but deciding this is NP-complete, which means it is as hard as famously difficult puzzles like Sudoku in general. The goal is to formalize that reduction."
 math = "Proposed: deciding whether a given hand of UNO cards (colour, number) can be ordered so that each card matches the previous one in colour or number is NP-complete; formalize the reduction."
+
+# Opens this challenge's own position in the Game room (see CONTRIBUTING.md).
+[setup]
+prompt = "Find an order for this open hand that uses every card. Several opening moves leave you stranded in one colour."
+hand = [{ c = 0, n = 1 }, { c = 0, n = 2 }, { c = 1, n = 2 }, { c = 1, n = 3 }, { c = 2, n = 3 }, { c = 2, n = 4 }, { c = 3, n = 4 }, { c = 3, n = 5 }]
