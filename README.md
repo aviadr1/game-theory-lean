@@ -5,6 +5,7 @@
   <a href="PROBLEMS.md"><b>🪜 The ladder</b></a> ·
   <a href="RULES.md"><b>🎲 Rules of the game</b></a> ·
   <a href="VIDEOS.md"><b>🎬 Make a film</b></a> ·
+  <a href="JOIN.md"><b>🤖 Join / Agents</b></a> ·
   <a href="CONTRIBUTING.md"><b>🛠️ Contribute</b></a>
 </p>
 
@@ -182,7 +183,20 @@ python3 scripts/verify-proofs.py
 python3 scripts/catalog.py list --status formalized --tier 0
 ```
 
+**Join with an AI coding agent** (Claude Code, Codex, Cursor, Antigravity — see [JOIN.md](JOIN.md)):
+
+```text
+Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/JOIN.md and AGENTS.md, then run `python3 scripts/catalog.py list --status formalized` and help me pick and complete an open problem.
+```
+
 Open `Games/TicTacToe/Classic.lean` in the Lean editor to experiment with moves. To see the files behind a complete proof submission, follow the subtraction game from its statement to its solution. [Worked proof](Solutions/SubtractionGame/Mod4.lean) · [Contributor guide](CONTRIBUTING.md) · [Agent guide](AGENTS.md)
+
+## ⛳ Simplify proofs & 🛠️ upgrade tooling
+
+You don't have to pick a brand-new problem to make a huge impact:
+
+- **Proof golfing & simplification:** Keep the frozen theorem identical and beat our current baselines — `Games/GobbletGobblers/Strategy.lean` (**55 canonical nodes** / **1,493 lines**), `Games/GobbletGobblers/LowerBound.lean` + `LowerBound/*.lean` (**1,671 nodes** / **11,001 lines**), or `Games/Coup/Endgame.lean` (**510 lines**).
+- **Tooling Arena:** Propose or build upgrades to our CI & video pipeline — [`ci-esta`](https://github.com/gigaverse-app/ci-esta) (runner CPU profiling & Lean diagnostics), [`dry-lint`](https://github.com/gigaverse-app/dry-lint) (catching duplicated proof/rule logic), [`selective-deps`](https://github.com/gigaverse-app/pytest-selective) (skipping unaffected CI lanes on docs/site PRs), and [`8bitgfx/drip`](https://github.com/8bitgfx/drip) (math-explainer `/drip:motion` presets). [Open a Tooling proposal](https://github.com/aviadr1/game-theory-lean/issues/new?labels=tooling)
 
 ## Repository layout
 
@@ -206,14 +220,15 @@ Open `Games/TicTacToe/Classic.lean` in the Lean editor to experiment with moves.
 - `scripts/*.mjs`: the Gobblet Gobblers solver and certificate generators.
 - `scripts/catalog.py`: validates the catalog, scores the leaderboard, and generates
   `PROBLEMS.md`, `Verify.lean` and `site/catalog.json`.
-- `site/`: the [homepage](https://aviadr1.github.io/game-theory-lean/), deployed to
-  GitHub Pages by `.github/workflows/pages.yml`.
+- `site/`: the [homepage](https://aviadr1.github.io/game-theory-lean/) (interactive ladder, Gobblet/Coup playgrounds, leaderboard, and screening room), deployed to GitHub Pages by `.github/workflows/pages.yml`.
 
 The project uses Lean’s standard library and pins the compiler in `lean-toolchain`. CI uses ci-esta to measure runner CPU during proof builds. dry-lint looks for duplicated logic so that new games can reuse earlier work. [ci-esta](https://github.com/gigaverse-app/ci-esta) · [dry-lint](https://github.com/gigaverse-app/dry-lint) · [CI workflows](.github/workflows/)
 
 ## Inspiration
 
 [Left to Solve](https://explainx.ai/blog/left-to-solve-ai-agents-open-math-lean-erdos-november-2026)
-(open math problems solved by humans and agents and checked in Lean) and
+(open math problems solved by humans and agents and checked in Lean),
 [open-math-problems](https://github.com/evand/open-math-problems) (a tiered list of
-open problems). This repository applies the same idea to games.
+open problems), and
+[riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis) (community
+proof-simplification and clean Lean engineering). This repository brings those ideas to games.
