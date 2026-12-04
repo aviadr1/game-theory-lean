@@ -88,7 +88,7 @@ RANKS = [(0, "♟️ Pawn"), (10, "♞ Knight"), (30, "♝ Bishop"), (75, "♜ R
 def rank(points: int) -> str:
     return [name for floor, name in RANKS if points >= floor][-1]
 # Card art: catalog/<Game>/<Name>.svg, drawn as described in CONTRIBUTING.md.
-ART_REQUIRED = False
+ART_REQUIRED = True
 ART_MAX_BYTES = 32_000
 ART_VIEWBOX = "0 0 200 200"
 SVG_NS = "{http://www.w3.org/2000/svg}"
