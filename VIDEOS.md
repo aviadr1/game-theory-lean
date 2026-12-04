@@ -18,6 +18,42 @@ you can put on the table and let the viewer work out the answer with you.
 
 Each video scores **5 points** and the 🎬 Director badge (see [RULES.md](RULES.md)).
 
+## Release your first film
+
+**Start at the table.** A phone and a handful of coins are enough for the [twelve-counter brief](https://github.com/aviadr1/game-theory-lean/issues/64). For other episodes, [browse the film board](https://github.com/aviadr1/game-theory-lean/issues?q=is%3Aissue+is%3Aopen+label%3Avideo). Comment on a brief or [pitch your own episode](https://github.com/aviadr1/game-theory-lean/issues/new?template=film.yml). Claiming a brief is optional.
+
+**See a finished pair.** One filmmaker used the same Gobblers opening to answer two questions. The first film teaches what to play. The second shows how the proof covers all replies. Each was a separate PR, and either works on its own. [Watch the opening](https://www.youtube.com/watch?v=MICsSXwhC8g) · [Watch the proof](https://www.youtube.com/watch?v=mUtnqniAH6c) · [Try the opening](https://aviadr1.github.io/game-theory-lean/games.html?game=gobblers&challenge=GobbletGobblers/OptimalWinPly)
+
+**Put the board in the description.** Copy the challenge’s “Play this position” link from the catalog. If the catalog only offers a related game, say so. Add the checked proof or open statement, the companion episode if there is one, and credits for collaborators and music. Captions or legible on-screen explanations let viewers follow with the sound off. Keep the master and caption file with the creator. Share a watch link that works when signed out. Public YouTube uploads can also appear on your channel and in search. You can use Vimeo, PeerTube or another durable HTTPS host.
+
+For a series, use a public playlist that can include uploads from different creators. Put the strategy episode first and the proof breakdown second. The site collects all accepted hosts. [YouTube playlist instructions](https://support.google.com/youtube/answer/57792)
+
+**Submit without Git.** Post the finished link, challenge ID, title, tool and creator handles on the brief or [send a finished film](https://github.com/aviadr1/game-theory-lean/issues/new?template=film.yml). A contributor can open the catalog PR from your submission. Your handles in `videos.by` receive the credit, even when someone else prepares the PR.
+
+### Open the catalog PR yourself
+
+1. On a branch from current `main`, append one entry to the existing `catalog/<Game>/<Name>.toml`. Here is the entry from the [winning-opening PR](https://github.com/aviadr1/game-theory-lean/pull/60). Replace the four values with yours.
+
+   ```toml
+   [[videos]]
+   url = "https://www.youtube.com/watch?v=MICsSXwhC8g"
+   title = "Gobblet Gobblers: the opening that always wins"
+   by = ["aviadr1"]
+   tool = "drip"
+   ```
+
+2. Use Python 3.11 or later to regenerate the catalog. This is the complete local check for a film-only submission.
+
+   ```sh
+   python3 scripts/catalog.py generate
+   python3 scripts/catalog.py check
+   ```
+
+3. Include the catalog TOML and changed generated files in one PR to `main`. A title that passes scope is `[video] SubtractionGame/Mod4 win from twelve counters`. In the body, give the watch link, the decision the viewer learns, and the proof or open question. Mention AI assistance there. If the PR completes a film issue, include `Closes #<issue number>`. As a first-time contributor, you can copy the structure of [PR #60](https://github.com/aviadr1/game-theory-lean/pull/60) or [PR #61](https://github.com/aviadr1/game-theory-lean/pull/61).
+4. The reviewer watches signed out, tries the position, checks the claim against its source and confirms the credits. A maintainer signs off the exact PR commit. For concurrent films on one challenge, keep both TOML entries when updating from main and regenerate the outputs.
+
+**After merge**, GitHub Pages publishes the catalog. Open the screening, follow its play link and use the game’s film control to get back. Share “Link to this screening” with your audience. The leaderboard credits each listed creator with five points and the Director badge. [Screening room](https://aviadr1.github.io/game-theory-lean/#film) · [Leaderboard](https://aviadr1.github.io/game-theory-lean/#board)
+
 ## What makes a great video
 
 Aim for **60 seconds to 5 minutes**, built around one idea. A structure that works:
@@ -31,24 +67,10 @@ Aim for **60 seconds to 5 minutes**, built around one idea. A structure that wor
 | **The proof moment** | 5–15 s | State exactly what the argument establishes. Link the checked Lean proof when one exists. For an open challenge, identify what remains to prove. |
 | **The ladder** | 5 s | What's next: the open problem one rung up, and a link to the catalog. |
 
-Other questions to film
+## Good next episodes
 
-- **Strategy stealing.** Animate the first player "borrowing" the second player's
-  strategy plus one extra stone (`MNK/StrategyStealing`).
-- **Bluffing.** Show why any bias in rock–paper–scissors, or in a Coup challenge, can be exploited.
-- **Certificates.** A huge game tree collapsing into a small proof DAG through
-  symmetry, as `GameTheory/TwoPlayerGame.lean` does for Gobblet Gobblers.
-
-## Ready-to-film episode briefs
-
-Pick one of these verified results and [claim it via an issue](https://github.com/aviadr1/game-theory-lean/issues/new?labels=video):
-
-| Episode | Math concept taught | Lean theorems to show | Ready-to-paste `/drip:motion` starter |
-|---|---|---|---|
-| **Why `Large → Center` wins Gobblet Gobblers in 13 plies** | $D_4$ dihedral symmetry & 55-node winning DAG | `Solutions.GobbletGobblers.OptimalWinPly.proof`, `gobbletD4Symmetry` | `/drip:motion 90s explainer: animate a 3×3 Gobblet Gobblers board, rotate/mirror by D4 to collapse 27 openings into 9 and 6 replies after Large→b2, show the Ply-3 rule, end on Solutions.GobbletGobblers.OptimalWinPly.proof` |
-| **Why you should blindly challenge Contessa in Coup!** | Bayes' rule, expected value & strict dominance | `Games.Coup.contessa_bluff_dominates_pass`, `Games.Coup.contessa_challenge_iff` | `/drip:motion 75s explainer: Coup 1-influence endgame; animate the 15-card deck (3 Contessas = 20%), draw the threshold p_C < (1-c)/2 showing +3/5 EV on a blind challenge, end on Games.Coup.contessa_blind_challenge_positive_ev` |
-| **Why optimal Assassin bluffing is an exact 1:1 ratio** | Mixed-strategy Nash equilibria & indifference | `Games.Coup.assassinBluff_nash`, `Games.Coup.assassinBluff_value_unique` | `/drip:motion 90s explainer: Coup Assassin payoff matrix; show why honest play loses (-4/10) while bluffing 1/4 of non-Assassin hands hits exact 1:1 value-to-bluff ratio and improves EV to -3/10` |
-| **Burnside's Lemma on a tabletop board** | Group actions & orbit-counting ($27 \to 9$) | `Games.GobbletGobblers.opening_raw_count`, `canonicalOpenings_length` | `/drip:motion 60s visual proof of Burnside's Lemma using Gobblet Gobblers openings: 3 sizes × 9 squares = 27 moves collapsing under 8 D4 symmetries into exactly 9 canonical openings` |
+- **Can you beat me from twelve counters?** Let a friend take one, two or three. Pause before showing the complementary move. Hand the viewer the eight-counter position to try the rule again. [Film brief](https://github.com/aviadr1/game-theory-lean/issues/64)
+- **Which tic-tac-toe move creates two threats?** Show the four-move opening, pause for X’s decision, then play both threatened lines. Invite viewers to contribute the open Lean proof. [Play the fork](https://aviadr1.github.io/game-theory-lean/games.html?game=fork&challenge=MNK/CornerFork) · [Open statement](Problems/MNK/CornerFork.lean)
 
 ## Tools
 
@@ -91,24 +113,3 @@ Read the drip README before installing anything; it's a third-party project.
 | [Remotion](https://www.remotion.dev/) | Videos as React components; reuse web game boards |
 | Screen recording + Lean | Step through a proof in VS Code with the infoview open |
 | A camera and a real board | Often the most convincing option |
-
-## Submitting your video
-
-1. Upload it somewhere public that will stay up (YouTube, Vimeo, PeerTube, or a
-   GitHub release asset). Don't commit video files to the repo.
-2. Add a `[[videos]]` entry to the problem's catalog file:
-
-   ```toml
-   [[videos]]
-   url = "https://www.youtube.com/watch?v=…"
-   title = "Why you can't flip one edge of a Rubik's cube"
-   by = ["your-github-handle"]
-   tool = "drip"            # or "manim", "motion-canvas", "remotion", "camera", …
-   ```
-
-3. Run `python3 scripts/catalog.py generate` and open a PR. Your video shows up in
-   [PROBLEMS.md](PROBLEMS.md) (🎬) and on the homepage.
-
-Videos can cover open problems too, not only solved ones: explaining the question
-well is how new solvers find it. Just be clear about what's proved and what isn't
-(fair-play rule 4).

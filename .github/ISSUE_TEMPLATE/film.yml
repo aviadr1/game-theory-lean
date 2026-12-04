@@ -1,12 +1,12 @@
-name: 🎬 Claim a film
-description: Plan a video about a game, a solved problem, or the math behind it
+name: 🎬 Pitch or submit a film
+description: Claim an episode or hand in a finished film for someone to catalog
 title: "[film] <Game>/<Name>: <idea>"
 labels: ["video"]
 body:
   - type: markdown
     attributes:
       value: |
-        Films score 5 points and the 🎬 Director badge. See VIDEOS.md for the beats that work and the recommended engine ([drip](https://github.com/8bitgfx/drip)); any tool is welcome.
+        Pitch an episode or send your finished film here. With a watch link and your credits, another contributor can open the catalog PR. Each credited creator earns five points and the Director badge on merge. [Filmmaker guide](https://github.com/aviadr1/game-theory-lean/blob/main/VIDEOS.md)
         Anything the film presents as proved must be a Lean theorem in this repository.
   - type: input
     id: target
@@ -23,6 +23,16 @@ body:
       description: The hook, and the strategy, invariant or certificate the viewer should walk away with.
     validations:
       required: true
+  - type: input
+    id: watch
+    attributes:
+      label: Finished film URL
+      description: Leave blank for a pitch. For a finished film, paste the signed-out watch link and use the published title above.
+  - type: input
+    id: creators
+    attributes:
+      label: Creator credits
+      description: GitHub handles of everyone who made the film, including collaborators.
   - type: input
     id: tool
     attributes:
