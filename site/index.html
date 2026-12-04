@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="style.css" />
     <script src="homepage.js" defer></script>
     <script type="module" src="gobblet-lab.mjs"></script>
+    <script src="stone-table.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -48,6 +49,7 @@
           </p>
           <div class="actions">
             <a class="button" href="#ladder">Explore challenges <span aria-hidden="true">↓</span></a
+            ><a class="textlink" href="#stone-table">Play a game <span aria-hidden="true">↓</span></a
             ><a
               class="textlink"
               href="https://github.com/aviadr1/game-theory-lean/issues/new?template=propose-problem.yml"
@@ -85,6 +87,38 @@
         <div><strong id="t-prop">—</strong><span>Proposals</span></div>
         <div><strong id="t-solved">—</strong><span>Verified results</span></div>
       </div>
+
+      <section class="wrap section" id="stone-table" aria-labelledby="stone-title">
+        <div class="section-head">
+          <div>
+            <h2 id="stone-title">The stone table</h2>
+            <p>Take the last stone to win. Play the computer or share the board with a friend.</p>
+          </div>
+        </div>
+        <noscript>Enable JavaScript to play the stone games.</noscript>
+        <div id="stone-match" hidden>
+          <div class="stone-felt">
+            <div class="stone-score"><h3 id="stone-game-name">Take-away</h3><span id="stone-total"></span></div>
+            <div id="stone-heaps" role="group" aria-label="Stone piles"></div>
+          </div>
+          <div class="stone-panel">
+            <div class="stone-settings">
+              <label>Game <select id="stone-game"><option value="takeaway">Take-away</option><option value="nim">Nim</option></select></label>
+              <label>Opponent <select id="stone-opponent"><option value="computer">Computer</option><option value="friend">Friend on this device</option></select></label>
+            </div>
+            <p id="stone-rules"></p>
+            <div role="status" aria-atomic="true">
+              <h3 id="stone-turn"></h3>
+              <p id="stone-history"></p>
+            </div>
+            <fieldset id="stone-moves"><legend id="stone-take-label"></legend></fieldset>
+            <div class="stone-footer">
+              <button type="button" id="stone-restart">New match</button>
+              <a class="textlink" id="stone-source" href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/SubtractionGame/Rules.lean">Rules in Lean ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section class="wrap section" id="ladder" aria-labelledby="ladder-title">
         <div class="section-head">
