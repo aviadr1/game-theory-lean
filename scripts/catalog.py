@@ -79,7 +79,7 @@ HANDLE_RE = re.compile(r"^[A-Za-z0-9-]+$")
 
 def load() -> list[dict]:
     entries = []
-    for path in sorted(CATALOG.rglob("*.toml")):
+    for path in sorted(CATALOG.rglob("*.toml"), key=lambda p: p.relative_to(CATALOG).as_posix()):
         pid = path.relative_to(CATALOG).with_suffix("").as_posix()
         with path.open("rb") as f:
             data = tomllib.load(f)
@@ -158,12 +158,12 @@ def validate(entries: list[dict]) -> list[str]:
         elif has_solution:
             errors.append(f"{where}: Solutions/{pid}.lean exists; set status to 'solved' or 'disproved'")
         if has_problem:
-            text = lean_file("Problems", pid).read_text()
+            text = lean_file("Problems", pid).read_text(encoding="utf-8")
             if f"namespace {lean_module('Problems', pid)}" not in text or "def statement : Prop" not in text:
                 errors.append(f"Problems/{pid}.lean: must define `def statement : Prop` "
                               f"in `namespace {lean_module('Problems', pid)}`")
         if has_solution:
-            text = lean_file("Solutions", pid).read_text()
+            text = lean_file("Solutions", pid).read_text(encoding="utf-8")
             decl = "disproof" if status == "disproved" else "proof"
             if f"namespace {lean_module('Solutions', pid)}" not in text or f"theorem {decl} " not in text:
                 errors.append(f"Solutions/{pid}.lean: must prove `theorem {decl}` "
@@ -393,11 +393,11 @@ def main() -> int:
     if args.cmd == "generate":
         for name, gen in GENERATED.items():
             (ROOT / name).parent.mkdir(parents=True, exist_ok=True)
-            (ROOT / name).write_text(gen(entries))
+            (ROOT / name).write_text(gen(entries), encoding="utf-8", newline="\n")
             print(f"wrote {name}")
     elif args.cmd == "check":
         stale = [name for name, gen in GENERATED.items()
-                 if not (ROOT / name).exists() or (ROOT / name).read_text() != gen(entries)]
+                 if not (ROOT / name).exists() or (ROOT / name).read_text(encoding="utf-8") != gen(entries)]
         if stale:
             print(f"out of date: {', '.join(stale)} — run `python3 scripts/catalog.py generate`",
                   file=sys.stderr)

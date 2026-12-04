@@ -1,0 +1,15 @@
+title = "Are all composite openings losing in Sylver Coinage?"
+category = "forced-lines"
+tier = 4
+status = "formalized"
+literature = "open"
+references = ["R. K. Guy, 'Twenty questions concerning Conway's sylver coinage', Amer. Math. Monthly 83 (1976)."]
+needs = []
+formalized_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+Every composite opening with a prime factor p ≥ 5 loses (Player 2 plays p), and
+every 3-smooth opening below 16 loses. By Dickson's Lemma at most finitely many
+composite openings can win, but it is open whether any composite winning opening exists.
+"""

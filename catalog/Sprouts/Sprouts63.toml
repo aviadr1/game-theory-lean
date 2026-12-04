@@ -1,0 +1,15 @@
+title = "Resolve n = 63-spot Sprouts (smallest unresolved starting position)"
+category = "certified-solver"
+tier = 4
+status = "formalized"
+literature = "open"
+references = ["T. Čížek, M. Balko, M. Schmid, 'SPOTS: Solving Sprouts up to n = 62', AAAI (2026)."]
+needs = []
+formalized_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+As of 2026, all Sprouts positions 1 ≤ n ≤ 62 have been solved computationally;
+n = 63 (≡ 3 mod 6) is the smallest open starting position. Proving or refuting
+SproutsWins (initialState 63) breaks the current computational frontier.
+"""

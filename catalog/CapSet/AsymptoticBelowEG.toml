@@ -1,0 +1,17 @@
+title = "Beat Ellenberg–Gijswijt: prove cap sets in F_3^n have size O(2.755^n)"
+category = "combinatorics"
+tier = 4
+status = "formalized"
+literature = "open"
+references = [
+  "J. S. Ellenberg, D. Gijswijt, 'On large subsets of F_q^n with no three-term arithmetic progression', Ann. of Math. 185 (2017).",
+]
+needs = []
+formalized_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+Ellenberg and Gijswijt proved r_3(n) = O(c^n) with base c ≈ 2.7551046. Tightening
+the exponential base strictly below 2.7551 (stated purely in Nat arithmetic as
+1000^n * |S| ≤ C * 2755^n) is a major open problem in additive combinatorics.
+"""

@@ -1,0 +1,19 @@
+title = "3×n Chomp has a unique winning opening move for every n ≥ 1"
+category = "forced-lines"
+tier = 3
+status = "formalized"
+literature = "known"
+references = [
+  "A. E. Brouwer, G. Horváth, I. Molnár-Sáska, C. Szabó, 'On three-rowed Chomp', Integers 5 (2005).",
+  "E. Sheiner, 'Unique Winning Opening Move in Three-Row Chomp', arXiv:2605.23837 (2026).",
+]
+needs = []
+formalized_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+David Gale (1974) asked whether rectangular Chomp always has a unique winning
+opening move; while false in general (8×10 fails), every 3×n board has a unique
+winning opening move. Proving this in Lean requires mastering the Brouwer et al.
+two-variable P-position recurrence.
+"""
