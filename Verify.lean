@@ -30,6 +30,7 @@ import Problems.KInARow.BreakerWins6
 import Problems.KInARow.BreakerWins7
 import Problems.KInARow.BreakerWins8
 import Problems.KInARow.BreakerWins9
+import Problems.KuhnPoker.Value
 import Problems.KuhnPoker3.ExactNashEquilibrium
 import Problems.KuhnPoker3.NonInterchangeableNash
 import Problems.LeducPoker.ExactNashEquilibrium
@@ -98,6 +99,7 @@ import Solutions.UnstableUnicorns.NeighWar
 #audit_statement Problems.KInARow.BreakerWins7.statement
 #audit_statement Problems.KInARow.BreakerWins8.statement
 #audit_statement Problems.KInARow.BreakerWins9.statement
+#audit_statement Problems.KuhnPoker.Value.statement
 #audit_statement Problems.KuhnPoker3.ExactNashEquilibrium.statement
 #audit_statement Problems.KuhnPoker3.NonInterchangeableNash.statement
 #audit_statement Problems.LeducPoker.ExactNashEquilibrium.statement
