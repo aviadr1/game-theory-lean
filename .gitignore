@@ -7,3 +7,9 @@ build/
 __pycache__/
 *.pyc
 site/catalog.json
+# Built by scripts/build_site.py (Pages deploy); never committed.
+site/c/
+site/api/
+site/catalog/
+site/sitemap.xml
+site/robots.txt
