@@ -21,7 +21,9 @@ class GuidePublishingTest(unittest.TestCase):
                 directory.mkdir(parents=True)
             shutil.copytree(Path(__file__).parent, root / "scripts" / "guides")
             scripts = Path(__file__).resolve().parents[1]
-            shutil.copy(scripts / "catalog.py", root / "scripts")
+            for module in ("catalog.py", "build_site.py"):
+                shutil.copy(scripts / module, root / "scripts")
+            shutil.copy(scripts.parent / "site/homepage.js", site)
             (root / "scripts/challenge_purposes.json").write_text("{}")
             catalog = root / "catalog" / "Example"
             catalog.mkdir(parents=True)

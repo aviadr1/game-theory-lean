@@ -11,6 +11,7 @@ from markdown.treeprocessors import Treeprocessor
 from mkdocs.structure.files import File
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from build_site import film_links
 from catalog import load as load_catalog
 
 
@@ -33,12 +34,7 @@ def film_directory(entries):
     screenings = [entry for entry in entries if entry.get("videos")]
     for entry in screenings:
         challenge = entry["id"]
-        lines.extend([f"## {challenge}", "", "<ul>"])
-        for film in entry["videos"]:
-            credits = ", ".join(f"@{escape(h)}" for h in film["by"])
-            lines.append(f'<li><a href="{escape(film["url"], quote=True)}">{escape(film["title"])}</a>'
-                         f' · {credits}</li>')
-        lines.extend(["</ul>", "",
+        lines.extend([f"## {challenge}", "", f'<ul>{film_links(entry["videos"])}</ul>', "",
                       f'<p><a href="../../#film/{challenge}">Open the screening for {escape(entry["title"])}</a></p>', ""])
     if not screenings:
         lines.append("The first film will appear here when its catalog entry is merged.")
