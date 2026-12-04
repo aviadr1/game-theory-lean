@@ -80,6 +80,18 @@ and the certificate behind it is thousands.
 
 ## Proposing a problem
 
+Give the player or solver a reason to care about the answer. A full match can stand on its rules.
+For a strategy, name the replies it handles. For a principle, show two reachable positions in
+which the same idea changes a decision. For a puzzle or research challenge, state the goal and
+how to check an answer. A small board earns its place when it makes a tactic, counterexample,
+or proof accessible.
+
+Show what the player can observe before asking for a decision. Derive odds and payoffs from
+the rules, a deal, public history, or a stated opponent policy. If several hidden hands fit the
+evidence, let “the evidence leaves both possible” be an answer. Describe what a simplified
+model leaves out and where its conclusion still applies. Before publishing, try a plausible
+wrong answer and check that the feedback explains its consequence.
+
 Add `catalog/<Game>/<Name>.toml` (`UpperCamelCase` for both parts):
 
 ```toml

@@ -23,6 +23,14 @@ body:
       placeholder: "Kalah(6,4) with the empty-capture rule is a first-player win."
     validations:
       required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: What will someone learn or solve?
+      description: Give a position, decision, or mathematical question where the answer makes a difference. What can the player observe? If the model uses odds or payoffs, explain how the rules, history, or an explicit opponent policy determine them.
+      placeholder: Two face-up Contessas leave room for a truthful block. How does seeing the third one change the decision?
+    validations:
+      required: true
   - type: dropdown
     id: category
     attributes:
