@@ -177,10 +177,15 @@ theorem ext {b1 b2 : Board} (h : ∀ sq, b1.get sq = b2.get sq) : b1 = b2 := by
   simp [get] at h0 h1 h2 h3 h4 h5 h6 h7 h8
   simp [h0, h1, h2, h3, h4, h5, h6, h7, h8]
 
+/-- Indicator (1 or 0) for whether cell `c` holds a `p1` piece of size `sz`. -/
+def cellCountP1 (c : Cell) (sz : Size) : Nat :=
+  if c.getSize sz == .p1 then 1 else 0
+
 /-- Count how many pieces of size `sz` belonging to `p1` are currently on the board. -/
 def countP1 (b : Board) (sz : Size) : Nat :=
-  let f (c : Cell) : Nat := if c.getSize sz == .p1 then 1 else 0
-  f b.c0 + f b.c1 + f b.c2 + f b.c3 + f b.c4 + f b.c5 + f b.c6 + f b.c7 + f b.c8
+  cellCountP1 b.c0 sz + cellCountP1 b.c1 sz + cellCountP1 b.c2 sz +
+  cellCountP1 b.c3 sz + cellCountP1 b.c4 sz + cellCountP1 b.c5 sz +
+  cellCountP1 b.c6 sz + cellCountP1 b.c7 sz + cellCountP1 b.c8 sz
 
 /-- Helper: check if three cells all have visible top owner `o`. -/
 def lineOwned (a b c : Cell) (o : Owner) : Bool :=

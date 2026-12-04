@@ -45,3 +45,18 @@ jobs:
 
       - name: Build and verify all Lean 4 proofs
         run: lake build
+
+      - name: Verify zero sorry / zero non-standard axioms
+        run: |
+          OUT=$(printf '%s\n' \
+            'import Games.GobbletGobblers.Strategy' \
+            'import Games.GobbletGobblers.Combinatorics' \
+            '#print axioms Games.GobbletGobblers.first_player_wins' \
+            '#print axioms Games.GobbletGobblers.lineAut_eq_d4' \
+            '#print axioms Games.GobbletGobblers.Combinatorics.burnside_d4_orbits' \
+            | lake env lean --stdin)
+          echo "$OUT"
+          if echo "$OUT" | grep -qE 'sorryAx|ofReduceBool|trustCompiler'; then
+            echo "Forbidden axiom detected!" >&2
+            exit 1
+          fi

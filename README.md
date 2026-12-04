@@ -1,17 +1,97 @@
 # game-theory-lean
 
-Formalizing tabletop & combinatorial games, their symmetry groups, state-space combinatorics, and **100% kernel-verified winning strategies** in **Lean 4** (zero external dependencies, zero `sorry`, zero extra axioms).
+A growing repository of tabletop & combinatorial games, their algebraic symmetry groups, state-space combinatorics, and **100% kernel-verified winning strategies** in **Lean 4** — built for learning Lean 4, game theory, group theory, and proof engineering.
 
-Designed as a growing repository for learning Lean 4, game theory, algebra, and proof engineering — using [`ci-esta`](https://github.com/gigaverse-app/ci-esta) and [`dry-lint`](https://github.com/gigaverse-app/dry-lint) to keep CI fast and proofs DRY.
+- **Zero external Lean dependencies** (pure Lean 4 core — builds fast out of the box!)
+- **Zero `sorry`, zero `native_decide`, zero extra axioms** — every theorem is checked directly by Lean's kernel (`propext`, `Quot.sound` only).
+- **Fast & DRY CI** powered by [`ci-esta`](https://github.com/gigaverse-app/ci-esta) and [`dry-lint`](https://github.com/gigaverse-app/dry-lint).
 
-## Structure
+---
 
-- `GameTheory/` — Reusable game-theory foundations shared across games:
-  - `FiniteGroup.lean` — Finite symmetry groups (`Square`, `D4`, `Z2`) with verified group & action axioms.
-  - `TwoPlayerGame.lean` — Abstract `SymmetricGame`, `WinsIn k s`, Symmetry Invariance Theorem (`WinsIn.act`), and verified AND-OR proof-DAG certificate soundness (`winsIn_of_checkNode`).
-- `Games/GobbletGobblers/` — Complete formalization of **Gobblet Gobblers**:
-  - `Rules.lean` — Exact 3×3 rules, gobbling, sliding, and the uncover-opponent-win priority rule.
-  - `Symmetry.lean` — `D4` equivariance, `D4 × Z2` color-swap commutation, 27 → 9 opening orbit theorem, and `|Aut(lines)| = 8` hypergraph automorphism theorem.
-  - `Combinatorics.lean` — Exact Burnside's Lemma (`360,382,485` `D4`-orbits; `180,195,219` `D4 × Z2`-orbits).
-  - `Strategy.lean` *(in progress)* — Kernel-verified proof that Player 1 wins in 13 plies opening `Large → Center`.
-- Planned games: **Coup!** and more.
+## Repository Layout
+
+```text
+GameTheory/
+  FiniteGroup.lean        # Square (3×3), dihedral group D4 (order 8), cyclic group Z2 (order 2)
+  TwoPlayerGame.lean      # Abstract SymmetricGame, WinsIn k s, Symmetry Invariance Theorem (WinsIn.act),
+                          # and verified AND-OR proof-DAG certificate soundness (winsIn_of_checkNode)
+Games/
+  GobbletGobblers/
+    Rules.lean            # Exact 3×3 rules: gobbling, sliding, perspective swap, uncover-opponent-win priority
+    Symmetry.lean         # D4 equivariance, D4 × Z2 commutation, 27 → 9 opening orbits, |Aut(lines)| = 8
+    Combinatorics.lean    # Exact Burnside's Lemma (D4 & D4 × Z2) verified in Lean
+    Strategy.lean         # 100% kernel-checked proof: first_player_wins : WinsIn gobbletGame 13 initialBoard
+  (coming soon: Coup!, ...)
+scripts/
+  combinatorics.mjs       # Independent Burnside's Lemma & 9! hypergraph automorphism check
+  analyze_game.mjs        # Max legal moves (42) & ply-by-ply raw vs D4-distinct game history counts
+  gen_lean_strategy.mjs   # Fast solver & 55-node D4-quotiented certificate generator
+```
+
+---
+
+## Game #1: Gobblet Gobblers
+
+### 1. Algebraic Groups & Symmetries
+| Symmetry | Group | Order | Formalized in Lean |
+| :--- | :--- | :---: | :--- |
+| Board rotations & reflections | $D_4$ | 8 | `GameTheory.D4`, `gobbletD4Symmetry` |
+| Winning-line hypergraph automorphisms | $\mathrm{Aut}(\mathcal{L}) \cong D_4$ | 8 | `lineAut_eq_d4` (no hidden non-geometric symmetries) |
+| Player / color swap | $\mathbb{Z}/2\mathbb{Z}$ | 2 | `Board.swap`, `actBoard_swap` ($D_4 \times \mathbb{Z}/2\mathbb{Z}$, order 16) |
+| Indistinguishable twin pieces per size | $(S_2)^6 \cong (\mathbb{Z}/2\mathbb{Z})^6$ | 64 | Quotiented directly into 3 independent size layers |
+| Size reversal ($S \leftrightarrow L$) | *None* | 1 | Forbidden — sizes obey strict order $S < M < L$ |
+
+### 2. State Space, Moves & Games (Modulo Symmetries)
+* **Single size layer:** $\sum_{a=0}^{2}\sum_{b=0}^{2} \binom{9}{a}\binom{9-a}{b} = \mathbf{1{,}423}$ (`singleLayerCount_eq`).
+* **Raw syntactic boards:** $1{,}423^3 = \mathbf{2{,}881{,}473{,}967}$ (`rawBoardCount_eq`).
+* **Exact Burnside's Lemma (`Combinatorics.lean`):**
+  * Modulo $D_4$ (order 8): $\frac{1423^3 + 2\cdot 3^3 + 31^3 + 4\cdot 73^3}{8} = \mathbf{360{,}382{,}485}$ orbits (`burnside_d4_orbits`).
+  * Modulo $D_4 \times \mathbb{Z}/2\mathbb{Z}$ (order 16): $\mathbf{180{,}195{,}219}$ orbits (`burnside_d4xz2_orbits`).
+  * Reachable canonical `(board, turn)` states (retrograde literature): **341,024,631** (vs. 765 for Tic-Tac-Toe).
+* **Maximum legal moves from a single position:** **42** (when the mover has 1 Large, 1 Medium, and 1 Small visible on 3 distinct squares and the other 6 squares are empty: $6+7+8 = 21$ drops plus $6+7+8 = 21$ slides).
+* **Distinct games:** Because on-board Gobblers can slide back and forth, the state graph has **cycles** — so without a repetition cap there are **infinitely many** games. Early-ply exact counts (`scripts/analyze_game.mjs`):
+
+| Ply | Raw Move Sequences | $D_4$-Distinct Game Histories | $D_4$-Distinct Positions |
+| :-: | -----------------: | ----------------------------: | -----------------------: |
+| 1 | 27 | **9** (`opening_raw_count`, `canonicalOpenings_length`) | 9 |
+| 2 | 675 | **117** | 117 |
+| 3 | 20,313 | **2,739** | 1,380 |
+| 4 | 572,472 | **72,516** | 16,329 |
+
+### 3. Winning Strategy (`theorem first_player_wins : WinsIn gobbletGame 13 initialBoard`)
+Under standard rules, **Player 1 has a forced win in 13 plies** (7 Player 1 moves, 6 Player 2 moves). Because there are only 12 pieces total, winning necessarily requires sliding a piece already on the board.
+
+Opening with **`Large → Center (b2)`** preserves the full $D_4$ symmetry group, reducing Player 2's replies to only **6 distinct moves** modulo $D_4$, and collapsing Player 1's entire winning strategy DAG to just **55 non-trivial canonical positions** (plus direct mate-in-1 moves)!
+
+**Human-Readable Opening Rule (`Large → Center`):**
+1. **Ply 1 (Player 1):** Place a **Large** Gobbler in the **center** (`b2`).
+2. **Ply 3 (Player 1's response to EVERY possible Player 2 move):**
+   * If Player 2 placed a **Small** or **Medium** piece *anywhere* (corner or edge): **gobble it immediately** with your second **Large**! (Wins in ≤ 11 plies vs Small, ≤ 9 plies vs Medium.)
+   * If Player 2 placed a **Large** on a **corner** (e.g. `a1`): drop your second **Large** on an **adjacent corner** (`c1`). (Wins in ≤ 13 plies.)
+   * If Player 2 placed a **Large** on an **edge** (e.g. `b1`): drop your second **Large** on an **adjacent corner** (`a1`). (Wins in ≤ 13 plies.)
+
+---
+
+## Building & Verifying Locally
+
+```bash
+lake build
+```
+
+Verify that the main theorem relies on **zero** `sorry` or non-standard axioms:
+
+```bash
+lean --stdin << 'EOF'
+import Games.GobbletGobblers.Strategy
+#print axioms Games.GobbletGobblers.first_player_wins
+EOF
+```
+
+---
+
+## Roadmap
+
+- [x] **Core framework** (`GameTheory.FiniteGroup`, `GameTheory.TwoPlayerGame`)
+- [x] **Gobblet Gobblers** — rules, $D_4$ & $D_4 \times \mathbb{Z}/2\mathbb{Z}$ symmetries, Burnside's Lemma, kernel-checked 13-ply winning strategy
+- [ ] **Coup!** — imperfect-information / Bayesian extensive-form game framework & Nash equilibrium analysis
+- [ ] More combinatorial & strategic games
