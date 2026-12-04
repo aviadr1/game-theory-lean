@@ -28,7 +28,8 @@
         >
         <div class="navlinks">
           <a href="#ladder">The ladder</a><a href="#play">How to play</a
-          ><a href="#board">Leaderboard</a><a href="#film">Films</a>
+          ><a href="#lab">Playgrounds</a><a href="#board">Leaderboard</a><a href="#film">Films</a
+          ><a href="#tooling">Tooling</a>
         </div>
         <a class="repo" href="https://github.com/aviadr1/game-theory-lean"
           >GitHub <span aria-hidden="true">↗</span></a
@@ -50,6 +51,10 @@
               class="textlink"
               href="https://github.com/aviadr1/game-theory-lean/issues/new?template=propose-problem.yml"
               >Propose a game <span aria-hidden="true">↗</span></a
+            ><a
+              class="textlink"
+              href="https://github.com/aviadr1/game-theory-lean/blob/main/JOIN.md"
+              >Join with an AI agent <span aria-hidden="true">↗</span></a
             >
           </div>
         </div>
@@ -104,12 +109,15 @@
         <div id="tiers" class="tiers" role="group" aria-label="Challenge difficulty"></div>
         <div class="filter-row">
           <p id="result-count" aria-live="polite"></p>
-          <label
-            >Topic
-            <select id="topic">
-              <option value="all">All topics</option>
-            </select></label
-          >
+          <div class="filter-controls">
+            <button id="deal-btn" class="pill-btn" type="button">Deal an open challenge</button>
+            <label
+              >Topic
+              <select id="topic">
+                <option value="all">All topics</option>
+              </select></label
+            >
+          </div>
         </div>
         <div id="questions"><p>Loading challenges…</p></div>
         <noscript
@@ -167,6 +175,92 @@
               <a href="#film">Explore films ↓</a>
             </article>
           </div>
+        </div>
+      </section>
+
+      <section class="wrap section" id="lab" aria-labelledby="lab-title">
+        <div class="section-head">
+          <div>
+            <h2 id="lab-title">Play the proved theorems</h2>
+            <p>
+              Every response and threshold below is backed by a kernel-checked Lean 4 theorem in
+              this repository.
+            </p>
+          </div>
+          <a
+            class="textlink"
+            href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/GobbletGobblers/Strategy.lean"
+            >Read Strategy.lean <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <div class="split lab-grid">
+          <section class="puzzle lab-board" aria-labelledby="gob-title">
+            <div class="puzzle-head">
+              <h3 id="gob-title" class="lab-heading">Gobblet Gobblers · 13-ply opening</h3>
+              <a
+                href="https://github.com/aviadr1/game-theory-lean/blob/main/Problems/GobbletGobblers/OptimalWinPly.lean"
+                >optimal_win_ply <span aria-hidden="true">↗</span></a
+              >
+            </div>
+            <div class="lab-bar">
+              <span>Player 1 opens Large at B2. Pick Player 2’s piece:</span>
+              <div class="seg" id="gob-size" role="group" aria-label="Player 2 piece size">
+                <button type="button" data-sz="L" aria-pressed="true">Large</button>
+                <button type="button" data-sz="M" aria-pressed="false">Medium</button>
+                <button type="button" data-sz="S" aria-pressed="false">Small</button>
+              </div>
+            </div>
+            <div class="surface lab-surface" data-visual="Interactive Gobblet Gobblers board">
+              <div class="gob-grid" id="gob-grid" role="group" aria-label="Gobblet Gobblers 3 by 3 board"></div>
+            </div>
+            <div class="puzzle-foot lab-foot">
+              <p id="gob-out" aria-live="polite"></p>
+            </div>
+          </section>
+
+          <section class="lab-panel" aria-labelledby="coup-title">
+            <div class="lab-panel-head">
+              <h3 id="coup-title">Coup! · Bayes &amp; coin race</h3>
+              <a
+                class="textlink"
+                href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/Coup/Endgame.lean"
+                >Endgame.lean ↗</a
+              >
+            </div>
+            <p class="lab-note">
+              In a 1-influence endgame, bluffing Contessa dominates passing. Challenge iff
+              <code>p_C &lt; (1 − c) / 2</code> (fresh 15-card deck: <code>3/15 = 20%</code>).
+            </p>
+            <div class="range-row">
+              <label for="coup-p"
+                ><span>Contessa probability <code>p_C</code></span
+                ><strong id="coup-pv">20%</strong></label
+              >
+              <input id="coup-p" type="range" min="0" max="100" value="20" />
+            </div>
+            <div class="range-row">
+              <label for="coup-c"
+                ><span>Opportunity cost <code>c</code></span
+                ><strong id="coup-cv">0.00</strong></label
+              >
+              <input id="coup-c" type="range" min="0" max="80" value="0" />
+            </div>
+            <div class="verdict pos" id="coup-ev" aria-live="polite"></div>
+            <div class="race-box">
+              <div class="race-head">
+                <strong>1v1 Coin-Race Endgame</strong>
+                <div class="seg seg-light" id="race-mode" role="group" aria-label="Coin race table rule">
+                  <button type="button" data-rm="duke" aria-pressed="true">Duke (+1)</button>
+                  <button type="button" data-rm="open" aria-pressed="false">Open (+2)</button>
+                </div>
+              </div>
+              <div class="race-inputs">
+                <label>P1 coins <input id="rc1" type="number" min="0" max="12" value="4" /></label>
+                <label>P2 coins <input id="rc2" type="number" min="0" max="12" value="5" /></label>
+              </div>
+              <p id="race-out" class="race-out" aria-live="polite"></p>
+            </div>
+          </section>
         </div>
       </section>
 
@@ -243,6 +337,106 @@
           </div>
         </div>
       </section>
+      <section class="wrap section" id="tooling" aria-labelledby="tooling-title">
+        <div class="section-head">
+          <div>
+            <h2 id="tooling-title">Simplify proofs &amp; upgrade the tooling</h2>
+            <p>
+              Shrink a kernel certificate without weakening its theorem, or improve the CI and film
+              stack that powers every contributor.
+            </p>
+          </div>
+          <a
+            class="textlink"
+            href="https://github.com/aviadr1/game-theory-lean/issues/new?labels=tooling"
+            >Propose a tooling upgrade <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <div class="split">
+          <div>
+            <h3>Proof-golfing baselines</h3>
+            <p style="margin-top: 8px">
+              Keep the frozen theorem identical and compare before/after counts in your PR.
+            </p>
+            <div class="table-wrap" style="margin-top: 16px">
+              <table>
+                <caption class="sr">
+                  Proof-golfing baselines to beat
+                </caption>
+                <thead>
+                  <tr>
+                    <th>Target</th>
+                    <th>Nodes</th>
+                    <th>Lines</th>
+                    <th>Beat it by</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Target">
+                      <a
+                        href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/GobbletGobblers/Strategy.lean"
+                        ><code>Gobblet/Strategy</code></a
+                      >
+                    </td>
+                    <td data-label="Nodes">55</td>
+                    <td data-label="Lines">1,493</td>
+                    <td data-label="Beat it by">Tighter symmetry or DAG sharing</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Target">
+                      <a
+                        href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/GobbletGobblers/LowerBound.lean"
+                        ><code>Gobblet/LowerBound</code></a
+                      >
+                    </td>
+                    <td data-label="Nodes">1,671</td>
+                    <td data-label="Lines">11,001</td>
+                    <td data-label="Beat it by">Smaller ply-11 defense DAG</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Target">
+                      <a
+                        href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/Coup/Endgame.lean"
+                        ><code>Coup/Endgame</code></a
+                      >
+                    </td>
+                    <td data-label="Nodes">—</td>
+                    <td data-label="Lines">510</td>
+                    <td data-label="Beat it by">Cleaner Nash &amp; dominance lemmas</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3>Tooling Arena</h3>
+            <p style="margin-top: 8px">
+              Open-source tools this repository builds on — improvements here or upstream are
+              welcome.
+            </p>
+            <div class="tool-grid">
+              <a class="tool-card" href="https://github.com/gigaverse-app/ci-esta">
+                <strong>ci-esta ↗</strong>
+                <span>Runner CPU profiling, Lean caching &amp; CI diagnostics.</span>
+              </a>
+              <a class="tool-card" href="https://github.com/gigaverse-app/dry-lint">
+                <strong>dry-lint ↗</strong>
+                <span>Catch duplicated game rules &amp; proof boilerplate across PRs.</span>
+              </a>
+              <a class="tool-card" href="https://github.com/gigaverse-app/pytest-selective">
+                <strong>selective-deps ↗</strong>
+                <span>Skip proof rebuilds on docs, site, or film-only pull requests.</span>
+              </a>
+              <a class="tool-card" href="https://github.com/8bitgfx/drip">
+                <strong>8bitgfx/drip ↗</strong>
+                <span>Reusable <code>/drip:motion</code> packs for game boards &amp; proofs.</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="wrap section split" id="start">
         <div>
           <h2>Your first Lean proof</h2>
@@ -257,7 +451,19 @@
             ><a
               href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/RubiksCube/README.md"
               >Rubik’s Cube walkthrough ↗</a
+            ><a href="https://github.com/aviadr1/game-theory-lean/blob/main/JOIN.md"
+              >Agent onboarding (JOIN.md) ↗</a
             >
+          </div>
+          <h3 style="margin-top: 28px">Paste into an AI coding agent</h3>
+          <p style="margin-top: 8px">
+            Works with Claude Code, Codex, Cursor, or Antigravity (a human owns every PR).
+          </p>
+          <div class="terminal">
+            <pre id="agent-prompt">
+Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/JOIN.md and AGENTS.md, then run `python3 scripts/catalog.py list --status formalized` and help me solve an open problem.</pre
+            >
+            <button class="copy-btn" data-copy-id="agent-prompt" type="button">Copy</button>
           </div>
         </div>
         <div>
@@ -272,7 +478,7 @@ git clone https://github.com/aviadr1/game-theory-lean
 cd game-theory-lean
 lake build</pre
             >
-            <button id="copy" type="button">Copy</button>
+            <button id="copy" class="copy-btn" data-copy-id="commands" type="button">Copy</button>
           </div>
           <a
             class="textlink"

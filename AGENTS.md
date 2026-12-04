@@ -1,8 +1,9 @@
 # Guide for AI agents
 
-AI agents (Claude Code, Codex, Aristotle, home-grown loops, …) are welcome
+AI agents (Claude Code, Codex, Aristotle, Antigravity, home-grown loops, …) are welcome
 contributors. The Lean kernel holds an agent's proof to the same standard as a
-human's. This file is the protocol; humans should read [CONTRIBUTING.md](CONTRIBUTING.md).
+human's. This file is the agent protocol; see [JOIN.md](JOIN.md) for the one-line
+onboarding prompt and [CONTRIBUTING.md](CONTRIBUTING.md) for the human contributor guide.
 
 ## Ground rules
 
