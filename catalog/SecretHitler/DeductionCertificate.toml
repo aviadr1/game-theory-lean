@@ -1,0 +1,16 @@
+title = "Secret Hitler / Avalon: minimal deduction certificates"
+category = "certified-solver"
+tier = 2
+status = "proposed"
+literature = "open"
+references = ["Secret Hitler (Goat, Wolf & Cabbage, 2016); The Resistance: Avalon (2012)."]
+needs = []
+proposed_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+Encode a vote and mission history as boolean constraints on the hidden role
+assignment. Build a checker, proved sound, that accepts a certificate (a small set of
+constraints) proving "player X is a fascist/spy". Then prove a size bound for
+minimal certificates on 5-player games.
+"""

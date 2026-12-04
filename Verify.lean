@@ -6,6 +6,8 @@ Audits every formalized statement and every solution in the catalog
 -/
 
 import GameTheory.Audit
+import Problems.CockroachPoker.BluffRateUnique
+import Problems.CockroachPoker.SinglePass
 import Problems.ConnectFour.FirstPlayerWins
 import Problems.GobbletGobblers.OptimalWinPly
 import Problems.MNK.CornerFork
@@ -27,11 +29,17 @@ import Problems.RubiksCube.SuperflipTwenty
 import Problems.RubiksCube.TwoEdgeSwap
 import Problems.SubtractionGame.Bachet
 import Problems.SubtractionGame.Mod4
+import Problems.UnstableUnicorns.NeighWar
+import Problems.UnstableUnicorns.SuperNeighWar
+import Solutions.CockroachPoker.SinglePass
 import Solutions.GobbletGobblers.OptimalWinPly
 import Solutions.MNK.TicTacToeDraw
 import Solutions.SubtractionGame.Mod4
+import Solutions.UnstableUnicorns.NeighWar
 
 -- Open statements: well-formed `Prop`s, no `sorry`, no extra axioms.
+#audit_statement Problems.CockroachPoker.BluffRateUnique.statement
+#audit_statement Problems.CockroachPoker.SinglePass.statement
 #audit_statement Problems.ConnectFour.FirstPlayerWins.statement
 #audit_statement Problems.GobbletGobblers.OptimalWinPly.statement
 #audit_statement Problems.MNK.CornerFork.statement
@@ -53,8 +61,12 @@ import Solutions.SubtractionGame.Mod4
 #audit_statement Problems.RubiksCube.TwoEdgeSwap.statement
 #audit_statement Problems.SubtractionGame.Bachet.statement
 #audit_statement Problems.SubtractionGame.Mod4.statement
+#audit_statement Problems.UnstableUnicorns.NeighWar.statement
+#audit_statement Problems.UnstableUnicorns.SuperNeighWar.statement
 
 -- Solutions: exactly the frozen statement, standard axioms only.
+#audit_solution Solutions.CockroachPoker.SinglePass.proof proves Problems.CockroachPoker.SinglePass.statement
 #audit_solution Solutions.GobbletGobblers.OptimalWinPly.proof proves Problems.GobbletGobblers.OptimalWinPly.statement
 #audit_solution Solutions.MNK.TicTacToeDraw.proof proves Problems.MNK.TicTacToeDraw.statement
 #audit_solution Solutions.SubtractionGame.Mod4.proof proves Problems.SubtractionGame.Mod4.statement
+#audit_solution Solutions.UnstableUnicorns.NeighWar.proof proves Problems.UnstableUnicorns.NeighWar.statement

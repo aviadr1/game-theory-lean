@@ -1,0 +1,17 @@
+title = "Unstable Unicorns: who wins a Neigh war?"
+category = "forced-lines"
+tier = 0
+status = "solved"
+literature = "open"
+references = ["Unstable Unicorns rulebook (TeeTurtle, 2017): Neigh cards."]
+needs = []
+proposed_by = ["aviadr1"]
+formalized_by = ["aviadr1"]
+solved_by = ["aviadr1"]
+ai_assisted = "Claude Opus 5.5"
+description = """
+A played card can be answered with a Neigh, which can be Neighed, and so on: a LIFO
+stack where each reaction cancels the one below. With `a` Neighs for the card's owner
+and `b` for the opponent, the card resolves exactly when `b ≤ a`. Proved for all hand
+sizes by induction on the Neighs left. The same proof covers Exploding Kittens' Nope chains.
+"""
