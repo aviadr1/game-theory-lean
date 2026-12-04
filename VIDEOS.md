@@ -1,8 +1,20 @@
 # Making the videos 🎬
 
-A proof shows something is true; a video shows people *why*. A finished problem in
-this repo has three parts: the game, the Lean theorem, and a short film that makes
-someone say "oh, that's clever."
+A game film teaches something a viewer can use in a fresh position. Pick a question
+you can put on the table and let the viewer work out the answer with you.
+
+- **Teach a winning strategy.** In the take-away game, the last stone wins and each
+  player takes 1, 2, or 3. Give your opponent eight stones. If they take one, take
+  three. If they take two, take two. If they take three, take one. Ask the viewer
+  to explain why the same rule works from twelve. [Read the checked proof](Solutions/SubtractionGame/Mod4.lean).
+- **Explain a property a player can use.** Hand someone a solved Rubik’s Cube
+  with just one edge flipped. Can ordinary turns fix it? Track the parity of the
+  flipped edges through the legal turns, then use it to diagnose the puzzle.
+  The catalog has a Lean statement and invites a proof. [Single-edge flip challenge](Problems/RubiksCube/SingleEdgeFlip.lean).
+- **Teach math through a game.** Lay out Nim heaps of 1, 2, and 3 counters. Write
+  their sizes in binary and pair up the ones in each column. Taking a counter
+  breaks that balance. Can the next player restore it? This gives viewers a reason
+  to learn XOR and a way into the proof. [Bouton’s theorem challenge](Problems/Nim/Bouton.lean).
 
 Each video scores **5 points** and the 🎬 Director badge (see [RULES.md](RULES.md)).
 
@@ -16,16 +28,13 @@ Aim for **60 seconds to 5 minutes**, built around one idea. A structure that wor
 | **The game** | 10–20 s | The rules, played out with a real board or animated pieces. |
 | **The twist** | 10–30 s | Why it's hard or surprising: the obvious move loses, there are 4·10¹⁹ cube positions, the bluff has to be random. |
 | **The key idea** | 30 s–3 min | The invariant, the strategy steal, the XOR trick, the certificate. One idea, shown visually. |
-| **The proof moment** | 5–15 s | The Lean theorem name and the build log showing `✔ … proves …`. Checked by the kernel. |
+| **The proof moment** | 5–15 s | State exactly what the argument establishes. Link the checked Lean proof when one exists. For an open challenge, identify what remains to prove. |
 | **The ladder** | 5 s | What's next: the open problem one rung up, and a link to the catalog. |
 
-Good ideas to film:
+Other questions to film
 
-- **Invariants you can see.** Colour each cube edge by orientation and watch the
-  parity survive every turn (`RubiksCube/SingleEdgeFlip`).
 - **Strategy stealing.** Animate the first player "borrowing" the second player's
   strategy plus one extra stone (`MNK/StrategyStealing`).
-- **Nim as binary.** Stack heaps as columns of bits and watch XOR go to zero (`Nim/Bouton`).
 - **Bluffing.** Show why any bias in rock–paper–scissors, or in a Coup challenge, can be exploited.
 - **Certificates.** A huge game tree collapsing into a small proof DAG through
   symmetry, as `GameTheory/TwoPlayerGame.lean` does for Gobblet Gobblers.
@@ -67,8 +76,8 @@ Then ask, for example:
 
 ```text
 /drip:motion a 60-second film: two players take 1–3 stones from a pile of 21;
-show that leaving a multiple of 4 always wins; end on the Lean theorem
-Solutions.SubtractionGame.Mod4.proof with a green "kernel-checked" tick
+take one, then show all three possible replies and how to leave 16 each time.
+Ask why this keeps working down to zero. End on Solutions.SubtractionGame.Mod4.proof.
 ```
 
 Read the drip README before installing anything; it's a third-party project.

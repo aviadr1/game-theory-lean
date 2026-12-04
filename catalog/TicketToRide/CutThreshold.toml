@@ -1,0 +1,16 @@
+title = "Ticket to Ride: how many trains to block a ticket?"
+category = "combinatorics"
+tier = 2
+status = "proposed"
+literature = "open"
+references = ["Ticket to Ride (Alan R. Moon, Days of Wonder, 2004)."]
+needs = ["weighted graphs"]
+proposed_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+Blocking a destination ticket is a minimum cut. For the USA map, prove the minimum
+number of trains an opponent must spend to disconnect a given ticket (e.g. Los
+Angeles–New York) and the shortest completion length, with certificates checked in
+the kernel.
+"""

@@ -1,6 +1,6 @@
 ## One contribution
 
-<!-- Start the title with [formalization], [solution], [golf], [tooling], or [video].
+<!-- Start the title with [formalization], [solution], [golf], [tooling], [video], or (maintainer-approved batches of new games only) [seed].
 For a game use Game; for a catalog entry use Game/Problem immediately after the prefix.
 For tooling, name the single improvement. See CONTRIBUTING.md. -->
 

@@ -82,6 +82,35 @@ class ScopeTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     check(title, self.base, self.commit(files))
 
+    def test_seed_adds_several_new_games(self):
+        head = self.commit({
+            "Games/Hex/Rules.lean": "-- rules", "Games/Go/Rules.lean": "-- rules",
+            "Games.lean": "import Games.Nim.Rules\nimport Games.Hex.Rules\nimport Games.Go.Rules\n",
+            "Problems/Hex/Win.lean": "-- claim", "Solutions/Hex/Win.lean": "-- proof",
+            "catalog/Hex/Win.toml": 'status="solved"', "catalog/Go/Big.toml": 'status="proposed"',
+            "PROBLEMS.md": "generated",
+        })
+        self.assertEqual(check("[seed] two new games", self.base, head), "seed two new games")
+
+    def test_seed_cannot_change_existing_work(self):
+        video = 'status="proposed"\n[[videos]]\nurl="https://example.org/1"'
+        cases = [
+            {"Problems/Nim/Old.lean": "weaker"},
+            {"Games/Nim/Rules.lean": "-- different rules"},
+            {"Solutions/Nim/Old.lean": "-- other proof"},
+            {"catalog/Nim/Win.toml": 'status="solved"'},
+            {"catalog/Hex/New.toml": video},
+            {"Games/Hex/Rules.lean": "-- rules", "scripts/catalog.py": "# tooling"},
+            {"Games/Hex/Rules.lean": "-- rules", "README.md": "docs"},
+            {"Games/Hex/Rules.lean": "-- rules", "Games.lean": "import Games.Hex.Rules\n"},
+            {"Games/Hex/Rules.lean": "-- rules", "Games.lean": "import Games.Nim.Rules\nset_option x\n"},
+        ]
+        for files in cases:
+            with self.subTest(files=list(files)):
+                git("checkout", "-q", "--detach", self.base)
+                with self.assertRaises(ValueError):
+                    check("[seed] new games", self.base, self.commit(files))
+
     def test_rename_cannot_disguise_a_second_target(self):
         git("mv", "Solutions/Nim/Old.lean", "Solutions/Nim/New.lean")
         head = self.commit({"catalog/Nim/New.toml": 'status="solved"'})

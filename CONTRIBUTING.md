@@ -12,6 +12,7 @@ a proof simplification, and a film as separate PRs when they are separate delive
 | `[golf] Nim/Bouton replace the case split with a lemma` | Simplify one existing solution or its certificate. Identify the size reduction or explain the clearer argument. |
 | `[tooling] Show the last proof run on the homepage` | One repository-tooling improvement with its implementation, tests, and usage docs. Submit website features separately from changes to issue intake or review automation. |
 | `[video] Nim/Bouton explain the XOR strategy` | Add or revise one film in one existing catalog entry. |
+| `[seed] Party games: Neigh wars and Cockroach Poker` | Maintainer-approved batch of **new** games, statements, solutions and proposals that would otherwise be a chain of dependent PRs. It may only add files under `Games/`, `Problems/`, `Solutions/` and `catalog/`, plus import lines in `Games.lean`; it cannot touch existing statements, rules, credits, videos, tooling or docs. Every statement still needs the same review as a `[formalization]`. |
 
 Regenerate the catalog when a contribution changes its source. Its three generated
 outputs travel with the change. The catalog check verifies their contents. Shared
@@ -147,7 +148,7 @@ from the repository root to reproduce the catalog and proof checks.
 
 ## Making a video
 
-Films are part of the game. Each one scores 5 points and the 🎬 Director badge.
+Teach a winning strategy, a property players can use at the table, or the math a game brings to life. Give viewers a new position where they can try the idea. Each film scores 5 points and the 🎬 Director badge.
 [VIDEOS.md](VIDEOS.md) covers what makes a great one, ready-to-film episode briefs,
 the recommended engine ([drip](https://github.com/8bitgfx/drip)) and other tools,
 and how to add a `[[videos]]` entry to a catalog file.
