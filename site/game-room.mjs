@@ -17,6 +17,7 @@ import {
 } from "./hand-games.mjs";
 
 import { purposes } from "./game-purpose.mjs";
+import { roomGroups } from "./rooms/index.mjs";
 
 const $ = (id) => document.getElementById(id);
 const select = $("game-choice"),
@@ -34,12 +35,20 @@ const games = new Map(
     poker,
   ].map((g) => [g.id, g]),
 );
+// Plug-in games (site/rooms/) name their own group and learning objective.
+for (const [group, list] of roomGroups)
+  for (const game of list) {
+    if (games.has(game.id)) throw new Error("Duplicate game id " + game.id);
+    games.set(game.id, game);
+    purposes[game.id] = [group, game.purpose || ""];
+  }
 for (const group of [
   "Full matches",
   "Winning strategies",
   "Mixed strategies",
   "Puzzles and principles",
   "Solved practice boards",
+  ...roomGroups.map(([group]) => group),
 ]) {
   const options = document.createElement("optgroup");
   options.label = group;
@@ -108,7 +117,8 @@ let game,
   deal,
   firstChoice,
   computerChoice,
-  sourceSquare;
+  sourceSquare,
+  controller;
 const friend = () => opponent.value === "friend";
 function seat(side) {
   if (game?.solo) return "You";
@@ -131,6 +141,35 @@ function concealHint() {
   $("hint-text").textContent = "";
   boardView.querySelector(".marked")?.classList.remove("marked");
 }
+// Plug-in games draw themselves; see site/rooms/kit.mjs for the contract.
+function mountPlugin() {
+  concealHint();
+  boardView.replaceChildren();
+  actions.replaceChildren();
+  boardView.className = "plugin " + game.id;
+  boardView.style.removeProperty("--cols");
+  for (const id of ["whose-turn", "last-action", "board-description"])
+    $(id).textContent = "";
+  const view = {
+    board: boardView,
+    actions,
+    friend: friend(),
+    status: (text) => ($("whose-turn").textContent = text),
+    say: (text) => ($("last-action").textContent = text),
+    describe: (text) => ($("board-description").textContent = text),
+    clearActions: () => actions.replaceChildren(),
+    button: (label, onClick, parent = actions) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.addEventListener("click", onClick);
+      parent.append(b);
+      return b;
+    },
+  };
+  controller = game.mount(view) || {};
+  details.hidden = !controller.hint;
+}
 function reset(keepSeries = false) {
   if (keepSeries !== true) {
     rounds = 0;
@@ -140,6 +179,7 @@ function reset(keepSeries = false) {
   }
   cancelSearch();
   game = games.get(select.value);
+  controller = null;
   prediction = null;
   lastDisc = null;
   lastFlips = [];
@@ -157,6 +197,18 @@ function reset(keepSeries = false) {
   sourceSquare = null;
   firstChoice = null;
   opponent.disabled = Boolean(game.solo);
+  if (game.mount) {
+    $("series").hidden = true;
+    $("seat-setting").hidden = true;
+    $("level-setting").hidden = true;
+    $("restart-game").textContent = "New match";
+    $("match-name").textContent = game.name;
+    $("match-rules").textContent = game.rules;
+    $("game-source").href =
+      "https://github.com/aviadr1/game-theory-lean/blob/main/" + game.source;
+    mountPlugin();
+    return;
+  }
   privateTurn = friend() && game === poker;
   if (game === poker) {
     const first = Math.floor(Math.random() * 3);
@@ -459,8 +511,12 @@ function showHint() {
   details.querySelector("summary").textContent = details.open
     ? "Hide strategy hint"
     : "Reveal strategy hint";
-  if (!details.open || over || privateTurn) {
+  if (!details.open || (!controller && (over || privateTurn))) {
     boardView.querySelector(".marked")?.classList.remove("marked");
+    return;
+  }
+  if (controller) {
+    $("hint-text").textContent = controller.hint?.() || "";
     return;
   }
   let hint;

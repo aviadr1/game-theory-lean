@@ -199,3 +199,32 @@
 
 #board-cells .last-disc { outline: 2px solid #ffc494; outline-offset: -2px; }
 #board-cells .flipped-disc { border-color: #ffc494; }
+/* Plug-in games (site/rooms/) lay out their own board; reset the grid-cell look. */
+#board-cells.plugin {
+  display: block;
+  max-width: none;
+}
+#board-cells.plugin button {
+  aspect-ratio: auto;
+  min-height: 44px;
+  padding: 6px 12px;
+  font: 600 1rem/1.2 var(--sans);
+}
+.grundy-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.grundy-pile {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid #85a093;
+  border-radius: 8px;
+  background: #275142;
+}
+.grundy-pile span {
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+  word-break: break-all;
+}
