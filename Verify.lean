@@ -26,6 +26,7 @@ import Problems.Coup.ThreePlayerCorrelatedEq
 import Problems.GobbletGobblers.OptimalWinPly
 import Problems.Hanabi.TwoPlayerOptimalScore
 import Problems.Hex.Board3x3Win
+import Problems.Hex.FirstPlayerWins
 import Problems.Hex.NoDraws
 import Problems.KInARow.BreakerWins6
 import Problems.KInARow.BreakerWins7
@@ -96,6 +97,7 @@ import Solutions.UnstableUnicorns.NeighWar
 #audit_statement Problems.GobbletGobblers.OptimalWinPly.statement
 #audit_statement Problems.Hanabi.TwoPlayerOptimalScore.statement
 #audit_statement Problems.Hex.Board3x3Win.statement
+#audit_statement Problems.Hex.FirstPlayerWins.statement
 #audit_statement Problems.Hex.NoDraws.statement
 #audit_statement Problems.KInARow.BreakerWins6.statement
 #audit_statement Problems.KInARow.BreakerWins7.statement
