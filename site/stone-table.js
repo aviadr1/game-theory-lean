@@ -1,4 +1,4 @@
-"use strict";
+import {stoneAdvice} from "./pile-games.mjs";
 
 function initStoneTable() {
   const match = document.getElementById("stone-match");
@@ -17,7 +17,16 @@ function initStoneTable() {
       rules: "Choose one pile, then take any number of stones from it.",
     },
   };
+  const hint = document.getElementById("stone-hint");
   let heaps, selected, player;
+  hint.addEventListener("toggle", () => {
+    hint.querySelector("summary").textContent = hint.open ? "Hide strategy hint" : "Reveal strategy hint";
+    if (!hint.open || hint.hidden) return;
+    const advice = stoneAdvice(game.value, heaps);
+    const pile = heaps.length > 1 ? " from pile " + (advice.pile + 1) : "";
+    const move = "Take " + advice.count + pile + ". ";
+    hint.querySelector("p").textContent = move + advice.reason;
+  });
 
   function seat(turn) {
     if (opponent.value === "friend") return "Player " + (turn + 1);
@@ -33,15 +42,15 @@ function initStoneTable() {
   }
 
   function computerMove() {
-    if (game.value === "takeaway") return take(0, heaps[0] % 4 || 1);
-    const xor = heaps.reduce((sum, size) => sum ^ size, 0);
-    const heap = heaps.findIndex(size => (size ^ xor) < size);
-    if (heap >= 0) return take(heap, heaps[heap] - (heaps[heap] ^ xor));
-    return take(heaps.findIndex(size => size > 0), 1);
+    const advice = stoneAdvice(game.value, heaps);
+    return take(advice.pile, advice.count);
   }
 
   function render() {
     const total = heaps.reduce((sum, size) => sum + size, 0);
+    hint.open = false;
+    hint.hidden = total === 0;
+    hint.querySelector("p").textContent = "";
     if (!heaps[selected] && total) selected = heaps.findIndex(size => size > 0);
     document.getElementById("stone-total").textContent = total + (total === 1 ? " stone left" : " stones left");
     const winner = seat(1 - player);

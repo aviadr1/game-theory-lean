@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#153d32" />
+    <title>Game room · Game Theory Lean</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="game-room.css" />
+    <script type="module" src="game-room.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#room">Skip to game</a>
+    <header class="mast">
+      <nav class="wrap" aria-label="Main navigation">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark" aria-hidden="true"></span>Game Theory
+          Lean</a
+        ><a class="textlink" href="index.html#ladder">Challenge ladder</a>
+      </nav>
+    </header>
+    <main class="wrap section" id="room">
+      <h1>Game room</h1>
+      <p class="room-intro">
+        Choose a game and play a full match. Reveal a strategy hint whenever you
+        want a hand.
+      </p>
+      <noscript>Enable JavaScript to play these games.</noscript>
+      <div class="room-settings">
+        <label
+          >Game
+          <select id="game-choice"></select
+        ></label>
+        <label
+          >Opponent
+          <select id="opponent">
+            <option value="computer">Computer</option>
+            <option value="friend">Friend on this device</option>
+          </select></label
+        >
+        <button type="button" id="restart-game">New match</button>
+      </div>
+      <div class="room-table">
+        <section class="room-felt" aria-labelledby="match-name">
+          <h2 id="match-name">Tic-tac-toe</h2>
+          <p id="board-description"></p>
+          <div id="board-cells" role="group" aria-label="Game board"></div>
+        </section>
+        <section class="room-panel" aria-labelledby="whose-turn">
+          <div role="status" aria-atomic="true">
+            <h2 id="whose-turn"></h2>
+            <p id="last-action"></p>
+          </div>
+          <p id="match-rules"></p>
+          <div id="move-list" role="group" aria-label="Available actions"></div>
+          <details id="strategy">
+            <summary>Reveal strategy hint</summary>
+            <p id="hint-text"></p>
+          </details>
+          <a id="game-source" class="textlink">Game in the repository ↗</a>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
