@@ -36,8 +36,7 @@ making a film that shows everyone *why* it's true.
 | ✅ **Prove** | Warm-up · Classic · Challenge · Frontier · Moonshot | 2 · 5 · 15 · 40 · 100 |
 | 🎬 **Film** | a video about the game or the maths that cracks it ([drip](https://github.com/8bitgfx/drip) recommended, any tool welcome) | 5 |
 
-Earn badges along the way: 🩸 First Blood, 🪜 Ladder Climber, 💥 Myth Buster,
-🌕 Moonshot, 🎬 Director, 🧩 Full Stack… The kernel is the referee and can't be
+Earn 15 badges and climb from ♟️ Pawn to ♚ King along the way. The kernel is the referee and can't be
 bribed: no `sorry`, no extra axioms, no `native_decide`, and statements are frozen.
 The full rulebook is in [RULES.md](RULES.md), and the live leaderboard is in
 [PROBLEMS.md](PROBLEMS.md#leaderboard) and on the [homepage](https://aviadr1.github.io/game-theory-lean/).
@@ -195,27 +194,38 @@ Open `Games/TicTacToe/Classic.lean` in the Lean editor to experiment with moves.
 
 You don't have to pick a brand-new problem to make a huge impact:
 
-- **Proof golfing & simplification:** Keep the frozen theorem identical and beat our current baselines — `Games/GobbletGobblers/Strategy.lean` (**55 canonical nodes** / **1,493 lines**), `Games/GobbletGobblers/LowerBound.lean` + `LowerBound/*.lean` (**1,671 nodes** / **11,001 lines**), or `Games/Coup/Endgame.lean` (**510 lines**).
+- **Proof golfing & simplification:** keep the frozen theorem identical and make the proof smaller or clearer. The current baselines to beat are in [CONTRIBUTING.md](CONTRIBUTING.md#improving-a-solution-proof-golfing).
 - **Tooling Arena:** Propose or build upgrades to our CI & video pipeline — [`ci-esta`](https://github.com/gigaverse-app/ci-esta) (runner CPU profiling & Lean diagnostics), [`dry-lint`](https://github.com/gigaverse-app/dry-lint) (catching duplicated proof/rule logic), [`selective-deps`](https://github.com/gigaverse-app/pytest-selective) (skipping unaffected CI lanes on docs/site PRs), and [`8bitgfx/drip`](https://github.com/8bitgfx/drip) (math-explainer `/drip:motion` presets). [Open a Tooling proposal](https://github.com/aviadr1/game-theory-lean/issues/new?labels=tooling)
 
 ## Repository layout
 
-- `GameTheory/`: shared foundations (no game-specific code)
+### Which document to read
+
+| You want to… | Read |
+|---|---|
+| Know how scoring, badges and ranks work | [RULES.md](RULES.md) |
+| Pick a problem, see who's ahead | [PROBLEMS.md](PROBLEMS.md) (generated) or the [homepage](https://aviadr1.github.io/game-theory-lean/) |
+| Open a PR: kinds, solving, proposing, formalizing, golfing, reviewing | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Point a coding agent at the repo | [JOIN.md](JOIN.md) (one-line prompt), then [AGENTS.md](AGENTS.md) (agent rules and Lean tips) |
+| Make a film | [VIDEOS.md](VIDEOS.md) |
+
+### Where the code lives
+
+- `GameTheory/`: shared foundations (no game-specific code).
   - `Forcing.lean`: `Game`, `Forces`, `Wins`, `FirstPlayerWins`, `IsDraw`, `ValueIs`.
-    The vocabulary every problem is stated in.
+    The vocabulary sequential-game problems are stated in.
   - `Solver.lean`: kernel-checkable minimax `Game.solve` with a soundness proof
     (`valueIs_of_solve`), so small games can be proved by `decide`.
-  - `MatrixGame.lean`: normal-form zero-sum games with integer-weight mixed strategies, Nash equilibria.
-  - `ZeroSumGame.lean`: zero-sum matrix games with exact rational mixed strategies, minimax/Nash
-    soundness, value uniqueness, strict-dominance elimination, `checkNash`.
-  - `TwoPlayerGame.lean`, `FiniteGroup.lean`: symmetric games, `WinsIn`, proof-DAG
-    certificates with symmetry reduction, `D4`.
+  - `ZeroSumGame.lean`: zero-sum matrix games with exact mixed strategies, Nash certificates
+    (`checkNash`, `checkNoPureNash`), value uniqueness, dominance. **Use it for new matrix-game statements.**
+  - `MatrixGame.lean`: the older integer-weight model. Kept because accepted statements use it.
+  - `Rational.lean`, `MultiPlayerGame.lean`: exact rationals; three-player and correlated equilibria.
+  - `TwoPlayerGame.lean`, `FiniteGroup.lean`, `MakerBreaker.lean`: symmetric games, `WinsIn`,
+    proof-DAG certificates with symmetry reduction, `D4`, Maker–Breaker games.
   - `Audit.lean`: `#audit_statement` and `#audit_solution`.
-- `Games/`: rules of concrete games and results about them: Nim, subtraction games,
-  m,n,k-games (tic-tac-toe, gomoku), Connect Four, Othello, Rubik's Cube,
-  rock–paper–scissors, Gobblet Gobblers (rules, symmetry, Burnside, the 13-ply strategy and
-  its lower bound), Coup! (rules, deck combinatorics, bluffing equilibria, endgames).
-- `Problems/`, `Solutions/`, `catalog/`: see above.
+- `Games/<Game>/`: one folder per game, with its rules (`Rules.lean`, with kernel-checked
+  sanity examples) and game-specific results. The [game shelf](PROBLEMS.md#game-shelf) lists them all.
+- `Problems/`, `Solutions/`, `catalog/`: see [How it works](#how-it-works).
 - `scripts/verify-proofs.py` + `audit-proofs.lean`: the CI check (kernel replay + axiom audit).
 - `scripts/*.mjs`: the Gobblet Gobblers solver and certificate generators.
 - `scripts/catalog.py`: validates the catalog, scores the leaderboard, and generates

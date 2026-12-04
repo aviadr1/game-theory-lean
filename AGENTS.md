@@ -70,6 +70,11 @@ For agents that use MCP, see the [upstream Beam setup guide](https://github.com/
   empty cells) and specialise to `start` at the end, as
   `Solutions/SubtractionGame/Mod4.lean` does.
 - `omega` handles linear `Nat`/`Int` arithmetic, but not products of variables.
+- State new matrix-game (bluffing) problems with `GameTheory/ZeroSumGame.lean`, whose
+  `checkNash` / `checkNoPureNash` certificates are proved sound, so a solution can be a
+  single `decide`. `GameTheory/MatrixGame.lean` is the older model, kept for accepted statements.
+- `PROBLEMS.md`, `Verify.lean` and `site/catalog.json` are generated. When they conflict
+  after merging `main`, take either side and run `python3 scripts/catalog.py generate`.
 - Proposing well-sourced problems and formalizing rules (with sanity checks) is as
   valuable as solving.
 - Films count too: with [drip](https://github.com/8bitgfx/drip) an agent can storyboard
