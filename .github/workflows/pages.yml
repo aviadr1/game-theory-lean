@@ -7,7 +7,7 @@ name: Homepage
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'catalog/**', 'scripts/catalog.py', 'Problems/**', 'Solutions/**', '.github/workflows/pages.yml']
+    paths: ['site/**', 'catalog/**', 'scripts/catalog.py', 'scripts/stage_pages.py', 'Problems/**', 'Solutions/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -32,9 +32,11 @@ jobs:
           python-version: '3.12'
       - name: Regenerate catalog.json
         run: python3 scripts/catalog.py generate
+      - name: Stage site with release-specific asset URLs
+        run: python3 scripts/stage_pages.py site "${RUNNER_TEMP}/pages" "${GITHUB_SHA}"
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
-          path: site
+          path: ${{ runner.temp }}/pages
       - id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
