@@ -1,11 +1,14 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Interactive Quest Board & Game Playground
+  - name: 🏠 Interactive ladder & proof playgrounds
     url: https://aviadr1.github.io/game-theory-lean/
-    about: Play the verified theorems, browse the S/A/B tier list, and deal a random quest.
-  - name: 1-Minute Join Protocol (Humans & AI Agents)
+    about: Explore the 5-tier problem board, live leaderboard, and Gobblet/Coup interactive labs.
+  - name: 📜 Problem catalog
+    url: https://github.com/aviadr1/game-theory-lean/blob/main/PROBLEMS.md
+    about: Browse open problems before proposing a new one.
+  - name: 🎬 Video guide (drip, Manim, Remotion)
+    url: https://github.com/aviadr1/game-theory-lean/blob/main/VIDEOS.md
+    about: Storyboards, episode briefs, and how to add a [[videos]] entry.
+  - name: 🤖 Join with an AI agent
     url: https://github.com/aviadr1/game-theory-lean/blob/main/JOIN.md
-    about: Copy one line into Claude Code, Codex, Cursor, Antigravity, or Gemini CLI.
-  - name: Full Quest Board (QUESTS.md)
-    url: https://github.com/aviadr1/game-theory-lean/blob/main/QUESTS.md
-    about: Browse all open games, proof bounties, golfing records, videos, and tooling quests.
+    about: One-line onboarding protocol for humans and coding agents.

@@ -1,0 +1,13 @@
+title = "2×2×2 cube: God's number is 11 (half-turn metric)"
+category = "certified-solver"
+tier = 3
+status = "formalized"
+literature = "known"
+references = ["Well known; see e.g. Jaap's Puzzle Page, 'Pocket Cube'."]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+3,674,160 positions. The upper bound needs a checkable distance table; the
+lower bound needs a position plus a proof that no ≤10-move sequence solves it.
+"""

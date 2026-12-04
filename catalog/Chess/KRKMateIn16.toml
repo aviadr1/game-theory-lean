@@ -1,0 +1,14 @@
+title = "Chess: king and rook mate a lone king within 16 moves"
+category = "certified-solver"
+tier = 2
+status = "proposed"
+literature = "known"
+references = ["K. Thompson's endgame databases; see Haworth's DTM tables."]
+needs = ["chess rules formalization"]
+solved_by = []
+ai_assisted = ""
+description = """
+From every legal KRK position with White to move, White mates in at most 16 moves,
+and this is tight. First milestone towards chess: a rules formalization restricted to
+few pieces.
+"""

@@ -1,41 +1,42 @@
-name: Create a Strategy or Math Explainer Video (+Video)
-description: Claim an episode or submit a video explaining a game strategy or teaching math (Drip, Manim, Remotion, etc.)
-title: "[Video] "
-labels: ["track:video", "quest"]
+name: Claim or submit an explainer film
+description: Claim a problem to film or share a video explaining a game strategy or proof (drip, Manim, Remotion, whiteboard)
+title: "[Film] "
+labels: ["video"]
 body:
   - type: markdown
     attributes:
       value: |
-        Welcome to the **Explainer Video** track (+150–300 XP + `Math Director` badge)! No Lean experience needed — see `VIDEOS.md` for ready-to-film episode briefs.
+        Films are part of the game: each merged `[[videos]]` entry scores **5 points** and earns the **🎬 Director** badge (see [RULES.md](https://github.com/aviadr1/game-theory-lean/blob/main/RULES.md) and [VIDEOS.md](https://github.com/aviadr1/game-theory-lean/blob/main/VIDEOS.md)). No Lean experience required!
   - type: input
-    id: episode
+    id: problem-id
     attributes:
-      label: Episode Title / Quest ID
-      placeholder: "e.g. V-01: Why Large -> Center Wins Gobblet Gobblers in 13 Plies"
+      label: Problem ID or title
+      placeholder: "e.g. GobbletGobblers/OptimalWinPly or Coup/ChallengeEquilibrium"
     validations:
       required: true
   - type: dropdown
     id: tool
     attributes:
-      label: Video Tool
+      label: Video tool
       options:
-        - 8bitgfx/drip (/drip:motion or Drip Reel)
+        - 8bitgfx/drip (/drip:motion)
         - Manim Community
+        - Motion Canvas
         - Remotion
-        - Screen recording / Whiteboard / Excalidraw
+        - Camera / Whiteboard / Screen recording
         - Other
     validations:
       required: true
   - type: input
     id: theorems
     attributes:
-      label: Verified Theorem(s) Featured
-      placeholder: "e.g. Games.GobbletGobblers.optimal_win_ply, Games.Coup.assassinBluff_nash"
+      label: Lean theorem(s) featured
+      placeholder: "e.g. Solutions.GobbletGobblers.OptimalWinPly.proof, Games.Coup.assassinBluff_nash"
     validations:
       required: true
   - type: textarea
     id: details
     attributes:
-      label: Storyboard / Link to Video or Draft
-      description: Share your rough outline, or paste the YouTube / Vimeo / X / Release link if it's already live!
-      placeholder: "Hook -> Visual math intuition -> Strategy takeaway -> Lean theorem payoff"
+      label: Storyboard or public video URL
+      description: Share your 6-beat outline (Hook -> Game -> Twist -> Key idea -> Proof moment -> Next rung), or paste your link if it is ready for a `[[videos]]` PR.
+      placeholder: "https://www.youtube.com/watch?v=..."

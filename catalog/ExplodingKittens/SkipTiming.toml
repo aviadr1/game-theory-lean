@@ -1,0 +1,15 @@
+title = "Exploding Kittens: when should you play a Skip?"
+category = "imperfect-information"
+tier = 2
+status = "proposed"
+literature = "open"
+references = []
+needs = ["chance nodes (random deals/draws) in GameTheory"]
+solved_by = []
+ai_assisted = ""
+description = """
+In a 2-player game with one Exploding Kitten, no Defuse, and each player holding
+some Skip cards, characterise the optimal policy (as a function of deck size and
+Skip counts) and prove it optimal. Expected: Skip only when the kitten's
+probability exceeds a threshold. Original problem: the answer is not known to us.
+"""

@@ -4,82 +4,69 @@ on:
   push:
     branches: [main]
   pull_request:
+    # `labeled` re-runs the statement-freeze check when a maintainer adds `statement-change`.
+    types: [opened, synchronize, reopened, labeled, unlabeled]
 
 permissions:
   contents: read
-  actions: write
+
+concurrency:
+  group: proof-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  cancel-obsolete:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate catalog and generated files (PROBLEMS.md, Verify.lean)
+        run: python3 scripts/catalog.py check
+
+  # Problem statements are the trust root: once merged they are frozen, so a
+  # solution PR can never "solve" a problem by quietly changing what it says.
+  statement-freeze:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: gigaverse-app/ci-esta/actions/cancel-obsolete-pr-runs@v1.41.3
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Refuse edits to merged statements unless labelled `statement-change`
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          if git diff --quiet --no-renames --diff-filter=DMT "$BASE"...HEAD -- Problems/; then
+            exit 0
+          fi
+          git diff --name-status --no-renames --diff-filter=DMT "$BASE"...HEAD -- Problems/
+          if [[ ",$LABELS," != *",statement-change,"* ]]; then
+            echo "::error::This PR changes an accepted problem. A maintainer can approve a correction with the statement-change label."
+            exit 1
+          fi
 
   lean-build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Restore Lean dependency seed (ci-esta, when seed exists on runner)
-        if: env.LEAN_SEED_DIR != ''
-        uses: gigaverse-app/ci-esta/actions/restore-lean-packages@v1.41.3
         with:
-          seed-directory: ${{ env.LEAN_SEED_DIR }}
-          link-elan-toolchains: 'true'
+          persist-credentials: false
 
-      - name: Install elan & Lean toolchain
+      - name: Install elan
         run: |
-          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: Cache Lake build artifacts
-        uses: actions/cache@v4
+      - uses: actions/cache@v4
         with:
-          path: |
-            .lake/build
-            ~/.elan/toolchains
-          key: lean-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'GameTheory/**', 'Games/**') }}
-          restore-keys: |
-            lean-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
+          path: ~/.elan/toolchains
+          key: elan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}
 
-      - name: Build and verify all Lean 4 proofs
-        run: lake build
+      - name: Measure proof build CPU with ci-esta
+        uses: gigaverse-app/ci-esta/actions/measure-runner-cpu@1c8d122752c6c3607be9f450fed3dd6b0acb9cb3 # v1.41.3
 
-      - name: Verify zero sorry / zero non-standard axioms
-        run: |
-          OUT=$(printf '%s\n' \
-            'import Games.GobbletGobblers.Strategy' \
-            'import Games.GobbletGobblers.LowerBound' \
-            'import Games.GobbletGobblers.Combinatorics' \
-            'import Games.Coup.Endgame' \
-            '#print axioms Games.GobbletGobblers.first_player_wins' \
-            '#print axioms Games.GobbletGobblers.no_win_in_11' \
-            '#print axioms Games.GobbletGobblers.optimal_win_ply' \
-            '#print axioms Games.GobbletGobblers.lineAut_eq_d4' \
-            '#print axioms Games.GobbletGobblers.Combinatorics.burnside_d4_orbits' \
-            '#print axioms Games.Coup.dealsWithRole_eq' \
-            '#print axioms Games.Coup.assassinBluff_nash' \
-            '#print axioms Games.Coup.assassinBluff_passive_zero_weight' \
-            '#print axioms Games.Coup.dukeTax_nash' \
-            '#print axioms Games.Coup.coinRaceDuke_wins' \
-            '#print axioms Games.Coup.coinRaceDuke_cannot_win' \
-            '#print axioms Games.Coup.coinRaceOpen_wins' \
-            '#print axioms Games.Coup.coinRaceOpen_cannot_win' \
-            | lake env lean --stdin)
-          echo "$OUT"
-          if echo "$OUT" | grep -qE 'sorryAx|ofReduceBool|trustCompiler'; then
-            echo "Forbidden axiom detected!" >&2
-            exit 1
-          fi
-
-  metrics-check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Verify live metrics & README SVG assets are up to date
-        run: node scripts/update_metrics.mjs --check
-
+      - name: Build and verify proofs
+        run: python3 scripts/verify-proofs.py

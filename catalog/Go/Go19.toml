@@ -1,0 +1,12 @@
+title = "Go (19×19): who wins with optimal play?"
+category = "certified-solver"
+tier = 4
+status = "proposed"
+literature = "open"
+references = []
+needs = ["Go rules formalization (superko, scoring)"]
+solved_by = []
+ai_assisted = ""
+description = """
+The other moonshot.
+"""

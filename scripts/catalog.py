@@ -1,0 +1,421 @@
+#!/usr/bin/env python3
+"""Problem catalog tool for game-theory-lean (stdlib only, Python ≥ 3.11).
+
+    python3 scripts/catalog.py check       # validate catalog + generated files are fresh (CI)
+    python3 scripts/catalog.py generate    # rewrite PROBLEMS.md, Verify.lean, site/catalog.json
+    python3 scripts/catalog.py list [--status S] [--tier N] [--category C] [--game G]
+
+A problem's id is its path under catalog/ without `.toml`, e.g. `Nim/Bouton`. The
+same id names its Lean files:
+
+    catalog/Nim/Bouton.toml      metadata (this tool)
+    Problems/Nim/Bouton.lean     def Problems.Nim.Bouton.statement : Prop
+    Solutions/Nim/Bouton.lean    theorem Solutions.Nim.Bouton.proof : statement
+                                 (or `disproof : ¬ statement`)
+
+Scoring (the rules of the game, RULES.md) is computed here from the credit fields
+`proposed_by`, `formalized_by`, `solved_by` and `[[videos]]`.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CATALOG = ROOT / "catalog"
+
+CATEGORIES = {
+    "forced-lines": "Strategic dominance & forced lines",
+    "imperfect-information": "Imperfect information, bluffing & epistemic logic",
+    "combinatorics": "Combinatorial & geometric bounds",
+    "certified-solver": "Certified solvers & witness checking",
+}
+TIERS = {
+    0: "🟢 Warm-up",
+    1: "🔵 Classic",
+    2: "🟣 Challenge",
+    3: "🟠 Frontier",
+    4: "🔴 Moonshot",
+}
+STATUSES = {
+    "proposed": "💡 proposed",
+    "formalized": "📜 open",
+    "solved": "✅ solved",
+    "disproved": "❌ disproved",
+}
+LITERATURE = {"known", "open"}
+REQUIRED = {
+    "title": str, "category": str, "tier": int, "status": str, "literature": str,
+    "references": list, "needs": list, "solved_by": list, "ai_assisted": str, "description": str,
+}
+OPTIONAL = {"proposed_by": list, "formalized_by": list, "videos": list}
+VIDEO_FIELDS = {"url": str, "title": str, "by": list, "tool": str}
+
+# ------------------------------------------------------------------ scoring
+# The rulebook in code. RULES.md explains these numbers; change both together.
+POINTS_PROPOSE = 1
+POINTS_FORMALIZE = 3
+POINTS_SOLVE = {0: 2, 1: 5, 2: 15, 3: 40, 4: 100}
+POINTS_VIDEO = 5
+ACHIEVEMENTS = {
+    "first-blood": ("🩸 First Blood", "Solve your first problem"),
+    "ladder-climber": ("🪜 Ladder Climber", "Solve problems in three different tiers"),
+    "myth-buster": ("💥 Myth Buster", "Disprove a statement"),
+    "frontier": ("🏔️ Frontier", "Solve a Tier 3 problem"),
+    "moonshot": ("🌕 Moonshot", "Solve a Tier 4 problem"),
+    "rule-maker": ("📐 Rule Maker", "Formalize three problems"),
+    "director": ("🎬 Director", "Make a video for a solved problem"),
+    "full-stack": ("🧩 Full Stack", "Propose, formalize, solve and film the same problem"),
+    "polymath": ("🎓 Polymath", "Solve problems in all four categories"),
+}
+ID_RE = re.compile(r"^[A-Z][A-Za-z0-9]*/[A-Z][A-Za-z0-9]*$")
+HANDLE_RE = re.compile(r"^[A-Za-z0-9-]+$")
+
+
+def load() -> list[dict]:
+    entries = []
+    for path in sorted(CATALOG.rglob("*.toml")):
+        pid = path.relative_to(CATALOG).with_suffix("").as_posix()
+        with path.open("rb") as f:
+            data = tomllib.load(f)
+        data["id"] = pid
+        entries.append(data)
+    return entries
+
+
+def lean_module(kind: str, pid: str) -> str:
+    return f"{kind}.{pid.replace('/', '.')}"
+
+
+def lean_file(kind: str, pid: str) -> Path:
+    return ROOT / kind / f"{pid}.lean"
+
+
+def validate(entries: list[dict]) -> list[str]:
+    errors: list[str] = []
+    for e in entries:
+        pid = e["id"]
+        where = f"catalog/{pid}.toml"
+        if not ID_RE.match(pid):
+            errors.append(f"{where}: path must be catalog/<Game>/<Name>.toml in UpperCamelCase")
+        for key, typ in REQUIRED.items():
+            if key not in e:
+                errors.append(f"{where}: missing field `{key}`")
+            elif not isinstance(e[key], typ):
+                errors.append(f"{where}: field `{key}` must be {typ.__name__}")
+        for key, typ in OPTIONAL.items():
+            if key in e and not isinstance(e[key], typ):
+                errors.append(f"{where}: field `{key}` must be {typ.__name__}")
+        unknown = set(e) - set(REQUIRED) - set(OPTIONAL) - {"id"}
+        if unknown:
+            errors.append(f"{where}: unknown fields {sorted(unknown)}")
+        if errors and errors[-1].startswith(where):
+            continue
+        if e["category"] not in CATEGORIES:
+            errors.append(f"{where}: category must be one of {sorted(CATEGORIES)}")
+        if e["tier"] not in TIERS:
+            errors.append(f"{where}: tier must be one of {sorted(TIERS)}")
+        if e["status"] not in STATUSES:
+            errors.append(f"{where}: status must be one of {sorted(STATUSES)}")
+        if e["literature"] not in LITERATURE:
+            errors.append(f"{where}: literature must be one of {sorted(LITERATURE)}")
+        for field in ("solved_by", "proposed_by", "formalized_by"):
+            for h in e.get(field, []):
+                if not isinstance(h, str) or not HANDLE_RE.match(h):
+                    errors.append(f"{where}: {field} entries are GitHub handles without '@' (got {h!r})")
+        for i, v in enumerate(e.get("videos", [])):
+            if not isinstance(v, dict):
+                errors.append(f"{where}: videos[{i}] must be a [[videos]] table")
+                continue
+            for key, typ in VIDEO_FIELDS.items():
+                if not isinstance(v.get(key), typ):
+                    errors.append(f"{where}: videos[{i}].{key} must be {typ.__name__}")
+            if set(v) - set(VIDEO_FIELDS):
+                errors.append(f"{where}: videos[{i}] has unknown fields {sorted(set(v) - set(VIDEO_FIELDS))}")
+            if isinstance(v.get("url"), str) and not v["url"].startswith("https://"):
+                errors.append(f"{where}: videos[{i}].url must start with https://")
+            for h in v.get("by", []) if isinstance(v.get("by"), list) else []:
+                if not isinstance(h, str) or not HANDLE_RE.match(h):
+                    errors.append(f"{where}: videos[{i}].by entries are GitHub handles (got {h!r})")
+
+        has_problem = lean_file("Problems", pid).exists()
+        has_solution = lean_file("Solutions", pid).exists()
+        status = e["status"]
+        if status == "proposed" and has_problem:
+            errors.append(f"{where}: status is 'proposed' but Problems/{pid}.lean exists; use 'formalized'")
+        if status != "proposed" and not has_problem:
+            errors.append(f"{where}: status '{status}' needs Problems/{pid}.lean")
+        if status in ("solved", "disproved"):
+            if not has_solution:
+                errors.append(f"{where}: status '{status}' needs Solutions/{pid}.lean")
+            if not e["solved_by"]:
+                errors.append(f"{where}: status '{status}' needs at least one GitHub handle in solved_by")
+        elif has_solution:
+            errors.append(f"{where}: Solutions/{pid}.lean exists; set status to 'solved' or 'disproved'")
+        if has_problem:
+            text = lean_file("Problems", pid).read_text()
+            if f"namespace {lean_module('Problems', pid)}" not in text or "def statement : Prop" not in text:
+                errors.append(f"Problems/{pid}.lean: must define `def statement : Prop` "
+                              f"in `namespace {lean_module('Problems', pid)}`")
+        if has_solution:
+            text = lean_file("Solutions", pid).read_text()
+            decl = "disproof" if status == "disproved" else "proof"
+            if f"namespace {lean_module('Solutions', pid)}" not in text or f"theorem {decl} " not in text:
+                errors.append(f"Solutions/{pid}.lean: must prove `theorem {decl}` "
+                              f"in `namespace {lean_module('Solutions', pid)}`")
+
+    known = {e["id"] for e in entries}
+    for kind in ("Problems", "Solutions"):
+        for path in sorted((ROOT / kind).rglob("*.lean")):
+            pid = path.relative_to(ROOT / kind).with_suffix("").as_posix()
+            if pid not in known:
+                errors.append(f"{kind}/{pid}.lean has no catalog entry catalog/{pid}.toml")
+    return errors
+
+
+# ---------------------------------------------------------------- generators
+
+def gen_verify(entries: list[dict]) -> str:
+    lines = [
+        "/-",
+        "AUTO-GENERATED by `python3 scripts/catalog.py generate` — do not edit by hand.",
+        "",
+        "Audits every formalized statement and every solution in the catalog",
+        "(see `GameTheory/Audit.lean`). `lake build` fails if any audit fails.",
+        "-/",
+        "",
+        "import GameTheory.Audit",
+    ]
+    formal = [e for e in entries if e["status"] != "proposed"]
+    solved = [e for e in formal if e["status"] in ("solved", "disproved")]
+    lines += [f"import {lean_module('Problems', e['id'])}" for e in formal]
+    lines += [f"import {lean_module('Solutions', e['id'])}" for e in solved]
+    lines.append("")
+    lines.append("-- Open statements: well-formed `Prop`s, no `sorry`, no extra axioms.")
+    for e in formal:
+        lines.append(f"#audit_statement {lean_module('Problems', e['id'])}.statement")
+    lines.append("")
+    lines.append("-- Solutions: exactly the frozen statement, standard axioms only.")
+    for e in solved:
+        p = lean_module("Problems", e["id"]) + ".statement"
+        s = lean_module("Solutions", e["id"])
+        if e["status"] == "solved":
+            lines.append(f"#audit_solution {s}.proof proves {p}")
+        else:
+            lines.append(f"#audit_solution {s}.disproof disproves {p}")
+    return "\n".join(lines) + "\n"
+
+
+def md_escape(s: str) -> str:
+    return s.replace("|", "\\|")
+
+
+def gen_problems_md(entries: list[dict]) -> str:
+    total = len(entries)
+    by_status = {s: sum(e["status"] == s for e in entries) for s in STATUSES}
+    out = [
+        "<!-- AUTO-GENERATED by `python3 scripts/catalog.py generate` from catalog/**/*.toml — do not edit by hand. -->",
+        "",
+        "# Problem catalog",
+        "",
+        f"**{total} problems** — " + " · ".join(f"{STATUSES[s]}: {n}" for s, n in by_status.items()),
+        "",
+        "Statuses: 💡 *proposed* (informal; formalizing it is a contribution), "
+        "📜 *open* (frozen Lean statement, waiting for a proof), ✅ *solved*, ❌ *disproved*. "
+        "Literature: 📖 the answer is known (but may never have been machine-checked), "
+        "❓ the answer is not known.",
+        "",
+        "Categories: " + " · ".join(f"`{k}` {v}" for k, v in CATEGORIES.items()) + ".",
+        "",
+    ]
+    for tier, tname in TIERS.items():
+        rows = [e for e in entries if e["tier"] == tier]
+        if not rows:
+            continue
+        out += [f"## Tier {tier} — {tname} · {POINTS_SOLVE[tier]} points per solve", "",
+                "| Problem | Status | Category | Lit. | Solved by |",
+                "|---|---|---|---|---|"]
+        for e in sorted(rows, key=lambda e: (list(STATUSES).index(e["status"]), e["id"])):
+            link = f"[`{e['id']}`](catalog/{e['id']}.toml)"
+            if e["status"] != "proposed":
+                link += f" · [statement](Problems/{e['id']}.lean)"
+            if e["status"] in ("solved", "disproved"):
+                link += f" · [proof](Solutions/{e['id']}.lean)"
+            who = ", ".join(f"@{h}" for h in e["solved_by"])
+            if e["ai_assisted"]:
+                who += f" (with {md_escape(e['ai_assisted'])})"
+            for v in e.get("videos", []):
+                who += f" · [🎬]({v['url']})"
+            lit = "📖" if e["literature"] == "known" else "❓"
+            out.append(f"| {md_escape(e['title'])}<br>{link} | {STATUSES[e['status']]} | "
+                       f"`{e['category']}` | {lit} | {who} |")
+        out.append("")
+    needs: dict[str, list[str]] = {}
+    for e in entries:
+        if e["status"] in ("proposed", "formalized"):
+            for n in e["needs"]:
+                needs.setdefault(n, []).append(e["id"])
+    if needs:
+        out += ["## Infrastructure wanted", "",
+                "Building these unlocks the problems listed next to them.", "",
+                "| Needed | Unlocks |", "|---|---|"]
+        for n, ids in sorted(needs.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+            out.append(f"| {md_escape(n)} | " + ", ".join(f"`{i}`" for i in ids) + " |")
+        out.append("")
+    out += gen_leaderboard_md(entries)
+    return "\n".join(out)
+
+
+def score(entries: list[dict]) -> list[dict]:
+    """Leaderboard: points and achievements per GitHub handle (see RULES.md)."""
+    players: dict[str, dict] = {}
+
+    def p(h: str) -> dict:
+        return players.setdefault(h, {"handle": h, "points": 0, "solved": 0, "videos": 0,
+                                      "formalized": 0, "proposed": 0, "_tiers": set(),
+                                      "_cats": set(), "_roles": {}, "achievements": set()})
+
+    for e in entries:
+        pid = e["id"]
+        for h in e.get("proposed_by", []):
+            p(h)["points"] += POINTS_PROPOSE; p(h)["proposed"] += 1
+            p(h)["_roles"].setdefault(pid, set()).add("propose")
+        if e["status"] != "proposed":
+            for h in e.get("formalized_by", []):
+                p(h)["points"] += POINTS_FORMALIZE; p(h)["formalized"] += 1
+                p(h)["_roles"].setdefault(pid, set()).add("formalize")
+        if e["status"] in ("solved", "disproved"):
+            for h in e["solved_by"]:
+                q = p(h)
+                q["points"] += POINTS_SOLVE[e["tier"]]; q["solved"] += 1
+                q["_tiers"].add(e["tier"]); q["_cats"].add(e["category"])
+                q["_roles"].setdefault(pid, set()).add("solve")
+                q["achievements"].add("first-blood")
+                if e["status"] == "disproved":
+                    q["achievements"].add("myth-buster")
+                if e["tier"] == 3:
+                    q["achievements"].add("frontier")
+                if e["tier"] == 4:
+                    q["achievements"].add("moonshot")
+        for v in e.get("videos", []):
+            for h in v["by"]:
+                q = p(h)
+                q["points"] += POINTS_VIDEO; q["videos"] += 1
+                q["_roles"].setdefault(pid, set()).add("film")
+                q["achievements"].add("director")
+    out = []
+    for q in players.values():
+        if len(q["_tiers"]) >= 3:
+            q["achievements"].add("ladder-climber")
+        if len(q["_cats"]) == len(CATEGORIES):
+            q["achievements"].add("polymath")
+        if q["formalized"] >= 3:
+            q["achievements"].add("rule-maker")
+        if any(r >= {"propose", "formalize", "solve", "film"} for r in q["_roles"].values()):
+            q["achievements"].add("full-stack")
+        out.append({k: v for k, v in q.items() if not k.startswith("_")}
+                   | {"achievements": [a for a in ACHIEVEMENTS if a in q["achievements"]]})
+    return sorted(out, key=lambda q: (-q["points"], q["handle"].lower()))
+
+
+def gen_leaderboard_md(entries: list[dict]) -> list[str]:
+    board = score(entries)
+    if not board:
+        return []
+    out = ["## Leaderboard", "",
+           "Points and achievements are explained in [RULES.md](RULES.md).", "",
+           "| # | Player | Points | Solved | Videos | Formalized | Proposed | Achievements |",
+           "|---:|---|---:|---:|---:|---:|---:|---|"]
+    for i, q in enumerate(board, 1):
+        ach = " ".join(ACHIEVEMENTS[a][0].split(" ")[0] for a in q["achievements"])
+        out.append(f"| {i} | @{q['handle']} | {q['points']} | {q['solved']} | {q['videos']} | "
+                   f"{q['formalized']} | {q['proposed']} | {ach} |")
+    out.append("")
+    return out
+
+
+def gen_site_json(entries: list[dict]) -> str:
+    problems = [{
+        "id": e["id"], "game": e["id"].split("/")[0], "title": e["title"],
+        "category": e["category"], "tier": e["tier"], "status": e["status"],
+        "literature": e["literature"], "description": e["description"].strip(),
+        "references": e["references"], "needs": e["needs"], "solved_by": e["solved_by"],
+        "proposed_by": e.get("proposed_by", []), "formalized_by": e.get("formalized_by", []),
+        "ai_assisted": e["ai_assisted"], "videos": e.get("videos", []),
+        "points": POINTS_SOLVE[e["tier"]],
+    } for e in entries]
+    data = {
+        "problems": problems,
+        "leaderboard": score(entries),
+        "rules": {
+            "propose": POINTS_PROPOSE, "formalize": POINTS_FORMALIZE,
+            "solve": {str(k): v for k, v in POINTS_SOLVE.items()}, "video": POINTS_VIDEO,
+            "achievements": {k: {"name": n, "how": h} for k, (n, h) in ACHIEVEMENTS.items()},
+        },
+        "tiers": {str(k): v for k, v in TIERS.items()},
+        "categories": CATEGORIES,
+    }
+    return json.dumps(data, ensure_ascii=False, indent=1) + "\n"
+
+
+GENERATED = {
+    "Verify.lean": gen_verify,
+    "PROBLEMS.md": gen_problems_md,
+    "site/catalog.json": gen_site_json,
+}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("check")
+    sub.add_parser("generate")
+    lp = sub.add_parser("list")
+    lp.add_argument("--status", choices=sorted(STATUSES))
+    lp.add_argument("--tier", type=int, choices=sorted(TIERS))
+    lp.add_argument("--category", choices=sorted(CATEGORIES))
+    lp.add_argument("--game")
+    args = ap.parse_args()
+
+    entries = load()
+    errors = validate(entries)
+    if errors:
+        print("catalog errors:", file=sys.stderr)
+        for err in errors:
+            print(f"  - {err}", file=sys.stderr)
+        return 1
+
+    if args.cmd == "generate":
+        for name, gen in GENERATED.items():
+            (ROOT / name).parent.mkdir(parents=True, exist_ok=True)
+            (ROOT / name).write_text(gen(entries))
+            print(f"wrote {name}")
+    elif args.cmd == "check":
+        stale = [name for name, gen in GENERATED.items()
+                 if not (ROOT / name).exists() or (ROOT / name).read_text() != gen(entries)]
+        if stale:
+            print(f"out of date: {', '.join(stale)} — run `python3 scripts/catalog.py generate`",
+                  file=sys.stderr)
+            return 1
+        print(f"catalog OK: {len(entries)} problems")
+    else:
+        for e in entries:
+            if args.status and e["status"] != args.status:
+                continue
+            if args.tier is not None and e["tier"] != args.tier:
+                continue
+            if args.category and e["category"] != args.category:
+                continue
+            if args.game and not e["id"].lower().startswith(args.game.lower() + "/"):
+                continue
+            print(f"{e['id']:40} tier {e['tier']}  {e['status']:10} {e['category']:22} {e['title']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

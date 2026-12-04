@@ -1,0 +1,13 @@
+title = "Solve Kalah(m,n) for small m, n"
+category = "certified-solver"
+tier = 1
+status = "proposed"
+literature = "known"
+references = ["G. Irving, J. Donkers, J. Uiterwijk, 'Solving Kalah', ICGA Journal 23 (2000)."]
+needs = ["rules formalization"]
+solved_by = []
+ai_assisted = ""
+description = """
+Formalize Kalah and prove the value of Kalah(2,2), Kalah(3,3), … by kernel
+search. Good practice before Kalah(6,4).
+"""

@@ -1,0 +1,13 @@
+title = "Sprague–Grundy: every impartial game is equivalent to a Nim heap"
+category = "combinatorics"
+tier = 2
+status = "proposed"
+literature = "known"
+references = ["R. Sprague, 1935; P. M. Grundy, 1939."]
+needs = ["game sums in GameTheory"]
+solved_by = []
+ai_assisted = ""
+description = """
+Needs disjunctive sums of games and game equivalence on top of `GameTheory.Game`.
+Unlocks a large family of problems (Kayles, Dawson's chess, Grundy's game, …).
+"""

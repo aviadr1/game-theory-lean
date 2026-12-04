@@ -1,56 +1,156 @@
-# Contributing to `game-theory-lean`
+# Contributing
 
-This project is built to be **genuinely fun to participate in** — whether you want to formalize a classic board game in Lean 4, golf an existing proof down to half its size, produce a visual math explainer video, or sharpen our CI and creative tooling.
+Choose the contribution that fits your idea.
 
-Humans and AI coding agents (Claude Code, Codex, Cursor, Antigravity, Gemini CLI) are equally welcome. See [`JOIN.md`](JOIN.md) for the 1-minute onboarding protocol and [`AGENTS.md`](AGENTS.md) for coding-agent rules.
+| You want to… | You change | Review |
+|---|---|---|
+| **Solve** an open problem | add `Solutions/<Game>/<Name>.lean`, set `status = "solved"` | CI only |
+| **Improve / golf** a solution | simplify its existing proof, shrink certificate nodes, or cut kernel time | CI checks correctness; reviewers assess clarity |
+| **Propose** a problem | add `catalog/<Game>/<Name>.toml` with `status = "proposed"` | light |
+| **Formalize** a proposed problem | add `Problems/<Game>/<Name>.lean`, set `status = "formalized"` | **careful**: statements are frozen |
+| Add a **game** | add `Games/<Game>/Rules.lean` (+ sanity checks) | careful |
+| Build **infrastructure** | `GameTheory/` (chance nodes, information sets, certificate checkers, …) | careful |
+| **Make a film** | upload a 1–5 min explainer and add `[[videos]]` to `catalog/` ([VIDEOS.md](VIDEOS.md)) | light |
+| **Upgrade tooling** | improve CI (`ci-esta`, `dry-lint`, `selective-deps`), verification scripts, homepage, or `drip` video packs | review |
 
----
+You can start with a drawing or a question in plain English. [Propose a game](https://github.com/aviadr1/game-theory-lean/issues/new?template=propose-problem.yml) · [Claim a film](https://github.com/aviadr1/game-theory-lean/issues/new?template=video-explainer.yml) · [Propose a tooling upgrade](https://github.com/aviadr1/game-theory-lean/issues/new?template=tooling-improvement.yml) · [Report a statement bug](https://github.com/aviadr1/game-theory-lean/issues/new?template=statement-bug.yml) · [1-line agent onboarding (`JOIN.md`)](JOIN.md)
 
-## 5 Ways to Participate
+For a first encounter with Lean, play the five-move paper exercise or try the white cross with a cube in hand. Both walkthroughs include a small proof to contribute. [Tic-tac-toe](Games/TicTacToe/README.md) · [Rubik’s Cube](Games/RubiksCube/README.md)
 
-### 1. Add a Game (`+150–400 XP`)
-Bring your favorite tabletop, card, or combinatorial game into `Games/<GameName>/`!
-- **Minimal viable PR:** Faithful `Rules.lean` + basic invariants + at least one verified symmetry or strategic theorem.
-- **Reuse `GameTheory/`:** Wire deterministic games into `GameTheory.SymmetricGame` (`WinsIn`) and bluffing/matrix games into `GameTheory.MatrixGame` (`MixedStrat`, `checkNash`).
-- **Great starters:** Nim & Bouton's XOR theorem (`G-01`), Chomp strategy-stealing (`G-02`), Kuhn Poker (`G-03`), Liar's Dice (`G-04`).
+## Solving a problem
 
-### 2. Prove a Result (`+150–500 XP`)
-Pick an open theorem on an existing game or add a general game-theory theorem to `GameTheory/`:
-- Coup! Captain Steal / Ambassador mixed Nash (`P-01`), Turn-1 Foreign Aid (`P-02`), 2-influence endgames (`P-05`).
-- General `GameTheory/` theorems: Sprague-Grundy (`P-03`), Zermelo determinacy (`P-04`).
+1. Pick one: `python3 scripts/catalog.py list --status formalized` or [PROBLEMS.md](PROBLEMS.md).
+   Open a **draft PR** early so others can see it's being worked on.
+2. Create `Solutions/<Game>/<Name>.lean`:
 
-### 3. Golf & Simplify Existing Proofs (`+100–400 XP`)
-Inspired by [`leanprover-community/riemann-hypothesis`](https://github.com/leanprover-community/riemann-hypothesis) — turning giant computer-generated certificates into short, readable, fast-compiling Lean is an art form!
-- Beat the **55-node / 1,494 LoC** Gobblet Gobblers strategy (`S-01`) or compress the **1,671-node / 11,012 LoC** lower bound (`S-02`).
-- Keep the exact public theorem signature and confirm `lake build` does not slow down.
-- Report exact **before → after** numbers in your PR to claim a spot in [`HALL_OF_FAME.md`](HALL_OF_FAME.md).
+   ```lean
+   import Problems.Nim.Bouton
 
-### 4. Create Strategy & Math Explainer Videos (`+150–300 XP`)
-Zero Lean experience required! Turn a verified proof into a 60–180s video teaching the winning strategy or the underlying math ($D_4$ symmetries, Burnside's Lemma, Bayes' rule, mixed Nash equilibria).
-- Use **[`8bitgfx/drip`](https://github.com/8bitgfx/drip)** (`/drip:motion`, Drip Reel), Manim, Remotion, or any tool you enjoy.
-- See [`VIDEOS.md`](VIDEOS.md) for ready-to-film episode briefs and submission guidelines.
+   namespace Solutions.Nim.Bouton
 
-### 5. Propose & Build Tooling Improvements (`+100–350 XP`)
-We treat this repo as a live playground for faster, smarter verification and content tooling:
-- **[`ci-esta`](https://github.com/gigaverse-app/ci-esta):** Lean build caching, `ci-esta-lean compare` (certifying theorem signatures across refactors), `ci-esta-lean retry` (targeted module retries).
-- **[`dry-lint`](https://github.com/gigaverse-app/dry-lint):** Tuning `.dry-lint.toml` or proposing Lean-aware duplicate-proof detection.
-- **[`selective-deps`](https://github.com/gigaverse-app/pytest-selective):** Declarative file dependency manifests so docs/video-only PRs skip heavy Lean builds safely.
-- **[`8bitgfx/drip`](https://github.com/8bitgfx/drip):** Motion presets, `/drip:adapt` math-explainer packs, or workflow improvements for filming game-board math videos.
+   -- helper lemmas …
 
-Even a sharp, well-scoped proposal issue with concrete benchmarks or prototypes counts!
+   theorem proof : Problems.Nim.Bouton.statement := by
+     …
 
----
+   end Solutions.Nim.Bouton
+   ```
 
-## Quality Bar (Fast & Clear)
+   To **disprove** a statement, name the theorem `disproof : ¬ Problems.….statement`
+   and use `status = "disproved"`.
+3. In `catalog/<Game>/<Name>.toml` set `status = "solved"`, add your GitHub handle to
+   `solved_by`, and name any AI systems you used in `ai_assisted`.
+4. `python3 scripts/catalog.py generate && python3 scripts/verify-proofs.py`. The build output should include
+   `✔ Solutions.….proof proves Problems.….statement`.
 
-1. **Pure Lean 4 core:** Zero external Lean dependencies (`lakefile.toml`).
-2. **Kernel-checked truth:** Zero `sorry`, zero `native_decide`, zero extra axioms (`#print axioms` passes CI).
-3. **DRY modules:** General abstractions belong in `GameTheory/`, not copy-pasted across `Games/` (`dry-lint` checks PRs).
-4. **Fresh metrics:** Run `node scripts/update_metrics.mjs` if you changed Lean files so `docs/data/metrics.json` and the README SVGs stay accurate.
-5. **Honest attribution:** Declare any AI coding agent and model used in your PR description — credit belongs to you, and transparency helps everyone learn.
+For a larger example, compare the Gobblet Gobblers
+[problem](Problems/GobbletGobblers/OptimalWinPly.lean) and
+[solution](Solutions/GobbletGobblers/OptimalWinPly.lean): the statement is two lines,
+and the certificate behind it is thousands.
 
----
+### The rules for proofs
 
-## Need Inspiration?
-- Browse [`QUESTS.md`](QUESTS.md) or the [interactive homepage](https://aviadr1.github.io/game-theory-lean/)
-- Open an issue with one of the 4 structured quest forms: **New Game**, **Proof / Golf**, **Explainer Video**, or **Tooling Improvement**
+- No `sorry`, no new `axiom`, **no `native_decide`**. The audit allows only
+  `propext`, `Classical.choice` and `Quot.sound`. Use `decide` / `decide +kernel`
+  instead: the kernel does the computing, which is exactly the point.
+- The proof must have exactly the type `Problems.<Game>.<Name>.statement`.
+  Don't restate it.
+- Don't edit `Problems/`. CI blocks changes to merged statements.
+- Reusable lemmas are welcome in `GameTheory/` or `Games/<Game>/`. Look for shared rules and lemmas before adding another copy. The dry-lint workflow checks same-repository PRs and pushes to main.
+- A proof that takes minutes in the kernel is acceptable; tens of minutes is not. Use
+  a certificate with a cheap, proved-sound checker (see `GameTheory/Solver.lean` and
+  `GameTheory/TwoPlayerGame.lean`).
+
+## Proposing a problem
+
+Add `catalog/<Game>/<Name>.toml` (`UpperCamelCase` for both parts):
+
+```toml
+title = "Hex cannot end in a draw"
+category = "combinatorics"      # forced-lines | imperfect-information | combinatorics | certified-solver
+tier = 2                        # 0 warm-up · 1 classic · 2 challenge · 3 frontier · 4 moonshot
+status = "proposed"             # proposed | formalized | solved | disproved
+literature = "known"            # known (answer in the literature) | open (nobody knows)
+references = ["D. Gale, 'The game of Hex and the Brouwer fixed-point theorem', 1979."]
+needs = ["rules formalization"] # infrastructure this problem is waiting on
+solved_by = []                  # GitHub handles, no '@'
+ai_assisted = ""                # AI systems used (models/agents), if any
+proposed_by = ["your-handle"]   # optional credit fields: proposed_by, formalized_by
+                                # (and [[videos]] entries, see VIDEOS.md)
+description = """
+What the question is, why it's interesting, and hints or milestones.
+"""
+```
+
+Then run `python3 scripts/catalog.py generate`.
+
+What makes a good problem:
+
+- It's a precise question with a yes/no or numeric answer. "Analyse Coup" is
+  too vague; "the honest strategy in 2-player Coup is strictly dominated" works.
+- It's interesting: it teaches something, connects to real mathematics, or is a
+  stepping stone towards a bigger game.
+- It's sourced: cite where a known result comes from. If you computed it yourself,
+  say so and set `literature = "open"`.
+- It's split into milestones. A moonshot is better as several rungs (rules →
+  endgames → small boards → the real thing).
+
+## Formalizing a problem (writing a statement)
+
+Statements are the only part of the repository that isn't checked by a machine, so
+they need care:
+
+- State it with the shared vocabulary in `GameTheory/Forcing.lean`
+  (`FirstPlayerWins`, `IsDraw`, `ValueIs`, …) or `GameTheory/MatrixGame.lean`, not
+  ad-hoc definitions.
+- Put the rules in `Games/<Game>/Rules.lean` with kernel-checked sanity examples:
+  move counts, known positions, known move orders. The Rubik's cube model, for
+  example, checks that `R U` has order 105.
+- `Problems/<Game>/<Name>.lean` must define `def statement : Prop` inside
+  `namespace Problems.<Game>.<Name>`, with a docstring giving the informal statement.
+- Make sure the statement is not *trivially* true or false because of a modelling bug.
+  For example, an opponent with no legal moves must not count as a forced win; `Forces`
+  already rules this out.
+- A maintainer reviews it (see `.github/CODEOWNERS`). After merge it's frozen. If a
+  bug is found later, file a *statement bug*. The fix is a new problem (`…V2`), or a
+  maintainer-approved `statement-change` PR if nobody has a solution yet.
+
+## Improving a solution (proof golfing)
+
+Open a PR against the existing theorem. Keep its statement, rules, and public
+theorem name fixed so that the same check runs on both proofs. Show the old and
+new line or certificate-node count if size is the improvement. For elegance,
+explain the proof idea, such as a symmetry lemma that replaces a case split.
+Reviewers judge that explanation. CI checks the mathematics.
+
+Current baselines to beat:
+- `Games/GobbletGobblers/Strategy.lean`: **55 canonical nodes** / **1,493 lines**
+- `Games/GobbletGobblers/LowerBound.lean` (+ `LowerBound/*.lean`): **1,671 canonical nodes** / **11,001 lines**
+- `Games/Coup/Endgame.lean`: **510 lines**
+
+Run `python3 scripts/catalog.py check` and `python3 scripts/verify-proofs.py`
+from the repository root to reproduce the catalog and proof checks.
+
+## Making a video
+
+Films are part of the game. Each one scores 5 points and the 🎬 Director badge.
+[VIDEOS.md](VIDEOS.md) covers what makes a great one, ready-to-film episode briefs,
+the recommended engine ([drip](https://github.com/8bitgfx/drip)) and other tools,
+and how to add a `[[videos]]` entry to a catalog file.
+
+## Tooling & CI improvements
+
+Not every contribution is a Lean proof! You can propose or ship improvements to the
+machinery that powers the community ([open a Tooling issue](https://github.com/aviadr1/game-theory-lean/issues/new?template=tooling-improvement.yml)):
+
+- **[`ci-esta`](https://github.com/gigaverse-app/ci-esta)** — CI runner CPU profiling, caching, and Lean build diagnostics.
+- **[`dry-lint`](https://github.com/gigaverse-app/dry-lint)** — catching duplicated game-theory definitions and proof boilerplate across PRs.
+- **[`selective-deps`](https://github.com/gigaverse-app/pytest-selective)** — declarative dependency manifests so docs-, video-, or site-only PRs skip expensive proof rebuilds.
+- **[`8bitgfx/drip`](https://github.com/8bitgfx/drip)** — reusable `/drip:motion` presets and `/drip:adapt` math-explainer packs for game boards and Lean theorem cards.
+
+## Credit
+
+Credit goes to the GitHub handles in `proposed_by`, `formalized_by`, `solved_by` and
+`[[videos]]`. Points and badges ([RULES.md](RULES.md)) show up on the leaderboard in
+`PROBLEMS.md` and on the homepage. Co-authors are welcome: list everyone. If AI helped, say which
+system in `ai_assisted`. That's for transparency, not a penalty.

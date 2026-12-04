@@ -1,0 +1,21 @@
+name: 🐞 Statement bug
+description: A frozen problem statement (or game rules file) does not say what it should
+title: "[statement bug] <Game>/<Name>: "
+labels: ["statement-bug"]
+body:
+  - type: input
+    id: problem
+    attributes:
+      label: Problem id
+      placeholder: Othello/Othello4
+    validations:
+      required: true
+  - type: textarea
+    id: bug
+    attributes:
+      label: What is wrong?
+      description: |
+        E.g. a rules mismatch with the real game, a vacuous/trivial statement, an off-by-one.
+        A Lean snippet demonstrating the problem (a position, a `#eval`, a short proof) is ideal.
+    validations:
+      required: true

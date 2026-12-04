@@ -5,3 +5,11 @@ import Games.GobbletGobblers.Strategy
 import Games.GobbletGobblers.LowerBound
 import Games.Coup.Rules
 import Games.Coup.Endgame
+import Games.ConnectFour.Rules
+import Games.MNK.Rules
+import Games.Nim.Rules
+import Games.Othello.Rules
+import Games.RockPaperScissors.Rules
+import Games.RubiksCube.Moves
+import Games.SubtractionGame.Rules
+import Games.TicTacToe.Classic

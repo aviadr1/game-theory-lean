@@ -1,0 +1,13 @@
+title = "Rubik's cube: swapping exactly two edges is impossible"
+category = "combinatorics"
+tier = 1
+status = "formalized"
+literature = "known"
+references = ["D. Singmaster, Notes on Rubik's Magic Cube, 1981."]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+Invariant: parity(corner permutation) = parity(edge permutation). You will
+need a definition of permutation parity and its behaviour under composition.
+"""

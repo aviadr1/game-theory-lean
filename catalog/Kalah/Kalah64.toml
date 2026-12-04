@@ -1,0 +1,14 @@
+title = "Kalah(6,4) is a first-player win"
+category = "certified-solver"
+tier = 3
+status = "proposed"
+literature = "known"
+references = ["G. Irving, J. Donkers, J. Uiterwijk, 'Solving Kalah', ICGA Journal 23 (2000)."]
+needs = ["rules formalization"]
+solved_by = []
+ai_assisted = ""
+description = """
+Kalah with 6 pits per side and 4 seeds per pit. Watch the rule variants (empty
+capture, end-of-game sweep): state which one you formalize. Kalah grants extra
+turns, which `GameTheory.Game` supports (turn is part of the position).
+"""

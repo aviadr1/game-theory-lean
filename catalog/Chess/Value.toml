@@ -1,0 +1,13 @@
+title = "Chess: is it a win for White, a draw, or a win for Black?"
+category = "certified-solver"
+tier = 4
+status = "proposed"
+literature = "open"
+references = []
+needs = ["chess rules formalization"]
+solved_by = []
+ai_assisted = ""
+description = """
+The moonshot. Generally believed to be a draw. Everything in this catalog is a
+step towards making this question even approachable.
+"""

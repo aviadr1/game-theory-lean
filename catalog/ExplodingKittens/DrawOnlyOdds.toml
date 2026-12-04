@@ -1,0 +1,14 @@
+title = "Exploding Kittens: odds of exploding in the draw-only 2-player game"
+category = "imperfect-information"
+tier = 0
+status = "proposed"
+literature = "known"
+references = []
+needs = ["chance nodes (random deals/draws) in GameTheory"]
+solved_by = []
+ai_assisted = ""
+description = """
+Two players, a shuffled deck of n cards with exactly one Exploding Kitten and no
+Defuse, players alternate drawing. Prove the first player explodes with probability
+⌈n/2⌉/n. First milestone for chance nodes in the framework.
+"""
