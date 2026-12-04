@@ -2,7 +2,7 @@
 
 # Problem catalog
 
-**90 problems** — 💡 proposed: 27 · 📜 open: 58 · ✅ solved: 5 · ❌ disproved: 0
+**90 problems** — 💡 proposed: 26 · 📜 open: 59 · ✅ solved: 5 · ❌ disproved: 0
 
 Statuses: 💡 *proposed* (informal; formalizing it is a contribution), 📜 *open* (frozen Lean statement, waiting for a proof), ✅ *solved*, ❌ *disproved*. Literature: 📖 the answer is known (but may never have been machine-checked), ❓ the answer is not known.
 
@@ -26,7 +26,7 @@ Settle every formalized problem of a game to earn 🏁 *Board Cleared*.
 | Chomp | `░░░░░░░░░░` | 0 | 3 | 0 |
 | ConnectFour | `░░░░░░░░░░` | 0 | 3 | 0 |
 | Coup | `░░░░░░░░░░` | 0 | 2 | 1 |
-| Hex | `░░░░░░░░░░` | 0 | 2 | 1 |
+| Hex | `░░░░░░░░░░` | 0 | 3 | 0 |
 | MatrixClassics | `░░░░░░░░░░` | 0 | 3 | 0 |
 | Othello | `░░░░░░░░░░` | 0 | 3 | 0 |
 | SylverCoinage | `░░░░░░░░░░` | 0 | 3 | 0 |
@@ -106,7 +106,6 @@ Settle every formalized problem of a game to earn 🏁 *Board Cleared*.
 | Coup: never bluffing is strictly dominated<br>[`Coup/HonestPlayIsExploitable`](catalog/Coup/HonestPlayIsExploitable.toml) | 💡 proposed | `imperfect-information` | ❓ |  |
 | Exploding Kittens: when should you play a Skip?<br>[`ExplodingKittens/SkipTiming`](catalog/ExplodingKittens/SkipTiming.toml) | 💡 proposed | `imperfect-information` | ❓ |  |
 | Gobblet Gobblers is a first-player win<br>[`GobbletGobblers/FirstPlayerWins`](catalog/GobbletGobblers/FirstPlayerWins.toml) | 💡 proposed | `certified-solver` | 📖 |  |
-| Hex is a first-player win on every n×n board<br>[`Hex/FirstPlayerWins`](catalog/Hex/FirstPlayerWins.toml) | 💡 proposed | `forced-lines` | 📖 |  |
 | Saboteur: when is the saboteur identified?<br>[`Saboteur/Deduction`](catalog/Saboteur/Deduction.toml) | 💡 proposed | `imperfect-information` | ❓ |  |
 | Secret Hitler / Avalon: minimal deduction certificates<br>[`SecretHitler/DeductionCertificate`](catalog/SecretHitler/DeductionCertificate.toml) | 💡 proposed | `certified-solver` | ❓ |  |
 | Skull: risk-free lines and optimal bidding<br>[`Skull/OwnStackFirst`](catalog/Skull/OwnStackFirst.toml) | 💡 proposed | `imperfect-information` | ❓ |  |
@@ -117,6 +116,7 @@ Settle every formalized problem of a game to earn 🏁 *Board Cleared*.
 | One Night Ultimate Werewolf: which roles can be pinned down?<br>[`Werewolf/RoleIdentifiability`](catalog/Werewolf/RoleIdentifiability.toml) | 💡 proposed | `imperfect-information` | ❓ |  |
 | Standard SET cap set bound: maximum cap set in F_3^4 has size exactly 20<br>[`CapSet/Dim4Exact`](catalog/CapSet/Dim4Exact.toml) · [statement](Problems/CapSet/Dim4Exact.lean) | 📜 open | `combinatorics` | 📖 |  |
 | Non-product symmetric Aumann Correlated Equilibrium in 3-player Coup! Standoff<br>[`Coup/ThreePlayerCorrelatedEq`](catalog/Coup/ThreePlayerCorrelatedEq.toml) · [statement](Problems/Coup/ThreePlayerCorrelatedEq.lean) | 📜 open | `imperfect-information` | 📖 |  |
+| Hex is a first-player win on every n×n board<br>[`Hex/FirstPlayerWins`](catalog/Hex/FirstPlayerWins.toml) · [statement](Problems/Hex/FirstPlayerWins.lean) | 📜 open | `forced-lines` | 📖 |  |
 | Hex cannot end in a draw<br>[`Hex/NoDraws`](catalog/Hex/NoDraws.toml) · [statement](Problems/Hex/NoDraws.lean) | 📜 open | `combinatorics` | 📖 |  |
 | Hales–Jewett Theorem: Breaker wins 9-in-a-row on the infinite grid Z^2<br>[`KInARow/BreakerWins9`](catalog/KInARow/BreakerWins9.toml) · [statement](Problems/KInARow/BreakerWins9.lean) | 📜 open | `combinatorics` | 📖 |  |
 | Kuhn poker: the game value is −1/18 for the first player<br>[`KuhnPoker/Value`](catalog/KuhnPoker/Value.toml) · [statement](Problems/KuhnPoker/Value.lean) | 📜 open | `imperfect-information` | 📖 |  |
@@ -175,7 +175,7 @@ Building these unlocks the problems listed next to them.
 
 | Needed | Unlocks |
 |---|---|
-| rules formalization | `Checkers/Draw`, `Hex/FirstPlayerWins`, `Kalah/Kalah64`, `Kalah/SmallBoards`, `Taki/OpenHandSolver` |
+| rules formalization | `Checkers/Draw`, `Kalah/Kalah64`, `Kalah/SmallBoards`, `Taki/OpenHandSolver` |
 | chess rules formalization | `Chess/KQKMateIn10`, `Chess/KRKMateIn16`, `Chess/Value` |
 | Go rules formalization (superko, scoring) | `Go/Go19`, `Go/Go5x5` |
 | chance nodes | `CockroachPoker/Cascade`, `Skull/OwnStackFirst` |
