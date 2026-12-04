@@ -1,11 +1,12 @@
 #room {
   max-width: 1100px;
+  padding-top: clamp(20px, 3vw, 36px);
 }
 #room h1 {
-  font-size: clamp(54px, 8vw, 95px);
+  font-size: clamp(38px, 5vw, 60px);
 }
 .room-intro {
-  margin: 12px 0 25px;
+  max-width: 38ch;
 }
 .room-settings {
   display: flex;
@@ -199,6 +200,34 @@
 
 #board-cells .last-disc { outline: 2px solid #ffc494; outline-offset: -2px; }
 #board-cells .flipped-disc { border-color: #ffc494; }
+
+.room-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 20px; }
+#match-settings { display: contents; }
+#room [hidden] { display: none; }
+.room-table { border-radius: 14px; background: var(--paper-card); box-shadow: var(--shadow-ink); }
+.gob-room .gob-table { display: grid; align-content: start; gap: 12px; }
+.gob-room .gob-grid { width: min(100%, 292px); margin-block: 4px; }
+.gob-panel { justify-content: center; gap: 16px; }
+#gob-seat { margin: 0; border: 0; padding: 0; }
+#gob-seat legend { float: none; line-height: 1.4; font-size: .86rem; font-weight: 650; }
+#gob-seat label { display: inline-flex; cursor: pointer; }
+#gob-seat span { color: var(--ink-soft); pointer-events: none; }
+#gob-seat input:checked + span { color: var(--ink); }
+#gob-seat input:focus-visible + span { outline-color: var(--ink); }
+.gob-turn { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
+#gob-hint { color: #fff3ce; background: transparent; border: 1px solid #819e89; border-radius: 6px; min-height: 44px; padding: 5px 12px; }
+#gob-hint:enabled:hover { background: #315a49; }
+#gob-hint:disabled { opacity: .6; cursor: default; }
+.gob-panel .gob-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.gob-panel button:disabled { opacity: .55; cursor: default; }
+.gob-panel details { width: 100%; padding-top: 12px; border-top: 1px solid var(--line); }
+.gob-panel details p, .gob-panel details ol { margin-block: 8px; }
+.gob-room #gob-hint-text { padding-left: 12px; border-left: 3px solid var(--accent); }
+
+
+.gob-panel summary, #room .textlink { min-height: 44px; align-content: center; }
+.gob-cancel { min-height: 44px; }
+
 /* Plug-in games (site/rooms/) lay out their own board; reset the grid-cell look. */
 #board-cells.plugin {
   display: block;

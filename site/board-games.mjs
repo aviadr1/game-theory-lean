@@ -264,8 +264,16 @@ const chomp = {
   tile: (b, i) => (i === 0 ? "☠" : b[i] ? "■" : ""),
   reason: "Leave a shape in which every safe bite gives you a winning reply.",
 };
+const ticTacToe = alignment("tic-tac-toe", "Tic-tac-toe", 3, 3, 3);
 const gridGames = [
-  alignment("tic-tac-toe", "Tic-tac-toe", 3, 3, 3),
+  ticTacToe,
+  {
+    ...ticTacToe,
+    id: "corner-fork",
+    name: "Tic-tac-toe · corner fork",
+    source: "Problems/MNK/CornerFork.lean",
+    start: () => [1, -1, 0, 0, 1, 0, 0, 0, -1],
+  },
   alignment("mini", "Two in a row · 2 × 2", 2, 2, 2),
   alignment("wide", "Three in a row · 4 × 3", 4, 3, 3),
   alignment("drop-practice", "Four in a row · 4 × 4", 4, 4, 4, true),

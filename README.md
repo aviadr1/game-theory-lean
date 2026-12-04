@@ -61,7 +61,7 @@ To find a first contribution, run `python3 scripts/catalog.py list --status form
 </tr>
 <tr>
 <td valign="top">
-<a href="https://aviadr1.github.io/game-theory-lean/#station-stones"><img src="site/art/video-director.webp" width="145" alt=""><br><strong>Teach at the kitchen table</strong></a>
+<a href="https://aviadr1.github.io/game-theory-lean/games.html?game=takeaway"><img src="site/art/video-director.webp" width="145" alt=""><br><strong>Teach at the kitchen table</strong></a>
 <p>Play with 12 counters. Take one, two, or three each turn. The last counter wins. Ask your child who should go first with 16. <a href="Solutions/SubtractionGame/Mod4.lean">See the induction.</a></p>
 </td>
 <td valign="top">
@@ -79,9 +79,9 @@ To find a first contribution, run `python3 scripts/catalog.py list --status form
 
 ## Proof deep dives
 
-**Gobblet Gobblers.** The opener can force a win in 13 individual turns, and the defender can hold out through turn 11 against every opening. The winning certificate covers 55 positions up to symmetry, plus direct wins in one move. The lower-bound certificate checks every opening. [Walkthrough](docs/games/gobblet-gobblers.md) · [Winning strategy](Games/GobbletGobblers/Strategy.lean) · [Lower bound](Games/GobbletGobblers/LowerBound.lean) · [Play the match](https://aviadr1.github.io/game-theory-lean/#lab)
+**Gobblet Gobblers.** The opener can force a win in 13 individual turns, and the defender can hold out through turn 11 against every opening. The winning certificate covers 55 positions up to symmetry, plus direct wins in one move. The lower-bound certificate checks every opening. [Walkthrough](docs/games/gobblet-gobblers.md) · [Winning strategy](Games/GobbletGobblers/Strategy.lean) · [Lower bound](Games/GobbletGobblers/LowerBound.lean) · [Play the match](https://aviadr1.github.io/game-theory-lean/games.html?game=gobblers)
 
-**Coup.** Someone blocks your assassination by claiming Contessa. Should you challenge? Let $p$ be the probability they hold Contessa and $c$ your expected payoff if you accept the block. In the one-influence model, challenging pays more exactly when $p < (1-c)/2$. The Lean proof compares the two payoffs using integer arithmetic. [Model and results](docs/games/coup.md) · [Endgame theorems](Games/Coup/Endgame.lean) · [Zero-sum game library](GameTheory/ZeroSumGame.lean)
+**Tic-tac-toe.** Start after X plays A1 and B2 and O plays B1 and C3. Find a move that threatens two lines, let the computer block one, and finish the other. [Play the corner fork](https://aviadr1.github.io/game-theory-lean/games.html?game=corner-fork) · [Lean statement](Problems/MNK/CornerFork.lean)
 
 The [game shelf](PROBLEMS.md#game-shelf) ranges from Nim, Mancala, and Exploding Kittens to checkers, chess, and Go. Pick a position from a game you love and ask one question someone could settle with a proof. [Play a game](https://aviadr1.github.io/game-theory-lean/games.html) · [Propose a question](https://github.com/aviadr1/game-theory-lean/issues/new?template=propose-problem.yml) · [Leaderboard](PROBLEMS.md#leaderboard)
 

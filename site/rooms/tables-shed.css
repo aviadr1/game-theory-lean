@@ -1,0 +1,63 @@
+/* Shedding games (tables-shed.mjs). */
+:is(#board-cells.plugin.shed-solo, #board-cells.plugin.shed-two-colour, #board-cells.plugin.shed-runs) .shed-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 8px;
+  border: 1px solid #85a093;
+  border-radius: 8px;
+}
+:is(#board-cells.plugin.shed-solo, #board-cells.plugin.shed-two-colour, #board-cells.plugin.shed-runs) .shed-active {
+  border-color: #ffd196;
+  box-shadow: 0 0 0 2px #ffd19666;
+}
+:is(#board-cells.plugin.shed-solo, #board-cells.plugin.shed-two-colour, #board-cells.plugin.shed-runs) .shed-label {
+  flex-basis: 100%;
+  font-size: 0.9rem;
+}
+:is(#board-cells.plugin.shed-solo, #board-cells.plugin.shed-two-colour, #board-cells.plugin.shed-runs) .shed-empty,
+:is(#board-cells.plugin.shed-solo, #board-cells.plugin.shed-two-colour, #board-cells.plugin.shed-runs) .shed-note {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+:is(#board-cells.plugin.shed-solo, #board-cells.plugin.shed-two-colour, #board-cells.plugin.shed-runs) .shed-card {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 56px;
+  padding: 4px 6px;
+  border: 2px solid #fff7dd;
+  border-radius: 7px;
+  font: 700 1rem/1.1 var(--sans, sans-serif);
+  color: #fff;
+  text-shadow: 0 1px 1px #0008;
+}
+#board-cells.plugin:is(.shed-solo, .shed-two-colour, .shed-runs) button.shed-card {
+  min-width: 44px;
+  min-height: 56px;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+#board-cells.plugin:is(.shed-solo, .shed-two-colour, .shed-runs) button.shed-card:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+#board-cells.plugin:is(.shed-solo, .shed-two-colour, .shed-runs) button.shed-card:focus-visible {
+  outline: 3px solid #ffd196;
+  outline-offset: 2px;
+}
+#board-cells.plugin:is(.shed-solo, .shed-two-colour, .shed-runs) .shed-c0 { background: #b83a35; }
+#board-cells.plugin:is(.shed-solo, .shed-two-colour, .shed-runs) .shed-c1 { background: #a87a12; }
+#board-cells.plugin:is(.shed-solo, .shed-two-colour, .shed-runs) .shed-c2 { background: #1d7a6f; }
+#board-cells.plugin:is(.shed-solo, .shed-two-colour, .shed-runs) .shed-c3 { background: #6a4bb5; }
+#board-cells.plugin:is(.shed-solo, .shed-two-colour, .shed-runs) .shed-cw {
+  background: conic-gradient(#b83a35 0 33%, #a87a12 0 66%, #1d7a6f 0);
+}
+#board-cells.plugin:is(.shed-solo, .shed-two-colour, .shed-runs) .shed-card small {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  opacity: 0.9;
+}

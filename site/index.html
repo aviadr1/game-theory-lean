@@ -20,9 +20,6 @@
     <link rel="stylesheet" href="drip-base.css" />
     <link rel="stylesheet" href="style.css" />
     <script src="homepage.js" defer></script>
-    <script type="module" src="coup-lab.mjs"></script>
-    <script type="module" src="gobblet-lab.mjs"></script>
-    <script type="module" src="stone-table.js"></script>
   </head>
   <body>
     <canvas id="fx-canvas" aria-hidden="true"></canvas>
@@ -38,8 +35,7 @@
         </a>
         <div class="navlinks">
           <a href="#how">How it works</a>
-          <a href="#play">Ways to play</a>
-          <a href="#arena">Try it</a>
+          <a href="#play">Contribute</a>
           <a href="games.html">Game room</a>
           <a href="#ladder">Challenges</a>
           <a href="#golf-films">Golf &amp; films</a>
@@ -88,8 +84,8 @@
                 <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
                 Pick your first challenge
               </a>
-              <a class="btn" href="#how">
-                How it works
+              <a class="btn" href="games.html">
+                Play a game
                 <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
               </a>
             </div>
@@ -105,14 +101,14 @@
                 fetchpriority="high"
               />
             </div>
-            <nav class="game-chips" aria-label="Jump to featured games">
+            <nav class="game-chips" aria-label="Featured proof challenges">
               <a class="game-chip" href="?game=RubiksCube#ladder">
                 <strong>Rubik’s Cube</strong>
                 <span>God ≤ 20</span>
               </a>
-              <a class="game-chip" href="?game=Coup#ladder">
-                <strong>Coup</strong>
-                <span>p &lt; (1−c)/2</span>
+              <a class="game-chip" href="?game=GobbletGobblers#ladder">
+                <strong>Gobblers</strong>
+                <span>Win in 13 turns</span>
               </a>
               <a class="game-chip" href="?game=Othello#ladder">
                 <strong>Othello</strong>
@@ -133,6 +129,20 @@
           <div class="score-stat is-verified">
             <strong id="t-solved">—</strong><span>Verified Q.E.D.</span>
           </div>
+        </div>
+      </section>
+
+      <section id="arena" class="wrap play-feature" aria-labelledby="featured-game">
+        <div class="opening-diagram" aria-hidden="true">
+          <div class="opening-grid">
+            <i></i><i></i><i></i><i></i><i><span class="gob-piece large"></span></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+        <div class="opening-copy">
+          <h2 id="featured-game">Gobblet Gobblers</h2>
+          <p>One large piece in the center. From this opening, the first player can force three in a row within 13 individual turns. Take either seat and try the line yourself.</p>
+          <a class="btn btn-primary" href="games.html?game=gobblers">Play Gobblers <span aria-hidden="true">→</span></a>
+          <a class="textlink" href="games.html?game=corner-fork">Try a tic-tac-toe fork</a>
         </div>
       </section>
 
@@ -173,7 +183,7 @@
         <div class="wrap section-block">
           <div class="section-head">
             <div>
-              <h2 id="play-title">Choose how you <em>play</em></h2>
+              <h2 id="play-title">Ways to <em>contribute</em></h2>
               <p>
                 Four main moves and two side quests. Each card says what you hand in and whether
                 you need Lean.
@@ -366,220 +376,6 @@
               </article>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- ==================== 3. PLAY THE PROVED THEOREMS (ARCADE ARENA) ==================== -->
-      <section class="wrap section-block" id="arena" aria-labelledby="arena-title">
-        <div class="section-head">
-          <div>
-            <h2 id="arena-title">Warm up in your browser</h2>
-            <p>
-              Play a match, solve a position, or test a strategy against the choices an opponent can actually make.
-            </p>
-          </div>
-          <a
-            class="btn btn-sm"
-            href="games.html"
-          >
-            All playable games
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-          </a>
-        </div>
-
-        <div class="arena-grid">
-          <!-- Station 1: Tic-Tac-Toe Corner Fork -->
-          <article class="station-card" id="station-ttt" aria-labelledby="ttt-title">
-            <div class="station-head">
-              <div class="station-title-wrap">
-                <span class="station-badge">01 · Warm-up</span>
-                <h3 id="ttt-title">Tic-Tac-Toe · Corner fork</h3>
-              </div>
-              <a
-                class="station-link"
-                href="https://github.com/aviadr1/game-theory-lean/blob/main/Problems/MNK/CornerFork.lean"
-              >
-                CornerFork.lean
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-              </a>
-            </div>
-            <div class="station-body">
-              <p>
-                X to move. Drop one piece so X creates <strong>two winning threats at once</strong>
-                — O can only block one.
-              </p>
-              <div class="ttt-stage" data-visual="Interactive Tic-Tac-Toe Corner Fork board">
-                <div class="board-shell">
-                  <div class="col-coords" aria-hidden="true">
-                    <span>A</span><span>B</span><span>C</span>
-                  </div>
-                  <div class="row-coords" aria-hidden="true">
-                    <span>1</span><span>2</span><span>3</span>
-                  </div>
-                  <div
-                    id="puzzle-grid"
-                    role="group"
-                    aria-label="Tic-tac-toe board, X to move"
-                  ></div>
-                </div>
-              </div>
-            </div>
-            <div class="station-foot" id="ttt-foot">
-              <p id="move-feedback" aria-live="polite">
-                Play X in an empty square to create two simultaneous threats.
-              </p>
-              <div class="station-actions">
-                <a class="station-link" href="games.html?game=tic-tac-toe">Full match</a>
-                <button id="reset" class="btn btn-sm" type="button">Reset</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Station 2: The stone table (Nim and take-away) -->
-          <article class="station-card" id="station-stones" aria-labelledby="stone-title">
-            <div class="station-head">
-              <div class="station-title-wrap">
-                <span class="station-badge">Play a match</span>
-                <h3 id="stone-title">The stone table</h3>
-              </div>
-            </div>
-            <div class="station-body">
-              <p>Take the last stone to win. Play the computer or share the board with a friend.</p>
-              <noscript>Enable JavaScript to play the stone games.</noscript>
-        <div id="stone-match" hidden>
-          <div class="stone-felt">
-            <div class="stone-score"><h3 id="stone-game-name">Take-away</h3><span id="stone-total"></span></div>
-            <div id="stone-heaps" role="group" aria-label="Stone piles"></div>
-          </div>
-          <div class="stone-panel">
-            <div class="stone-settings">
-              <label>Game <select id="stone-game"><option value="takeaway">Take-away</option><option value="nim">Nim</option></select></label>
-              <label>Opponent <select id="stone-opponent"><option value="computer">Computer</option><option value="friend">Friend on this device</option></select></label>
-            </div>
-            <p id="stone-rules"></p>
-            <div role="status" aria-atomic="true">
-              <h3 id="stone-turn"></h3>
-              <p id="stone-history"></p>
-            </div>
-            <fieldset id="stone-moves"><legend id="stone-take-label"></legend></fieldset>
-            <details id="stone-hint"><summary>Reveal strategy hint</summary><p></p></details>
-            <div class="stone-footer">
-              <button type="button" id="stone-restart">New match</button>
-              <a class="textlink" id="stone-source" href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/SubtractionGame/Rules.lean">Rules in Lean ↗</a>
-            </div>
-          </div>
-        </div>
-            </div>
-          </article>
-
-          <!-- Station 3: Strategy lab (Gobblet match + two Coup lessons) -->
-          <article class="station-card station-wide" id="lab" aria-labelledby="lab-title">
-            <div class="station-head">
-              <div class="station-title-wrap">
-                <span class="station-badge">Strategy lab</span>
-                <h3 id="lab-title">Learn a game strategy</h3>
-              </div>
-            </div>
-            <div class="station-body">
-              <p>Choose a lesson. Make a decision from the board or the cards you can see, then check the consequences.</p>
-              <div class="lesson-picker" role="group" aria-label="Choose a lesson">
-                <button type="button" aria-controls="gob-lesson" aria-pressed="true">Gobblet Gobblers · Play a match</button>
-                <button type="button" aria-controls="bluff-lesson" aria-pressed="false">Coup · Call a bluff</button>
-                <button type="button" aria-controls="race-lesson" aria-pressed="false">Coup · Survive an assassination</button>
-              </div>
-        <section class="lesson" id="gob-lesson" aria-labelledby="gob-title">
-          <div class="lesson-brief">
-            <h3 id="gob-title">Can you beat the Gobblers?</h3>
-            <p><strong>You are Player 1 (orange). The computer is Player 2 (cream).</strong> Get three of your visible pieces
-              in a row, column, or diagonal. Each side has two small, two medium, and two large pieces.</p>
-            <p><strong>Pick up, then place.</strong> Tap a piece in your reserve or one of your
-              orange pieces on the board. Tap a marked square to put it down. A larger piece can
-              cover a smaller one, even your own. Moving it again reveals what’s underneath.</p>
-            <p>Let the computer open to face the proved win, or go first to learn it yourself.
-              You can ask for a hint on any turn.</p>
-            <details class="lesson-proof">
-              <summary>What does the proof guarantee?</summary>
-              <p>From an empty board, the first mover can force a win within 13 turns, counting
-                both sides. Start large in the center. Cover a smaller reply, or take an adjacent
-                corner against a large one. After that, the right move depends on the board.
-                If lifting a piece leaves your opponent with three in a row, they win immediately.</p>
-              <a href="https://github.com/aviadr1/game-theory-lean/blob/main/Solutions/GobbletGobblers/OptimalWinPly.lean">Read the checked result ↗</a>
-            </details>
-          </div>
-          <div class="lesson-table gob-table">
-            <fieldset class="gob-opener">
-              <legend>First move</legend>
-              <label><input type="radio" name="gob-opener" value="computer" checked /><span>Computer</span></label>
-              <label><input type="radio" name="gob-opener" value="human" /><span>Me</span></label>
-            </fieldset>
-            <p id="gob-position" role="status"></p>
-            <fieldset class="gob-reserve">
-              <legend>Your reserve</legend>
-              <div id="gob-tray"></div>
-            </fieldset>
-            <div class="gob-grid" id="gob-grid" role="group" aria-label="Gobblers board"></div>
-            <div class="gob-instruction">
-              <p id="gob-hand" aria-live="polite"></p>
-              <button type="button" class="gob-cancel" id="gob-cancel" hidden>Cancel pickup</button>
-            </div>
-            <p id="gob-hint-text" aria-live="polite"></p>
-            <div class="lesson-choices">
-              <button type="button" class="pill-btn" id="gob-hint">Hint for this turn</button>
-              <button type="button" class="pill-btn" id="gob-back">Undo my turn</button>
-              <button type="button" class="pill-btn" id="gob-reset">New game</button>
-            </div>
-            <details>
-              <summary>Moves and explanations</summary>
-              <ol id="gob-history"></ol>
-            </details>
-          </div>
-        </section>
-
-        <section class="lesson" id="bluff-lesson" aria-labelledby="bluff-title" hidden>
-          <div class="lesson-brief">
-            <h3 id="bluff-title">Can you prove the Contessa block is a bluff?</h3>
-            <p>Four players started with the standard deck of fifteen cards, three of each role.
-              Two players are out. You and your opponent each have one influence left.
-              Your card is the Assassin. You paid three coins to assassinate them. They claim Contessa.</p>
-            <p>If you challenge a false block, they lose their last influence. If they show a real
-              Contessa, you lose yours. Use the face-up losses and your own hand to decide what you can guarantee.</p>
-          </div>
-          <div class="lesson-table">
-            <label>Table position <select id="coup-position">
-              <option value="0">Table A</option><option value="1">Table B</option>
-            </select></label>
-            <p id="coup-evidence"></p>
-            <p>Does challenging guarantee you win?</p>
-            <div class="lesson-choices" role="group" aria-label="Judge the block">
-              <button type="button" class="pill-btn" data-call="certain">Yes, the block must be a bluff</button>
-              <button type="button" class="pill-btn" data-call="possible">No, the claim could be true</button>
-            </div>
-            <p id="coup-ev" class="lesson-feedback" aria-live="polite"></p>
-          </div>
-        </section>
-
-        <section class="lesson" id="race-lesson" aria-labelledby="race-title" hidden>
-          <div class="lesson-brief">
-            <h3 id="race-title">Can you guarantee survival this turn?</h3>
-            <p>You hold Duke and Ambassador. An opponent pays three coins and declares an assassination
-              against you. Everyone else passes. You can let it through, challenge their Assassin,
-              or claim a Contessa block. They can challenge your block.</p>
-            <p>Your goal is to keep at least one influence after this action, whatever their hidden card.
-              Which response guarantees that?</p>
-          </div>
-          <div class="lesson-table">
-            <div class="lesson-choices" role="group" aria-label="Respond to the assassination">
-              <button type="button" class="pill-btn" data-defense="allow">Let it through</button>
-              <button type="button" class="pill-btn" data-defense="challenge">Challenge the Assassin</button>
-              <button type="button" class="pill-btn" data-defense="block">Claim Contessa</button>
-            </div>
-            <p id="defense-out" class="lesson-feedback" aria-live="polite"></p>
-            <a href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/Coup/Endgame.lean">Explore the Assassin double-kill model in Lean ↗</a>
-          </div>
-        </section>
-        <noscript><p>Enable JavaScript to play the lessons, or open the winning strategy above.</p></noscript>
-            </div>
-          </article>
         </div>
       </section>
 

@@ -178,7 +178,7 @@ function render() {
   pickUp(null);
 }
 
-function start() {
+export function startGobblers() {
   humanFirst = document.querySelector('input[name="gob-opener"]:checked').value === "human";
   board = emptyBoard();
   winner = null;
@@ -212,6 +212,5 @@ el("gob-back").addEventListener("click", () => {
   winner = null;
   render();
 });
-el("gob-reset").addEventListener("click", start);
-document.querySelector(".gob-opener").addEventListener("change", start);
-start();
+el("gob-reset").addEventListener("click", startGobblers);
+document.querySelector(".gob-opener").addEventListener("change", startGobblers);

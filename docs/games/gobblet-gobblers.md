@@ -1,6 +1,6 @@
 # Gobblet Gobblers: first player wins in exactly 13 plies
 
-Play the [match](https://aviadr1.github.io/game-theory-lean/#lab), then trace the [winning strategy](../../Games/GobbletGobblers/Strategy.lean) and [optimal-length proof](../../Games/GobbletGobblers/LowerBound.lean).
+Play the [match](https://aviadr1.github.io/game-theory-lean/games.html?game=gobblers), then trace the [winning strategy](../../Games/GobbletGobblers/Strategy.lean) and [optimal-length proof](../../Games/GobbletGobblers/LowerBound.lean).
 
 ## Algebraic Groups & Symmetries
 | Symmetry | Group | Order | Formalized in Lean |

@@ -347,7 +347,7 @@ class TestCiPlanSelection(unittest.TestCase):
             event_name="pull_request",
             changed_files=[
                 "site/index.html",
-                "site/stone-table.js",
+                "site/game-room.mjs",
                 "site/style.css",
                 "README.md",
                 "JOIN.md",
