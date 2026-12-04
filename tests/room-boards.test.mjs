@@ -21,7 +21,7 @@ const timed = (f) => {
 test("the group has the agreed ids and sources that exist", () => {
   assert.deepEqual(
     boardsGames.map((g) => g.id),
-    ["cap-3", "cap-4", "hex-5", "hex-7", "reversi-6", "connect-6x4", "breaker-6", "breaker-7", "breaker-8", "breaker-9", "kalah-6x4", "go-9", "go-19", "chomp-4x6", "sylver-open", "fork", "nim-pairs", "wythoff-12"],
+    ["cap-3", "cap-4", "cap-5", "cap-6", "cap-7", "hex-5", "hex-7", "reversi-6", "connect-6x4", "breaker-6", "breaker-7", "breaker-8", "breaker-9", "kalah-6x4", "go-9", "go-19", "chomp-4x6", "sylver-open", "fork", "nim-pairs", "wythoff-12"],
   );
   for (const g of boardsGames) assert.ok(existsSync(new URL("../" + g.source, import.meta.url)), g.source);
 });

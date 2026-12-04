@@ -190,9 +190,11 @@ export const CLAIM_DECK = [0, 0, 1, 1, 2, 2];
 export const GOAL = 7;
 export const LIVES = 2;
 
-export function newGame(random = Math.random, first = 0) {
-  const deck = shuffle(CLAIM_DECK, random);
-  return { hands: [deck.pop(), deck.pop()], deck, coins: [0, 0], lives: [LIVES, LIVES], turn: first, winner: -1 };
+export function newGame(random = Math.random, first = 0, ownRole) {
+  const cards = [...CLAIM_DECK];
+  if (ownRole !== undefined) cards.splice(cards.indexOf(ownRole), 1);
+  const deck = shuffle(cards, random);
+  return { hands: [ownRole ?? deck.pop(), deck.pop()], deck, coins: [0, 0], lives: [LIVES, LIVES], turn: first, winner: -1 };
 }
 // Actions: "work" (+1 coin, cannot be challenged) or "claim0" / "claim1" (claim Banker / Collector).
 export const ACTIONS = ["work", "claim0", "claim1"];
@@ -299,7 +301,7 @@ export const claimCards = {
     const name = (pl) => (view.friend ? `Player ${pl + 1}` : pl === 0 ? "You" : "Computer");
     const verb = (pl, a, b) => (name(pl) === "You" ? a : b);
     function begin() {
-      s = newGame(random, 0);
+      s = newGame(random, 0, view.setup?.ownRole);
       log = [];
       next();
     }

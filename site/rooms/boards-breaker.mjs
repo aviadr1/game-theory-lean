@@ -126,7 +126,7 @@ function breakerGame(k) {
       return duel(view, {
         id,
         sides: { 1: "Maker", "-1": "Breaker" },
-        start: () => start(k),
+        start: () => (view.setup?.moves ?? []).reduce(play, start(k)),
         turn: (s) => s.turn,
         moves,
         play,

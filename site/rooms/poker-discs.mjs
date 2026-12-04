@@ -1,6 +1,6 @@
 // Flowers and a skull: an original two-player disc-bluffing game built around the challenge's
 // rule that whoever wins the bidding must turn over their own stack first.
-import { el, rng } from "./kit.mjs";
+import { el, rng, shuffle } from "./kit.mjs";
 import { curtain, panel, usePokerStyles } from "./poker-common.mjs";
 
 export const FLOWER = "flower";
@@ -131,6 +131,13 @@ export const skullBid = {
     usePokerStyles();
     const random = rng(Date.now());
     let s = newGame(0);
+    if (view.setup?.ownStack) {
+      const hidden = shuffle([FLOWER, FLOWER, FLOWER, SKULL], random);
+      for (const disc of view.setup.ownStack) {
+        s = apply(s, { type: "place", disc }, random);
+        s = apply(s, { type: "place", disc: hidden.pop() }, random);
+      }
+    }
     let current = null;
     const name = (p) => (view.friend ? `Player ${p + 1}` : p === 0 ? "You" : "Computer");
     const verb = (p, a, b) => (name(p) === "You" ? a : b);

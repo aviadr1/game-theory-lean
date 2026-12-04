@@ -115,7 +115,7 @@ export const bluffPass = {
     const names = view.friend ? ["Player 1", "Player 2"] : ["You", "Computer"];
     // Per-player tallies (index 0 = You / Player 1).
     const t = [0, 1].map(() => ({ score: 0, passes: 0, lies: 0, calls: 0, trueCalls: 0 }));
-    let exploit = false,
+    let exploit = view.setup?.exploit ?? false,
       phase = "role", // role → claim → gate → call → reveal
       passer = 0,
       kind = null,
@@ -124,9 +124,9 @@ export const bluffPass = {
       rounds = 0;
     const lie = () => claim !== kind;
 
-    function startRound(p) {
+    function startRound(p, openingCard) {
       passer = p;
-      kind = KINDS[Math.random() < 0.5 ? 0 : 1];
+      kind = openingCard ?? KINDS[Math.random() < 0.5 ? 0 : 1];
       claim = callTrue = null;
       if (!view.friend && passer === 1) {
         claim = computerLies({ exploit, ...t[0] }) ? other(kind) : kind;
@@ -231,7 +231,8 @@ export const bluffPass = {
       }
     }
     view.describe("");
-    draw();
+    if (view.setup?.card) startRound(0, view.setup.card);
+    else draw();
     return {
       hint() {
         const me = t[0];
@@ -372,6 +373,11 @@ export const bluffChain = {
       }
     }
     view.say("");
+    if (view.setup?.claim) {
+      round = pass(newRound(1, KINDS[Math.random() < 0.5 ? 0 : 1]), 0, view.setup.claim);
+      gate = view.friend ? 0 : null;
+      log.push(`${names[1]} → ${names[0]}: “${round.claim}”`);
+    }
     draw();
     return {
       hint() {

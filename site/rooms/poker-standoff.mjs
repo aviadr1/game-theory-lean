@@ -71,7 +71,9 @@ export const standoff3 = {
     const actLabel = (i, a) => (a === 2 ? "Hold fire" : `Attack ${name(target(i, a))}`);
     function start() {
       if (round >= ROUNDS) return draw(null);
-      told = recommend(random);
+      told = round === 0 && view.setup?.recommendation !== undefined
+        ? MEDIATOR.find(profile => profile.acts[0] === view.setup.recommendation).acts
+        : recommend(random);
       chosen = [null, null, null];
       if (!view.friend) {
         for (const i of [1, 2]) chosen[i] = mediator ? told[i] : botChoice(i, scores, random);

@@ -63,8 +63,8 @@ function makeWar({ id, name, source, rules, finals }) {
     rules,
     mount(view) {
       const names = view.friend ? { first: "Player 1", second: "Player 2" } : null;
-      let hands = finals ? { a: 2, b: 2, sa: 1, sb: 0 } : { a: 2, b: 2, sa: 0, sb: 0 },
-        youOwn = true,
+      let hands = view.setup?.hands ?? (finals ? { a: 2, b: 2, sa: 1, sb: 0 } : { a: 2, b: 2, sa: 0, sb: 0 }),
+        youOwn = !view.setup?.hands,
         s = null,
         score = { you: 0, them: 0 };
       const who = (side) => names ? names[side] : (side === "first") === youOwn ? "You" : "Computer";
@@ -171,7 +171,8 @@ function makeWar({ id, name, source, rules, finals }) {
         }
       }
       view.say("");
-      draw();
+      if (view.setup?.hands) begin();
+      else draw();
       return {
         hint() {
           const base = finals

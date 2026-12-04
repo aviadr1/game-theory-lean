@@ -137,7 +137,7 @@ function playoutGame({ id, name, source, rules, deal, finish, hintFor }) {
     solo: true,
     mount(view) {
       useStyles(import.meta.url, "tables-shed.css");
-      const hand = deal();
+      const hand = view.setup?.hand ?? deal();
       let order = [],
         over = false;
       const truth = solvePlayout(hand);
@@ -268,10 +268,13 @@ export function runDeal(random = Math.random, size = 5, stockSize = 5) {
     order.findIndex((id) => cards[id].k === "num"),
     1,
   )[0];
-  const mask = (list) => list.reduce((m, id) => m | (1 << id), 0);
+  return runPosition(cards, top, [order.slice(0, size), order.slice(size, 2 * size)], order.slice(2 * size, 2 * size + stockSize));
+}
+
+export function runPosition(cards, top, hands, stock) {
   const state = {
-    hands: [mask(order.slice(0, size)), mask(order.slice(size, 2 * size))],
-    stock: order.slice(2 * size, 2 * size + stockSize),
+    hands: hands.map(ids => ids.reduce((mask, id) => mask | (1 << id), 0)),
+    stock,
     drawn: 0,
     top,
     colour: cards[top].c,
@@ -389,7 +392,8 @@ const shedRuns = {
     "All cards are face up. Play a card matching the top card's colour or symbol (change colour goes on anything). Stop and +2 give you another turn (+2 also makes your opponent draw two), reverse just passes the turn, and a run card lets you keep playing cards of its colour until you end the run. If you cannot play, draw; the first to empty their hand wins.",
   mount(view) {
     useStyles(import.meta.url, "tables-shed.css");
-    const { cards, state } = runDeal();
+    const position = view.setup?.endgame;
+    const { cards, state } = position ? runPosition(runDeck(), position.top, position.hands, position.stock) : runDeal();
     let s = state,
       pickWild = null;
     const solver = runSolver(cards);

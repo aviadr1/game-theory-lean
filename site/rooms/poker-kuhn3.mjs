@@ -96,13 +96,17 @@ export const kuhn3 = {
       h,
       log;
     // Player at a seat this hand: seats rotate so everyone plays every position.
-    const playerAt = (seat) => (seat + hand) % 3;
-    const seatOf = (player) => (player - hand + 3) % 3;
+    const firstSeat = view.setup?.seat ?? 0;
+    const playerAt = (seat) => (seat + hand + 3 - firstSeat) % 3;
+    const seatOf = (player) => (player + firstSeat + 3 - hand % 3) % 3;
     const name = (pl) => (view.friend ? `Player ${pl + 1}` : pl === 0 ? "You" : `Computer ${pl}`);
     const human = (pl) => view.friend || pl === 0;
 
     function deal() {
-      cards = shuffle(range(4), random).slice(0, 3);
+      const rank = hand === 0 ? view.setup?.privateRank : undefined;
+      cards = shuffle(range(4).filter(c => c !== rank), random);
+      if (rank !== undefined) cards.splice(firstSeat, 0, rank);
+      cards = cards.slice(0, 3);
       h = "";
       log = [];
       advance();

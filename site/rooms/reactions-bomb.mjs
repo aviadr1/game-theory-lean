@@ -53,7 +53,7 @@ export const bombDraw = {
     "A shuffled deck of n cards hides one bomb. Two players take turns drawing one card; whoever draws the bomb loses the round. The first seat alternates each round.",
   mount(view) {
     const names = view.friend ? ["Player 1", "Player 2"] : ["You", "Computer"];
-    let n = 6,
+    let n = view.setup?.deckSize ?? 6,
       deal = null, // { bombAt, drawn, first }
       rounds = 0,
       firstHits = 0,
@@ -118,7 +118,8 @@ export const bombDraw = {
       view.button("Draw a card", () => bots(drawOne()));
     }
     view.say("");
-    draw();
+    if (view.setup?.deckSize) newDeal();
+    else draw();
     return {
       hint() {
         return (
@@ -141,8 +142,8 @@ export const bombSkip = {
     "A shuffled deck hides one bomb. On your turn either draw a card (the bomb loses) or spend a skip card to end your turn without drawing. Skip counts are public.",
   mount(view) {
     const names = view.friend ? ["Player 1", "Player 2"] : ["You", "Computer"];
-    let n = 6,
-      skips = [1, 1],
+    let n = view.setup?.deckSize ?? 6,
+      skips = [...(view.setup?.skips ?? [1, 1])],
       firstSeat = 0,
       g = null, // { bombAt, drawn, turn, skips:[..], over }
       score = [0, 0];
@@ -230,7 +231,8 @@ export const bombSkip = {
       if (g.skips[g.turn] > 0) view.button(`Play a skip (${g.skips[g.turn]} left)`, () => bots(act("skip")));
     }
     view.say("");
-    draw();
+    if (view.setup?.deckSize) begin();
+    else draw();
     return {
       hint() {
         if (!g || g.over !== null)

@@ -43,10 +43,23 @@ export const handGames = [
     hint: "Choose each sign one fifth of the time. Each beats two others and loses to two others, so a uniform mix cannot be exploited.",
   },
 ];
-export function randomChoice(game, seat) {
+export function randomChoice(game, seat, weights) {
+  if (weights) {
+    let draw = Math.random() * weights.reduce((sum, w) => sum + w, 0);
+    for (const [option, weight] of weights.entries()) {
+      draw -= weight;
+      if (draw < 0) return option;
+    }
+  }
   if (game.id === "kicks")
     return Math.random() < (seat === 1 ? 2 / 3 : 1 / 3) ? 0 : 1;
   return Math.floor(Math.random() * game.options.length);
+}
+export function payoffAgainstMix(game, seat, weights, move) {
+  const total = weights.reduce((sum, w) => sum + w, 0);
+  const points = weights.reduce((sum, w, i) => sum + w *
+    (seat === 1 ? game.payoff(move, i) : -game.payoff(i, move)), 0);
+  return `${points}/${total}`;
 }
 export const poker = {
   id: "kuhn",
