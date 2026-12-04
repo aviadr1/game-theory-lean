@@ -85,7 +85,8 @@ def check(page, base):
     gobblers = next(p for p in catalog["problems"] if p["id"] == "GobbletGobblers/OptimalWinPly")
     page.goto(base + "#film/" + gobblers["id"])
     screening = page.locator('[id="film/GobbletGobblers/OptimalWinPly"]')
-    expect(screening.locator(".film-watch")).to_have_text([v["title"] for v in gobblers["videos"]])
+    for video in gobblers["videos"]:
+        expect(screening.get_by_role("link", name=video["title"], exact=True)).to_have_attribute("href", video["url"])
     expect(screening.get_by_role("link", name="Read the proof")).to_have_attribute("href",
         "https://github.com/aviadr1/game-theory-lean/blob/main/Solutions/GobbletGobblers/OptimalWinPly.lean")
     # Keep the CI browser offline with respect to the media host.
