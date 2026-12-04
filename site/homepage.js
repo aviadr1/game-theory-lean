@@ -327,6 +327,9 @@ function problemRow(p, catalog) {
   if (p.needs.length) body.append(element("p", "Needed: " + p.needs.join(", ")));
   const story = challengeHistory(p, catalog);
   if (story) body.append(story);
+  const pageLine = element("p", undefined, "challenge-links");
+  pageLine.append(link("Open the challenge page →", "c/" + p.id + "/index.html", "challenge-page-link"));
+  body.append(pageLine);
 
   const actions = element("div", undefined, "q-actions");
   if (p.play) {
