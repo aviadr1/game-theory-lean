@@ -39,6 +39,17 @@ Other questions to film
 - **Certificates.** A huge game tree collapsing into a small proof DAG through
   symmetry, as `GameTheory/TwoPlayerGame.lean` does for Gobblet Gobblers.
 
+## Ready-to-film episode briefs
+
+Pick one of these verified results and [claim it via an issue](https://github.com/aviadr1/game-theory-lean/issues/new?labels=video):
+
+| Episode | Math concept taught | Lean theorems to show | Ready-to-paste `/drip:motion` starter |
+|---|---|---|---|
+| **Why `Large → Center` wins Gobblet Gobblers in 13 plies** | $D_4$ dihedral symmetry & 55-node winning DAG | `Solutions.GobbletGobblers.OptimalWinPly.proof`, `gobbletD4Symmetry` | `/drip:motion 90s explainer: animate a 3×3 Gobblet Gobblers board, rotate/mirror by D4 to collapse 27 openings into 9 and 6 replies after Large→b2, show the Ply-3 rule, end on Solutions.GobbletGobblers.OptimalWinPly.proof` |
+| **Why you should blindly challenge Contessa in Coup!** | Bayes' rule, expected value & strict dominance | `Games.Coup.contessa_bluff_dominates_pass`, `Games.Coup.contessa_challenge_iff` | `/drip:motion 75s explainer: Coup 1-influence endgame; animate the 15-card deck (3 Contessas = 20%), draw the threshold p_C < (1-c)/2 showing +3/5 EV on a blind challenge, end on Games.Coup.contessa_blind_challenge_positive_ev` |
+| **Why optimal Assassin bluffing is an exact 1:1 ratio** | Mixed-strategy Nash equilibria & indifference | `Games.Coup.assassinBluff_nash`, `Games.Coup.assassinBluff_value_unique` | `/drip:motion 90s explainer: Coup Assassin payoff matrix; show why honest play loses (-4/10) while bluffing 1/4 of non-Assassin hands hits exact 1:1 value-to-bluff ratio and improves EV to -3/10` |
+| **Burnside's Lemma on a tabletop board** | Group actions & orbit-counting ($27 \to 9$) | `Games.GobbletGobblers.opening_raw_count`, `canonicalOpenings_length` | `/drip:motion 60s visual proof of Burnside's Lemma using Gobblet Gobblers openings: 3 sizes × 9 squares = 27 moves collapsing under 8 D4 symmetries into exactly 9 canonical openings` |
+
 ## Tools
 
 Use any tool you like. A phone camera pointed at a real board and a whiteboard
