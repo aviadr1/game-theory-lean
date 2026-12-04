@@ -7,6 +7,7 @@ references = ["J. Tromp, 'Solving Connect-4 on Medium Board Sizes', ICGA Journal
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Find where gravity forces the opener to provide a landing square for the second player."
 description = """
 Surprisingly, 6-column × 4-row Connect Four is a forced **second-player** win
 (even-height boards of width 6 favor Player 2 by Zugzwang!). A rich intermediate

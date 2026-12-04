@@ -8,6 +8,7 @@ needs = []
 proposed_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Construct a fast purchase order and prove why discounts and turn costs prevent a faster one on the specified deals."
 description = """
 A solitaire resource-conversion engine: take gems, buy cards that give permanent
 discounts. Over all deals of the standard deck, prove the minimum number of turns to

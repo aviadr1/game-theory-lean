@@ -7,6 +7,7 @@ references = ["E. Demaine, M. Demaine, R. Uehara, T. Uno, Y. Uno, 'UNO is hard, 
 needs = ["a small complexity-theory layer (reductions)"]
 solved_by = []
 ai_assisted = ""
+purpose = "Explain why finding a shedding order can be computationally difficult even with all cards visible."
 description = """
 Deciding whether one player can play out an entire open hand (each card matching the
 previous one in colour or number) is NP-complete. Formalize the reduction.

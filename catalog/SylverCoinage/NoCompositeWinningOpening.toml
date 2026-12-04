@@ -8,6 +8,7 @@ needs = []
 formalized_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Identify when answering with a prime factor refutes a composite opening and handle the remaining cases."
 description = """
 Every composite opening with a prime factor p ≥ 5 loses (Player 2 plays p), and
 every 3-smooth opening below 16 loses. By Dickson's Lemma at most finitely many

@@ -7,6 +7,7 @@ references = []
 needs = ["Go rules formalization (superko, scoring)"]
 solved_by = []
 ai_assisted = ""
+purpose = "Determine the result of perfect play from the standard opening. Pin down scoring, komi and repetition rules before comparing answers."
 description = """
 The other moonshot.
 """

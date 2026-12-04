@@ -7,6 +7,7 @@ references = ["Folklore."]
 needs = []
 solved_by = ["aviadr1"]
 ai_assisted = "OpenAI Codex"
+purpose = "Supply a drawing defense for either seat against an opponent free to deviate."
 description = """
 From the empty 3×3 board, X and O can each guarantee at least a draw.
 The proof produces a strategy for each side. Lean checks the score at each leaf,

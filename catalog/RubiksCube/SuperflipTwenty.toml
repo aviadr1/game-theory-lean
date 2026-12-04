@@ -7,6 +7,7 @@ references = ["M. Reid, 'Superflip requires 20 face turns', Cube Lovers mailing 
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Rule out all shorter solutions to one specified scramble."
 description = """
 Reid (1995) proved the lower bound with a computer search using symmetry.
 """

@@ -7,6 +7,7 @@ references = ["E. van der Werf, J. Uiterwijk, E. Postma, J. van den Herik, 'Solv
 needs = ["Go rules formalization (superko, scoring)"]
 solved_by = []
 ai_assisted = ""
+purpose = "Find the margin Black can guarantee under the specified scoring and ko rules. A tactical browser hint supplies a move to investigate."
 description = """
 Solved with area scoring and positional superko.
 """

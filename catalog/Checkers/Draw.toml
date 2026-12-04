@@ -7,6 +7,7 @@ references = ["J. Schaeffer et al., 'Checkers is solved', Science 317 (2007)."]
 needs = ["rules formalization"]
 solved_by = []
 ai_assisted = ""
+purpose = "Certify a defense for both colors from the starting position, including forced jumps and the chosen draw rule."
 description = """
 Schaeffer et al. weakly solved checkers in 2007 (Chinook, ~10¹⁴ positions
 searched, 18 years of computation). First milestone: formalize the rules (forced

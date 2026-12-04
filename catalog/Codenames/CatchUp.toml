@@ -8,6 +8,7 @@ needs = []
 proposed_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Study a turn budget. This abstraction needs a source for the clue-size limit before it can guide a choice between actual clues."
 description = """
 Abstract a turn as "reveal up to k of your words". With 9 vs 8 words left and clue
 strengths bounded by k, prove exactly when the trailing team can still win against a

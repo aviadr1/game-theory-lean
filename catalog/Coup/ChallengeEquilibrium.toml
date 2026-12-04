@@ -7,6 +7,7 @@ references = []
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Derive a policy for the stated single-claim model. Applying it at a table also requires the remaining role counts, claim behavior and consequences of letting the claim stand."
 description = """
 Model one Coup interaction as a prior-parametrised Bayesian challenge game
 (`Games/Coup/Challenge.lean`): a player holds the claimed role with prior `p / q`

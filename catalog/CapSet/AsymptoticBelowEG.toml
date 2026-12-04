@@ -10,6 +10,7 @@ needs = []
 formalized_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Bound how fast the largest set-free collection can grow as new attributes are added."
 description = """
 Ellenberg and Gijswijt proved r_3(n) = O(c^n) with base c ≈ 2.7551046. Tightening
 the exponential base strictly below 2.7551 (stated purely in Nat arithmetic as

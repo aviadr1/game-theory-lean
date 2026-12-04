@@ -7,6 +7,7 @@ references = ["J. von Neumann, 1928."]
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Start with a biased opponent and derive which gesture exploits the imbalance."
 description = """
 Why bluffing must be balanced: any bias is exploitable. Prove that equilibrium
 weights must be equal, using the pure-deviation inequalities (linear arithmetic

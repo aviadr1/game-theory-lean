@@ -7,6 +7,7 @@ references = ["J. D. Allen, 1988; L. V. Allis, 'A knowledge-based approach of Co
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Certify a winning first move on the standard board against all seven possible reply columns that remain legal."
 description = """
 Solved in 1988 (Allen; Allis, with the knowledge-based program VICTOR). ~4.5·10¹²
 positions: needs Allis-style rule-based certificates (claimeven, baseinverse, …)

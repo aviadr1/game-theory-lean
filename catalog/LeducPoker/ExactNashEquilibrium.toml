@@ -10,6 +10,7 @@ references = [
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Account for how a public card changes a betting decision while keeping actions identical at histories the player cannot distinguish."
 description = """
 Exhibit an exact rational behavioral Nash equilibrium `(s1, s2)` for standard 2-player
 6-card Leduc Hold'em (`Games/LeducPoker/Rules.lean`, 120 deals, 2 betting rounds, 288

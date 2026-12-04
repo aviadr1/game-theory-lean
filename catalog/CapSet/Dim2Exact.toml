@@ -7,6 +7,7 @@ references = ["P. Pellegrino, 'Sul massimo ordine delle calotte in S_{4,3}', Mat
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Build four cards without a set. Why does adding any fifth card force one?"
 description = """
 In the 9-point affine plane `F_3^2`, the 4 corners `{(0,0), (0,1), (1,0), (1,1)}`
 contain no affine line (no SET), while any 5 points must contain a collinear triple

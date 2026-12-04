@@ -7,6 +7,7 @@ references = []
 needs = ["rules formalization"]
 solved_by = []
 ai_assisted = ""
+purpose = "With both hands visible, choose when to spend a color run and verify the endgame against every reply."
 description = """
 Formalize Taki (the Israeli shedding game: Stop, Plus, Change Direction, Change
 Colour, King, Taki/Super-Taki) and prove who wins small open-hand 2-player endgames.

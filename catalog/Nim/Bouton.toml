@@ -7,6 +7,7 @@ references = ["C. L. Bouton, 'Nim, a game with a complete mathematical theory', 
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Read a position from the binary pile sizes and construct the move that restores a zero nim-sum."
 description = """
 The founding theorem of combinatorial game theory. Needs XOR lemmas
 (`Nat.xor` is in core) and the P/N-position technique from `SubtractionGame/Mod4`.

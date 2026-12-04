@@ -9,6 +9,7 @@ proposed_by = ["aviadr1"]
 formalized_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Compare two counter wars that differ by a single unanswerable card."
 description = """
 A Super Neigh cannot be Neighed, so it ends the exchange. Prove the exact winning
 condition: the owner wins iff the opponent has no Super Neigh and the owner either

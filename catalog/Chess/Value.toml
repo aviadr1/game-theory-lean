@@ -7,6 +7,7 @@ references = []
 needs = ["chess rules formalization"]
 solved_by = []
 ai_assisted = ""
+purpose = "Classify the initial position under an explicit draw rule. A complete answer needs a defense against every legal reply."
 description = """
 The moonshot. Generally believed to be a draw. Everything in this catalog is a
 step towards making this question even approachable.

@@ -7,6 +7,7 @@ references = ["W. A. Wythoff, 'A modification of the game of Nim', Nieuw Arch. W
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Try every move from piles of one and two and find the opponent’s immediate finish."
 description = """
 Prove that `(1, 2)` is the first non-trivial losing (P-)position of Wythoff's Nim:
 every legal move leaves a position from which the second player wins immediately on

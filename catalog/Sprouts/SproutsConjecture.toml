@@ -12,6 +12,7 @@ needs = []
 formalized_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Explain a proposed pattern across starting sizes or produce a certified counterexample."
 description = """
 Formalized via the exact planar combinatorial-map (boundary-region) representation
 in Games/Sprouts/Rules.lean (with 3n-1 termination and n=1 verified). Verified

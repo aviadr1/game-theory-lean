@@ -8,6 +8,7 @@ needs = []
 formalized_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Use the far-corner bite to show a winning opening must exist, even before identifying it."
 description = """
 The textbook strategy-stealing argument, formalized on Games/Chomp/Rules.lean
 (with 1×1 and 2×2 sanity checks verified). Fun twist: the winning strategy is

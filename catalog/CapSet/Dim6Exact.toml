@@ -8,6 +8,7 @@ needs = []
 formalized_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Turn a large search for a set-free collection into evidence a small checker can verify."
 description = """
 Dimension 6 is the largest dimension where the exact maximum cap set size
 r_3(6) = 112 is known. It was established via computer search and has never been

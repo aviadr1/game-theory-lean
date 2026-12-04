@@ -9,6 +9,7 @@ proposed_by = ["aviadr1"]
 formalized_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Try a biased mix and find the caller or passer who profits from it."
 description = """
 Uniqueness, not just existence: in *every* Nash equilibrium of one pass, the passer
 lies with probability exactly 1/2 and the receiver calls "true" with probability 1/2.

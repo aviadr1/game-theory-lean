@@ -7,6 +7,7 @@ references = ["M. Gardner, 'Wheels, Life and Other Mathematical Amusements' (198
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Identify the winning threat made possible by adding one column to ordinary tic-tac-toe."
 description = """
 Standard 3×3 tic-tac-toe is a draw, sitting on a knife-edge: adding a single extra
 column (the `(4, 3, 3)`-game) turns the game into a forced first-player win. Prove

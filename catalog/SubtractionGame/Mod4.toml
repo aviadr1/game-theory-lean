@@ -7,6 +7,7 @@ references = ["Folklore (the '21 game')."]
 needs = []
 solved_by = ["aviadr1"]
 ai_assisted = "Claude Opus 5.5"
+purpose = "Pair your move with your opponent’s so each pair takes four stones and leaves you the last."
 description = """
 Worked example showing the whole loop: rules → frozen statement → proof → audit.
 Read `Solutions/SubtractionGame/Mod4.lean` before your first contribution.

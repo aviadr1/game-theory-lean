@@ -7,6 +7,7 @@ references = ["H. Takizawa, 'Othello is Solved', arXiv:2310.19387, 2023."]
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Establish what each color can guarantee from the standard opening. Midgame tactical recommendations alone cannot settle it."
 description = """
 Weakly solved by computer in 2023 (Takizawa). Turning that computation into a
 kernel-checkable certificate is a moonshot.

@@ -8,6 +8,7 @@ needs = []
 formalized_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Represent the faces and remaining line ends so a verifier can check the winner from 63 starting spots."
 description = """
 As of 2026, all Sprouts positions 1 ≤ n ≤ 62 have been solved computationally;
 n = 63 (≡ 3 mod 6) is the smallest open starting position. Proving or refuting

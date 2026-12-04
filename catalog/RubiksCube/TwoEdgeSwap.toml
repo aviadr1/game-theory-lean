@@ -7,6 +7,7 @@ references = ["D. Singmaster, Notes on Rubik's Magic Cube, 1981."]
 needs = []
 solved_by = []
 ai_assisted = ""
+purpose = "Compare edge and corner permutation parity to diagnose an impossible swap."
 description = """
 Invariant: parity(corner permutation) = parity(edge permutation). You will
 need a definition of permutation parity and its behaviour under composition.

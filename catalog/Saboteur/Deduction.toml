@@ -8,6 +8,7 @@ needs = ["epistemic logic (knowledge over possible worlds)"]
 proposed_by = ["aviadr1"]
 solved_by = []
 ai_assisted = ""
+purpose = "Try two different role assignments against the same public history. An unusual tunnel move identifies someone only if one assignment is ruled out."
 description = """
 The tunnel is a grid whose connectivity changes with every path card. Given a public
 history of placements and broken-tool plays, define what the honest miners *know*
