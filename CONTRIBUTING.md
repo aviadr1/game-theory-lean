@@ -79,6 +79,24 @@ and the certificate behind it is thousands.
   a certificate with a cheap, proved-sound checker (see `GameTheory/Solver.lean` and
   `GameTheory/TwoPlayerGame.lean`).
 
+## Publish a guide or research question
+
+Edit a game’s `Games/<Game>/README.md`, add a Markdown file beside it, or write a cross-game guide under `docs/`. GitHub’s web editor works too. Give each page a title and each question a heading, for example:
+
+```markdown
+# Information in three-player Coup
+
+## What does a successful challenge reveal?
+
+State what each player saw, then ask what they can deduce after the replacement draw.
+```
+
+Open a PR such as `[formalization] Coup explain challenge observations` for one game’s guide. The Pages build renders the Markdown with MkDocs, indexes it for search, and adds headings ending in a question mark to the homepage ladder. After merge, Pages publishes the update automatically. Links to other published guides stay on the site, and links to Lean source open on GitHub. [Read or edit the guides](https://aviadr1.github.io/game-theory-lean/guides/)
+
+For a film, add the watch URL, title and creator credit to the challenge’s existing `[[videos]]` list. The same record publishes to the screening room and searchable guide library. [Film submission instructions](VIDEOS.md#open-the-catalog-pr-yourself)
+
+For a scored problem with a status, proof target and solver credit, use the catalog workflow below. For a live local guide preview, install `scripts/guides/requirements.txt` in a Python virtual environment and run `mkdocs serve -f scripts/guides/mkdocs.yml`.
+
 ## Proposing a problem
 
 Give the player or solver a reason to care about the answer. A full match can stand on its rules.

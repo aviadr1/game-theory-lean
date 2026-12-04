@@ -48,6 +48,11 @@ def esc(s: object) -> str:
     return html.escape(str(s), quote=True)
 
 
+def film_links(videos: list[dict]) -> str:
+    return "".join(f'<li><a href="{esc(v["url"])}">{esc(v["title"])}</a> by {people(v["by"])}</li>'
+                   for v in videos)
+
+
 def read(path: Path) -> str | None:
     return path.read_text(encoding="utf-8") if path.exists() else None
 
@@ -181,11 +186,9 @@ def challenge_page(p: dict, entry: dict, siblings: list[dict], data: dict) -> st
       </section>""")
 
     if p["videos"]:
-        films = "".join(f'<li><a href="{esc(v["url"])}">{esc(v["title"])}</a> by {people(v["by"])}</li>'
-                        for v in p["videos"])
         parts.append(f"""      <section class="cp-card" aria-labelledby="films">
         <h2 id="films">Films</h2>
-        <ul>{films}</ul>
+        <ul>{film_links(p["videos"])}</ul>
       </section>""")
 
     label, how = NEXT_STEP[status]

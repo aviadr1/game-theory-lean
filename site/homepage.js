@@ -408,7 +408,6 @@ function badgeSvg(id) {
 function initCatalog(catalog) {
   const problems = catalog.problems;
   const games = [...new Set(problems.map((p) => p.game))];
-  games.sort((a, b) => gameName(a).localeCompare(gameName(b)));
 
   const totals = (key) => problems.filter((p) => p.status === key).length;
   const setTxt = (id, val) => {
@@ -427,9 +426,12 @@ function initCatalog(catalog) {
   const questionsEl = byId("questions");
   if (!game || !topic || !tiersEl || !questionsEl) return;
 
-  games.forEach((id) => game.add(new Option(gameName(id), id)));
+  const guideGames = Array.from(document.querySelectorAll("[data-guide-game]"), (el) => el.dataset.guideGame);
+  const filterGames = [...new Set([...games, ...guideGames.filter(Boolean)])];
+  filterGames.sort((a, b) => gameName(a).localeCompare(gameName(b)));
+  filterGames.forEach((id) => game.add(new Option(gameName(id), id)));
   const featuredGame = new URLSearchParams(location.search).get("game");
-  if (games.includes(featuredGame)) game.value = featuredGame;
+  if (filterGames.includes(featuredGame)) game.value = featuredGame;
 
   const defaultTier = "1"; // Classic
   let tier = game.value === "all" ? defaultTier : "all";
@@ -502,6 +504,9 @@ function initCatalog(catalog) {
       items.length +
       (items.length === 1 ? " challenge" : " challenges");
 
+    for (const guide of document.querySelectorAll("[data-guide-game]")) {
+      guide.hidden = game.value !== "all" && guide.dataset.guideGame !== game.value;
+    }
     questionsEl.replaceChildren(...items.map((p) => problemRow(p, catalog)));
     if (!items.length) {
       questionsEl.append(

@@ -123,6 +123,8 @@ def check(title, base, head):
     allowed = set()
     if game_only:
         allowed = {p for p in paths if p.startswith(f"Games/{target}/")}
+        if paths == allowed and all(p.endswith(".md") for p in allowed):
+            return f"formalization {target} guide"
         if not any(p.endswith(".lean") and diff[p] != "D" for p in allowed):
             raise ValueError("A game formalization needs Lean rules or results for the named game.")
         if "Games.lean" in paths:
