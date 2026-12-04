@@ -11,9 +11,10 @@ from catalog import BUILT, GENERATED, ID_RE
 
 KINDS = ("formalization", "solution", "golf", "tooling", "video", "seed")
 SEED_DIRS = ("Games/", "Problems/", "Solutions/", "catalog/")
-# Reader-facing guide fields: where to play the challenge and how to explain it. A seed may
-# fill or revise these on existing entries, because they change no statement or credit.
-GUIDE_FIELDS = {"play", "plain", "math"}
+# Reader-facing guide fields: where to play the challenge, its starting position, and how to
+# explain it. A seed may fill or revise these on existing entries, because they change no
+# statement or credit.
+GUIDE_FIELDS = {"play", "plain", "math", "setup"}
 
 
 def git(*args):

@@ -87,9 +87,20 @@ which the same idea changes a decision. For a puzzle or research challenge, stat
 how to check an answer. A small board earns its place when it makes a tactic, counterexample,
 or proof accessible.
 
-When a challenge has a playable position, add its catalog ID to
-`site/challenge-setups.json` in a tooling PR. Set `game` to the Game room ID and
-`prompt` to the decision the player faces. Use the game's opening when it matches
+When a challenge has a playable position, add a `[setup]` table to its catalog entry
+(a `[seed]` PR may do this for an existing challenge). `play` names the Game room game,
+`prompt` is the decision the player faces, and the other keys are the position that game
+reads (heaps, moves, hands, …):
+
+```toml
+play = "nim"
+
+[setup]
+prompt = "Heaps of 3, 5 and 6. Find the move that leaves a nim-sum of 0."
+heaps = [3, 5, 6]
+```
+
+Use the game's opening when it matches
 the statement, or specify the required setup (for example, two equal heaps for
 `Nim/TwoEqualHeaps`). For a theorem about a family of positions, name the
 instance the player will try. Run `python3 scripts/catalog.py generate` to

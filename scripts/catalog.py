@@ -58,23 +58,40 @@ REQUIRED = {
     "references": list, "needs": list, "solved_by": list, "ai_assisted": str, "description": str,
 }
 OPTIONAL = {"purpose": str, "proposed_by": list, "formalized_by": list, "videos": list,
-            "play": str, "plain": str, "math": str}
+            "play": str, "plain": str, "math": str, "setup": dict}
 # Guide fields: `play` names the game that plays the challenge (a game-room id, opened at
 # games.html?game=<id>, or a homepage anchor such as index.html#lab); `plain` explains it
 # for a newcomer; `math` states it precisely.
 GUIDE = ("play", "plain", "math")
+# `[setup]` (optional) opens the challenge's own position in the Game room `play` names:
+# `prompt` is the decision the player faces; the other keys are read by that game's setup
+# code in site/game-room.mjs (heaps, moves, hands, …).
 GUIDE_REQUIRED = True
 PLAY_RE = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*|index\.html#[\w-]+")
 SITE = "https://aviadr1.github.io/game-theory-lean/"
 
 
 @cache
-def challenge_setups() -> dict:
-    return json.loads((ROOT / "site/challenge-setups.json").read_text())
+@cache
+def legacy_setups() -> dict:
+    path = ROOT / "site/challenge-setups.json"
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
+def setup_of(entry: dict) -> dict | None:
+    """The challenge's starting position as the Game room reads it: {"game": <room id>,
+    "prompt": …, …}. `[setup]` in the catalog entry wins over the older site/challenge-setups.json."""
+    if isinstance(entry.get("setup"), dict):
+        return {"game": entry.get("play"), **entry["setup"]}
+    return legacy_setups().get(entry["id"])
+
+
+def challenge_setups(entries: list[dict]) -> dict:
+    return {e["id"]: setup for e in entries if (setup := setup_of(e))}
 
 
 def play_url(entry: dict) -> str | None:
-    setup = challenge_setups().get(entry["id"])
+    setup = setup_of(entry)
     if setup:
         return f"games.html?game={setup['game']}&challenge={entry['id']}"
     play = entry.get("play")
@@ -203,6 +220,13 @@ def validate(entries: list[dict]) -> list[str]:
                 errors.append(f"{where}: add `{key}` (see CONTRIBUTING.md, \"Explain and link the challenge\")")
         if isinstance(e.get("play"), str) and not PLAY_RE.fullmatch(e["play"]):
             errors.append(f"{where}: play must be a game-room id like \"hex-7\" or a homepage anchor like \"index.html#lab\"")
+        if isinstance(e.get("setup"), dict):
+            if not isinstance(e["setup"].get("prompt"), str) or not e["setup"]["prompt"].strip():
+                errors.append(f"{where}: [setup] needs a `prompt`: the decision the player faces")
+            if "game" in e["setup"]:
+                errors.append(f"{where}: [setup] takes its game from `play`; remove `game`")
+            if str(e.get("play", "")).startswith("index.html"):
+                errors.append(f"{where}: [setup] needs `play` to be a Game room id")
         unknown = set(e) - set(REQUIRED) - set(OPTIONAL) - {"id"}
         if unknown:
             errors.append(f"{where}: unknown fields {sorted(unknown)}")
@@ -388,7 +412,7 @@ def gen_problems_md(entries: list[dict]) -> str:
                 who += f' · <a href="{escape(v["url"], quote=True)}">🎬 {title}</a>'
             lit = "📖" if e["literature"] == "known" else "❓"
             if url := play_url(e):
-                label = "Play this position" if e["id"] in challenge_setups() else "Explore related game"
+                label = "Play this position" if setup_of(e) else "Explore related game"
                 link += f" · [{label}]({SITE}{url})"
             guide = ""
             if e.get("plain"):
