@@ -81,6 +81,33 @@ def check(page, base):
     page.locator("#strategy summary").click()
     expect(page.locator("#hint-text")).to_contain_text("Optimal: 11 more turns")
 
+    # Use the merged release records so updating a film URL or title also exercises its new link.
+    gobblers = next(p for p in catalog["problems"] if p["id"] == "GobbletGobblers/OptimalWinPly")
+    page.goto(base + "#film/" + gobblers["id"])
+    screening = page.locator('[id="film/GobbletGobblers/OptimalWinPly"]')
+    expect(screening.locator(".film-watch")).to_have_text([v["title"] for v in gobblers["videos"]])
+    expect(screening.get_by_role("link", name="Read the proof")).to_have_attribute("href",
+        "https://github.com/aviadr1/game-theory-lean/blob/main/Solutions/GobbletGobblers/OptimalWinPly.lean")
+    # Keep the CI browser offline with respect to the media host.
+    page.route("https://www.youtube-nocookie.com/**", lambda route: route.fulfill(body=""))
+    screening.get_by_role("link", name="Play this position").click()
+    panel = page.locator("#room-films")
+    panel.locator("summary").click()
+    expect(panel.locator(".film-watch")).to_have_count(len(gobblers["videos"]))
+    page.locator("#gob-hint").click()
+    hint = page.locator("#gob-hint-text").inner_text()
+    panel.locator(".film-watch").first.click()
+    expect(page.get_by_role("dialog")).to_be_visible()
+    expect(page.get_by_role("dialog").get_by_role("link", name="Watch on YouTube")).to_have_attribute(
+        "href", gobblers["videos"][0]["url"])
+    page.keyboard.press("Escape")
+    expect(page.get_by_role("dialog")).to_have_count(0)
+    expect(page.locator("#gob-hint-text")).to_have_text(hint)
+    filmed_rooms = {p["play"].split("game=", 1)[1].split("&")[0] for p in catalog["problems"]
+                    if p["videos"] and p["play"] and "game=" in p["play"]}
+    other_room = next(g for g in game_ids if g not in filmed_rooms)
+    page.select_option("#game-choice", other_room)
+    expect(panel).to_be_hidden()
     page.goto(base + links["GobbletGobblers/OptimalWinPly"])
     expect(page.get_by_role("radio", name="Me", exact=True)).to_be_checked()
     expect(page.locator("#gob-grid .gob-piece")).to_have_count(0)

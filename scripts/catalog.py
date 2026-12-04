@@ -19,6 +19,7 @@ Scoring (the rules of the game, RULES.md) is computed here from the credit field
 
 from __future__ import annotations
 
+from html import escape
 import argparse
 import json
 import re
@@ -382,7 +383,8 @@ def gen_problems_md(entries: list[dict]) -> str:
             if e["ai_assisted"]:
                 who += f" (with {md_escape(e['ai_assisted'])})"
             for v in e.get("videos", []):
-                who += f" · [🎬]({v['url']})"
+                title = md_escape(escape(v["title"]))
+                who += f' · <a href="{escape(v["url"], quote=True)}">🎬 {title}</a>'
             lit = "📖" if e["literature"] == "known" else "❓"
             if url := play_url(e):
                 label = "Play this position" if e["id"] in challenge_setups() else "Explore related game"
