@@ -2,97 +2,184 @@ import { coordinates, sizes, names, emptyBoard, top, sizeOf, pieceFor, legalMove
   winningLine, outcome, recommend, describe, reason } from "./gobblet-game.mjs";
 
 const el = (id) => document.getElementById(id);
-const opener = el("gob-opener");
-const sourceBox = el("gob-source");
-const status = el("gob-position");
 const hint = el("gob-hint-text");
 const history = [];
-let board, humanFirst, winner, suggested;
+let board, humanFirst, winner, moves, sources;
+let selected = null, suggested = null, dragging = false;
+
+function token(size, yours) {
+  const piece = document.createElement("span");
+  piece.className = "gob-piece " + names[size] + (yours ? " yours" : "");
+  piece.setAttribute("aria-hidden", "true");
+  return piece;
+}
+
+function sourceControl(button, source) {
+  button.addEventListener("dragstart", (event) => {
+    if (!sources.has(source) || winner !== null) {
+      event.preventDefault();
+      return;
+    }
+    event.dataTransfer.effectAllowed = "move";
+    event.dataTransfer.setData("text/plain", String(source));
+    const piece = button.querySelector(".gob-piece");
+    if (piece) event.dataTransfer.setDragImage(piece, piece.offsetWidth / 2, piece.offsetHeight / 2);
+    dragging = true;
+    pickUp(source);
+  });
+  button.addEventListener("dragend", () => {
+    if (!dragging) return;
+    dragging = false;
+    pickUp(null);
+  });
+}
+
+const reserve = sizes.map((size) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "gob-slot";
+  const pair = document.createElement("span");
+  pair.className = "gob-pair";
+  pair.append(token(size, true), token(size, true));
+  const label = document.createElement("span");
+  label.className = "gob-size-label";
+  label.textContent = names[size];
+  const count = document.createElement("span");
+  count.className = "gob-count";
+  button.append(pair, label, count);
+  button.addEventListener("click", () => pickUp(selected === size ? null : size));
+  sourceControl(button, size);
+  el("gob-tray").append(button);
+  return button;
+});
 
 const cells = coordinates.map((name, to) => {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "gob-cell";
+  const coord = document.createElement("small");
+  coord.textContent = name;
+  const owner = document.createElement("span");
+  owner.className = "gob-owner";
+  button.append(coord, owner);
   button.addEventListener("click", () => {
-    const move = legalMoves(board, humanFirst).find((m) => String(m.source) === sourceBox.value && m.to === to);
-    if (!move || winner !== null) return;
-    advance(humanFirst, move);
-    if (winner === null) advance(!humanFirst, recommend(board, !humanFirst));
-    render();
-    (winner === null ? sourceBox : el("gob-back")).focus({ preventScroll: true });
+    const move = destination(to);
+    if (move) place(move);
+    else if (sources.has(to)) pickUp(selected === to ? null : to);
+  });
+  sourceControl(button, to);
+  button.addEventListener("dragover", (event) => {
+    if (dragging && destination(to)) {
+      event.preventDefault();
+      event.dataTransfer.dropEffect = "move";
+    }
+  });
+  button.addEventListener("drop", (event) => {
+    if (!dragging) return;
+    event.preventDefault();
+    dragging = false;
+    const move = destination(to);
+    if (move) place(move);
+    else pickUp(null);
   });
   el("gob-grid").append(button);
   return button;
 });
 
+function destination(to) {
+  return moves.find((move) => move.source === selected && move.to === to);
+}
+
+function pickUp(source) {
+  selected = source;
+  suggested = null;
+  hint.textContent = "";
+  drawSelection();
+}
+
+function drawSelection() {
+  reserve.forEach((button, i) => button.setAttribute("aria-pressed", selected === sizes[i]));
+  cells.forEach((cell, i) => {
+    const target = Boolean(destination(i));
+    const movable = sources.has(i);
+    cell.disabled = !target && !movable;
+    cell.classList.toggle("gob-target", target);
+    cell.classList.toggle("gob-picked", selected === i);
+    cell.classList.toggle("gob-hint", suggested?.to === i);
+    const action = target ? "Place here" : selected === i ? "Put back" : movable ? "Pick up" : "";
+    cell.setAttribute("aria-label", [cell.title, action].filter(Boolean).join(". "));
+    if (movable && !target) cell.setAttribute("aria-pressed", selected === i);
+    else cell.removeAttribute("aria-pressed");
+  });
+  const held = selected !== null;
+  el("gob-cancel").hidden = !held;
+  const hand = el("gob-hand");
+  if (winner !== null) hand.textContent = "";
+  else if (!held) hand.textContent = "Pick a piece from your reserve or the board.";
+  else {
+    const origin = typeof selected === "number" ? " from " + coordinates[selected] : "";
+    hand.textContent = names[sizeOf(board, selected)] + " piece" + origin + " selected. Tap a marked square.";
+  }
+}
+
 function advance(first, move) {
-  const who = first === humanFirst ? "You" : "Computer";
-  const caption = who + " · " + describe(board, move) + ".";
+  const who = first === humanFirst ? "You" : "The computer";
+  const caption = who + " " + describe(board, move, { past: true }) + ".";
   history.push({ board, first, caption, why: reason(board, first, move) });
   board = play(board, first, move);
   winner = outcome(board, first);
 }
 
-function drawBoard() {
-  const destinations = new Set(legalMoves(board, humanFirst)
-    .filter((m) => String(m.source) === sourceBox.value).map((m) => m.to));
-  const line = winner === null ? [] : winningLine(board, winner);
-  cells.forEach((cell, i) => {
-    const coord = document.createElement("small");
-    coord.textContent = coordinates[i];
-    cell.replaceChildren(coord);
-    const stack = board[i];
-    const label = (piece) => (piece === pieceFor(piece, humanFirst) ? "You" : "CPU") + " " + names[piece.toLowerCase()];
-    const piece = top(stack);
-    if (piece) {
-      const disc = document.createElement("span");
-      disc.className = "gob-piece " + names[piece.toLowerCase()];
-      disc.classList.toggle("yours", piece === pieceFor(piece, humanFirst));
-      disc.textContent = piece === pieceFor(piece, humanFirst) ? "You" : "CPU";
-      cell.append(disc);
-    }
-    const contents = [...stack].reverse().map(label).join(" over ") || "empty";
-    cell.setAttribute("aria-label", coordinates[i] + ", " + contents);
-    cell.title = coordinates[i] + " · " + contents;
-    cell.disabled = winner !== null || !destinations.has(i);
-    cell.classList.toggle("gob-win", line.includes(i));
-    cell.classList.toggle("gob-hint", suggested?.to === i);
-  });
+function place(move) {
+  advance(humanFirst, move);
+  if (winner === null) advance(!humanFirst, recommend(board, !humanFirst));
+  render();
+  const next = [...reserve, ...cells].find((b) => !b.disabled) || el("gob-back");
+  next.focus({ preventScroll: true });
 }
 
 function render() {
-  suggested = null;
-  hint.textContent = "";
+  moves = winner === null ? legalMoves(board, humanFirst) : [];
+  sources = new Set(moves.map((move) => move.source));
   const last = history.at(-1);
-  if (winner !== null) {
-    status.textContent = (winner === humanFirst ? "You win! " : "Computer wins. ") +
-      winningLine(board, winner).map((i) => coordinates[i]).join("–") + " makes three in a row. " + last.caption;
-  } else {
-    status.textContent = (last ? last.caption + " " : "The board is empty. ") +
-      "Your turn. Pick a piece and choose an outlined square.";
-  }
-  sourceBox.replaceChildren();
-  const sources = new Set(legalMoves(board, humanFirst).map((m) => m.source));
-  for (const source of [...sizes].reverse().concat(coordinates.map((_, i) => i))) {
-    if (!sources.has(source)) continue;
-    const rank = names[sizeOf(board, source)];
-    const remaining = typeof source === "string" ? 2 - board.filter((pile) => pile.includes(pieceFor(source, humanFirst))).length : 0;
-    const label = typeof source === "number" ? "Move " + rank + " from " + coordinates[source]
-      : "Place " + rank + " · " + remaining + " in reserve";
-    sourceBox.add(new Option(label, source));
-  }
-  sourceBox.disabled = el("gob-hint").disabled = winner !== null;
+  const line = winner === null ? [] : winningLine(board, winner);
+  el("gob-position").textContent = winner === null
+    ? "Your turn. " + (last?.caption ?? "You open on an empty board.")
+    : (winner === humanFirst ? "You win! " : "Computer wins. ") + line.map((i) => coordinates[i]).join("–") + " makes three in a row. " + last.caption;
+  reserve.forEach((button, i) => {
+    const size = sizes[i];
+    const remaining = 2 - board.filter((pile) => pile.includes(pieceFor(size, humanFirst))).length;
+    button.dataset.remaining = remaining;
+    button.querySelector(".gob-count").textContent = "×" + remaining;
+    button.setAttribute("aria-label", names[size] + ", " + remaining + " in reserve");
+    button.disabled = !sources.has(size);
+    button.draggable = !button.disabled;
+  });
+  cells.forEach((cell, i) => {
+    const stack = board[i];
+    const piece = top(stack);
+    cell.querySelector(".gob-piece")?.remove();
+    const yours = piece && piece === pieceFor(piece, humanFirst);
+    cell.querySelector(".gob-owner").textContent = piece ? (yours ? "You" : "CPU") : "";
+    if (piece) cell.append(token(piece.toLowerCase(), yours));
+    const label = (p) => (p === pieceFor(p, humanFirst) ? "Your " : "Computer’s ") + names[p.toLowerCase()];
+    cell.title = coordinates[i] + " · " + ([...stack].reverse().map(label).join(" over ") || "empty");
+    cell.draggable = sources.has(i);
+    cell.classList.toggle("gob-win", line.includes(i));
+  });
+  el("gob-hint").disabled = winner !== null;
   el("gob-back").disabled = !history.some((step) => step.first === humanFirst);
   el("gob-history").replaceChildren(...history.map((step) => {
     const li = document.createElement("li");
     li.textContent = step.caption + " " + step.why;
     return li;
   }));
-  drawBoard();
+  dragging = false;
+  pickUp(null);
 }
 
 function start() {
-  humanFirst = opener.value === "human";
+  humanFirst = document.querySelector('input[name="gob-opener"]:checked').value === "human";
   board = emptyBoard();
   winner = null;
   history.length = 0;
@@ -102,15 +189,20 @@ function start() {
 
 el("gob-hint").addEventListener("click", () => {
   suggested = recommend(board, humanFirst);
-  sourceBox.value = String(suggested.source);
+  selected = suggested.source;
   const kind = suggested.bound ? "Proved move" : humanFirst ? "Tactical hint" : "Defensive hint";
   hint.textContent = kind + " · " + describe(board, suggested) + ". " + reason(board, humanFirst, suggested);
-  drawBoard();
+  drawSelection();
+  cells[suggested.to].focus({ preventScroll: true });
 });
-sourceBox.addEventListener("change", () => {
-  suggested = null;
-  hint.textContent = "";
-  drawBoard();
+function cancelPickup() {
+  const previous = typeof selected === "number" ? cells[selected] : reserve[sizes.indexOf(selected)];
+  pickUp(null);
+  previous?.focus({ preventScroll: true });
+}
+el("gob-cancel").addEventListener("click", cancelPickup);
+el("gob-lesson").addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && selected !== null) cancelPickup();
 });
 el("gob-back").addEventListener("click", () => {
   const index = history.findLastIndex((step) => step.first === humanFirst);
@@ -121,5 +213,5 @@ el("gob-back").addEventListener("click", () => {
   render();
 });
 el("gob-reset").addEventListener("click", start);
-opener.addEventListener("change", start);
+document.querySelector(".gob-opener").addEventListener("change", start);
 start();

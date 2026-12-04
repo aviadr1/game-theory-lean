@@ -102,10 +102,10 @@ export function recommend(board, first) {
   return best;
 }
 
-export function describe(board, move) {
+export function describe(board, move, { past = false } = {}) {
   const {source, to} = move;
-  if (typeof source === "number") return "slide the " + names[sizeOf(board, source)] + " from " + coordinates[source] + " to " + coordinates[to];
-  return "place a " + names[source] + " on " + coordinates[to];
+  if (typeof source === "number") return (past ? "slid" : "slide") + " the " + names[sizeOf(board, source)] + " from " + coordinates[source] + " to " + coordinates[to];
+  return (past ? "placed" : "place") + " a " + names[source] + " on " + coordinates[to];
 }
 
 export function reason(board, first, move) {
