@@ -52,11 +52,20 @@ jobs:
             'import Games.GobbletGobblers.Strategy' \
             'import Games.GobbletGobblers.LowerBound' \
             'import Games.GobbletGobblers.Combinatorics' \
+            'import Games.Coup.Endgame' \
             '#print axioms Games.GobbletGobblers.first_player_wins' \
             '#print axioms Games.GobbletGobblers.no_win_in_11' \
             '#print axioms Games.GobbletGobblers.optimal_win_ply' \
             '#print axioms Games.GobbletGobblers.lineAut_eq_d4' \
             '#print axioms Games.GobbletGobblers.Combinatorics.burnside_d4_orbits' \
+            '#print axioms Games.Coup.dealsWithRole_eq' \
+            '#print axioms Games.Coup.assassinBluff_nash' \
+            '#print axioms Games.Coup.assassinBluff_passive_zero_weight' \
+            '#print axioms Games.Coup.dukeTax_nash' \
+            '#print axioms Games.Coup.coinRaceDuke_wins' \
+            '#print axioms Games.Coup.coinRaceDuke_cannot_win' \
+            '#print axioms Games.Coup.coinRaceOpen_wins' \
+            '#print axioms Games.Coup.coinRaceOpen_cannot_win' \
             | lake env lean --stdin)
           echo "$OUT"
           if echo "$OUT" | grep -qE 'sorryAx|ofReduceBool|trustCompiler'; then

@@ -15,6 +15,8 @@ GameTheory/
   FiniteGroup.lean        # Square (3×3), dihedral group D4 (order 8), cyclic group Z2 (order 2)
   TwoPlayerGame.lean      # Abstract SymmetricGame, WinsIn k s, Symmetry Invariance (WinsIn.act),
                           # BinTree O(log n) tables, & verified upper/lower-bound DAG checkers
+  ZeroSumGame.lean        # Finite zero-sum matrix games, exact rational MixedStrat, Minimax/Nash
+                          # soundness, value uniqueness, strict dominance elimination, & checkNash
 Games/
   GobbletGobblers/
     Rules.lean            # Exact 3×3 rules: gobbling, sliding, perspective swap, uncover-opponent-win priority
@@ -23,7 +25,10 @@ Games/
     Strategy.lean         # Upper bound: first_player_wins : WinsIn gobbletGame 13 initialBoard (55 nodes)
     LowerBound.lean       # Lower bound: no_win_in_11 : ¬ WinsIn gobbletGame 11 initialBoard (1,671 nodes)
                           # & exact optimality: optimal_win_ply : WinsIn 13 ∧ ¬ WinsIn 11
-  (next: Coup!, ...)
+  Coup/
+    Rules.lean            # 5 roles, 7 actions, mandatory Coup ≥ 10, (S_3)^5 deck symmetries, 13/35 & 1/5 probs
+    Endgame.lean          # Contessa dominance & challenge threshold, Assassin & Duke mixed Nash equilibria,
+                          # and closed-form 1v1 coin-race WinsIn theorems for all (c1, c2 : Nat)
 scripts/
   combinatorics.mjs       # Independent Burnside's Lemma & 9! hypergraph automorphism check
   analyze_game.mjs        # Max legal moves (42) & ply-by-ply raw vs D4-distinct game history counts
@@ -75,6 +80,29 @@ Opening with **`Large → Center (b2)`** preserves the full $D_4$ symmetry group
 
 ---
 
+## Game #2: Coup!
+
+Whereas Gobblet Gobblers is a **perfect-information deterministic** game (solved via Zermelo's theorem & finite symmetry groups), **Coup!** introduces **hidden information, bluffing, counteractions, and mixed-strategy Nash equilibria** (`GameTheory/ZeroSumGame.lean`).
+
+### 1. Rules, Symmetries & Exact Court Deck Combinatorics (`Games/Coup/Rules.lean`)
+* **Court Deck:** 5 roles (`Duke`, `Assassin`, `Captain`, `Ambassador`, `Contessa`) × 3 copies = **15 cards** (`deckSize_eq`).
+* **Symmetry group:** $(S_3)^5$ of order $6^5 = \mathbf{7{,}776}$ (`deckCopySymmetryOrder_eq`) from permuting the 3 identical copies of each role, plus seat symmetry $S_n$.
+* **Starting 2-card hands:** $\binom{15}{2} = \mathbf{105}$ unordered deals (`total_two_card_deals`), collapsing modulo $(S_3)^5$ to **15 canonical hand types** (`canonicalHandsCount_eq`: 5 pairs + 10 mixed pairs).
+* **Exact prior probabilities (kernel-verified):**
+  * Holding at least one copy of a fixed role in a 2-card starting hand: $39 / 105 = \mathbf{13 / 35} \approx 37.14\%$ (`dealsWithRole_eq`, `two_card_role_prob_reduced`).
+  * Holding a fixed role when down to 1 hidden card: $3 / 15 = \mathbf{1 / 5} = 20\%$ (`countInDeck_eq`, `one_card_role_prob_reduced`).
+* **Rule invariants:** mandatory `Coup` at $\ge 10$ coins (`must_coup_at_ten`), `Income` & `Coup` unstoppable (`income_and_coup_unstoppable`), `Contessa` purely defensive (`contessa_purely_defensive`).
+
+### 2. Verified Bluffing Equilibria & Endgame Theorems (`Games/Coup/Endgame.lean`)
+| Subgame / Theorem | Formalized Result | Lean Theorem |
+| :--- | :--- | :--- |
+| **1-Influence Contessa Bluff** | Bluffing Contessa without holding it dominates meekly passing; Attacker should challenge iff $p_C < \frac{1-c}{2}$ (fresh deck $p_C = 1/5 \implies +3/5 > 0$ EV!) | `contessa_bluff_dominates_pass`, `contessa_challenge_iff`, `contessa_blind_challenge_positive_ev` |
+| **Assassin "Double-Kill" Bluffing** | No pure Nash equilibrium; `Passive` is strictly dominated (weight `0` in every Nash equilibrium); unique mixed Nash equilibrium: **Attacker bluffs $1/4$** of non-Assassin hands (exact **1:1 value-to-bluff ratio**), **Defender challenges $1/2$**, exact game value **$V^* = -3/10$** (beating honest play's $-4/10$!) | `assassinBluff_no_pure_nash`, `assassinBluff_passive_zero_weight`, `assassinBluff_nash`, `assassinBluff_value_unique` |
+| **Turn-1 Duke Tax Bluffing** | Wired to exact $13/35$ starting-hand Duke probability; no pure Nash equilibrium; unique mixed Nash equilibrium: **Player 1 bluffs $26/77 \approx 33.8\%$** of non-Duke hands, **Player 2 challenges $2/7 \approx 28.6\%$**, exact value **$286/245 \approx +1.17$ coins** above safe Income | `dukeTax_no_pure_nash`, `dukeTax_nash` |
+| **1v1 Coin-Race Endgames** | Exact closed-form `WinsIn` & all-$k$ impossibility theorems for **all** `(c1, c2 : Nat)`: Duke-blocked race wins iff $c_1 \ge 7 \lor c_1 \ge c_2$; open-table race (`Foreign Aid` $+2$) wins iff $\lceil(7-c_1)/2\rceil \le \lceil(7-c_2)/2\rceil$ | `coinRaceDuke_wins`, `coinRaceDuke_cannot_win`, `coinRaceOpen_wins`, `coinRaceOpen_cannot_win` |
+
+---
+
 ## Building & Verifying Locally
 
 ```bash
@@ -86,9 +114,11 @@ Verify that the main theorems rely on **zero** `sorry` or non-standard axioms:
 ```bash
 lake env lean --stdin << 'EOF'
 import Games.GobbletGobblers.LowerBound
-#print axioms Games.GobbletGobblers.first_player_wins
-#print axioms Games.GobbletGobblers.no_win_in_11
+import Games.Coup.Endgame
 #print axioms Games.GobbletGobblers.optimal_win_ply
+#print axioms Games.Coup.assassinBluff_nash
+#print axioms Games.Coup.dukeTax_nash
+#print axioms Games.Coup.coinRaceOpen_wins
 EOF
 ```
 
@@ -96,7 +126,7 @@ EOF
 
 ## Roadmap
 
-- [x] **Core framework** (`GameTheory.FiniteGroup`, `GameTheory.TwoPlayerGame`)
+- [x] **Core framework** (`GameTheory.FiniteGroup`, `GameTheory.TwoPlayerGame`, `GameTheory.ZeroSumGame`)
 - [x] **Gobblet Gobblers** — rules, $D_4$ & $D_4 \times \mathbb{Z}/2\mathbb{Z}$ symmetries, Burnside's Lemma, kernel-checked 13-ply winning strategy & exact depth-11 lower bound (`optimal_win_ply`)
-- [ ] **Coup!** — imperfect-information / mixed-strategy Nash equilibrium framework & verified optimal bluffing/challenging strategies
-- [ ] More combinatorial & strategic games
+- [x] **Coup!** — official rules, $(S_3)^5$ deck combinatorics, Contessa bluff dominance, Assassin & Duke mixed-strategy Nash equilibria, and closed-form 1v1 coin-race solutions
+- [ ] More combinatorial & imperfect-information games (Kuhn Poker, Liar's Dice, Nim / Sprague-Grundy, ...)
