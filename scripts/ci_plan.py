@@ -44,9 +44,14 @@ LEAN_GLOBAL_FILES = frozenset({
     "scripts/ci_plan.py",
     ".github/workflows/ci.yml",
     "GameTheory/Audit.lean",
-    "GameTheory.lean",
-    "Games.lean",
 })
+# Pure import-list aggregators: when modified alongside their library files and containing
+# only valid `import <known_module>` lines (and nothing imports the aggregator directly),
+# selective builds only need to verify the changed modules rather than the entire repo.
+AGGREGATOR_PAIRINGS: dict[str, tuple[str, ...]] = {
+    "Games.lean": ("Games/",),
+    "GameTheory.lean": ("GameTheory/",),
+}
 
 # Modules at or above this weight get their own singleton replay batch for LPT parallelism.
 HEAVY_MODULE_WEIGHT = 15_000
@@ -60,6 +65,7 @@ TARGET_SHARD_WEIGHT = 350_000
 KERNEL_COMPUTE_WEIGHT_FLOOR = 120_000
 
 IMPORT_RE = re.compile(r"^\s*(?:(?:public|meta)\s+)*import\s+(?:all\s+)?([A-Za-z_][A-Za-z0-9_'.]*)", re.M)
+PURE_IMPORT_LINE_RE = re.compile(r"^\s*(?:(?:public|meta)\s+)*import\s+(?:all\s+)?([A-Za-z_][A-Za-z0-9_'.]*)\s*$")
 KERNEL_COMPUTE_RE = re.compile(r"\bdecide\s*\+\s*kernel\b|\bLean\.Elab\b|\bimport\s+Lean\b")
 
 
@@ -95,6 +101,22 @@ def strip_lean_comments(text: str) -> str:
 def parse_imports(path: Path) -> list[str]:
     text = strip_lean_comments(path.read_text(encoding="utf-8"))
     return IMPORT_RE.findall(text)
+
+
+def is_pure_import_aggregator(path: Path, known_modules: set[str]) -> bool:
+    """Return True iff `path` consists solely of valid `import <known_module>` lines."""
+    if not path.is_file():
+        return False
+    text = strip_lean_comments(path.read_text(encoding="utf-8"))
+    saw_import = False
+    for line in text.splitlines():
+        if not line.strip():
+            continue
+        match = PURE_IMPORT_LINE_RE.match(line)
+        if not match or match.group(1) not in known_modules:
+            return False
+        saw_import = True
+    return saw_import
 
 
 def discover_modules(root: Path = ROOT, include_verify: bool = False) -> dict[str, Path]:
@@ -522,6 +544,14 @@ def plan_ci(
         lean_reason = "; ".join(reasons) or "full checkpoint"
     else:
         global_hits = [f for f in files if f in LEAN_GLOBAL_FILES]
+        known_modules = set(graph.paths)
+        for agg_file, prefixes in AGGREGATOR_PAIRINGS.items():
+            if agg_file in files:
+                agg_mod = Path(agg_file).stem
+                paired = any(f.startswith(prefixes) for f in files)
+                imported_by_others = bool(graph.rev_imports.get(agg_mod))
+                if not paired or imported_by_others or not is_pure_import_aggregator(root / agg_file, known_modules):
+                    global_hits.append(agg_file)
         deleted_lean = [f for f in files if f.endswith(".lean") and not (root / f).is_file()]
         verify_only = (
             "Verify.lean" in files
@@ -544,7 +574,7 @@ def plan_ci(
             direct_seeds: set[str] = set()
             for f in files:
                 mod = lean_module_for_path(f, root)
-                if mod and mod != "Verify" and mod in graph.paths:
+                if mod and mod not in AGGREGATOR_MODULES and mod in graph.paths:
                     direct_seeds.add(mod)
                 elif f.startswith("catalog/") and f.endswith(".toml"):
                     pid = Path(f).relative_to("catalog").with_suffix("").as_posix()

@@ -297,6 +297,71 @@ class TestCiPlanSelection(unittest.TestCase):
         )
         self.assertEqual(plan["lean_mode"], "none")
 
+    def test_new_game_with_games_and_verify_aggregators_stays_isolated(self) -> None:
+        plan = ci_plan.plan_ci(
+            event_name="pull_request",
+            changed_files=[
+                "Games/Hex/Rules.lean",
+                "Problems/Hex/Board3x3Win.lean",
+                "Games.lean",
+                "Verify.lean",
+                "catalog/Hex/Board3x3Win.toml",
+                "PROBLEMS.md",
+                "site/catalog.json",
+            ],
+            collection_complete=True,
+        )
+        self.assertEqual(plan["lean_mode"], "selective")
+        self.assertEqual(
+            plan["selected_lean_modules"],
+            ["Games.Hex.Rules", "Problems.Hex.Board3x3Win"],
+        )
+        self.assertEqual([s["id"] for s in plan["lean_shards"]], ["hex"])
+        self.assertTrue(plan["planned_lanes"]["catalog"])
+        self.assertTrue(plan["planned_lanes"]["statement_freeze"])
+        self.assertFalse(plan["planned_lanes"]["ci_tests"])
+
+    def test_standalone_foundation_module_with_aggregator_skips_unrelated_games(self) -> None:
+        plan = ci_plan.plan_ci(
+            event_name="pull_request",
+            changed_files=["GameTheory/Rational.lean", "GameTheory.lean"],
+            collection_complete=True,
+        )
+        self.assertEqual(plan["lean_mode"], "selective")
+        self.assertIn("GameTheory.Rational", plan["selected_lean_modules"])
+        self.assertFalse(any("GobbletGobblers" in m for m in plan["selected_lean_modules"]))
+        self.assertFalse(any("Coup" in m for m in plan["selected_lean_modules"]))
+
+    def test_lone_aggregator_edit_falls_back_to_full(self) -> None:
+        for agg in ("Games.lean", "GameTheory.lean"):
+            plan = ci_plan.plan_ci(
+                event_name="pull_request",
+                changed_files=[agg],
+                collection_complete=True,
+            )
+            self.assertEqual(plan["lean_mode"], "full", f"expected full fallback for lone {agg}")
+
+    def test_site_playground_and_docs_skip_all_proofs_and_tests(self) -> None:
+        plan = ci_plan.plan_ci(
+            event_name="pull_request",
+            changed_files=[
+                "site/index.html",
+                "site/stone-table.js",
+                "site/style.css",
+                "README.md",
+                "JOIN.md",
+                "AGENTS.md",
+                "RULES.md",
+            ],
+            collection_complete=True,
+        )
+        self.assertEqual(
+            plan["planned_lanes"],
+            {"catalog": False, "statement_freeze": False, "ci_tests": False, "lean": False},
+        )
+        self.assertEqual(plan["lean_mode"], "none")
+        self.assertEqual(plan["selected_lean_modules"], [])
+
 
 if __name__ == "__main__":
     unittest.main()
