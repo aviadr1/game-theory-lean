@@ -5,11 +5,12 @@ defaultTargets = ["GameTheory", "Games", "Problems", "Solutions", "Verify"]
 # Reusable foundations: game models, forcing, solvers, the solution audit.
 [[lean_lib]]
 name = "GameTheory"
+globs = ["GameTheory", "GameTheory.+"]
 
 # Rules of concrete games (and results about them that are not catalog problems).
 [[lean_lib]]
 name = "Games"
-globs = ["Games.*"]
+globs = ["Games", "Games.+"]
 
 # Frozen problem statements, one file per catalog entry: Problems/<Game>/<Name>.lean
 [[lean_lib]]

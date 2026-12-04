@@ -282,4 +282,227 @@ theorem winsIn_of_checkNode {G : SymmetricGame} {Sym : Type} (S : GameSymmetry G
         · rw [how] at hall; simp at hall
     · simp [hno] at hCheck
 
+/-! ### Balanced Binary Tree for Fast `O(log n)` Certificate Tables -/
+
+/-- Bit-path index into a `BinTree`, avoiding arithmetic during kernel reduction. -/
+inductive TreePath where
+  | stop : TreePath
+  | L (rest : TreePath) : TreePath
+  | R (rest : TreePath) : TreePath
+  deriving Repr, DecidableEq
+
+/-- A binary tree of values supporting `O(log n)` structural lookup in Lean's kernel. -/
+inductive BinTree (α : Type) where
+  | empty : BinTree α
+  | leaf (val : α) : BinTree α
+  | node (left right : BinTree α) : BinTree α
+  deriving Repr
+
+/-- Lookup a value in a `BinTree` along a `TreePath`. -/
+def BinTree.get {α : Type} : BinTree α → TreePath → Option α
+  | .leaf v, .stop => some v
+  | .node l _, .L p => l.get p
+  | .node _ r, .R p => r.get p
+  | _, _ => none
+
+/-- Universal predicate over all values stored in a `BinTree`. -/
+def BinTree.Forall {α : Type} (P : α → Prop) : BinTree α → Prop
+  | .empty => True
+  | .leaf v => P v
+  | .node l r => l.Forall P ∧ r.Forall P
+
+/-- Boolean check over all values stored in a `BinTree`. -/
+def BinTree.all {α : Type} (f : α → Bool) : BinTree α → Bool
+  | .empty => true
+  | .leaf v => f v
+  | .node l r => l.all f && r.all f
+
+theorem BinTree.forall_of_get {α : Type} {P : α → Prop} {t : BinTree α} {p : TreePath} {v : α}
+    (hAll : t.Forall P) (hGet : t.get p = some v) : P v := by
+  induction t generalizing p with
+  | empty => cases p <;> simp [BinTree.get] at hGet
+  | leaf x =>
+    cases p with
+    | stop => simp [BinTree.get] at hGet; subst hGet; exact hAll
+    | L _ => simp [BinTree.get] at hGet
+    | R _ => simp [BinTree.get] at hGet
+  | node l r ihl ihr =>
+    cases p with
+    | stop => simp [BinTree.get] at hGet
+    | L p' => exact ihl hAll.1 hGet
+    | R p' => exact ihr hAll.2 hGet
+
+theorem BinTree.forall_of_all {α : Type} {P : α → Prop} {f : α → Bool}
+    (hf : ∀ x, f x = true → P x) {t : BinTree α} (h : t.all f = true) :
+    t.Forall P := by
+  induction t with
+  | empty => trivial
+  | leaf v => exact hf v h
+  | node l r ihl ihr =>
+    simp only [BinTree.all, Bool.and_eq_true] at h
+    exact ⟨ihl h.1, ihr h.2⟩
+
+/-! ### Generic Verified Defense Certificate Checker (Lower Bounds `¬ WinsIn`) -/
+
+/-- No state has a forced win in 0 plies. -/
+theorem not_winsIn_zero {G : SymmetricGame} {s : G.State} : ¬ WinsIn G 0 s := by
+  intro h; cases h
+
+/-- Symmetry invariance for non-winning states: if `actState g s = c` and `¬ WinsIn G k c`,
+then `¬ WinsIn G k s`. -/
+theorem not_winsIn_of_act_eq {G : SymmetricGame} {Sym : Type} (S : GameSymmetry G Sym)
+    {k : Nat} {s c : G.State} (g : Sym) (heq : S.actState g s = c) (hc : ¬ WinsIn G k c) :
+    ¬ WinsIn G k s := by
+  intro hs
+  have h1 := WinsIn.act S g hs
+  rw [heq] at h1
+  exact hc h1
+
+/-- Boolean checker verifying that the current player has NO immediate 1-ply win from `s`. -/
+def checkNoMate1 (G : SymmetricGame) (s : G.State) : Bool :=
+  (G.allLegalMoves s).all (fun m => !(checkMate1 G s m))
+
+theorem not_winsIn_one_of_checkNoMate1 {G : SymmetricGame} {s : G.State}
+    (h : checkNoMate1 G s = true) : ¬ WinsIn G 1 s := by
+  intro hw
+  cases hw with
+  | immediate m hleg hno hwin =>
+    have hmem := G.allLegalMoves_complete s m hleg
+    have hchk := List.all_eq_true.mp h m hmem
+    simp [checkMate1, hleg, hno, hwin] at hchk
+
+/-- Witness for how the defender (Player 2) refutes a specific attacker (Player 1) move `m1`. -/
+inductive DefWitness (Move Sym : Type) where
+  /-- Defender replies with `m2` and immediately completes a winning line (without giving P1 one). -/
+  | oppWin (m2 : Move)
+  /-- Defender replies with `m2`, then symmetry `g` maps the resulting state to `path` in the child tree. -/
+  | toChild (m2 : Move) (g : Sym) (path : TreePath)
+  deriving Repr
+
+/-- Verify that a single attacker move `m1` from `s` cannot force a win in `k + 2` plies. -/
+def checkDefMove {G : SymmetricGame} {Sym : Type} (S : GameSymmetry G Sym)
+    (s : G.State) (childTree : BinTree G.State)
+    (witness : G.Move → DefWitness G.Move Sym) (m1 : G.Move) : Bool :=
+  let s' := G.applyMove s m1
+  if G.hasOppWin s' then
+    true
+  else if G.hasCurrentWin s' then
+    false
+  else
+    match witness m1 with
+    | .oppWin m2 =>
+      if !G.isLegal (G.swap s') m2 then false
+      else
+        let s'' := G.swap (G.applyMove (G.swap s') m2)
+        !(G.hasCurrentWin s'') && G.hasOppWin s''
+    | .toChild m2 g path =>
+      if !G.isLegal (G.swap s') m2 then false
+      else
+        let s'' := G.swap (G.applyMove (G.swap s') m2)
+        if G.hasCurrentWin s'' then false
+        else
+          match childTree.get path with
+          | some c => decide (S.actState g s'' = c)
+          | none => false
+
+/-- Verify a defense node `s` against ALL legal attacker moves `m1`. -/
+def checkDefNode {G : SymmetricGame} {Sym : Type} (S : GameSymmetry G Sym)
+    (s : G.State) (childTree : BinTree G.State)
+    (witness : G.Move → DefWitness G.Move Sym) : Bool :=
+  (G.allLegalMoves s).all (checkDefMove S s childTree witness)
+
+/-- **Generic Defense Certificate Soundness Theorem**:
+If `checkDefNode S s childTree witness = true` and every state in `childTree`
+satisfies `¬ WinsIn G k`, then `¬ WinsIn G (k + 2) s`. -/
+theorem not_winsIn_of_checkDefNode {G : SymmetricGame} {Sym : Type} (S : GameSymmetry G Sym)
+    {k : Nat} (s : G.State)
+    (childTree : BinTree G.State)
+    (hChildren : childTree.Forall (fun c => ¬ WinsIn G k c))
+    (witness : G.Move → DefWitness G.Move Sym)
+    (hCheck : checkDefNode S s childTree witness = true) :
+    ¬ WinsIn G (k + 2) s := by
+  intro hw
+  cases hw with
+  | immediate m1 hleg hno hwin =>
+    have hmem := G.allLegalMoves_complete s m1 hleg
+    have hall := List.all_eq_true.mp hCheck m1 hmem
+    unfold checkDefMove at hall
+    dsimp only at hall
+    simp [hno, hwin] at hall
+  | step m1 hleg hno hnoOpp hnext =>
+    have hmem := G.allLegalMoves_complete s m1 hleg
+    have hall := List.all_eq_true.mp hCheck m1 hmem
+    unfold checkDefMove at hall
+    dsimp only at hall
+    rw [hno] at hall
+    simp only [Bool.false_eq_true, ↓reduceIte] at hall
+    cases hcw1 : G.hasCurrentWin (G.applyMove s m1)
+    · rw [hcw1] at hall
+      simp only [Bool.false_eq_true, ↓reduceIte] at hall
+      cases hwit : witness m1 with
+      | oppWin m2 =>
+        rw [hwit] at hall
+        dsimp only at hall
+        cases hleg2 : G.isLegal (G.swap (G.applyMove s m1)) m2
+        · simp [hleg2] at hall
+        · simp only [hleg2, Bool.not_true, Bool.false_eq_true, ↓reduceIte,
+            Bool.and_eq_true, Bool.not_eq_true'] at hall
+          have hbad := hnoOpp m2 hleg2 hall.1
+          exact absurd hbad (by simp [SymmetricGame.afterReply, hall.2])
+      | toChild m2 g path =>
+        rw [hwit] at hall
+        dsimp only at hall
+        cases hleg2 : G.isLegal (G.swap (G.applyMove s m1)) m2
+        · simp [hleg2] at hall
+        · simp only [hleg2, Bool.not_true, Bool.false_eq_true, ↓reduceIte] at hall
+          cases hcw2 : G.hasCurrentWin (G.swap (G.applyMove (G.swap (G.applyMove s m1)) m2))
+          · rw [hcw2] at hall
+            simp only [Bool.false_eq_true, ↓reduceIte] at hall
+            cases hget : childTree.get path with
+            | none => rw [hget] at hall; simp at hall
+            | some c =>
+              rw [hget] at hall
+              dsimp only at hall
+              have heq : S.actState g (G.swap (G.applyMove (G.swap (G.applyMove s m1)) m2)) = c :=
+                of_decide_eq_true hall
+              have hnotc := BinTree.forall_of_get hChildren hget
+              have hnot := not_winsIn_of_act_eq S g heq hnotc
+              exact hnot (hnext m2 hleg2 hcw2)
+          · rw [hcw2] at hall; simp at hall
+    · rw [hcw1] at hall; simp at hall
+
+/-- Batch-verify a `BinTree` of states paired with a same-shaped `BinTree` of defense witnesses. -/
+def checkDefTree {G : SymmetricGame} {Sym : Type} (S : GameSymmetry G Sym)
+    (childTree : BinTree G.State) :
+    BinTree G.State → BinTree (G.Move → DefWitness G.Move Sym) → Bool
+  | .empty, .empty => true
+  | .leaf s, .leaf w => checkDefNode S s childTree w
+  | .node sl sr, .node wl wr => checkDefTree S childTree sl wl && checkDefTree S childTree sr wr
+  | _, _ => false
+
+/-- **Batch Defense Certificate Soundness Theorem**:
+Verifies an entire `BinTree` of states against `childTree` in one boolean check, keeping the
+state tree unprojected for `O(log n)` structural lookup by the next layer. -/
+theorem not_winsIn_of_checkDefTree {G : SymmetricGame} {Sym : Type} (S : GameSymmetry G Sym)
+    {k : Nat} (childTree : BinTree G.State)
+    (hChildren : childTree.Forall (fun c => ¬ WinsIn G k c))
+    (stateTree : BinTree G.State)
+    (witTree : BinTree (G.Move → DefWitness G.Move Sym))
+    (hCheck : checkDefTree S childTree stateTree witTree = true) :
+    stateTree.Forall (fun c => ¬ WinsIn G (k + 2) c) := by
+  induction stateTree generalizing witTree with
+  | empty => trivial
+  | leaf s =>
+    cases witTree with
+    | leaf w => exact not_winsIn_of_checkDefNode S s childTree hChildren w hCheck
+    | empty => simp [checkDefTree] at hCheck
+    | node _ _ => simp [checkDefTree] at hCheck
+  | node sl sr ihl ihr =>
+    cases witTree with
+    | node wl wr =>
+      simp only [checkDefTree, Bool.and_eq_true] at hCheck
+      exact ⟨ihl wl hCheck.1, ihr wr hCheck.2⟩
+    | empty => simp [checkDefTree] at hCheck
+    | leaf _ => simp [checkDefTree] at hCheck
+
 end GameTheory

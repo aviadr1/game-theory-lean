@@ -11,14 +11,9 @@ All inequalities between expected payoffs are stated after clearing denominators
 so every statement here is a statement about integers.
 -/
 
-namespace GameTheory
+import GameTheory.ZeroSumGame
 
-/-- A zero-sum game: `payoff i j` is what the column player pays the row player
-when row plays `i` and column plays `j`. -/
-structure MatrixGame where
-  rows : Nat
-  cols : Nat
-  payoff : Fin rows → Fin cols → Int
+namespace GameTheory
 
 /-- A mixed strategy over `n` actions, as unnormalized non-negative weights. -/
 abbrev Mixed (n : Nat) := Fin n → Nat
@@ -41,19 +36,19 @@ end Mixed
 
 namespace MatrixGame
 
-variable (M : MatrixGame)
+variable {rows cols : Nat} (M : MatrixGame rows cols)
 
 /-- `Σᵢ Σⱼ x i * y j * payoff i j`: the row player's expected payoff, scaled by
 `x.total * y.total`. -/
-def score (x : Mixed M.rows) (y : Mixed M.cols) : Int :=
-  ((List.finRange M.rows).map fun i =>
-    ((List.finRange M.cols).map fun j =>
+def score (x : Mixed rows) (y : Mixed cols) : Int :=
+  ((List.finRange rows).map fun i =>
+    ((List.finRange cols).map fun j =>
       (x i : Int) * (y j : Int) * M.payoff i j).sum).sum
 
 /-- `(x, y)` is a Nash equilibrium: neither player gains by switching to any pure
 strategy (which, by linearity, covers all mixed deviations). Inequalities are
 cross-multiplied, e.g. `score (pure i) y / y.total ≤ score x y / (x.total * y.total)`. -/
-def IsEquilibrium (x : Mixed M.rows) (y : Mixed M.cols) : Prop :=
+def IsEquilibrium (x : Mixed rows) (y : Mixed cols) : Prop :=
   x.Valid ∧ y.Valid ∧
   (∀ i, M.score (Mixed.pure i) y * x.total ≤ M.score x y) ∧
   (∀ j, M.score x (Mixed.pure j) * y.total ≥ M.score x y)
@@ -64,7 +59,7 @@ def ValueIs (num : Int) (den : Nat) : Prop :=
   0 < den ∧ ∃ x y, M.IsEquilibrium x y ∧
     M.score x y * den = num * (x.total * y.total : Nat)
 
-instance {x : Mixed M.rows} {y : Mixed M.cols} : Decidable (M.IsEquilibrium x y) := by
+instance {x : Mixed rows} {y : Mixed cols} : Decidable (M.IsEquilibrium x y) := by
   unfold IsEquilibrium Mixed.Valid; exact inferInstance
 
 end MatrixGame

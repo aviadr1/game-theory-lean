@@ -37,6 +37,10 @@ theorem mem_all (sq : Square) : sq ∈ all := by
 
 theorem all_length : all.length = 9 := rfl
 
+instance : LawfulBEq Square where
+  eq_of_beq {a b} h := by revert h; cases a <;> cases b <;> decide
+  rfl {a} := by cases a <;> rfl
+
 end Square
 
 /-- The dihedral group `D4` of order 8: symmetries of the 3×3 square.

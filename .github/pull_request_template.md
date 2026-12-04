@@ -7,9 +7,17 @@
 - [ ] 🎬 Adds a film (`[[videos]]` entry, see VIDEOS.md)
 - [ ] 🎲 Adds or changes game rules / `GameTheory/` infrastructure
 
-## Notes for reviewers
+Link the issue or Lean statement and describe the claim in game terms.
 
-<!-- Proof idea, certificate format, kernel time, anything surprising. -->
+## Argument
+
+<!-- The proof idea, or the rules being formalized. For an improvement, which repeated
+cases, lines or certificate nodes were removed, or what the simpler argument is.
+Mention kernel time and anything surprising. -->
+
+## Verification
+
+<!-- Paste the result of `python3 scripts/verify-proofs.py`. -->
 
 ## Checklist
 

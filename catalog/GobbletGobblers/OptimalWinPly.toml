@@ -1,0 +1,14 @@
+title = "Gobblet Gobblers: the first player wins in exactly 13 plies"
+category = "certified-solver"
+tier = 2
+status = "solved"
+literature = "known"
+references = ["Games/GobbletGobblers/Strategy.lean (55-node winning strategy) and LowerBound.lean (1,671-node defense DAG)"]
+needs = []
+solved_by = ["aviadr1"]
+ai_assisted = ""
+description = """
+From the empty board the first player forces a win within 13 plies (open with a
+Large in the centre), and no strategy wins within 11. Both halves are checked
+certificates quotiented by the D4 symmetry of the board.
+"""

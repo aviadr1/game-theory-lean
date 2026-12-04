@@ -7,6 +7,7 @@ Audits every formalized statement and every solution in the catalog
 
 import GameTheory.Audit
 import Problems.ConnectFour.FirstPlayerWins
+import Problems.GobbletGobblers.OptimalWinPly
 import Problems.MNK.CornerFork
 import Problems.MNK.Gomoku
 import Problems.MNK.StrategyStealing
@@ -26,11 +27,13 @@ import Problems.RubiksCube.SuperflipTwenty
 import Problems.RubiksCube.TwoEdgeSwap
 import Problems.SubtractionGame.Bachet
 import Problems.SubtractionGame.Mod4
+import Solutions.GobbletGobblers.OptimalWinPly
 import Solutions.MNK.TicTacToeDraw
 import Solutions.SubtractionGame.Mod4
 
 -- Open statements: well-formed `Prop`s, no `sorry`, no extra axioms.
 #audit_statement Problems.ConnectFour.FirstPlayerWins.statement
+#audit_statement Problems.GobbletGobblers.OptimalWinPly.statement
 #audit_statement Problems.MNK.CornerFork.statement
 #audit_statement Problems.MNK.Gomoku.statement
 #audit_statement Problems.MNK.StrategyStealing.statement
@@ -52,5 +55,6 @@ import Solutions.SubtractionGame.Mod4
 #audit_statement Problems.SubtractionGame.Mod4.statement
 
 -- Solutions: exactly the frozen statement, standard axioms only.
+#audit_solution Solutions.GobbletGobblers.OptimalWinPly.proof proves Problems.GobbletGobblers.OptimalWinPly.statement
 #audit_solution Solutions.MNK.TicTacToeDraw.proof proves Problems.MNK.TicTacToeDraw.statement
 #audit_solution Solutions.SubtractionGame.Mod4.proof proves Problems.SubtractionGame.Mod4.statement

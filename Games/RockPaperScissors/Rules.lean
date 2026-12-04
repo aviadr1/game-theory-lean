@@ -15,9 +15,7 @@ def payoff (i j : Fin 3) : Int :=
   if i = j then 0 else if j.val = (i.val + 2) % 3 then 1 else -1
 
 /-- Rock–paper–scissors. -/
-abbrev game : MatrixGame where
-  rows := 3
-  cols := 3
+abbrev game : MatrixGame 3 3 where
   payoff := payoff
 
 -- sanity checks on the payoff table: paper beats rock, rock beats scissors, …

@@ -10,6 +10,7 @@ Choose the contribution that fits your idea.
 | **Formalize** a proposed problem | add `Problems/<Game>/<Name>.lean`, set `status = "formalized"` | **careful**: statements are frozen |
 | Add a **game** | add `Games/<Game>/Rules.lean` (+ sanity checks) | careful |
 | Build **infrastructure** | `GameTheory/` (chance nodes, information sets, certificate checkers, …) | careful |
+| **Improve** a solution | edit an existing proof, keeping its theorem, statement and rules fixed | review assesses elegance |
 
 You can start with a drawing or a question in plain English. [Propose a game](https://github.com/aviadr1/game-theory-lean/issues/new?template=propose-problem.yml) · [Report a statement bug](https://github.com/aviadr1/game-theory-lean/issues/new?template=statement-bug.yml)
 
@@ -40,6 +41,11 @@ For a first encounter with Lean, play the five-move paper exercise or try the wh
    `solved_by`, and name any AI systems you used in `ai_assisted`.
 4. `python3 scripts/catalog.py generate && python3 scripts/verify-proofs.py`. The build output should include
    `✔ Solutions.….proof proves Problems.….statement`.
+
+For a larger example, compare the Gobblet Gobblers
+[problem](Problems/GobbletGobblers/OptimalWinPly.lean) and
+[solution](Solutions/GobbletGobblers/OptimalWinPly.lean): the statement is two lines,
+and the certificate behind it is thousands.
 
 ### The rules for proofs
 

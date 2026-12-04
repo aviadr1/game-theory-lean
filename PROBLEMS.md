@@ -2,7 +2,7 @@
 
 # Problem catalog
 
-**41 problems** — 💡 proposed: 21 · 📜 open: 18 · ✅ solved: 2 · ❌ disproved: 0
+**42 problems** — 💡 proposed: 21 · 📜 open: 18 · ✅ solved: 3 · ❌ disproved: 0
 
 Statuses: 💡 *proposed* (informal; formalizing it is a contribution), 📜 *open* (frozen Lean statement, waiting for a proof), ✅ *solved*, ❌ *disproved*. Literature: 📖 the answer is known (but may never have been machine-checked), ❓ the answer is not known.
 
@@ -50,6 +50,7 @@ Categories: `forced-lines` Strategic dominance & forced lines · `imperfect-info
 | Taki: certified solutions for open-hand 2-player endgames<br>[`Taki/OpenHandSolver`](catalog/Taki/OpenHandSolver.toml) | 💡 proposed | `certified-solver` | ❓ |  |
 | Strategy stealing: no m,n,k-game is a second-player win<br>[`MNK/StrategyStealing`](catalog/MNK/StrategyStealing.toml) · [statement](Problems/MNK/StrategyStealing.lean) | 📜 open | `forced-lines` | 📖 |  |
 | 4×4 Othello is a second-player win<br>[`Othello/Othello4`](catalog/Othello/Othello4.toml) · [statement](Problems/Othello/Othello4.lean) | 📜 open | `certified-solver` | 📖 |  |
+| Gobblet Gobblers: the first player wins in exactly 13 plies<br>[`GobbletGobblers/OptimalWinPly`](catalog/GobbletGobblers/OptimalWinPly.toml) · [statement](Problems/GobbletGobblers/OptimalWinPly.lean) · [proof](Solutions/GobbletGobblers/OptimalWinPly.lean) | ✅ solved | `certified-solver` | 📖 | @aviadr1 |
 
 ## Tier 3 — 🟠 Frontier · 40 points per solve
 
@@ -85,7 +86,6 @@ Building these unlocks the problems listed next to them.
 | Go rules formalization (superko, scoring) | `Go/Go19`, `Go/Go5x5` |
 | chance nodes (random deals/draws) in GameTheory | `ExplodingKittens/DrawOnlyOdds`, `ExplodingKittens/SkipTiming` |
 | extensive-form games with information sets | `Coup/HonestPlayIsExploitable`, `KuhnPoker/Value` |
-| Bayesian / prior-dependent matrix games | `Coup/ChallengeEquilibrium` |
 | Hex/NoDraws | `Hex/FirstPlayerWins` |
 | a small complexity-theory layer (reductions) | `Uno/SinglePlayerNPComplete` |
 | bridge theorem SymmetricGame.WinsIn → Game.Forces | `GobbletGobblers/FirstPlayerWins` |
@@ -97,4 +97,4 @@ Points and achievements are explained in [RULES.md](RULES.md).
 
 | # | Player | Points | Solved | Videos | Formalized | Proposed | Achievements |
 |---:|---|---:|---:|---:|---:|---:|---|
-| 1 | @aviadr1 | 7 | 2 | 0 | 0 | 0 | 🩸 |
+| 1 | @aviadr1 | 22 | 3 | 0 | 0 | 0 | 🩸 🪜 |

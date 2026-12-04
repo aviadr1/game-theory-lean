@@ -137,11 +137,9 @@
    "tier": 1,
    "status": "proposed",
    "literature": "open",
-   "description": "Model one Coup interaction as a small Bayesian game: a player claims a role (truthfully\nor as a bluff), the opponent decides whether to challenge; losing a challenge costs an\ninfluence. Compute the equilibrium bluffing and challenging frequencies as a function of\nthe prior that the role is held, and prove it in Lean (`GameTheory.MatrixGame`).",
+   "description": "Model one Coup interaction as a small Bayesian game: a player claims a role (truthfully\nor as a bluff), the opponent decides whether to challenge; losing a challenge costs an\ninfluence. Compute the equilibrium bluffing and challenging frequencies as a function of\nthe prior that the role is held, and prove it in Lean. Much of the groundwork exists in\n`Games/Coup/Endgame.lean` (`contessa_challenge_iff`, `assassinBluff_nash`, `dukeTax_nash`,\nbuilt on `GameTheory/ZeroSumGame.lean`). Formalizing this problem means stating the\ngeneral, prior-parametrised version as a catalog statement.",
    "references": [],
-   "needs": [
-    "Bayesian / prior-dependent matrix games"
-   ],
+   "needs": [],
    "solved_by": [],
    "proposed_by": [],
    "formalized_by": [],
@@ -259,12 +257,34 @@
    "tier": 2,
    "status": "proposed",
    "literature": "known",
-   "description": "In progress in `Games/GobbletGobblers` (the `WinsIn` proof-DAG certificate for\nthe opening Large → Center). Promote it to a catalog problem by stating it with\n`Game.FirstPlayerWins`, or with a bridge theorem from `SymmetricGame.WinsIn`.",
+   "description": "The win itself is proved in `SymmetricGame.WinsIn` form (see the solved problem\n`GobbletGobblers/OptimalWinPly`). What's left is to restate it as\n`Game.FirstPlayerWins` and prove a bridge theorem from `SymmetricGame.WinsIn` to\n`Game.Forces`. The bridge would also let other `WinsIn` results join the shared vocabulary.",
    "references": [],
    "needs": [
     "bridge theorem SymmetricGame.WinsIn → Game.Forces"
    ],
    "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 15
+  },
+  {
+   "id": "GobbletGobblers/OptimalWinPly",
+   "game": "GobbletGobblers",
+   "title": "Gobblet Gobblers: the first player wins in exactly 13 plies",
+   "category": "certified-solver",
+   "tier": 2,
+   "status": "solved",
+   "literature": "known",
+   "description": "From the empty board the first player forces a win within 13 plies (open with a\nLarge in the centre), and no strategy wins within 11. Both halves are checked\ncertificates quotiented by the D4 symmetry of the board.",
+   "references": [
+    "Games/GobbletGobblers/Strategy.lean (55-node winning strategy) and LowerBound.lean (1,671-node defense DAG)"
+   ],
+   "needs": [],
+   "solved_by": [
+    "aviadr1"
+   ],
    "proposed_by": [],
    "formalized_by": [],
    "ai_assisted": "",
@@ -855,13 +875,14 @@
  "leaderboard": [
   {
    "handle": "aviadr1",
-   "points": 7,
-   "solved": 2,
+   "points": 22,
+   "solved": 3,
    "videos": 0,
    "formalized": 0,
    "proposed": 0,
    "achievements": [
-    "first-blood"
+    "first-blood",
+    "ladder-climber"
    ]
   }
  ],

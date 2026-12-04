@@ -8,7 +8,8 @@ needs = ["bridge theorem SymmetricGame.WinsIn → Game.Forces"]
 solved_by = []
 ai_assisted = ""
 description = """
-In progress in `Games/GobbletGobblers` (the `WinsIn` proof-DAG certificate for
-the opening Large → Center). Promote it to a catalog problem by stating it with
-`Game.FirstPlayerWins`, or with a bridge theorem from `SymmetricGame.WinsIn`.
+The win itself is proved in `SymmetricGame.WinsIn` form (see the solved problem
+`GobbletGobblers/OptimalWinPly`). What's left is to restate it as
+`Game.FirstPlayerWins` and prove a bridge theorem from `SymmetricGame.WinsIn` to
+`Game.Forces`. The bridge would also let other `WinsIn` results join the shared vocabulary.
 """
