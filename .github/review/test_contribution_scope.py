@@ -111,7 +111,7 @@ class ScopeTests(unittest.TestCase):
     def test_seed_may_fill_guide_fields_of_existing_entries(self):
         head = self.commit({
             "catalog/Nim/Win.toml": 'status = "formalized"\nplay = "nim"\nplain = "Take stones."\nmath = "x"\n',
-            "catalog/Nim/Old.toml": 'status = "solved"\nplay = "nim"\n',
+            "catalog/Nim/Old.toml": 'status = "solved"\nplay = "nim"\npurpose = "Mirror the move."\n',
         })
         self.assertEqual(check("[seed] explain every challenge", self.base, head), "seed explain every challenge")
 
