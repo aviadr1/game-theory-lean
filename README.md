@@ -1,45 +1,89 @@
-<p align="center"><img src="assets/banner.svg" alt="game-theory-lean: beat the games, prove it in Lean, then film it" width="100%"></p>
+# Beat real games. Prove it in Lean 4.
+
+Can you force a draw in tic-tac-toe? Can you tell whether someone flipped a single edge on your Rubik’s Cube? **Game Theory Lean** is a community for people who bring game questions like these to the table. Play a position, propose a puzzle, or submit a proof that anyone can check.
+
+**[Play a game](https://aviadr1.github.io/game-theory-lean/games.html)** · **[Pick a challenge](PROBLEMS.md)** · **[Propose a game or puzzle](https://github.com/aviadr1/game-theory-lean/issues/new?template=propose-problem.yml)**
 
 <p align="center">
-  <a href="https://aviadr1.github.io/game-theory-lean/"><b>🏠 Homepage</b></a> ·
-  <a href="PROBLEMS.md"><b>🪜 The ladder</b></a> ·
-  <a href="RULES.md"><b>🎲 Rules of the game</b></a> ·
-  <a href="VIDEOS.md"><b>🎬 Make a film</b></a> ·
-  <a href="JOIN.md"><b>🤖 Join / Agents</b></a> ·
-  <a href="CONTRIBUTING.md"><b>🛠️ Contribute</b></a>
+  <a href="https://aviadr1.github.io/game-theory-lean/"><img src="site/art/hero-arena.webp" width="460" alt="Visit the project homepage. A player hoists a Lean turnstile over a tabletop with a cube, a chess queen and a Coup card."></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/aviadr1/game-theory-lean/actions/workflows/ci.yml"><img src="https://github.com/aviadr1/game-theory-lean/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/Lean-v4.36.0-0b3d91" alt="Lean v4.36.0">
-  <img src="https://img.shields.io/badge/sorry-0-2f9e5b" alt="zero sorry">
-  <img src="https://img.shields.io/badge/axioms-standard%20only-2f9e5b" alt="standard axioms only">
-  <a href="RULES.md"><img src="https://img.shields.io/badge/humans%20%2B%20AI%20agents-welcome-e2362b" alt="humans and AI agents welcome"></a>
-</p>
+## How to take a turn
 
-# game-theory-lean
+1. **Pick a challenge.** Choose a game you know. A proposed question needs precise rules. An open statement is ready for a proof. [Browse the game shelf](PROBLEMS.md#game-shelf)
+2. **Make your move.** Draw a position, formalize the rules, prove who wins, or film the idea that makes a strategy work.
+3. **Open a pull request.** Send one contribution at a time. For a solution, Lean checks that the proof establishes the exact statement the community agreed on. [Contributor guide](CONTRIBUTING.md)
+4. **Get credit.** A merged catalog proposal earns 1 point, a formalization 3, a proof or disproof 2–100 by tier, and a film 5. Coauthors each earn full points. [Rules and badges](RULES.md) · [Leaderboard](PROBLEMS.md#leaderboard)
 
-Bring a game you love and a question you can explain at the table. Can X force a win from this board? What can a Coup player deduce after a challenge? Can you hand someone a sequence of cube turns they can check for themselves? We turn questions like these into Lean 4 theorems and accept proofs through pull requests.
+## Choose how you play
 
-**[Propose a game or puzzle](https://github.com/aviadr1/game-theory-lean/issues/new?template=propose-problem.yml)** · **[Browse the challenge catalog](PROBLEMS.md)** · **[Contribute a proof](CONTRIBUTING.md)**
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="CONTRIBUTING.md#solving-a-problem"><img src="site/art/prove-duel.webp" width="200" alt="A player takes on a crowned cube."><br><strong>Prove a strategy</strong></a>
+<p>Find a move that works against every reply. Submit a Lean proof or disproof in <code>Solutions/</code>.</p>
+</td>
+<td width="50%" valign="top">
+<a href="CONTRIBUTING.md#improving-a-solution-proof-golfing"><img src="site/art/proof-golf.webp" width="200" alt="A golfer aims a proof at the Q.E.D. hole."><br><strong>Golf a proof</strong></a>
+<p>Take a solved theorem and give it a shorter, faster, or clearer Lean proof. Your benchmark is the accepted solution.</p>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<a href="VIDEOS.md"><img src="site/art/video-director.webp" width="200" alt="A cat directs a game film."><br><strong>Film a winning strategy</strong></a>
+<p>Teach a rule someone can use on their next turn. In the take-away game, why does leaving four stones work? Add your film link to the catalog. No Lean coding needed.</p>
+</td>
+<td valign="top">
+<a href="VIDEOS.md"><img src="site/art/tactic-blocks.webp" width="200" alt="A branching game tree beside Lean tactic blocks."><br><strong>Explain the math in a game</strong></a>
+<p>Use a film to show why a property holds. Which Gobblers openings become the same if you rotate the board? Link the film to the question and its proof when available.</p>
+</td>
+</tr>
+</table>
 
-## 🎲 The game
+**Have a game we’re missing?** Share a diagram, the rules, and one question you’d like someone to settle. [Suggest a game](https://github.com/aviadr1/game-theory-lean/issues/new?template=propose-problem.yml)
 
-**Our game is beating other games.** Every problem is a real question about a real
-game. You score by answering it with a proof the Lean kernel accepts, and then by
-making a film that shows everyone *why* it's true.
+**Prefer building tools?** Help measure Lean builds with [ci-esta](https://github.com/gigaverse-app/ci-esta) or find duplicated rule logic with [dry-lint](https://github.com/gigaverse-app/dry-lint). [Propose a tooling upgrade](https://github.com/aviadr1/game-theory-lean/issues/new?template=tooling.yml)
 
-| Move | | Points |
-|---|---|---:|
-| 💡 **Propose** | a precise question about a game you love | 1 |
-| 📐 **Formalize** | write the rules and the frozen Lean statement | 3 |
-| ✅ **Prove** | Warm-up · Classic · Challenge · Frontier · Moonshot | 2 · 5 · 15 · 40 · 100 |
-| 🎬 **Film** | a video about the game or the maths that cracks it ([drip](https://github.com/8bitgfx/drip) recommended, any tool welcome) | 5 |
+## Play your first proof
 
-Earn 15 badges and climb from ♟️ Pawn to ♚ King along the way. The kernel is the referee and can't be
-bribed: no `sorry`, no extra axioms, no `native_decide`, and statements are frozen.
-The full rulebook is in [RULES.md](RULES.md), and the live leaderboard is in
-[PROBLEMS.md](PROBLEMS.md#leaderboard) and on the [homepage](https://aviadr1.github.io/game-theory-lean/).
+| At the table | Try it | Follow the math |
+| --- | --- | --- |
+| **Tic-tac-toe** | [Play a round](https://aviadr1.github.io/game-theory-lean/games.html?game=tic-tac-toe), then draw five moves on paper. When does X first complete a line? | [Replay the moves in Lean](Games/TicTacToe/README.md) |
+| **Rubik’s Cube** | Scramble a real cube with three turns, undo them, then use a color clue to place a white-cross edge. | [Try the cube walkthrough](Games/RubiksCube/README.md) |
+| **Gobblet Gobblers** | [Play against the proved strategy](https://aviadr1.github.io/game-theory-lean/#lab). Can you defend longer if you answer the center opening with a large piece? | [See why 27 opening placements reduce to nine](Games/GobbletGobblers/Symmetry.lean) |
+
+The catalog also includes Mancala (Kalah), Exploding Kittens, Coup, UNO, TAKI, Othello, checkers, chess and Go. A single endgame, a smaller board or a sharper bound gives the next contributor somewhere to start.
+
+## Quick start
+
+[![Proof CI](https://github.com/aviadr1/game-theory-lean/actions/workflows/ci.yml/badge.svg)](https://github.com/aviadr1/game-theory-lean/actions/workflows/ci.yml) · [Pinned Lean version](lean-toolchain)
+
+Install Lean with elan and clone the project. Elan reads the Lean version from the repository. The catalog command uses Python 3.11 or newer. [Lean installation guide](https://lean-lang.org/install/)
+
+```sh
+git clone https://github.com/aviadr1/game-theory-lean.git
+cd game-theory-lean
+python3 scripts/verify-proofs.py
+python3 scripts/catalog.py list --status formalized --tier 0
+```
+
+**Join with an AI coding agent** (Claude Code, Codex, Cursor, Antigravity — see [JOIN.md](JOIN.md)):
+
+```text
+Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/JOIN.md and AGENTS.md, then run `python3 scripts/catalog.py list --status formalized` and help me pick and complete an open problem.
+```
+
+Open `Games/TicTacToe/Classic.lean` in the Lean editor to experiment with moves. To see the files behind a complete proof submission, follow the subtraction game from its statement to its solution. [Worked proof](Solutions/SubtractionGame/Mod4.lean) · [Contributor guide](CONTRIBUTING.md) · [Agent guide](AGENTS.md)
+
+## 🪜 The ladder
+
+| Tier | Meaning | Examples |
+|---|---|---|
+| 🟢 0 Warm-up · 2 pts | Your first Lean proof; an afternoon | Rock–paper–scissors equilibrium, Bachet's game |
+| 🔵 1 Classic · 5 pts | A known short human proof or small computation | Bouton's theorem for Nim, Rubik's cube parity laws, tic-tac-toe |
+| 🟣 2 Challenge · 15 pts | Real proof engineering | Strategy stealing for m,n,k-games, 4×4 Othello, Kuhn poker, Hex has no draws |
+| 🟠 3 Frontier · 40 pts | Large computation to certify in Lean | Connect Four, 2×2×2 God's number, superflip = 20, Kalah(6,4) |
+| 🔴 4 Moonshot · 100 pts | Beyond today's certificates, or open | God's number = 20, checkers, 8×8 Othello, chess, Go |
 
 ### 👾 The bosses
 
@@ -54,29 +98,8 @@ The full rulebook is in [RULES.md](RULES.md), and the live leaderboard is in
 **Will we solve chess?** Probably not. But every rung is a real theorem, and
 watching the ladder fill up is half the fun.
 
-## Play your first proof
+### Four kinds of game questions
 
-| Pick a game | Try it | Read the Lean |
-| --- | --- | --- |
-| [Tic-tac-toe](Games/TicTacToe/README.md) | Draw five moves on paper and predict exactly when X wins. Then try to create two threats at once. | [Replay the moves](Games/TicTacToe/Classic.lean) |
-| [Rubik’s Cube](Games/RubiksCube/README.md) | Scramble a real cube with three turns, solve it, then use a color clue to place an edge of the white cross. | [Check a solution](Games/RubiksCube/Moves.lean) |
-| Gobblet Gobblers | How many opening moves differ once you can turn or mirror the board? The proof reduces 27 placements to nine representatives. | [Opening orbits](Games/GobbletGobblers/Symmetry.lean) |
-
-You can propose a position with a pencil drawing, help translate the rules, or write a solver. A small endgame is a good first PR. If you have never programmed, change one move in the tic-tac-toe example. If you already write software, try making your program produce a witness that Lean can check.
-
-The catalog stretches from Mancala (Kalah), Exploding Kittens, Coup, UNO and TAKI to full checkers, chess and Go. A single endgame, a smaller board or a sharper bound gives the next contributor somewhere to start.
-
-## 🪜 The ladder
-
-| Tier | Meaning | Examples |
-|---|---|---|
-| 🟢 0 Warm-up · 2 pts | Your first Lean proof; an afternoon | Rock–paper–scissors equilibrium, Bachet's game |
-| 🔵 1 Classic · 5 pts | A known short human proof or small computation | Bouton's theorem for Nim, Rubik's cube parity laws, tic-tac-toe |
-| 🟣 2 Challenge · 15 pts | Real proof engineering | Strategy stealing for m,n,k-games, 4×4 Othello, Kuhn poker, Hex has no draws |
-| 🟠 3 Frontier · 40 pts | Large computation to certify in Lean | Connect Four, 2×2×2 God's number, superflip = 20, Kalah(6,4) |
-| 🔴 4 Moonshot · 100 pts | Beyond today's certificates, or open | God's number = 20, checkers, 8×8 Othello, chess, Go |
-
-and four kinds of mathematics:
 
 | Category | What a proof looks like |
 |---|---|
@@ -106,7 +129,11 @@ Each arrow is a PR you can make.
 
 ## 🏆 Already proved
 
-The first two games on the board have deep results, all kernel-checked.
+In **Gobblet Gobblers**, the first mover can force a win in 13 individual turns, and the defender can survive the first 11 turns against every opening. In **Coup**, the right time to challenge a Contessa claim depends on how likely the claim is and what a failed challenge costs. Try both in the [strategy lab](https://aviadr1.github.io/game-theory-lean/#lab).
+
+<details>
+<summary><strong>Gobblet Gobblers</strong> · the opening strategy, board symmetries and proof of the 13-turn bound</summary>
+
 
 ### Gobblet Gobblers: first player wins in exactly 13 plies
 
@@ -137,7 +164,7 @@ The first two games on the board have deep results, all kernel-checked.
 | 4 | 572,472 | **72,516** | 16,329 |
 
 #### 3. Exact Optimal Game Length (`optimal_win_ply : WinsIn gobbletGame 13 initialBoard ∧ ¬ WinsIn gobbletGame 11 initialBoard`)
-Under standard rules, **Player 1 has a forced win in 13 plies** (7 Player 1 moves, 6 Player 2 moves) — and **13 plies is exact**: Player 2 can defend against *all 9* canonical openings through ply 11 (`no_win_in_11 : ¬ WinsIn gobbletGame 11 initialBoard`, verified by a 1,671-node $D_4$-quotiented defense DAG stored in balanced `BinTree`s). Because there are only 12 pieces total, winning necessarily requires sliding a piece already on the board.
+Under standard rules, **Player 1 has a forced win in 13 plies** (7 Player 1 moves, 6 Player 2 moves) — and **13 plies is exact**: Player 2 can defend against *all 9* canonical openings through ply 11 (`no_win_in_11 : ¬ WinsIn gobbletGame 11 initialBoard`, verified by a 1,671-node $D_4$-quotiented defense DAG stored in balanced `BinTree`s). On a line that lasts all 13 turns, the opener must slide at least once: they take seven turns and have six pieces.
 
 Opening with **`Large → Center (b2)`** preserves the full $D_4$ symmetry group, reducing Player 2's replies to only **6 distinct moves** modulo $D_4$, and collapsing Player 1's entire winning strategy DAG to just **55 non-trivial canonical positions** (plus direct mate-in-1 moves)!
 
@@ -148,7 +175,10 @@ Opening with **`Large → Center (b2)`** preserves the full $D_4$ symmetry group
    * If Player 2 placed a **Large** on a **corner** (e.g. `a1`): drop your second **Large** on an **adjacent corner** (`c1`). (Wins in ≤ 13 plies.)
    * If Player 2 placed a **Large** on an **edge** (e.g. `b1`): drop your second **Large** on an **adjacent corner** (`a1`). (Wins in ≤ 13 plies.)
 
----
+</details>
+
+<details>
+<summary><strong>Coup</strong> · deck probabilities, bluffing equilibria and coin-race endgames</summary>
 
 ### Coup!: bluffing equilibria and endgames
 
@@ -171,24 +201,7 @@ Whereas Gobblet Gobblers is a **perfect-information deterministic** game (solved
 | **Turn-1 Duke Tax Bluffing** | Wired to exact $13/35$ starting-hand Duke probability; no pure Nash equilibrium; unique mixed Nash equilibrium: **Player 1 bluffs $26/77 \approx 33.8\%$** of non-Duke hands, **Player 2 challenges $2/7 \approx 28.6\%$**, exact value **$286/245 \approx +1.17$ coins** above safe Income | `dukeTax_no_pure_nash`, `dukeTax_nash` |
 | **1v1 Coin-Race Endgames** | Exact closed-form `WinsIn` & all-$k$ impossibility theorems for **all** `(c1, c2 : Nat)`: Duke-blocked race wins iff $c_1 \ge 7 \lor c_1 \ge c_2$; open-table race (`Foreign Aid` $+2$) wins iff $\lceil(7-c_1)/2\rceil \le \lceil(7-c_2)/2\rceil$ | `coinRaceDuke_wins`, `coinRaceDuke_cannot_win`, `coinRaceOpen_wins`, `coinRaceOpen_cannot_win` |
 
-## Quick start
-
-Install Lean with elan and clone the project. Elan reads the Lean version from the repository. The catalog command uses Python 3.11 or newer. [Lean installation guide](https://lean-lang.org/install/)
-
-```sh
-git clone https://github.com/aviadr1/game-theory-lean.git
-cd game-theory-lean
-python3 scripts/verify-proofs.py
-python3 scripts/catalog.py list --status formalized --tier 0
-```
-
-**Join with an AI coding agent** (Claude Code, Codex, Cursor, Antigravity — see [JOIN.md](JOIN.md)):
-
-```text
-Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/JOIN.md and AGENTS.md, then run `python3 scripts/catalog.py list --status formalized` and help me pick and complete an open problem.
-```
-
-Open `Games/TicTacToe/Classic.lean` in the Lean editor to experiment with moves. To see the files behind a complete proof submission, follow the subtraction game from its statement to its solution. [Worked proof](Solutions/SubtractionGame/Mod4.lean) · [Contributor guide](CONTRIBUTING.md) · [Agent guide](AGENTS.md)
+</details>
 
 ## ⛳ Simplify proofs & 🛠️ upgrade tooling
 
