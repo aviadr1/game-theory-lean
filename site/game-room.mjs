@@ -61,6 +61,9 @@ for (const group of [
   select.append(options);
 }
 let worker, thinking, prediction, predictionDone, lastDisc, lastFlips;
+let setup;
+const roomIntro = $("room-intro");
+const defaultIntro = roomIntro.textContent;
 let rounds = 0,
   total = 0,
   record = [];
@@ -156,6 +159,7 @@ function mountPlugin() {
     board: boardView,
     actions,
     friend: friend(),
+    setup,
     status: (text) => ($("whose-turn").textContent = text),
     say: (text) => ($("last-action").textContent = text),
     describe: (text) => ($("board-description").textContent = text),
@@ -229,7 +233,7 @@ function reset(keepSeries = false) {
   } else if (game.options) {
     computerChoice = randomChoice(game, -human());
   } else {
-    board = game.start();
+    board = setup?.heaps ? [...setup.heaps] : game.start();
     choose = game.advice ? game.advice.bind(game) : solver(game);
   }
   $("match-name").textContent = game.name;
@@ -572,6 +576,10 @@ function showHint() {
 details.addEventListener("toggle", showHint);
 select.addEventListener("change", () => {
   const url = new URL(location.href);
+  if (setup?.opener) document.querySelector('input[name="gob-opener"][value="computer"]').checked = true;
+  setup = undefined;
+  roomIntro.textContent = defaultIntro;
+  url.searchParams.delete("challenge");
   url.searchParams.set("game", select.value);
   if (location.protocol !== "file:") window.history.replaceState(null, "", url);
   reset();
@@ -579,6 +587,26 @@ select.addEventListener("change", () => {
 for (const control of [opponent, $("human-seat"), $("level")])
   control.addEventListener("change", reset);
 $("restart-game").addEventListener("click", () => reset(over));
-const requested = new URL(location.href).searchParams.get("game");
+const params = new URL(location.href).searchParams;
+const requested = params.get("game");
+if (params.has("challenge")) {
+  // Only restore positions registered for this game. Ordinary matches use their own opening.
+  select.disabled = true;
+  const asset = new URL("./challenge-setups.json", import.meta.url);
+  asset.search = new URL(import.meta.url).search;
+  try {
+    const response = await fetch(asset);
+    if (!response.ok) throw new Error("Missing challenge setups");
+    const presets = await response.json();
+    const preset = presets[params.get("challenge")];
+    if (!games.has(requested) || preset?.game !== requested) throw new Error("Unknown position");
+    setup = preset;
+    roomIntro.textContent = setup.prompt;
+    if (setup.opener) document.querySelector(`input[name="gob-opener"][value="${setup.opener}"]`).checked = true;
+  } catch {
+    roomIntro.textContent = "This challenge position is unavailable. Choose a game below to play a standard match.";
+  }
+  select.disabled = false;
+}
 select.value = games.has(requested) ? requested : "gobblers";
 reset();

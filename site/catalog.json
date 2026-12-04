@@ -48,7 +48,7 @@
    "videos": [],
    "points": 2,
    "art": "catalog/CapSet/Dim2Exact.svg",
-   "play": null,
+   "play": "games.html?game=cap&challenge=CapSet/Dim2Exact",
    "plain": "",
    "math": ""
   },
@@ -73,7 +73,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/CapSet/Dim3Exact.svg",
-   "play": null,
+   "play": "games.html?game=cap-3&challenge=CapSet/Dim3Exact",
    "plain": "",
    "math": ""
   },
@@ -100,7 +100,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/CapSet/Dim4Exact.svg",
-   "play": null,
+   "play": "games.html?game=cap-4&challenge=CapSet/Dim4Exact",
    "plain": "",
    "math": ""
   },
@@ -236,7 +236,7 @@
    "videos": [],
    "points": 100,
    "art": "catalog/Checkers/Draw.svg",
-   "play": null,
+   "play": "games.html?game=checkers&challenge=Checkers/Draw",
    "plain": "",
    "math": ""
   },
@@ -263,7 +263,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/Chess/KQKMateIn10.svg",
-   "play": null,
+   "play": "games.html?game=chess-kqk&challenge=Chess/KQKMateIn10",
    "plain": "",
    "math": ""
   },
@@ -290,7 +290,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/Chess/KRKMateIn16.svg",
-   "play": null,
+   "play": "games.html?game=chess-krk&challenge=Chess/KRKMateIn16",
    "plain": "",
    "math": ""
   },
@@ -315,7 +315,7 @@
    "videos": [],
    "points": 100,
    "art": "catalog/Chess/Value.svg",
-   "play": null,
+   "play": "games.html?game=chess&challenge=Chess/Value",
    "plain": "",
    "math": ""
   },
@@ -342,7 +342,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/Chomp/FirstPlayerWins.svg",
-   "play": null,
+   "play": "games.html?game=chomp&challenge=Chomp/FirstPlayerWins",
    "plain": "",
    "math": ""
   },
@@ -370,7 +370,7 @@
    "videos": [],
    "points": 100,
    "art": "catalog/Chomp/GaleTopElementConjecture.svg",
-   "play": null,
+   "play": "games.html?game=chomp&challenge=Chomp/GaleTopElementConjecture",
    "plain": "",
    "math": ""
   },
@@ -398,7 +398,7 @@
    "videos": [],
    "points": 40,
    "art": "catalog/Chomp/ThreeByNUniqueOpening.svg",
-   "play": null,
+   "play": "games.html?game=chomp&challenge=Chomp/ThreeByNUniqueOpening",
    "plain": "",
    "math": ""
   },
@@ -540,7 +540,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/ConnectFour/Board4x4Draw.svg",
-   "play": null,
+   "play": "games.html?game=drop-practice&challenge=ConnectFour/Board4x4Draw",
    "plain": "",
    "math": ""
   },
@@ -565,7 +565,7 @@
    "videos": [],
    "points": 40,
    "art": "catalog/ConnectFour/Board6x4SecondWins.svg",
-   "play": null,
+   "play": "games.html?game=connect-6x4&challenge=ConnectFour/Board6x4SecondWins",
    "plain": "",
    "math": ""
   },
@@ -591,7 +591,7 @@
    "videos": [],
    "points": 40,
    "art": "catalog/ConnectFour/FirstPlayerWins.svg",
-   "play": null,
+   "play": "games.html?game=drop&challenge=ConnectFour/FirstPlayerWins",
    "plain": "",
    "math": ""
   },
@@ -742,7 +742,7 @@
    "videos": [],
    "points": 100,
    "art": "catalog/Go/Go19.svg",
-   "play": null,
+   "play": "games.html?game=go-19&challenge=Go/Go19",
    "plain": "",
    "math": ""
   },
@@ -769,7 +769,7 @@
    "videos": [],
    "points": 40,
    "art": "catalog/Go/Go5x5.svg",
-   "play": null,
+   "play": "games.html?game=go&challenge=Go/Go5x5",
    "plain": "",
    "math": ""
   },
@@ -794,7 +794,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/GobbletGobblers/FirstPlayerWins.svg",
-   "play": null,
+   "play": "games.html?game=gobblers&challenge=GobbletGobblers/FirstPlayerWins",
    "plain": "",
    "math": ""
   },
@@ -821,7 +821,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/GobbletGobblers/OptimalWinPly.svg",
-   "play": null,
+   "play": "games.html?game=gobblers&challenge=GobbletGobblers/OptimalWinPly",
    "plain": "",
    "math": ""
   },
@@ -872,7 +872,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/Hex/Board3x3Win.svg",
-   "play": null,
+   "play": "games.html?game=hex&challenge=Hex/Board3x3Win",
    "plain": "",
    "math": ""
   },
@@ -899,7 +899,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/Hex/FirstPlayerWins.svg",
-   "play": null,
+   "play": "games.html?game=hex-7&challenge=Hex/FirstPlayerWins",
    "plain": "",
    "math": ""
   },
@@ -924,7 +924,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/Hex/NoDraws.svg",
-   "play": null,
+   "play": "games.html?game=hex-5&challenge=Hex/NoDraws",
    "plain": "",
    "math": ""
   },
@@ -1060,7 +1060,7 @@
    "videos": [],
    "points": 40,
    "art": "catalog/Kalah/Kalah64.svg",
-   "play": null,
+   "play": "games.html?game=kalah-6x4&challenge=Kalah/Kalah64",
    "plain": "",
    "math": ""
   },
@@ -1087,7 +1087,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/Kalah/SmallBoards.svg",
-   "play": null,
+   "play": "games.html?game=sowing&challenge=Kalah/SmallBoards",
    "plain": "",
    "math": ""
   },
@@ -1216,7 +1216,7 @@
    "videos": [],
    "points": 2,
    "art": "catalog/MNK/Board2x2Win.svg",
-   "play": null,
+   "play": "games.html?game=mini&challenge=MNK/Board2x2Win",
    "plain": "",
    "math": ""
   },
@@ -1241,7 +1241,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/MNK/Board4x3Win.svg",
-   "play": null,
+   "play": "games.html?game=wide&challenge=MNK/Board4x3Win",
    "plain": "",
    "math": ""
   },
@@ -1266,7 +1266,7 @@
    "videos": [],
    "points": 2,
    "art": "catalog/MNK/CornerFork.svg",
-   "play": null,
+   "play": "games.html?game=corner-fork&challenge=MNK/CornerFork",
    "plain": "",
    "math": ""
   },
@@ -1291,7 +1291,7 @@
    "videos": [],
    "points": 100,
    "art": "catalog/MNK/Gomoku.svg",
-   "play": null,
+   "play": "games.html?game=gomoku&challenge=MNK/Gomoku",
    "plain": "",
    "math": ""
   },
@@ -1343,7 +1343,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/MNK/TicTacToeDraw.svg",
-   "play": null,
+   "play": "games.html?game=tic-tac-toe&challenge=MNK/TicTacToeDraw",
    "plain": "",
    "math": ""
   },
@@ -1443,7 +1443,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/Nim/Bouton.svg",
-   "play": null,
+   "play": "games.html?game=nim&challenge=Nim/Bouton",
    "plain": "",
    "math": ""
   },
@@ -1468,7 +1468,7 @@
    "videos": [],
    "points": 2,
    "art": "catalog/Nim/TwoEqualHeaps.svg",
-   "play": null,
+   "play": "games.html?game=nim&challenge=Nim/TwoEqualHeaps",
    "plain": "",
    "math": ""
   },
@@ -1493,7 +1493,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/Othello/Othello4.svg",
-   "play": null,
+   "play": "games.html?game=reversi-practice&challenge=Othello/Othello4",
    "plain": "",
    "math": ""
   },
@@ -1518,7 +1518,7 @@
    "videos": [],
    "points": 40,
    "art": "catalog/Othello/Othello6.svg",
-   "play": null,
+   "play": "games.html?game=reversi-6&challenge=Othello/Othello6",
    "plain": "",
    "math": ""
   },
@@ -1543,7 +1543,7 @@
    "videos": [],
    "points": 100,
    "art": "catalog/Othello/Othello8.svg",
-   "play": null,
+   "play": "games.html?game=reversi&challenge=Othello/Othello8",
    "plain": "",
    "math": ""
   },
@@ -1618,7 +1618,7 @@
    "videos": [],
    "points": 100,
    "art": "catalog/RubiksCube/GodsNumber.svg",
-   "play": null,
+   "play": "games.html?game=cube-superflip&challenge=RubiksCube/GodsNumber",
    "plain": "",
    "math": ""
   },
@@ -1669,7 +1669,7 @@
    "videos": [],
    "points": 2,
    "art": "catalog/RubiksCube/PreserveCrossEdge.svg",
-   "play": null,
+   "play": "games.html?game=cube-cross&challenge=RubiksCube/PreserveCrossEdge",
    "plain": "",
    "math": ""
   },
@@ -1694,7 +1694,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/RubiksCube/SingleCornerTwist.svg",
-   "play": null,
+   "play": "games.html?game=cube-corner-twist&challenge=RubiksCube/SingleCornerTwist",
    "plain": "",
    "math": ""
   },
@@ -1719,7 +1719,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/RubiksCube/SingleEdgeFlip.svg",
-   "play": null,
+   "play": "games.html?game=cube-edge-flip&challenge=RubiksCube/SingleEdgeFlip",
    "plain": "",
    "math": ""
   },
@@ -1744,7 +1744,7 @@
    "videos": [],
    "points": 40,
    "art": "catalog/RubiksCube/SuperflipTwenty.svg",
-   "play": null,
+   "play": "games.html?game=cube-superflip&challenge=RubiksCube/SuperflipTwenty",
    "plain": "",
    "math": ""
   },
@@ -1769,7 +1769,7 @@
    "videos": [],
    "points": 5,
    "art": "catalog/RubiksCube/TwoEdgeSwap.svg",
-   "play": null,
+   "play": "games.html?game=cube-edge-swap&challenge=RubiksCube/TwoEdgeSwap",
    "plain": "",
    "math": ""
   },
@@ -1908,7 +1908,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/SpragueGrundy/Theorem.svg",
-   "play": null,
+   "play": "games.html?game=grundy-sum&challenge=SpragueGrundy/Theorem",
    "plain": "",
    "math": ""
   },
@@ -1989,7 +1989,7 @@
    "videos": [],
    "points": 2,
    "art": "catalog/SubtractionGame/Bachet.svg",
-   "play": null,
+   "play": "games.html?game=bachet&challenge=SubtractionGame/Bachet",
    "plain": "",
    "math": ""
   },
@@ -2016,7 +2016,7 @@
    "videos": [],
    "points": 2,
    "art": "catalog/SubtractionGame/Mod4.svg",
-   "play": null,
+   "play": "games.html?game=takeaway&challenge=SubtractionGame/Mod4",
    "plain": "",
    "math": ""
   },
@@ -2043,7 +2043,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/SylverCoinage/HutchingsTheorem.svg",
-   "play": null,
+   "play": "games.html?game=sylver-open&challenge=SylverCoinage/HutchingsTheorem",
    "plain": "",
    "math": ""
   },
@@ -2070,7 +2070,7 @@
    "videos": [],
    "points": 100,
    "art": "catalog/SylverCoinage/NoCompositeWinningOpening.svg",
-   "play": null,
+   "play": "games.html?game=sylver-open&challenge=SylverCoinage/NoCompositeWinningOpening",
    "plain": "",
    "math": ""
   },
@@ -2098,7 +2098,7 @@
    "videos": [],
    "points": 100,
    "art": "catalog/SylverCoinage/Opening16.svg",
-   "play": null,
+   "play": "games.html?game=sylver-open&challenge=SylverCoinage/Opening16",
    "plain": "",
    "math": ""
   },
@@ -2347,7 +2347,7 @@
    "videos": [],
    "points": 15,
    "art": "catalog/Wythoff/BeattyCharacterization.svg",
-   "play": null,
+   "play": "games.html?game=wythoff&challenge=Wythoff/BeattyCharacterization",
    "plain": "",
    "math": ""
   },
@@ -2372,7 +2372,7 @@
    "videos": [],
    "points": 2,
    "art": "catalog/Wythoff/Cold12.svg",
-   "play": null,
+   "play": "games.html?game=wythoff&challenge=Wythoff/Cold12",
    "plain": "",
    "math": ""
   }

@@ -277,7 +277,7 @@ function trainer(kind, target) {
         if (me !== mounts) return;
         table = eg.table(kind);
         const starts = eg.hardestStarts(table);
-        const [wk, wp, bk] = starts[Math.floor(Math.random() * starts.length)];
+        const [wk, wp, bk] = view.setup ? starts[0] : starts[Math.floor(Math.random() * starts.length)];
         const board = Array(64).fill(null);
         board[wk] = "K";
         board[wp] = piece;

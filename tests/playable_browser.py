@@ -1,4 +1,5 @@
 """Exercise the published (revision-stamped) controls and worker in a real browser."""
+import json
 import os
 import sys
 from functools import partial
@@ -24,6 +25,56 @@ def check(page, base):
     workers = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("worker", lambda worker: workers.append(worker.url))
+    page.goto(base + "?game=Nim#ladder")
+    mirror = page.locator('[data-id="Nim/TwoEqualHeaps"]')
+    mirror.get_by_role("button", expanded=False).click()
+    mirror.get_by_role("link", name="Play this position").click()
+    piles = page.locator("#board-cells span")
+    expect(piles).to_have_text(["Pile 1 · 4", "Pile 2 · 4"])
+    expect(page.locator("#room-intro")).to_contain_text("two equal heaps")
+    page.get_by_role("button", name="Take 2 from pile 1", exact=True).click()
+    expect(piles).to_have_text(["Pile 1 · 2", "Pile 2 · 2"])
+    page.locator("#restart-game").click()
+    expect(piles).to_have_text(["Pile 1 · 4", "Pile 2 · 4"])
+    page.reload()
+    expect(piles).to_have_text(["Pile 1 · 4", "Pile 2 · 4"])
+    page.select_option("#game-choice", "takeaway")
+    page.select_option("#game-choice", "nim")
+    expect(piles).to_have_text(["Pile 1 · 3", "Pile 2 · 4", "Pile 3 · 5"])
+    assert "challenge=" not in page.url
+
+    setups = json.loads((ROOT / "site/challenge-setups.json").read_text())
+    catalog = json.loads((ROOT / "site/catalog.json").read_text())
+    links = {p["id"]: p["play"] for p in catalog["problems"]}
+    game_ids = page.locator("#game-choice option").evaluate_all("options => options.map(o => o.value)")
+    for pid, setup in setups.items():
+        assert setup["game"] in game_ids and setup["prompt"].strip(), pid
+        assert links[pid] == f"games.html?game={setup['game']}&challenge={pid}", pid
+
+    page.goto(base + links["GobbletGobblers/OptimalWinPly"])
+    expect(page.get_by_role("radio", name="Me", exact=True)).to_be_checked()
+    expect(page.locator("#gob-grid .gob-piece")).to_have_count(0)
+    page.goto(base + links["MNK/CornerFork"])
+    expect(page.locator("#board-cells button")).to_have_count(9)
+    assert page.locator("#board-cells button").all_text_contents() == ["X", "O", "", "", "X", "", "", "", "O"]
+    page.goto(base + links["RubiksCube/PreserveCrossEdge"])
+    page.get_by_role("button", name="Front face half turn").click()
+    expect(page.locator("#whose-turn")).to_have_text("Solved, edge never moved!")
+    page.goto(base + links["Chess/KQKMateIn10"])
+    expect(page.locator("#whose-turn")).to_have_text("Your move · 10 left")
+    squares = page.locator(".chess-sq:has(.chess-piece)")
+    initial = squares.evaluate_all("squares => squares.map(s => s.getAttribute('aria-label'))")
+    page.locator("#restart-game").click()
+    expect(page.locator("#whose-turn")).to_have_text("Your move · 10 left")
+    assert len(initial) == 3
+    assert initial == squares.evaluate_all("squares => squares.map(s => s.getAttribute('aria-label'))")
+    page.goto(base + links["SylverCoinage/Opening16"])
+    expect(page.locator("#whose-turn")).to_have_text("Your turn · Player 2")
+    expect(page.locator("#board-description")).to_contain_text("Named: 16.")
+    expect(page.locator('#board-cells [data-cell="31"]')).to_have_attribute("aria-disabled", "true")
+    page.goto(base + "games.html?game=takeaway&challenge=Nim/TwoEqualHeaps")
+    expect(page.locator("#room-intro")).to_contain_text("unavailable")
+    expect(piles).to_have_text(["Pile 1 · 13"])
     page.goto(base)
     page.get_by_role("link", name="Play Gobblers").click()
     expect(page.locator("#game-choice")).to_have_value("gobblers")

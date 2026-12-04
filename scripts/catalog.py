@@ -25,6 +25,7 @@ import re
 import sys
 import tomllib
 import xml.etree.ElementTree as ET
+from functools import cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -65,8 +66,21 @@ PLAY_RE = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*|index\.html#[\w-]+")
 SITE = "https://aviadr1.github.io/game-theory-lean/"
 
 
-def play_url(play: str) -> str:
-    return play if play.startswith("index.html") else f"games.html?game={play}"
+@cache
+def challenge_setups() -> dict:
+    return json.loads((ROOT / "site/challenge-setups.json").read_text())
+
+
+def play_url(entry: dict) -> str | None:
+    setup = challenge_setups().get(entry["id"])
+    if setup:
+        return f"games.html?game={setup['game']}&challenge={entry['id']}"
+    play = entry.get("play")
+    if play:
+        return play if play.startswith("index.html") else f"games.html?game={play}"
+    return None
+
+
 VIDEO_FIELDS = {"url": str, "title": str, "by": list, "tool": str}
 
 # ------------------------------------------------------------------ scoring
@@ -370,8 +384,9 @@ def gen_problems_md(entries: list[dict]) -> str:
             for v in e.get("videos", []):
                 who += f" · [🎬]({v['url']})"
             lit = "📖" if e["literature"] == "known" else "❓"
-            if e.get("play"):
-                link += f" · [▶ play]({SITE}{play_url(e['play'])})"
+            if url := play_url(e):
+                label = "Play this position" if e["id"] in challenge_setups() else "Explore game"
+                link += f" · [{label}]({SITE}{url})"
             guide = ""
             if e.get("plain"):
                 guide += f"<br>{md_escape(e['plain'].strip())}"
@@ -501,7 +516,7 @@ def gen_site_json(entries: list[dict]) -> str:
         "ai_assisted": e["ai_assisted"], "videos": e.get("videos", []),
         "points": POINTS_SOLVE[e["tier"]],
         "art": f"catalog/{e['id']}.svg" if art_file(e["id"]).exists() else None,
-        "play": play_url(e["play"]) if e.get("play") else None,
+        "play": play_url(e),
         "plain": e.get("plain", "").strip(),
         "math": e.get("math", "").strip(),
     } for e in entries]

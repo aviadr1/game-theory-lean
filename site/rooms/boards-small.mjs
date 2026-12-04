@@ -157,7 +157,9 @@ export const sylverOpen = {
     return duel(view, {
       id: "sylver-open",
       sides: { 1: "Player 1", "-1": "Player 2" },
-      start: sylverStart,
+      start: () => view.setup?.openingNumber
+        ? sylverPlay(sylverStart(), view.setup.openingNumber)
+        : sylverStart(),
       turn: (s) => s.turn,
       moves: sylverLegal,
       play: sylverPlay,
