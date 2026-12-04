@@ -11,6 +11,9 @@ from catalog import GENERATED, ID_RE
 
 KINDS = ("formalization", "solution", "golf", "tooling", "video", "seed")
 SEED_DIRS = ("Games/", "Problems/", "Solutions/", "catalog/")
+# Reader-facing guide fields: where to play the challenge and how to explain it. A seed may
+# fill or revise these on existing entries, because they change no statement or credit.
+GUIDE_FIELDS = {"play", "plain", "math"}
 
 
 def git(*args):
@@ -49,13 +52,20 @@ def check_seed(goal, base, head, diff, paths):
     """A maintainer-approved batch of new games, statements, solutions and proposals.
 
     A seed may only add files, so it cannot rewrite an accepted statement, change the
-    rules under an existing statement, edit credits or videos, or carry tooling.
+    rules under an existing statement, edit credits or videos, or carry tooling. The one
+    exception: it may fill the guide fields (GUIDE_FIELDS) of existing catalog entries.
     """
     extra = {p for p in paths if not (p.startswith(SEED_DIRS) or p == "Games.lean")}
     if extra:
         raise ValueError("A seed adds games and problems only; send these separately: " +
                          ", ".join(sorted(extra)))
-    changed = {p for p in paths if p != "Games.lean" and diff[p] != "A"}
+    def guide_only(path):
+        if not (path.startswith("catalog/") and path.endswith(".toml") and diff[path] == "M"):
+            return False
+        old, new = tomllib.loads(content(base, path)), tomllib.loads(content(head, path))
+        return {k for k in old.keys() | new.keys() if old.get(k) != new.get(k)} <= GUIDE_FIELDS
+
+    changed = {p for p in paths if p != "Games.lean" and diff[p] != "A" and not guide_only(p)}
     if changed:
         raise ValueError("A seed only adds new files; it changes " + ", ".join(sorted(changed)))
     if "Games.lean" in paths:
