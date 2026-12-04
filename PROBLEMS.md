@@ -2,7 +2,7 @@
 
 # Problem catalog
 
-**56 problems** — 💡 proposed: 31 · 📜 open: 20 · ✅ solved: 5 · ❌ disproved: 0
+**74 problems** — 💡 proposed: 30 · 📜 open: 39 · ✅ solved: 5 · ❌ disproved: 0
 
 Statuses: 💡 *proposed* (informal; formalizing it is a contribution), 📜 *open* (frozen Lean statement, waiting for a proof), ✅ *solved*, ❌ *disproved*. Literature: 📖 the answer is known (but may never have been machine-checked), ❓ the answer is not known.
 
@@ -20,18 +20,23 @@ Settle every formalized problem of a game to earn 🏁 *Board Cleared*.
 | UnstableUnicorns | `███░░░░░░░` | 1 | 1 | 1 |
 | MNK | `██░░░░░░░░` | 1 | 3 | 0 |
 | RubiksCube | `░░░░░░░░░░` | 0 | 7 | 0 |
+| CapSet | `░░░░░░░░░░` | 0 | 4 | 0 |
+| KInARow | `░░░░░░░░░░` | 0 | 4 | 0 |
 | Chess | `░░░░░░░░░░` | 0 | 0 | 3 |
+| Chomp | `░░░░░░░░░░` | 0 | 3 | 0 |
+| Coup | `░░░░░░░░░░` | 0 | 1 | 2 |
 | Othello | `░░░░░░░░░░` | 0 | 3 | 0 |
-| Coup | `░░░░░░░░░░` | 0 | 0 | 2 |
+| SylverCoinage | `░░░░░░░░░░` | 0 | 3 | 0 |
 | ExplodingKittens | `░░░░░░░░░░` | 0 | 0 | 2 |
 | Go | `░░░░░░░░░░` | 0 | 0 | 2 |
 | Hex | `░░░░░░░░░░` | 0 | 0 | 2 |
 | Kalah | `░░░░░░░░░░` | 0 | 0 | 2 |
+| KuhnPoker3 | `░░░░░░░░░░` | 0 | 2 | 0 |
 | RockPaperScissors | `░░░░░░░░░░` | 0 | 2 | 0 |
+| Sprouts | `░░░░░░░░░░` | 0 | 2 | 0 |
 | Uno | `░░░░░░░░░░` | 0 | 0 | 2 |
 | Carcassonne | `░░░░░░░░░░` | 0 | 0 | 1 |
 | Checkers | `░░░░░░░░░░` | 0 | 0 | 1 |
-| Chomp | `░░░░░░░░░░` | 0 | 0 | 1 |
 | Codenames | `░░░░░░░░░░` | 0 | 0 | 1 |
 | ConnectFour | `░░░░░░░░░░` | 0 | 1 | 0 |
 | KuhnPoker | `░░░░░░░░░░` | 0 | 0 | 1 |
@@ -62,11 +67,11 @@ Settle every formalized problem of a game to earn 🏁 *Board Cleared*.
 
 | Problem | Status | Category | Lit. | Solved by |
 |---|---|---|---|---|
-| Chomp on any rectangle larger than 1×1 is a first-player win<br>[`Chomp/FirstPlayerWins`](catalog/Chomp/FirstPlayerWins.toml) | 💡 proposed | `forced-lines` | 📖 |  |
 | Codenames: turn economy and catch-up thresholds<br>[`Codenames/CatchUp`](catalog/Codenames/CatchUp.toml) | 💡 proposed | `combinatorics` | ❓ |  |
 | Coup: equilibrium of the single-claim challenge subgame<br>[`Coup/ChallengeEquilibrium`](catalog/Coup/ChallengeEquilibrium.toml) | 💡 proposed | `imperfect-information` | ❓ |  |
 | Solve Kalah(m,n) for small m, n<br>[`Kalah/SmallBoards`](catalog/Kalah/SmallBoards.toml) | 💡 proposed | `certified-solver` | 📖 |  |
 | UNO: playing out a single-colour-or-number hand<br>[`Uno/OpenHandPlayout`](catalog/Uno/OpenHandPlayout.toml) | 💡 proposed | `combinatorics` | 📖 |  |
+| Chomp on any rectangle larger than 1×1 is a first-player win<br>[`Chomp/FirstPlayerWins`](catalog/Chomp/FirstPlayerWins.toml) · [statement](Problems/Chomp/FirstPlayerWins.lean) | 📜 open | `forced-lines` | 📖 |  |
 | Cockroach Poker: every equilibrium bluffs exactly half the time<br>[`CockroachPoker/BluffRateUnique`](catalog/CockroachPoker/BluffRateUnique.toml) · [statement](Problems/CockroachPoker/BluffRateUnique.lean) | 📜 open | `imperfect-information` | 📖 |  |
 | Bouton's theorem: the player to move loses Nim iff the nim-sum is 0<br>[`Nim/Bouton`](catalog/Nim/Bouton.toml) · [statement](Problems/Nim/Bouton.lean) | 📜 open | `forced-lines` | 📖 |  |
 | The uniform equilibrium of rock–paper–scissors is unique<br>[`RockPaperScissors/UniqueEquilibrium`](catalog/RockPaperScissors/UniqueEquilibrium.toml) · [statement](Problems/RockPaperScissors/UniqueEquilibrium.lean) | 📜 open | `imperfect-information` | 📖 |  |
@@ -97,8 +102,12 @@ Settle every formalized problem of a game to earn 🏁 *Board Cleared*.
 | Ticket to Ride: how many trains to block a ticket?<br>[`TicketToRide/CutThreshold`](catalog/TicketToRide/CutThreshold.toml) | 💡 proposed | `combinatorics` | ❓ |  |
 | Unstable Unicorns / Here to Slay: reaction stacks always resolve<br>[`UnstableUnicorns/DeadlockFreedom`](catalog/UnstableUnicorns/DeadlockFreedom.toml) | 💡 proposed | `combinatorics` | ❓ |  |
 | One Night Ultimate Werewolf: which roles can be pinned down?<br>[`Werewolf/RoleIdentifiability`](catalog/Werewolf/RoleIdentifiability.toml) | 💡 proposed | `imperfect-information` | ❓ |  |
+| Standard SET cap set bound: maximum cap set in F_3^4 has size exactly 20<br>[`CapSet/Dim4Exact`](catalog/CapSet/Dim4Exact.toml) · [statement](Problems/CapSet/Dim4Exact.lean) | 📜 open | `combinatorics` | 📖 |  |
+| Non-product symmetric Aumann Correlated Equilibrium in 3-player Coup! Standoff<br>[`Coup/ThreePlayerCorrelatedEq`](catalog/Coup/ThreePlayerCorrelatedEq.toml) · [statement](Problems/Coup/ThreePlayerCorrelatedEq.lean) | 📜 open | `imperfect-information` | 📖 |  |
+| Hales–Jewett Theorem: Breaker wins 9-in-a-row on the infinite grid Z^2<br>[`KInARow/BreakerWins9`](catalog/KInARow/BreakerWins9.toml) · [statement](Problems/KInARow/BreakerWins9.lean) | 📜 open | `combinatorics` | 📖 |  |
 | Strategy stealing: no m,n,k-game is a second-player win<br>[`MNK/StrategyStealing`](catalog/MNK/StrategyStealing.toml) · [statement](Problems/MNK/StrategyStealing.lean) | 📜 open | `forced-lines` | 📖 |  |
 | 4×4 Othello is a second-player win<br>[`Othello/Othello4`](catalog/Othello/Othello4.toml) · [statement](Problems/Othello/Othello4.lean) | 📜 open | `certified-solver` | 📖 |  |
+| Hutchings's Theorem: every prime p ≥ 5 is a winning opening in Sylver Coinage<br>[`SylverCoinage/HutchingsTheorem`](catalog/SylverCoinage/HutchingsTheorem.toml) · [statement](Problems/SylverCoinage/HutchingsTheorem.lean) | 📜 open | `forced-lines` | 📖 |  |
 | Gobblet Gobblers: the first player wins in exactly 13 plies<br>[`GobbletGobblers/OptimalWinPly`](catalog/GobbletGobblers/OptimalWinPly.toml) · [statement](Problems/GobbletGobblers/OptimalWinPly.lean) · [proof](Solutions/GobbletGobblers/OptimalWinPly.lean) | ✅ solved | `certified-solver` | 📖 | @aviadr1 |
 
 ## Tier 3 — 🟠 Frontier · 40 points per solve
@@ -110,7 +119,12 @@ Settle every formalized problem of a game to earn 🏁 *Board Cleared*.
 | Kalah(6,4) is a first-player win<br>[`Kalah/Kalah64`](catalog/Kalah/Kalah64.toml) | 💡 proposed | `certified-solver` | 📖 |  |
 | Splendor: the fastest possible race to 15 points<br>[`Splendor/FifteenPointRace`](catalog/Splendor/FifteenPointRace.toml) | 💡 proposed | `certified-solver` | ❓ |  |
 | UNO is hard, even for a single player<br>[`Uno/SinglePlayerNPComplete`](catalog/Uno/SinglePlayerNPComplete.toml) | 💡 proposed | `combinatorics` | 📖 |  |
+| Six-dimensional cap set bound: maximum cap set in F_3^6 has size exactly 112<br>[`CapSet/Dim6Exact`](catalog/CapSet/Dim6Exact.toml) · [statement](Problems/CapSet/Dim6Exact.lean) | 📜 open | `certified-solver` | 📖 |  |
+| 3×n Chomp has a unique winning opening move for every n ≥ 1<br>[`Chomp/ThreeByNUniqueOpening`](catalog/Chomp/ThreeByNUniqueOpening.toml) · [statement](Problems/Chomp/ThreeByNUniqueOpening.lean) | 📜 open | `forced-lines` | 📖 |  |
 | Connect Four (7×6) is a first-player win<br>[`ConnectFour/FirstPlayerWins`](catalog/ConnectFour/FirstPlayerWins.toml) · [statement](Problems/ConnectFour/FirstPlayerWins.lean) | 📜 open | `certified-solver` | 📖 |  |
+| Zetters' / Brouwer's Theorem: Breaker wins 8-in-a-row on Z^2 (no pairing exists)<br>[`KInARow/BreakerWins8`](catalog/KInARow/BreakerWins8.toml) · [statement](Problems/KInARow/BreakerWins8.lean) | 📜 open | `certified-solver` | 📖 |  |
+| Exact rational behavioral Nash equilibrium in 3-player 4-card Kuhn Poker<br>[`KuhnPoker3/ExactNashEquilibrium`](catalog/KuhnPoker3/ExactNashEquilibrium.toml) · [statement](Problems/KuhnPoker3/ExactNashEquilibrium.lean) | 📜 open | `imperfect-information` | 📖 |  |
+| Breakdown of minimax interchangeability in 3-player zero-sum Kuhn Poker<br>[`KuhnPoker3/NonInterchangeableNash`](catalog/KuhnPoker3/NonInterchangeableNash.toml) · [statement](Problems/KuhnPoker3/NonInterchangeableNash.lean) | 📜 open | `imperfect-information` | 📖 |  |
 | 6×6 Othello is a second-player win<br>[`Othello/Othello6`](catalog/Othello/Othello6.toml) · [statement](Problems/Othello/Othello6.lean) | 📜 open | `certified-solver` | 📖 |  |
 | 2×2×2 cube: God's number is 11 (half-turn metric)<br>[`RubiksCube/PocketGodsNumber`](catalog/RubiksCube/PocketGodsNumber.toml) · [statement](Problems/RubiksCube/PocketGodsNumber.lean) | 📜 open | `certified-solver` | 📖 |  |
 | The superflip needs at least 20 face turns<br>[`RubiksCube/SuperflipTwenty`](catalog/RubiksCube/SuperflipTwenty.toml) · [statement](Problems/RubiksCube/SuperflipTwenty.lean) | 📜 open | `certified-solver` | 📖 |  |
@@ -122,9 +136,18 @@ Settle every formalized problem of a game to earn 🏁 *Board Cleared*.
 | Checkers (8×8 English draughts) is a draw<br>[`Checkers/Draw`](catalog/Checkers/Draw.toml) | 💡 proposed | `certified-solver` | 📖 |  |
 | Chess: is it a win for White, a draw, or a win for Black?<br>[`Chess/Value`](catalog/Chess/Value.toml) | 💡 proposed | `certified-solver` | ❓ |  |
 | Go (19×19): who wins with optimal play?<br>[`Go/Go19`](catalog/Go/Go19.toml) | 💡 proposed | `certified-solver` | ❓ |  |
+| Beat Ellenberg–Gijswijt: prove cap sets in F_3^n have size O(2.755^n)<br>[`CapSet/AsymptoticBelowEG`](catalog/CapSet/AsymptoticBelowEG.toml) · [statement](Problems/CapSet/AsymptoticBelowEG.lean) | 📜 open | `combinatorics` | ❓ |  |
+| Break the F_3^7 cap set upper bound: prove r_3(7) ≤ 287 (or exhibit a 288-cap)<br>[`CapSet/Dim7UpperBound`](catalog/CapSet/Dim7UpperBound.toml) · [statement](Problems/CapSet/Dim7UpperBound.lean) | 📜 open | `combinatorics` | ❓ |  |
+| Gale's Top-Element Conjecture: biting only the far corner (m-1, n-1) always loses for m, n ≥ 3<br>[`Chomp/GaleTopElementConjecture`](catalog/Chomp/GaleTopElementConjecture.toml) · [statement](Problems/Chomp/GaleTopElementConjecture.lean) | 📜 open | `forced-lines` | ❓ |  |
+| Open problem: Breaker wins Maker–Breaker 6-in-a-row on the infinite grid Z^2<br>[`KInARow/BreakerWins6`](catalog/KInARow/BreakerWins6.toml) · [statement](Problems/KInARow/BreakerWins6.lean) | 📜 open | `combinatorics` | ❓ |  |
+| Open problem: Breaker wins Maker–Breaker 7-in-a-row on the infinite grid Z^2<br>[`KInARow/BreakerWins7`](catalog/KInARow/BreakerWins7.toml) · [statement](Problems/KInARow/BreakerWins7.lean) | 📜 open | `combinatorics` | ❓ |  |
 | Freestyle gomoku (15×15, five or more) is a first-player win<br>[`MNK/Gomoku`](catalog/MNK/Gomoku.toml) · [statement](Problems/MNK/Gomoku.lean) | 📜 open | `certified-solver` | 📖 |  |
 | 8×8 Othello is a draw<br>[`Othello/Othello8`](catalog/Othello/Othello8.toml) · [statement](Problems/Othello/Othello8.lean) | 📜 open | `certified-solver` | 📖 |  |
 | God's number is 20: every cube position is solvable in ≤ 20 face turns<br>[`RubiksCube/GodsNumber`](catalog/RubiksCube/GodsNumber.toml) · [statement](Problems/RubiksCube/GodsNumber.lean) | 📜 open | `certified-solver` | 📖 |  |
+| Resolve n = 63-spot Sprouts (smallest unresolved starting position)<br>[`Sprouts/Sprouts63`](catalog/Sprouts/Sprouts63.toml) · [statement](Problems/Sprouts/Sprouts63.lean) | 📜 open | `certified-solver` | ❓ |  |
+| The Sprouts Conjecture: Player 1 wins n-spot Sprouts iff n ≡ 3, 4, or 5 (mod 6)<br>[`Sprouts/SproutsConjecture`](catalog/Sprouts/SproutsConjecture.toml) · [statement](Problems/Sprouts/SproutsConjecture.lean) | 📜 open | `combinatorics` | ❓ |  |
+| Are all composite openings losing in Sylver Coinage?<br>[`SylverCoinage/NoCompositeWinningOpening`](catalog/SylverCoinage/NoCompositeWinningOpening.toml) · [statement](Problems/SylverCoinage/NoCompositeWinningOpening.lean) | 📜 open | `forced-lines` | ❓ |  |
+| Conway's $1,000 Prize Problem: resolve opening move 16 in Sylver Coinage<br>[`SylverCoinage/Opening16`](catalog/SylverCoinage/Opening16.toml) · [statement](Problems/SylverCoinage/Opening16.lean) | 📜 open | `forced-lines` | ❓ |  |
 
 ## Infrastructure wanted
 
@@ -132,7 +155,7 @@ Building these unlocks the problems listed next to them.
 
 | Needed | Unlocks |
 |---|---|
-| rules formalization | `Checkers/Draw`, `Chomp/FirstPlayerWins`, `Hex/FirstPlayerWins`, `Hex/NoDraws`, `Kalah/Kalah64`, `Kalah/SmallBoards`, `Taki/OpenHandSolver` |
+| rules formalization | `Checkers/Draw`, `Hex/FirstPlayerWins`, `Hex/NoDraws`, `Kalah/Kalah64`, `Kalah/SmallBoards`, `Taki/OpenHandSolver` |
 | chess rules formalization | `Chess/KQKMateIn10`, `Chess/KRKMateIn16`, `Chess/Value` |
 | extensive-form games with information sets | `CockroachPoker/Cascade`, `Coup/HonestPlayIsExploitable`, `KuhnPoker/Value` |
 | Go rules formalization (superko, scoring) | `Go/Go19`, `Go/Go5x5` |
@@ -153,4 +176,4 @@ Points and achievements are explained in [RULES.md](RULES.md).
 
 | # | Player | Rank | Points | Solved | Videos | Formalized | Proposed | Achievements |
 |---:|---|---|---:|---:|---:|---:|---:|---|
-| 1 | @aviadr1 | ♝ Bishop | 52 | 5 | 0 | 4 | 14 | 🩸 🪜 📐 🧭 🎲 🔭 |
+| 1 | @aviadr1 | ♜ Rook | 109 | 5 | 0 | 23 | 14 | 🩸 🪜 📐 🧭 🎲 🔭 |

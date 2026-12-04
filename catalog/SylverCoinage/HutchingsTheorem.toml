@@ -1,0 +1,15 @@
+title = "Hutchings's Theorem: every prime p ≥ 5 is a winning opening in Sylver Coinage"
+category = "forced-lines"
+tier = 2
+status = "formalized"
+literature = "known"
+references = ["E. R. Berlekamp, J. H. Conway, R. K. Guy, 'Winning Ways for Your Mathematical Plays', Vol. 3."]
+needs = []
+formalized_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+Opening with any prime p ≥ 5 wins Sylver Coinage by a non-constructive
+strategy-stealing argument via the Frobenius number p*q - p - q. Finding an
+explicit constructive strategy for p = 5 or 7 remains open.
+"""

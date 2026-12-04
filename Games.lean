@@ -14,4 +14,11 @@ import Games.RockPaperScissors.Rules
 import Games.RubiksCube.Moves
 import Games.SubtractionGame.Rules
 import Games.TicTacToe.Classic
+import Games.Coup.ThreePlayer
+import Games.CapSet.Rules
+import Games.Chomp.Rules
+import Games.SylverCoinage.Rules
+import Games.Sprouts.Rules
+import Games.KInARow.Rules
+import Games.KuhnPoker3.Rules
 import Games.UnstableUnicorns.NeighWar

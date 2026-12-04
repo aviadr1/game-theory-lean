@@ -1,6 +1,95 @@
 {
  "problems": [
   {
+   "id": "CapSet/AsymptoticBelowEG",
+   "game": "CapSet",
+   "title": "Beat Ellenberg–Gijswijt: prove cap sets in F_3^n have size O(2.755^n)",
+   "category": "combinatorics",
+   "tier": 4,
+   "status": "formalized",
+   "literature": "open",
+   "description": "Ellenberg and Gijswijt proved r_3(n) = O(c^n) with base c ≈ 2.7551046. Tightening\nthe exponential base strictly below 2.7551 (stated purely in Nat arithmetic as\n1000^n * |S| ≤ C * 2755^n) is a major open problem in additive combinatorics.",
+   "references": [
+    "J. S. Ellenberg, D. Gijswijt, 'On large subsets of F_q^n with no three-term arithmetic progression', Ann. of Math. 185 (2017)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [
+    "aviadr1"
+   ],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 100
+  },
+  {
+   "id": "CapSet/Dim4Exact",
+   "game": "CapSet",
+   "title": "Standard SET cap set bound: maximum cap set in F_3^4 has size exactly 20",
+   "category": "combinatorics",
+   "tier": 2,
+   "status": "formalized",
+   "literature": "known",
+   "description": "An explicit 20-card cap set in F_3^4 (two paraboloids plus two apex points) is\nalready kernel-verified in Games/CapSet/Rules.lean. The challenge is proving the\nmatching upper bound NoCapSet 4 21 (e.g. via affine symmetry reduction or a\nverified SAT/DRAT certificate).",
+   "references": [
+    "G. Pellegrino, 'Sul massimo ordine delle calotte in S_{4,3}', Le Matematiche 25 (1970)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [
+    "aviadr1"
+   ],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 15
+  },
+  {
+   "id": "CapSet/Dim6Exact",
+   "game": "CapSet",
+   "title": "Six-dimensional cap set bound: maximum cap set in F_3^6 has size exactly 112",
+   "category": "certified-solver",
+   "tier": 3,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Dimension 6 is the largest dimension where the exact maximum cap set size\nr_3(6) = 112 is known. It was established via computer search and has never been\nformally verified in Lean — an ideal benchmark for verified SAT/DRAT or\nsymmetry-quotiented certificate checkers.",
+   "references": [
+    "A. Potechin, 'Maximal caps in AG(6, 3)', Des. Codes Cryptogr. 46 (2008)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [
+    "aviadr1"
+   ],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 40
+  },
+  {
+   "id": "CapSet/Dim7UpperBound",
+   "game": "CapSet",
+   "title": "Break the F_3^7 cap set upper bound: prove r_3(7) ≤ 287 (or exhibit a 288-cap)",
+   "category": "combinatorics",
+   "tier": 4,
+   "status": "formalized",
+   "literature": "open",
+   "description": "Dimension 7 is the smallest unresolved cap set dimension, with best-known bounds\n236 ≤ r_3(7) ≤ 288. Proving NoCapSet 7 288 sets a new world record upper bound;\na disproof exhibits a 288-cap and solves r_3(7) = 288.",
+   "references": [
+    "A. R. Calderbank, P. C. Fishburn, 'Maximal three-independent subsets of {0,1,2}^n', Des. Codes Cryptogr. 4 (1994).",
+    "H. R. Thackeray, 'A new upper bound on the size of a cap set in AG(7, 3)', arXiv:2206.09804 (2022)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [
+    "aviadr1"
+   ],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 100
+  },
+  {
    "id": "Carcassonne/MeepleLock",
    "game": "Carcassonne",
    "title": "Carcassonne: farms, merges and meeple locks",
@@ -116,21 +205,67 @@
    "title": "Chomp on any rectangle larger than 1×1 is a first-player win",
    "category": "forced-lines",
    "tier": 1,
-   "status": "proposed",
+   "status": "formalized",
    "literature": "known",
-   "description": "The textbook strategy-stealing argument, in a setting simple enough to formalize\nfrom scratch. Fun twist: the winning strategy is unknown for general rectangles.",
+   "description": "The textbook strategy-stealing argument, formalized on Games/Chomp/Rules.lean\n(with 1×1 and 2×2 sanity checks verified). Fun twist: the winning strategy is\nunknown for general rectangles.",
    "references": [
     "D. Gale, 'A curious Nim-type game', Amer. Math. Monthly 81 (1974)."
    ],
-   "needs": [
-    "rules formalization"
-   ],
+   "needs": [],
    "solved_by": [],
    "proposed_by": [],
-   "formalized_by": [],
+   "formalized_by": [
+    "aviadr1"
+   ],
    "ai_assisted": "",
    "videos": [],
    "points": 5
+  },
+  {
+   "id": "Chomp/GaleTopElementConjecture",
+   "game": "Chomp",
+   "title": "Gale's Top-Element Conjecture: biting only the far corner (m-1, n-1) always loses for m, n ≥ 3",
+   "category": "forced-lines",
+   "tier": 4,
+   "status": "formalized",
+   "literature": "open",
+   "description": "Open problem in combinatorial game theory: on any rectangular m×n Chomp board\nwith m, n ≥ 3, eating only the single furthest corner (m-1, n-1) is conjectured\nnever to be a winning opening move.",
+   "references": [
+    "D. Gale, 'A curious Nim-type game', Amer. Math. Monthly 81 (1974).",
+    "A. E. Brouwer et al., 'On three-rowed Chomp', Integers 5 (2005)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [
+    "aviadr1"
+   ],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 100
+  },
+  {
+   "id": "Chomp/ThreeByNUniqueOpening",
+   "game": "Chomp",
+   "title": "3×n Chomp has a unique winning opening move for every n ≥ 1",
+   "category": "forced-lines",
+   "tier": 3,
+   "status": "formalized",
+   "literature": "known",
+   "description": "David Gale (1974) asked whether rectangular Chomp always has a unique winning\nopening move; while false in general (8×10 fails), every 3×n board has a unique\nwinning opening move. Proving this in Lean requires mastering the Brouwer et al.\ntwo-variable P-position recurrence.",
+   "references": [
+    "A. E. Brouwer, G. Horváth, I. Molnár-Sáska, C. Szabó, 'On three-rowed Chomp', Integers 5 (2005).",
+    "E. Sheiner, 'Unique Winning Opening Move in Three-Row Chomp', arXiv:2605.23837 (2026)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [
+    "aviadr1"
+   ],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 40
   },
   {
    "id": "CockroachPoker/BluffRateUnique",
@@ -284,6 +419,29 @@
    "solved_by": [],
    "proposed_by": [],
    "formalized_by": [],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 15
+  },
+  {
+   "id": "Coup/ThreePlayerCorrelatedEq",
+   "game": "Coup",
+   "title": "Non-product symmetric Aumann Correlated Equilibrium in 3-player Coup! Standoff",
+   "category": "imperfect-information",
+   "tier": 2,
+   "status": "formalized",
+   "literature": "known",
+   "description": "In the 3-player 1-influence Coup! Standoff (where mutual truce is unstable due to\nkingmaker attacks), construct and verify a non-product Aumann correlated equilibrium\nusing GameTheory.MultiPlayerGame achieving symmetric 1/3 survival equity (zero payoff).",
+   "references": [
+    "R. J. Aumann, 'Subjectivity and correlation in randomized strategies', J. Math. Econ. 1 (1974).",
+    "Games/Coup/ThreePlayer.lean"
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [
+    "aviadr1"
+   ],
    "ai_assisted": "",
    "videos": [],
    "points": 15
@@ -458,6 +616,95 @@
    "points": 15
   },
   {
+   "id": "KInARow/BreakerWins6",
+   "game": "KInARow",
+   "title": "Open problem: Breaker wins Maker–Breaker 6-in-a-row on the infinite grid Z^2",
+   "category": "combinatorics",
+   "tier": 4,
+   "status": "formalized",
+   "literature": "open",
+   "description": "The sharpest unresolved case of k-in-a-row on Z^2: Maker wins k = 5 (via Allis\n1994), Breaker wins k ≥ 8 (via Zetters 1980), and both k = 6 and k = 7 remain open.",
+   "references": [
+    "J. Beck, 'Combinatorial Games: Tic-Tac-Toe Theory', Cambridge University Press (2008)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [
+    "aviadr1"
+   ],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 100
+  },
+  {
+   "id": "KInARow/BreakerWins7",
+   "game": "KInARow",
+   "title": "Open problem: Breaker wins Maker–Breaker 7-in-a-row on the infinite grid Z^2",
+   "category": "combinatorics",
+   "tier": 4,
+   "status": "formalized",
+   "literature": "open",
+   "description": "One of the most famous open problems in positional game theory: Maker wins\n5-in-a-row and Breaker wins 8-in-a-row on Z^2, leaving 6 and 7 open. Widely\nconjectured to be a Breaker win via finite rectangular tiling reductions.",
+   "references": [
+    "A. Csernenszky, 'The Picker–Chooser diameter game / 7-in-a-row', Theor. Comput. Sci. (2010).",
+    "D. Czifra, E. Csóka, Z. Zombori, G. Makay, 'Towards solving the 7-in-a-row game', arXiv:2103.00520 (2021)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [
+    "aviadr1"
+   ],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 100
+  },
+  {
+   "id": "KInARow/BreakerWins8",
+   "game": "KInARow",
+   "title": "Zetters' / Brouwer's Theorem: Breaker wins 8-in-a-row on Z^2 (no pairing exists)",
+   "category": "certified-solver",
+   "tier": 3,
+   "status": "formalized",
+   "literature": "known",
+   "description": "No pairing strategy can block 8-in-a-row on Z^2. Brouwer (as T. G. L. Zetters)\nproved Breaker still wins by tiling Z^2 with disjoint 12-cell Z-shaped sub-boards\nand solving a local auxiliary game on each tile — never formalized in Lean 4.",
+   "references": [
+    "T. G. L. Zetters (A. E. Brouwer), 'Solution to Problem S10', Amer. Math. Monthly 87 (1980)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [
+    "aviadr1"
+   ],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 40
+  },
+  {
+   "id": "KInARow/BreakerWins9",
+   "game": "KInARow",
+   "title": "Hales–Jewett Theorem: Breaker wins 9-in-a-row on the infinite grid Z^2",
+   "category": "combinatorics",
+   "tier": 2,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Breaker blocks every 9-in-a-row on Z^2 via an explicit periodic 8×8 toroidal\npairing strategy. Directly attackable using GameTheory.breaker_wins_of_pairing\nalready proved in GameTheory/MakerBreaker.lean!",
+   "references": [
+    "A. W. Hales, R. I. Jewett, 'Regularity and positional games', Trans. AMS 106 (1963)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [
+    "aviadr1"
+   ],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 15
+  },
+  {
    "id": "Kalah/Kalah64",
    "game": "Kalah",
    "title": "Kalah(6,4) is a first-player win",
@@ -522,6 +769,51 @@
    "ai_assisted": "",
    "videos": [],
    "points": 15
+  },
+  {
+   "id": "KuhnPoker3/ExactNashEquilibrium",
+   "game": "KuhnPoker3",
+   "title": "Exact rational behavioral Nash equilibrium in 3-player 4-card Kuhn Poker",
+   "category": "imperfect-information",
+   "tier": 3,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Construct and kernel-verify an exact rational behavioral Nash equilibrium across\nall 48 information sets and 24 deals of 3-player Kuhn Poker — a flagship testbed\nfor rational-snapped LP/CFR duality certificates in Lean 4.",
+   "references": [
+    "N. Abou Risk, D. Szafron, 'Using Counterfactual Regret Minimization to create competitive multiplayer poker agents', AAMAS (2010).",
+    "D. Szafron, R. Gibson, N. Sturtevant, 'A parameterized family of equilibrium profiles for three-player Kuhn poker', AAMAS (2013)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [
+    "aviadr1"
+   ],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 40
+  },
+  {
+   "id": "KuhnPoker3/NonInterchangeableNash",
+   "game": "KuhnPoker3",
+   "title": "Breakdown of minimax interchangeability in 3-player zero-sum Kuhn Poker",
+   "category": "imperfect-information",
+   "tier": 3,
+   "status": "formalized",
+   "literature": "known",
+   "description": "In 2-player zero-sum games, Nash equilibria are always interchangeable. Exhibit\ntwo verified behavioral Nash equilibria (s1, s2, s3) and (t1, t2, t3) of 3-player\nKuhn Poker such that mixing them into (s1, t2, t3) is strictly exploitable!",
+   "references": [
+    "D. Szafron, R. Gibson, N. Sturtevant, 'A parameterized family of equilibrium profiles for three-player Kuhn poker', AAMAS (2013)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [
+    "aviadr1"
+   ],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 40
   },
   {
    "id": "MNK/CornerFork",
@@ -981,6 +1273,52 @@
    "points": 15
   },
   {
+   "id": "Sprouts/Sprouts63",
+   "game": "Sprouts",
+   "title": "Resolve n = 63-spot Sprouts (smallest unresolved starting position)",
+   "category": "certified-solver",
+   "tier": 4,
+   "status": "formalized",
+   "literature": "open",
+   "description": "As of 2026, all Sprouts positions 1 ≤ n ≤ 62 have been solved computationally;\nn = 63 (≡ 3 mod 6) is the smallest open starting position. Proving or refuting\nSproutsWins (initialState 63) breaks the current computational frontier.",
+   "references": [
+    "T. Čížek, M. Balko, M. Schmid, 'SPOTS: Solving Sprouts up to n = 62', AAAI (2026)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [
+    "aviadr1"
+   ],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 100
+  },
+  {
+   "id": "Sprouts/SproutsConjecture",
+   "game": "Sprouts",
+   "title": "The Sprouts Conjecture: Player 1 wins n-spot Sprouts iff n ≡ 3, 4, or 5 (mod 6)",
+   "category": "combinatorics",
+   "tier": 4,
+   "status": "formalized",
+   "literature": "open",
+   "description": "Formalized via the exact planar combinatorial-map (boundary-region) representation\nin Games/Sprouts/Rules.lean (with 3n-1 termination and n=1 verified). Verified\ncomputationally for 89 values up to n=104 (including all n ≤ 62), open for general n.",
+   "references": [
+    "D. Applegate, G. Jacobson, D. Sleator, 'Computer analysis of Sprouts', CMU-CS-91-144 (1991).",
+    "J. Lemoine, S. Viennot, 'Nimbers are inevitable', Theor. Comput. Sci. 462 (2012).",
+    "T. Čížek, M. Balko, M. Schmid, 'SPOTS: Solving Sprouts up to n = 62', AAAI (2026)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [
+    "aviadr1"
+   ],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 100
+  },
+  {
    "id": "SubtractionGame/Bachet",
    "game": "SubtractionGame",
    "title": "Bachet's game: removing 1..m stones, second player wins iff (m+1) ∣ n",
@@ -1021,6 +1359,73 @@
    "ai_assisted": "Claude Opus 5.5",
    "videos": [],
    "points": 2
+  },
+  {
+   "id": "SylverCoinage/HutchingsTheorem",
+   "game": "SylverCoinage",
+   "title": "Hutchings's Theorem: every prime p ≥ 5 is a winning opening in Sylver Coinage",
+   "category": "forced-lines",
+   "tier": 2,
+   "status": "formalized",
+   "literature": "known",
+   "description": "Opening with any prime p ≥ 5 wins Sylver Coinage by a non-constructive\nstrategy-stealing argument via the Frobenius number p*q - p - q. Finding an\nexplicit constructive strategy for p = 5 or 7 remains open.",
+   "references": [
+    "E. R. Berlekamp, J. H. Conway, R. K. Guy, 'Winning Ways for Your Mathematical Plays', Vol. 3."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [
+    "aviadr1"
+   ],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 15
+  },
+  {
+   "id": "SylverCoinage/NoCompositeWinningOpening",
+   "game": "SylverCoinage",
+   "title": "Are all composite openings losing in Sylver Coinage?",
+   "category": "forced-lines",
+   "tier": 4,
+   "status": "formalized",
+   "literature": "open",
+   "description": "Every composite opening with a prime factor p ≥ 5 loses (Player 2 plays p), and\nevery 3-smooth opening below 16 loses. By Dickson's Lemma at most finitely many\ncomposite openings can win, but it is open whether any composite winning opening exists.",
+   "references": [
+    "R. K. Guy, 'Twenty questions concerning Conway's sylver coinage', Amer. Math. Monthly 83 (1976)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [
+    "aviadr1"
+   ],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 100
+  },
+  {
+   "id": "SylverCoinage/Opening16",
+   "game": "SylverCoinage",
+   "title": "Conway's $1,000 Prize Problem: resolve opening move 16 in Sylver Coinage",
+   "category": "forced-lines",
+   "tier": 4,
+   "status": "formalized",
+   "literature": "open",
+   "description": "16 is the smallest starting move in Sylver Coinage whose winner under optimal\nplay is unknown (all smaller openings 1..15 are resolved). Either a proof\n(OpeningWins 16) or a disproof (¬ OpeningWins 16) resolves Conway's famous prize.",
+   "references": [
+    "E. R. Berlekamp, J. H. Conway, R. K. Guy, 'Winning Ways for Your Mathematical Plays', Vol. 3.",
+    "R. K. Guy, 'Twenty questions concerning Conway's sylver coinage', Amer. Math. Monthly 83 (1976)."
+   ],
+   "needs": [],
+   "solved_by": [],
+   "proposed_by": [],
+   "formalized_by": [
+    "aviadr1"
+   ],
+   "ai_assisted": "",
+   "videos": [],
+   "points": 100
   },
   {
    "id": "Taki/OpenHandSolver",
@@ -1210,10 +1615,10 @@
  "leaderboard": [
   {
    "handle": "aviadr1",
-   "points": 52,
+   "points": 109,
    "solved": 5,
    "videos": 0,
-   "formalized": 4,
+   "formalized": 23,
    "proposed": 14,
    "achievements": [
     "first-blood",
@@ -1223,7 +1628,7 @@
     "game-hopper",
     "scout"
    ],
-   "rank": "♝ Bishop"
+   "rank": "♜ Rook"
   }
  ],
  "rules": {
@@ -1370,11 +1775,39 @@
    "proposed": 0
   },
   {
+   "game": "CapSet",
+   "total": 4,
+   "settled": 0,
+   "open": 4,
+   "proposed": 0
+  },
+  {
+   "game": "KInARow",
+   "total": 4,
+   "settled": 0,
+   "open": 4,
+   "proposed": 0
+  },
+  {
    "game": "Chess",
    "total": 3,
    "settled": 0,
    "open": 0,
    "proposed": 3
+  },
+  {
+   "game": "Chomp",
+   "total": 3,
+   "settled": 0,
+   "open": 3,
+   "proposed": 0
+  },
+  {
+   "game": "Coup",
+   "total": 3,
+   "settled": 0,
+   "open": 1,
+   "proposed": 2
   },
   {
    "game": "Othello",
@@ -1384,11 +1817,11 @@
    "proposed": 0
   },
   {
-   "game": "Coup",
-   "total": 2,
+   "game": "SylverCoinage",
+   "total": 3,
    "settled": 0,
-   "open": 0,
-   "proposed": 2
+   "open": 3,
+   "proposed": 0
   },
   {
    "game": "ExplodingKittens",
@@ -1419,7 +1852,21 @@
    "proposed": 2
   },
   {
+   "game": "KuhnPoker3",
+   "total": 2,
+   "settled": 0,
+   "open": 2,
+   "proposed": 0
+  },
+  {
    "game": "RockPaperScissors",
+   "total": 2,
+   "settled": 0,
+   "open": 2,
+   "proposed": 0
+  },
+  {
+   "game": "Sprouts",
    "total": 2,
    "settled": 0,
    "open": 2,
@@ -1441,13 +1888,6 @@
   },
   {
    "game": "Checkers",
-   "total": 1,
-   "settled": 0,
-   "open": 0,
-   "proposed": 1
-  },
-  {
-   "game": "Chomp",
    "total": 1,
    "settled": 0,
    "open": 0,

@@ -1,0 +1,14 @@
+title = "Open problem: Breaker wins Maker–Breaker 6-in-a-row on the infinite grid Z^2"
+category = "combinatorics"
+tier = 4
+status = "formalized"
+literature = "open"
+references = ["J. Beck, 'Combinatorial Games: Tic-Tac-Toe Theory', Cambridge University Press (2008)."]
+needs = []
+formalized_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+The sharpest unresolved case of k-in-a-row on Z^2: Maker wins k = 5 (via Allis
+1994), Breaker wins k ≥ 8 (via Zetters 1980), and both k = 6 and k = 7 remain open.
+"""

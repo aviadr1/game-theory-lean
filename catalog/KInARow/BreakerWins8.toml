@@ -1,0 +1,15 @@
+title = "Zetters' / Brouwer's Theorem: Breaker wins 8-in-a-row on Z^2 (no pairing exists)"
+category = "certified-solver"
+tier = 3
+status = "formalized"
+literature = "known"
+references = ["T. G. L. Zetters (A. E. Brouwer), 'Solution to Problem S10', Amer. Math. Monthly 87 (1980)."]
+needs = []
+formalized_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+No pairing strategy can block 8-in-a-row on Z^2. Brouwer (as T. G. L. Zetters)
+proved Breaker still wins by tiling Z^2 with disjoint 12-cell Z-shaped sub-boards
+and solving a local auxiliary game on each tile — never formalized in Lean 4.
+"""

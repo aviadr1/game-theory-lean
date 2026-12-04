@@ -1,0 +1,18 @@
+title = "Gale's Top-Element Conjecture: biting only the far corner (m-1, n-1) always loses for m, n ≥ 3"
+category = "forced-lines"
+tier = 4
+status = "formalized"
+literature = "open"
+references = [
+  "D. Gale, 'A curious Nim-type game', Amer. Math. Monthly 81 (1974).",
+  "A. E. Brouwer et al., 'On three-rowed Chomp', Integers 5 (2005).",
+]
+needs = []
+formalized_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+Open problem in combinatorial game theory: on any rectangular m×n Chomp board
+with m, n ≥ 3, eating only the single furthest corner (m-1, n-1) is conjectured
+never to be a winning opening move.
+"""
