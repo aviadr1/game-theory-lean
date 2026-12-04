@@ -15,3 +15,9 @@ certificates quotiented by the D4 symmetry of the board.
 play = "gobblers"
 plain = "Gobblet Gobblers is tic-tac-toe with nesting pieces in three sizes that can cover smaller ones and be moved around. From the empty board, the first player can always win within 13 single moves (7 of their own), starting with a large piece in the center. The defender can always survive at least that long: no plan wins in 11 or fewer."
 math = "In Gobblet Gobblers from the empty board, the first player has a strategy that forces a win within 13 plies (WinsIn 13), and no strategy forces a win within 11 plies; so the optimal win length is exactly 13 plies."
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=MICsSXwhC8g"
+title = "Gobblet Gobblers: the opening that always wins"
+by = ["aviadr1"]
+tool = "drip"
