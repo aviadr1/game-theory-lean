@@ -1,0 +1,14 @@
+title = "4×3 Tic-Tac-Toe (4,3,3-game): adding one column gives the first player a win"
+category = "certified-solver"
+tier = 1
+status = "formalized"
+literature = "known"
+references = ["M. Gardner, 'Wheels, Life and Other Mathematical Amusements' (1983)."]
+needs = []
+solved_by = []
+ai_assisted = ""
+description = """
+Standard 3×3 tic-tac-toe is a draw, sitting on a knife-edge: adding a single extra
+column (the `(4, 3, 3)`-game) turns the game into a forced first-player win. Prove
+this with a compact forcing strategy or certified game-tree witness.
+"""
