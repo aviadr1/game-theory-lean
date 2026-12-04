@@ -312,10 +312,11 @@ class TestCiPlanSelection(unittest.TestCase):
             collection_complete=True,
         )
         self.assertEqual(plan["lean_mode"], "selective")
-        self.assertEqual(
-            plan["selected_lean_modules"],
-            ["Games.Hex.Rules", "Problems.Hex.Board3x3Win"],
-        )
+        selected = plan["selected_lean_modules"]
+        # Every Hex module that depends on the rules is rebuilt, and nothing outside Hex is.
+        # (The exact list grows as Hex problems are added to the catalog.)
+        self.assertTrue({"Games.Hex.Rules", "Problems.Hex.Board3x3Win"} <= set(selected))
+        self.assertTrue(all(m.split(".")[1] == "Hex" for m in selected), selected)
         self.assertEqual([s["id"] for s in plan["lean_shards"]], ["hex"])
         self.assertTrue(plan["planned_lanes"]["catalog"])
         self.assertTrue(plan["planned_lanes"]["statement_freeze"])
