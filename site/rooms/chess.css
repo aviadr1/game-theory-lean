@@ -1,0 +1,96 @@
+/* Chess board for the chess, chess-kqk and chess-krk plug-ins. */
+#board-cells.plugin .chess-board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  width: min(100%, 440px);
+  margin: 0 auto;
+  border: 3px solid #1b3a2f;
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.3);
+}
+#board-cells.plugin .chess-board .chess-sq {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  display: grid;
+  place-items: center;
+  font: 400 clamp(24px, 8.5vw, 44px) / 1 "DejaVu Sans", "Segoe UI Symbol", "Noto Sans Symbols 2", serif;
+  cursor: default;
+}
+#board-cells.plugin .chess-board .chess-sq.light {
+  background: #ecdcb8;
+}
+#board-cells.plugin .chess-board .chess-sq.dark {
+  background: #a9774f;
+}
+#board-cells.plugin .chess-board .chess-sq:enabled {
+  cursor: pointer;
+}
+#board-cells.plugin .chess-board .chess-sq:enabled:hover,
+#board-cells.plugin .chess-board .chess-sq:focus-visible {
+  outline: 3px solid #ffc494;
+  outline-offset: -3px;
+  z-index: 1;
+}
+#board-cells.plugin .chess-board .chess-sq.last {
+  box-shadow: inset 0 0 0 100px rgb(255 214 90 / 0.35);
+}
+#board-cells.plugin .chess-board .chess-sq.selected {
+  box-shadow: inset 0 0 0 100px rgb(70 160 110 / 0.55);
+}
+#board-cells.plugin .chess-board .chess-sq.check {
+  box-shadow: inset 0 0 14px 6px #d8352a;
+}
+#board-cells.plugin .chess-board .chess-sq.target::before {
+  content: "";
+  position: absolute;
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: rgb(30 80 55 / 0.55);
+}
+#board-cells.plugin .chess-board .chess-sq.target.capture::before {
+  width: 86%;
+  height: 86%;
+  background: none;
+  border: 4px solid rgb(30 80 55 / 0.6);
+}
+.chess-piece {
+  position: relative;
+  pointer-events: none;
+}
+.chess-piece.white {
+  color: #fffaf0;
+  text-shadow: 0 0 1px #000, 0 0 1px #000, 0 0 2px #000, 1px 1px 0 #222;
+}
+.chess-piece.black {
+  color: #1d1d1d;
+  text-shadow: 0 0 1px #fff6, 1px 1px 0 #0004;
+}
+.chess-rank,
+.chess-file {
+  position: absolute;
+  font: 600 clamp(8px, 2.2vw, 11px) / 1 var(--sans, sans-serif);
+  color: #5b3d26;
+  pointer-events: none;
+}
+.chess-sq.dark .chess-rank,
+.chess-sq.dark .chess-file {
+  color: #f3e6c8;
+}
+.chess-rank {
+  top: 3px;
+  left: 3px;
+}
+.chess-file {
+  bottom: 3px;
+  right: 4px;
+}
+.chess-label {
+  align-self: center;
+  font-weight: 650;
+}

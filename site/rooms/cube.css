@@ -1,0 +1,84 @@
+/* Cube puzzles (site/rooms/cube.mjs). Everything is scoped to classes this module owns. */
+.cube-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 24px;
+}
+.cube-net {
+  display: grid;
+  grid-template-columns: repeat(calc(4 * var(--n)), minmax(0, 1fr));
+  grid-template-rows: repeat(calc(3 * var(--n)), auto);
+  gap: 3px;
+  flex: 1 1 280px;
+  max-width: 420px;
+}
+.cube-face {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+  position: relative;
+}
+.cube-sticker {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  border: 1px solid rgb(0 0 0 / 45%);
+}
+.cube-face-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  font: 700 0.75rem/1 var(--sans, sans-serif);
+  color: rgb(0 0 0 / 55%);
+}
+.cube-sticker.cube-marked {
+  outline: 3px solid #ff2fa0;
+  outline-offset: -3px;
+  box-shadow: 0 0 0 2px #fff7dd;
+}
+.cube-iso {
+  flex: 0 1 150px;
+  width: 150px;
+  max-width: 40%;
+}
+.cube-iso polygon {
+  stroke: #1d2a24;
+  stroke-width: 0.06;
+  stroke-linejoin: round;
+}
+.cube-iso polygon.cube-marked {
+  stroke: #ff2fa0;
+  stroke-width: 0.14;
+}
+.c-yellow { background: #ffd23f; fill: #ffd23f; }
+.c-orange { background: #ff8c1a; fill: #ff8c1a; }
+.c-green { background: #2fb35a; fill: #2fb35a; }
+.c-white { background: #f7f5ee; fill: #f7f5ee; }
+.c-red { background: #d7322b; fill: #d7322b; }
+.c-blue { background: #2f6fd6; fill: #2f6fd6; }
+.cube-info {
+  margin: 14px 0 0;
+  text-align: center;
+}
+.cube-info p {
+  margin: 2px 0;
+  color: #fff7dd;
+}
+.cube-count {
+  font-weight: 700;
+}
+.cube-pad {
+  display: grid;
+  grid-template-columns: repeat(var(--faces, 6), minmax(0, 1fr));
+  gap: 6px;
+  max-width: 420px;
+  margin: 14px auto 0;
+}
+#board-cells.plugin .cube-pad button {
+  min-width: 0;
+  padding: 4px 2px;
+  font-size: 1.05rem;
+}
