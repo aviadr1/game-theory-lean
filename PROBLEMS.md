@@ -2,7 +2,7 @@
 
 # Problem catalog
 
-**90 problems** — 💡 proposed: 29 · 📜 open: 56 · ✅ solved: 5 · ❌ disproved: 0
+**90 problems** — 💡 proposed: 28 · 📜 open: 57 · ✅ solved: 5 · ❌ disproved: 0
 
 Statuses: 💡 *proposed* (informal; formalizing it is a contribution), 📜 *open* (frozen Lean statement, waiting for a proof), ✅ *solved*, ❌ *disproved*. Literature: 📖 the answer is known (but may never have been machine-checked), ❓ the answer is not known.
 
@@ -43,7 +43,7 @@ Settle every formalized problem of a game to earn 🏁 *Board Cleared*.
 | Checkers | `░░░░░░░░░░` | 0 | 0 | 1 |
 | Codenames | `░░░░░░░░░░` | 0 | 0 | 1 |
 | Hanabi | `░░░░░░░░░░` | 0 | 1 | 0 |
-| KuhnPoker | `░░░░░░░░░░` | 0 | 0 | 1 |
+| KuhnPoker | `░░░░░░░░░░` | 0 | 1 | 0 |
 | LeducPoker | `░░░░░░░░░░` | 0 | 1 | 0 |
 | Saboteur | `░░░░░░░░░░` | 0 | 0 | 1 |
 | SecretHitler | `░░░░░░░░░░` | 0 | 0 | 1 |
@@ -108,7 +108,6 @@ Settle every formalized problem of a game to earn 🏁 *Board Cleared*.
 | Gobblet Gobblers is a first-player win<br>[`GobbletGobblers/FirstPlayerWins`](catalog/GobbletGobblers/FirstPlayerWins.toml) | 💡 proposed | `certified-solver` | 📖 |  |
 | Hex is a first-player win on every n×n board<br>[`Hex/FirstPlayerWins`](catalog/Hex/FirstPlayerWins.toml) | 💡 proposed | `forced-lines` | 📖 |  |
 | Hex cannot end in a draw<br>[`Hex/NoDraws`](catalog/Hex/NoDraws.toml) | 💡 proposed | `combinatorics` | 📖 |  |
-| Kuhn poker: the game value is −1/18 for the first player<br>[`KuhnPoker/Value`](catalog/KuhnPoker/Value.toml) | 💡 proposed | `imperfect-information` | 📖 |  |
 | Saboteur: when is the saboteur identified?<br>[`Saboteur/Deduction`](catalog/Saboteur/Deduction.toml) | 💡 proposed | `imperfect-information` | ❓ |  |
 | Secret Hitler / Avalon: minimal deduction certificates<br>[`SecretHitler/DeductionCertificate`](catalog/SecretHitler/DeductionCertificate.toml) | 💡 proposed | `certified-solver` | ❓ |  |
 | Skull: risk-free lines and optimal bidding<br>[`Skull/OwnStackFirst`](catalog/Skull/OwnStackFirst.toml) | 💡 proposed | `imperfect-information` | ❓ |  |
@@ -120,6 +119,7 @@ Settle every formalized problem of a game to earn 🏁 *Board Cleared*.
 | Standard SET cap set bound: maximum cap set in F_3^4 has size exactly 20<br>[`CapSet/Dim4Exact`](catalog/CapSet/Dim4Exact.toml) · [statement](Problems/CapSet/Dim4Exact.lean) | 📜 open | `combinatorics` | 📖 |  |
 | Non-product symmetric Aumann Correlated Equilibrium in 3-player Coup! Standoff<br>[`Coup/ThreePlayerCorrelatedEq`](catalog/Coup/ThreePlayerCorrelatedEq.toml) · [statement](Problems/Coup/ThreePlayerCorrelatedEq.lean) | 📜 open | `imperfect-information` | 📖 |  |
 | Hales–Jewett Theorem: Breaker wins 9-in-a-row on the infinite grid Z^2<br>[`KInARow/BreakerWins9`](catalog/KInARow/BreakerWins9.toml) · [statement](Problems/KInARow/BreakerWins9.lean) | 📜 open | `combinatorics` | 📖 |  |
+| Kuhn poker: the game value is −1/18 for the first player<br>[`KuhnPoker/Value`](catalog/KuhnPoker/Value.toml) · [statement](Problems/KuhnPoker/Value.lean) | 📜 open | `imperfect-information` | 📖 |  |
 | Strategy stealing: no m,n,k-game is a second-player win<br>[`MNK/StrategyStealing`](catalog/MNK/StrategyStealing.toml) · [statement](Problems/MNK/StrategyStealing.lean) | 📜 open | `forced-lines` | 📖 |  |
 | 4×4 Othello is a second-player win<br>[`Othello/Othello4`](catalog/Othello/Othello4.toml) · [statement](Problems/Othello/Othello4.lean) | 📜 open | `certified-solver` | 📖 |  |
 | Hutchings's Theorem: every prime p ≥ 5 is a winning opening in Sylver Coinage<br>[`SylverCoinage/HutchingsTheorem`](catalog/SylverCoinage/HutchingsTheorem.toml) · [statement](Problems/SylverCoinage/HutchingsTheorem.lean) | 📜 open | `forced-lines` | 📖 |  |
@@ -177,11 +177,11 @@ Building these unlocks the problems listed next to them.
 |---|---|
 | rules formalization | `Checkers/Draw`, `Hex/FirstPlayerWins`, `Hex/NoDraws`, `Kalah/Kalah64`, `Kalah/SmallBoards`, `Taki/OpenHandSolver` |
 | chess rules formalization | `Chess/KQKMateIn10`, `Chess/KRKMateIn16`, `Chess/Value` |
-| extensive-form games with information sets | `CockroachPoker/Cascade`, `Coup/HonestPlayIsExploitable`, `KuhnPoker/Value` |
 | Go rules formalization (superko, scoring) | `Go/Go19`, `Go/Go5x5` |
 | chance nodes | `CockroachPoker/Cascade`, `Skull/OwnStackFirst` |
 | chance nodes (random deals/draws) in GameTheory | `ExplodingKittens/DrawOnlyOdds`, `ExplodingKittens/SkipTiming` |
 | epistemic logic (knowledge over possible worlds) | `Saboteur/Deduction`, `Werewolf/RoleIdentifiability` |
+| extensive-form games with information sets | `CockroachPoker/Cascade`, `Coup/HonestPlayIsExploitable` |
 | Hex/NoDraws | `Hex/FirstPlayerWins` |
 | a model of passive (triggered) effects | `UnstableUnicorns/DeadlockFreedom` |
 | a small complexity-theory layer (reductions) | `Uno/SinglePlayerNPComplete` |

@@ -895,15 +895,13 @@
    "title": "Kuhn poker: the game value is −1/18 for the first player",
    "category": "imperfect-information",
    "tier": 2,
-   "status": "proposed",
+   "status": "formalized",
    "literature": "known",
    "description": "Three-card poker with one betting round: the smallest game where bluffing appears\nin equilibrium. Prove the value and the family of equilibria (first player bluffs\nwith the Jack with probability α ∈ [0, 1/3]).",
    "references": [
     "H. W. Kuhn, 'A simplified two-person poker', Contributions to the Theory of Games I (1950)."
    ],
-   "needs": [
-    "extensive-form games with information sets"
-   ],
+   "needs": [],
    "solved_by": [],
    "proposed_by": [],
    "formalized_by": [],
@@ -2259,8 +2257,8 @@
    "game": "KuhnPoker",
    "total": 1,
    "settled": 0,
-   "open": 0,
-   "proposed": 1
+   "open": 1,
+   "proposed": 0
   },
   {
    "game": "LeducPoker",
