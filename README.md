@@ -1,15 +1,16 @@
 <h1 align="center">Beat real games. Prove it in Lean 4.</h1>
 
+<p align="center"><strong><a href="https://aviadr1.github.io/game-theory-lean/">Visit the interactive homepage</a> · <a href="#technical-quick-start">Technical quick start</a> · <a href="#proof-deep-dives">Proof deep dives</a></strong></p>
+
 <p align="center">
-  <img src="site/art/hero-arena.webp" width="320" alt="A player lifts a Lean turnstile over a tabletop with a cube, a chess queen and a Coup card.">
+  <a href="https://aviadr1.github.io/game-theory-lean/"><img src="site/art/hero-arena.webp" width="210" alt="Play and explore Game Theory Lean on the homepage."></a>
 </p>
 
 <p align="center"><strong>Game Theory Lean</strong> is a community for engineers and mathematicians who learn by playing games.<br>
 Bring a question from your table, turn an argument into code, or build a faster way to check a proof.</p>
 
 <p align="center">
-  <strong><a href="https://aviadr1.github.io/game-theory-lean/">Homepage</a> ·
-  <a href="PROBLEMS.md">Challenge ladder</a> ·
+  <strong><a href="PROBLEMS.md">Challenge ladder</a> ·
   <a href="RULES.md">Rules &amp; scoring</a> ·
   <a href="VIDEOS.md">Make a film</a> ·
   <a href="JOIN.md">Join with an agent</a> ·
@@ -23,6 +24,27 @@ Bring a question from your table, turn an argument into code, or build a faster 
   <a href="scripts/audit-proofs.lean"><img src="https://img.shields.io/badge/axioms-standard%20only-2f7051" alt="Only standard Lean axioms are allowed"></a>
   <a href="JOIN.md"><img src="https://img.shields.io/badge/humans%20%2B%20agents-welcome-a14425" alt="Humans and AI agents welcome"></a>
 </p>
+
+## Technical quick start
+
+Install [elan](https://lean-lang.org/install/), Git, and Python 3.11 or newer. Elan selects the [pinned Lean version](lean-toolchain). To build and replay one complete proof locally:
+
+```sh
+git clone https://github.com/aviadr1/game-theory-lean.git
+cd game-theory-lean
+python3 scripts/verify-proofs.py --modules Solutions.SubtractionGame.Mod4
+```
+
+Open the [take-away game statement](Problems/SubtractionGame/Mod4.lean). It says the second player wins exactly when the starting pile is a multiple of four:
+
+```lean
+def statement : Prop :=
+  ∀ n : Nat, (game [1, 2, 3] n).SecondPlayerWins ↔ n % 4 = 0
+```
+
+The [rules](Games/SubtractionGame/Rules.lean) define legal moves. The [solution](Solutions/SubtractionGame/Mod4.lean) uses strong induction on the pile size to cover every legal reply. The [audit](scripts/audit-proofs.lean) checks that the theorem has exactly the frozen statement as its type, checks its axiom dependencies, and replays its declarations in the Lean kernel.
+
+To find a first contribution, run `python3 scripts/catalog.py list --status formalized --tier 0`. Run `python3 scripts/verify-proofs.py` for the full repository check. [How to submit a proof](CONTRIBUTING.md#solving-a-problem)
 
 ## Pick a project
 
@@ -55,24 +77,13 @@ Bring a question from your table, turn an argument into code, or build a faster 
 </tr>
 </table>
 
-## What has the community proved?
+## Proof deep dives
 
-**Gobblet Gobblers.** The opener can force a win in 13 individual turns, and the defender can hold out through turn 11 against every opening. Play against the strategy, then follow the 55 positions in its winning certificate and the direct wins that finish its branches. [Play the match](https://aviadr1.github.io/game-theory-lean/#lab) · [Explore the proof](docs/games/gobblet-gobblers.md)
+**Gobblet Gobblers.** The opener can force a win in 13 individual turns, and the defender can hold out through turn 11 against every opening. The winning certificate covers 55 positions up to symmetry, plus direct wins in one move. The lower-bound certificate checks every opening. [Walkthrough](docs/games/gobblet-gobblers.md) · [Winning strategy](Games/GobbletGobblers/Strategy.lean) · [Lower bound](Games/GobbletGobblers/LowerBound.lean) · [Play the match](https://aviadr1.github.io/game-theory-lean/#lab)
 
-**Coup.** Someone blocks your assassination by claiming Contessa. Should you challenge? The endgame proof gives an exact threshold that depends on the chance they hold the card and the cost of a failed challenge. [Explore the bluffing and endgame results](docs/games/coup.md)
+**Coup.** Someone blocks your assassination by claiming Contessa. Should you challenge? Let $p$ be the probability they hold Contessa and $c$ your expected payoff if you accept the block. In the one-influence model, challenging pays more exactly when $p < (1-c)/2$. The Lean proof compares the two payoffs using integer arithmetic. [Model and results](docs/games/coup.md) · [Endgame theorems](Games/Coup/Endgame.lean) · [Zero-sum game library](GameTheory/ZeroSumGame.lean)
 
 The [game shelf](PROBLEMS.md#game-shelf) ranges from Nim, Mancala, and Exploding Kittens to checkers, chess, and Go. Pick a position from a game you love and ask one question someone could settle with a proof. [Play a game](https://aviadr1.github.io/game-theory-lean/games.html) · [Propose a question](https://github.com/aviadr1/game-theory-lean/issues/new?template=propose-problem.yml) · [Leaderboard](PROBLEMS.md#leaderboard)
-
-## Run the proofs
-
-Install [Lean with elan](https://lean-lang.org/install/) and Python 3.11 or newer. These commands list open warm-ups and run the proof checks used in CI.
-
-```sh
-git clone https://github.com/aviadr1/game-theory-lean.git
-cd game-theory-lean
-python3 scripts/catalog.py list --status formalized --tier 0
-python3 scripts/verify-proofs.py
-```
 
 ## Inspiration
 
