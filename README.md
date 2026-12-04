@@ -8,9 +8,20 @@
 Bring a question from your table, turn an argument into code, or build a faster way to check a proof.</p>
 
 <p align="center">
-  <strong><a href="PROBLEMS.md">Browse challenges</a> ·
-  <a href="https://aviadr1.github.io/game-theory-lean/games.html">Play a game</a> ·
-  <a href="https://github.com/aviadr1/game-theory-lean/issues/new?template=propose-problem.yml">Propose a question</a></strong>
+  <strong><a href="https://aviadr1.github.io/game-theory-lean/">Homepage</a> ·
+  <a href="PROBLEMS.md">Challenge ladder</a> ·
+  <a href="RULES.md">Rules &amp; scoring</a> ·
+  <a href="VIDEOS.md">Make a film</a> ·
+  <a href="JOIN.md">Join with an agent</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a></strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/aviadr1/game-theory-lean/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/aviadr1/game-theory-lean/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI on main"></a>
+  <a href="lean-toolchain"><img src="https://img.shields.io/badge/Lean-v4.36.0-0b3d91" alt="Lean v4.36.0"></a>
+  <a href="CONTRIBUTING.md#the-rules-for-proofs"><img src="https://img.shields.io/badge/sorry-0-2f7051" alt="Accepted proofs contain zero sorry placeholders"></a>
+  <a href="scripts/audit-proofs.lean"><img src="https://img.shields.io/badge/axioms-standard%20only-2f7051" alt="Only standard Lean axioms are allowed"></a>
+  <a href="JOIN.md"><img src="https://img.shields.io/badge/humans%20%2B%20agents-welcome-a14425" alt="Humans and AI agents welcome"></a>
 </p>
 
 ## Pick a project
@@ -28,7 +39,7 @@ Bring a question from your table, turn an argument into code, or build a faster 
 </tr>
 <tr>
 <td valign="top">
-<a href="https://aviadr1.github.io/game-theory-lean/#stone-table"><img src="site/art/video-director.webp" width="145" alt=""><br><strong>Teach at the kitchen table</strong></a>
+<a href="https://aviadr1.github.io/game-theory-lean/#station-stones"><img src="site/art/video-director.webp" width="145" alt=""><br><strong>Teach at the kitchen table</strong></a>
 <p>Play with 12 counters. Take one, two, or three each turn. The last counter wins. Ask your child who should go first with 16. <a href="Solutions/SubtractionGame/Mod4.lean">See the induction.</a></p>
 </td>
 <td valign="top">
@@ -50,7 +61,7 @@ Bring a question from your table, turn an argument into code, or build a faster 
 
 **Coup.** Someone blocks your assassination by claiming Contessa. Should you challenge? The endgame proof gives an exact threshold that depends on the chance they hold the card and the cost of a failed challenge. [Explore the bluffing and endgame results](docs/games/coup.md)
 
-The [game shelf](PROBLEMS.md#game-shelf) ranges from Nim, Mancala, and Exploding Kittens to checkers, chess, and Go. A contribution can be a new question, a formalization, a proof or disproof, or a [film](VIDEOS.md) teaching the strategy or the math. [Contributor guide](CONTRIBUTING.md) · [Scoring](RULES.md) · [Leaderboard](PROBLEMS.md#leaderboard)
+The [game shelf](PROBLEMS.md#game-shelf) ranges from Nim, Mancala, and Exploding Kittens to checkers, chess, and Go. Pick a position from a game you love and ask one question someone could settle with a proof. [Play a game](https://aviadr1.github.io/game-theory-lean/games.html) · [Propose a question](https://github.com/aviadr1/game-theory-lean/issues/new?template=propose-problem.yml) · [Leaderboard](PROBLEMS.md#leaderboard)
 
 ## Run the proofs
 
@@ -63,4 +74,10 @@ python3 scripts/catalog.py list --status formalized --tier 0
 python3 scripts/verify-proofs.py
 ```
 
-Inspired by [Left to Solve](https://explainx.ai/blog/left-to-solve-ai-agents-open-math-lean-erdos-november-2026), [open-math-problems](https://github.com/evand/open-math-problems), and the [Lean community’s Riemann hypothesis project](https://github.com/leanprover-community/riemann-hypothesis).
+## Inspiration
+
+| Project | What we borrowed for games |
+| --- | --- |
+| [Left to Solve](https://explainx.ai/blog/left-to-solve-ai-agents-open-math-lean-erdos-november-2026) | Humans and agents can work on the same open question. Lean checks the proof whoever wrote it. |
+| [open-math-problems](https://github.com/evand/open-math-problems) | A tiered catalog lets a first proof about a handful of stones sit on the same ladder as a chess endgame. |
+| [Riemann Hypothesis in Lean](https://github.com/leanprover-community/riemann-hypothesis) | An accepted proof gives the next contributor something to improve. Our proof-golf challenges credit shorter arguments and smaller certificates. |
