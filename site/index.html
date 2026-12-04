@@ -18,6 +18,7 @@
     />
     <link rel="stylesheet" href="style.css" />
     <script src="homepage.js" defer></script>
+    <script type="module" src="gobblet-lab.mjs"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -173,40 +174,50 @@
           </div>
         </div>
         <div class="lesson-picker" role="group" aria-label="Choose a lesson">
-          <button type="button" aria-controls="gob-lesson" aria-pressed="true">Gobblet Gobblers · Find the opening</button>
+          <button type="button" aria-controls="gob-lesson" aria-pressed="true">Gobblet Gobblers · Play a match</button>
           <button type="button" aria-controls="bluff-lesson" aria-pressed="false">Coup · Call a bluff</button>
           <button type="button" aria-controls="race-lesson" aria-pressed="false">Coup · Race to seven</button>
         </div>
 
         <section class="lesson" id="gob-lesson" aria-labelledby="gob-title">
           <div class="lesson-brief">
-            <h3 id="gob-title">Where does your second large piece go?</h3>
-            <p><strong>How to win.</strong> Get three visible pieces of your color in a row, column, or diagonal.
-              Take turns placing or moving a top piece. Bigger pieces can cover smaller ones.</p>
-            <p><strong>Your turn.</strong> You took the center. Your opponent just played.
-              Choose a square for your other large piece.</p>
+            <h3 id="gob-title">Can you beat the Gobblers?</h3>
+            <p><strong>You are Player 1 (orange). The computer is Player 2 (cream).</strong> Get three of your visible pieces
+              in a row, column, or diagonal. Each side has two small, two medium, and two large pieces.</p>
+            <p><strong>On your turn,</strong> choose a piece, then tap a highlighted square. You can
+              place a reserve or move one of your visible pieces. A larger piece can cover any
+              smaller piece. Moving it again reveals what was underneath.</p>
+            <p>Player numbers stay the same when you switch who opens. The computer opens
+              by default and follows the proved win. See how long you can defend. To learn the winning side, choose <strong>I go first</strong>
+              and ask for a hint whenever you want one.</p>
             <details class="lesson-proof">
-              <summary>The winning strategy</summary>
-              <p>Cover a small or medium reply. Against a large reply, take an empty corner
-                on the same row or column as their piece. With the center and a corner you threaten
-                a diagonal. These are the opening moves of a strategy that forces three in a row
-                within 13 individual turns from the empty board, counting both players’ turns.</p>
+              <summary>What does the proof guarantee?</summary>
+              <p>From an empty board, the first mover can force a win within 13 turns, counting
+                both sides. Start large in the center. Cover a smaller reply, or take an adjacent
+                corner against a large one. After that, the right move depends on the board.
+                If lifting a piece leaves your opponent with three in a row, they win immediately.</p>
               <a href="https://github.com/aviadr1/game-theory-lean/blob/main/Solutions/GobbletGobblers/OptimalWinPly.lean">Read the checked result ↗</a>
             </details>
           </div>
           <div class="lesson-table gob-table">
-            <p id="gob-position"></p>
-            <div class="gob-grid" id="gob-grid" role="group" aria-label="Choose a square for your large piece"></div>
-            <p class="lesson-feedback" id="gob-out" aria-live="polite"></p>
-            <button type="button" class="pill-btn" id="gob-reply">Show my move</button>
-            <details class="gob-settings">
-              <summary>Change the opponent’s move</summary>
-              <div class="lesson-inputs">
-                <label>Piece size <select id="gob-size">
-                  <option>Small</option><option>Medium</option><option>Large</option>
-                </select></label>
-                <label>Square <select id="gob-square"></select></label>
-              </div>
+            <label>Who opens?
+              <select id="gob-opener">
+                <option value="computer">Computer goes first · face the winning strategy</option>
+                <option value="human">I go first · learn the winning strategy</option>
+              </select>
+            </label>
+            <p id="gob-position" role="status"></p>
+            <label>Piece to play <select id="gob-source"></select></label>
+            <div class="gob-grid" id="gob-grid" role="group" aria-label="Choose a destination for your piece"></div>
+            <p id="gob-hint-text" aria-live="polite"></p>
+            <div class="lesson-choices">
+              <button type="button" class="pill-btn" id="gob-hint">Hint for this turn</button>
+              <button type="button" class="pill-btn" id="gob-back">Undo my turn</button>
+              <button type="button" class="pill-btn" id="gob-reset">New game</button>
+            </div>
+            <details>
+              <summary>Moves and explanations</summary>
+              <ol id="gob-history"></ol>
             </details>
           </div>
         </section>

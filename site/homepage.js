@@ -317,90 +317,6 @@ function initLessonPicker() {
   }
 }
 
-function initGobblet() {
-  const squares = ["A1", "B1", "C1", "A2", "B2", "C2", "A3", "B3", "C3"];
-  const corners = ["A1", "C1", "A3", "C3"];
-  const size = byId("gob-size");
-  const opponent = byId("gob-square");
-  const feedback = byId("gob-out");
-  const reveal = byId("gob-reply");
-  let reply = "";
-  for (const square of squares.filter((sq) => sq !== "B2"))
-    opponent.add(new Option(square, square));
-
-  function winningReplies() {
-    const sq = opponent.value;
-    if (size.value !== "Large") return [sq];
-    // Both reflected versions of the certified corner reply are valid.
-    return corners.filter((c) => c !== sq && (c[0] === sq[0] || c[1] === sq[1]));
-  }
-
-  const cells = squares.map((sq) => {
-    const cell = element("button");
-    cell.type = "button";
-    cell.className = "gob-cell";
-    cell.addEventListener("click", () => play(sq));
-    byId("gob-grid").append(cell);
-    return cell;
-  });
-
-  function draw() {
-    byId("gob-position").textContent =
-      "Your large piece is on B2. Their " + size.value.toLowerCase() + " piece is on " + opponent.value + ".";
-    cells.forEach((cell, i) => {
-      const sq = squares[i];
-      const yours = sq === "B2" || sq === reply;
-      const theirs = sq === opponent.value;
-      const label = yours ? "You" : "Them";
-      const rank = yours ? "Large" : size.value;
-      cell.replaceChildren(element("small", sq));
-      if (yours || theirs) {
-        const piece = element("span", label, "gob-piece " + rank.toLowerCase());
-        piece.classList.toggle("yours", yours);
-        cell.append(piece);
-      }
-      const top = yours || theirs ? label + ", " + rank : "empty";
-      cell.setAttribute("aria-label", sq + ", " + top + (theirs && yours ? ", covering their piece" : ""));
-      cell.disabled = Boolean(reply) || sq === "B2";
-    });
-    reveal.textContent = reply ? "Try this position again" : "Show my move";
-  }
-
-  function play(sq) {
-    if (!winningReplies().includes(sq)) {
-      if (size.value !== "Large")
-        feedback.textContent = "That leaves their piece visible. Where could your large piece cover it?";
-      else if (sq === opponent.value)
-        feedback.textContent = "Those pieces are the same size, so yours cannot cover theirs. Try a corner.";
-      else
-        feedback.textContent = "Try an empty corner in the same row or column as their large piece.";
-      return;
-    }
-    reply = sq;
-    draw();
-    const reason = size.value === "Large"
-      ? "Their large piece cannot be covered. Your corner and center now threaten a diagonal."
-      : "You cover their " + size.value.toLowerCase() + " piece. They lose a visible square and you have two in line.";
-    feedback.textContent = "Play large on " + sq + ". " + reason + " This is the opening of the proved winning strategy.";
-    reveal.focus({ preventScroll: true });
-  }
-
-  function reset() {
-    reply = "";
-    draw();
-    feedback.textContent = "Choose a square for your large piece.";
-  }
-  size.addEventListener("change", reset);
-  opponent.addEventListener("change", reset);
-  reveal.addEventListener("click", () => {
-    if (reply) {
-      reset();
-      cells[0].focus({ preventScroll: true });
-    } else play(winningReplies()[0]);
-  });
-  reset();
-}
-
 function initBluffLesson() {
   const chance = byId("coup-p");
   const continuation = byId("coup-c");
@@ -480,7 +396,6 @@ async function copyText(button, text, sourceEl) {
 
 initPuzzle();
 initLessonPicker();
-initGobblet();
 initBluffLesson();
 initCoinRace();
 document.addEventListener("click", (event) => {

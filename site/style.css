@@ -1110,7 +1110,15 @@ footer .brand-mark {
 .gob-piece.medium { width: 55%; }
 .gob-piece.large { width: 68%; }
 .gob-piece.yours { background: var(--orange); }
-.gob-settings .lesson-inputs { margin-top: 10px; }
+.gob-table select { width: 100%; min-width: 0; color: var(--ink); }
+.gob-cell:enabled { border: 2px solid #e6e9b1; }
+.gob-cell.gob-hint { outline: 3px dashed var(--orange); outline-offset: -5px; }
+.gob-cell.gob-win { outline: 3px solid var(--orange); outline-offset: -4px; }
+.gob-table button:disabled { cursor: default; }
+.gob-table .pill-btn:disabled { opacity: 0.6; }
+#gob-hint-text:empty { display: none; }
+#gob-history { padding-left: 1.5em; }
+#gob-history li + li { margin-top: 8px; }
 .lesson-inputs { gap: 12px; }
 .lesson-inputs input {
   width: 6em;
