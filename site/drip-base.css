@@ -1,0 +1,146 @@
+/* Drip base kit (playbook P17-P22, P33). Copy into the project (drip_kit), then fill in the faces and colours FROM BOOK.md.
+   Seven type roles and no eighth. Numbers are at 1440 x 900 and 390 x 844.
+   Change the faces, the colours, the weights. Keep the roles, the scale, the grid and the floor. */
+
+@font-face {
+  font-family: "DM Sans";
+  src: url(fonts/dm-sans.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fredoka";
+  src: url(fonts/fredoka.woff2) format("woff2");
+  font-weight: 500 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  /* ---- Faces: Tabletop (rounded display + geometric text) ---- */
+  --font-display: "Fredoka", "DM Sans", system-ui, sans-serif;
+  --font-text: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  /* ---- Colour roles: warm card stock, wooden boards, orange + blue pieces, felt band ---- */
+  --ground: #fff1e4;
+  --paper-card: #fffaf3;
+  --paper-tint: #f6e4d1;   /* wooden board */
+  --ink: #34211a;
+  --ink-soft: #6e4f3e;
+  --accent: #c9441b;       /* orange piece, 4.8:1 with white text */
+  --accent-bright: #ff7a45;
+  --on-accent: #ffffff;
+  --band: #1f5b4a;         /* table felt */
+  --band-deep: #164638;
+  --on-band: #fff6ec;
+  --on-band-soft: #d3e8de;
+  --gold: #ffc83d;
+  --sky: #cfeaff;
+  --blue: #2a8fd6;         /* blue piece */
+  --mint: #2eb872;
+  --line: rgba(80, 45, 20, 0.22);
+  --line-soft: rgba(80, 45, 20, 0.13);
+  /* Aliases for the game lab, stone table and game room stylesheets */
+  --paper: #fff6ec;
+  --green: var(--band);
+  --orange: #ff9a5c;
+  --muted: var(--ink-soft);
+  --display: var(--font-display);
+  --sans: var(--font-text);
+  --press: rgba(90, 45, 15, 0.22);   /* the underside of a pressable piece */
+
+  /* ---- Type roles: 7 roles strictly, floor 14px ---- */
+  --t-display: clamp(2.875rem, 1.5rem + 4.1vw, 4.75rem);  /* 76 / 46 */
+  --t-statement: clamp(2.375rem, 1.2rem + 3vw, 3.75rem);  /* 60 / 38 */
+  --t-section: clamp(2.125rem, 1.2rem + 2.4vw, 3.25rem);  /* 52 / 34 */
+  --t-item: clamp(1.25rem, 1.05rem + 0.55vw, 1.5rem);     /* 24 / 20 */
+  --t-lead: clamp(1.125rem, 1.04rem + 0.25vw, 1.25rem);   /* 20 / 18 */
+  --t-body: clamp(1rem, 0.96rem + 0.14vw, 1.0625rem);     /* 17 / 16 */
+  --t-small: 0.875rem;                                    /* 14px hard floor */
+
+  --w-display: 600;
+  --w-text: 400;
+  --w-strong: 700;
+
+  /* ---- Space: 4 8 12 16 24 32 48 64 96 128 ---- */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
+  --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 120px; --s-11: 144px; --s-12: 176px;
+
+  /* ---- Grid: 12 columns, 32px gap, container min(100% - 2 gutters, 1280px) ---- */
+  --gutter: 56px;
+  --gap: 28px;
+  --container: min(100% - 2 * var(--gutter), 1248px);
+  --radius: 22px;
+  --radius-sm: 12px;
+  --shadow-ink: 0 10px 28px -14px rgba(120, 60, 20, 0.38);
+  --shadow-ink-lg: 0 18px 40px -18px rgba(120, 60, 20, 0.45);
+  --shadow-ink-sm: 0 2px 0 var(--press);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@media (max-width: 1100px) { :root { --gutter: 48px; } }
+@media (max-width: 640px) { :root { --gutter: 24px; --gap: 16px; } }
+
+/* ---- Floor ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: var(--w-text) var(--t-body) / 1.6 var(--font-text);
+  -webkit-font-smoothing: antialiased;
+}
+img, video, canvas, svg { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---- Roles ---- */
+.display, h1 { font: var(--w-display) var(--t-display) / 1.05 var(--font-display); letter-spacing: -0.025em; margin: 0 0 var(--s-6); text-wrap: balance; max-width: 18ch; }
+.statement { font: var(--w-display) var(--t-statement) / 1.05 var(--font-display); letter-spacing: -0.03em; margin: 0; text-wrap: balance; max-width: 18ch; }
+h2, .section { font: var(--w-display) var(--t-section) / 1.1 var(--font-display); letter-spacing: -0.02em; margin: 0 0 var(--s-5); text-wrap: balance; max-width: 22ch; }
+h3, .item { font: var(--w-strong) var(--t-item) / 1.25 var(--font-text); letter-spacing: -0.01em; margin: 0 0 var(--s-3); text-wrap: balance; }
+.lead { font-size: var(--t-lead); line-height: 1.45; max-width: 42ch; text-wrap: pretty; }
+p { margin: 0 0 var(--s-4); max-width: 65ch; text-wrap: pretty; }
+small, .small, .label, nav, figcaption { font-size: var(--t-small); line-height: 1.45; }
+.label { color: var(--ink-soft); } /* sentence case, untracked: no eyebrows, no tracked caps */
+.num { font-variant-numeric: tabular-nums; }
+code, kbd, samp { font-family: var(--font-mono); font-size: 0.92em; }
+
+/* ---- Layout ---- */
+.container { width: var(--container); margin-inline: auto; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
+@media (max-width: 640px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .grid > * { grid-column: 1 / -1 !important; } }
+section { padding-block: var(--s-10); } /* mix 96-176 by mass: .tight / .loose */
+section.tight { padding-block: var(--s-9); }
+section.loose { padding-block: var(--s-12); }
+.head { margin-bottom: var(--s-8); } /* head block sits 48-64px above its content */
+.band { background: var(--band); color: var(--on-band); }
+
+/* ---- Actions: 44px targets, every state ---- */
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: 48px; padding: 0 var(--s-5); border-radius: 999px; border: 0;
+  background: var(--accent); color: var(--on-accent);
+  font: var(--w-strong) var(--t-body) / 1 var(--font-text); text-decoration: none; cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+.button:hover { background: color-mix(in srgb, var(--accent) 86%, var(--ink)); }
+.button:active { transform: scale(0.97); }
+.button:disabled, .button[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; transform: none; }
+.button.quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* A built visual (product UI, the work rebuilt in HTML) is a picture: mark it data-visual so the page gate counts it. */
+[data-visual] { position: relative; }
+
+/* One entrance on load, from visible (P30). Add .enter to 3-5 hero elements with --i: 0..4. */
+@media (prefers-reduced-motion: no-preference) {
+  .enter { animation: drip-enter 640ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 70ms); }
+  @keyframes drip-enter { from { opacity: 0.001; transform: translateY(16px); } }
+}
