@@ -75,8 +75,11 @@ def check_seed(goal, base, head, diff, paths):
         if (old - new) or not all(not line.strip() or re.fullmatch(r"import Games\.[\w.]+", line)
                                   for line in new - old):
             raise ValueError("A seed may only add import lines to Games.lean.")
+    # A new entry may not arrive with a film; an existing one keeps its films unchanged
+    # (guide_only above), so guide fields stay editable on challenges that have been filmed.
     for path in paths:
-        if path.startswith("catalog/") and path.endswith(".toml") and tomllib.loads(content(head, path)).get("videos"):
+        if (path.startswith("catalog/") and path.endswith(".toml") and diff[path] == "A"
+                and tomllib.loads(content(head, path)).get("videos")):
             raise ValueError("Submit the video separately.")
     return f"seed {goal}"
 

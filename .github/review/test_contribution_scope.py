@@ -115,6 +115,17 @@ class ScopeTests(unittest.TestCase):
         })
         self.assertEqual(check("[seed] explain every challenge", self.base, head), "seed explain every challenge")
 
+    def test_seed_may_fill_guide_fields_of_a_filmed_entry(self):
+        film = '[[videos]]\nurl="https://example.org/1"\n'
+        filmed = self.commit({"catalog/Nim/Old.toml": 'status = "solved"\n' + film})
+        head = self.commit({"catalog/Nim/Old.toml": 'status = "solved"\nplay = "nim"\n' + film +
+                            '[setup]\nprompt = "Move first."\n'})
+        self.assertEqual(check("[seed] positions", filmed, head), "seed positions")
+        git("checkout", "-q", "--detach", filmed)
+        recut = self.commit({"catalog/Nim/Old.toml": 'status = "solved"\n[[videos]]\nurl="https://example.org/2"\n'})
+        with self.assertRaises(ValueError):
+            check("[seed] positions", filmed, recut)
+
     def test_seed_cannot_change_existing_work(self):
         video = 'status="proposed"\n[[videos]]\nurl="https://example.org/1"'
         cases = [
