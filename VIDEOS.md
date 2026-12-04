@@ -32,7 +32,7 @@ Good ideas to film:
 
 ## Ready-to-film episode briefs
 
-Pick one of these verified results and [claim it via an issue](https://github.com/aviadr1/game-theory-lean/issues/new?template=video-explainer.yml):
+Pick one of these verified results and [claim it via an issue](https://github.com/aviadr1/game-theory-lean/issues/new?labels=video):
 
 | Episode | Math concept taught | Lean theorems to show | Ready-to-paste `/drip:motion` starter |
 |---|---|---|---|

@@ -1,19 +1,33 @@
 # Contributing
 
-Choose the contribution that fits your idea.
+## One contribution per pull request
 
-| You want to… | You change | Review |
-|---|---|---|
-| **Solve** an open problem | add `Solutions/<Game>/<Name>.lean`, set `status = "solved"` | CI only |
-| **Improve / golf** a solution | simplify its existing proof, shrink certificate nodes, or cut kernel time | CI checks correctness; reviewers assess clarity |
-| **Propose** a problem | add `catalog/<Game>/<Name>.toml` with `status = "proposed"` | light |
-| **Formalize** a proposed problem | add `Problems/<Game>/<Name>.lean`, set `status = "formalized"` | **careful**: statements are frozen |
-| Add a **game** | add `Games/<Game>/Rules.lean` (+ sanity checks) | careful |
-| Build **infrastructure** | `GameTheory/` (chance nodes, information sets, certificate checkers, …) | careful |
-| **Make a film** | upload a 1–5 min explainer and add `[[videos]]` to `catalog/` ([VIDEOS.md](VIDEOS.md)) | light |
-| **Upgrade tooling** | improve CI (`ci-esta`, `dry-lint`, `selective-deps`), verification scripts, homepage, or `drip` video packs | review |
+Choose one title prefix and one target. Submit a game, its problem, its solution,
+a proof simplification, and a film as separate PRs when they are separate deliverables.
 
-You can start with a drawing or a question in plain English. [Propose a game](https://github.com/aviadr1/game-theory-lean/issues/new?template=propose-problem.yml) · [Claim a film](https://github.com/aviadr1/game-theory-lean/issues/new?template=video-explainer.yml) · [Propose a tooling upgrade](https://github.com/aviadr1/game-theory-lean/issues/new?template=tooling-improvement.yml) · [Report a statement bug](https://github.com/aviadr1/game-theory-lean/issues/new?template=statement-bug.yml) · [1-line agent onboarding (`JOIN.md`)](JOIN.md)
+| Title example | What belongs together |
+| --- | --- |
+| `[formalization] Nim define legal moves` | One game’s rules, examples, and imports. For one problem or proposal instead, use its ID, e.g. `[formalization] Nim/Bouton state the winning condition`. |
+| `[solution] Nim/Bouton prove the winning condition` | One new proof or refutation of an existing statement, its solver credit and status, and proof-specific helpers. |
+| `[golf] Nim/Bouton replace the case split with a lemma` | Simplify one existing solution or its certificate. Identify the size reduction or explain the clearer argument. |
+| `[tooling] Show the last proof run on the homepage` | One repository-tooling improvement with its implementation, tests, and usage docs. Submit website features separately from changes to issue intake or review automation. |
+| `[video] Nim/Bouton explain the XOR strategy` | Add or revise one film in one existing catalog entry. |
+
+Regenerate the catalog when a contribution changes its source. Its three generated
+outputs travel with the change. The catalog check verifies their contents. Shared
+infrastructure improvements can go first as tooling. A solution can include a
+game-specific helper it imports, while the accepted statement and rules stay fixed.
+
+**Before approval**, inspect the whole diff and ask whether each change is needed for
+the one result in the title. Ask for a split if a second feature could ship on its
+own. For golf, compare the argument or certificate as well as line counts. A repository
+maintainer (maintain or admin role) confirms this review by commenting
+`/scope-ok <full PR head SHA>` on its own line as the entire comment. The failing
+`one-contribution` status supplies the exact command. Each new commit needs a new
+sign-off. The sole maintainer can sign off their own PR. The check independently
+rejects mixed targets and categories even when someone signs off.
+
+You can start with a drawing or a question in plain English. [Propose a game](https://github.com/aviadr1/game-theory-lean/issues/new?template=propose-problem.yml) · [Claim a film](https://github.com/aviadr1/game-theory-lean/issues/new?labels=video) · [Propose a tooling upgrade](https://github.com/aviadr1/game-theory-lean/issues/new?labels=tooling) · [Report a statement bug](https://github.com/aviadr1/game-theory-lean/issues/new?template=statement-bug.yml) · [1-line agent onboarding (`JOIN.md`)](JOIN.md)
 
 For a first encounter with Lean, play the five-move paper exercise or try the white cross with a cube in hand. Both walkthroughs include a small proof to contribute. [Tic-tac-toe](Games/TicTacToe/README.md) · [Rubik’s Cube](Games/RubiksCube/README.md)
 
@@ -141,7 +155,7 @@ and how to add a `[[videos]]` entry to a catalog file.
 ## Tooling & CI improvements
 
 Not every contribution is a Lean proof! You can propose or ship improvements to the
-machinery that powers the community ([open a Tooling issue](https://github.com/aviadr1/game-theory-lean/issues/new?template=tooling-improvement.yml)):
+machinery that powers the community ([open a Tooling issue](https://github.com/aviadr1/game-theory-lean/issues/new?labels=tooling)):
 
 - **[`ci-esta`](https://github.com/gigaverse-app/ci-esta)** — CI runner CPU profiling, caching, and Lean build diagnostics.
 - **[`dry-lint`](https://github.com/gigaverse-app/dry-lint)** — catching duplicated game-theory definitions and proof boilerplate across PRs.
@@ -163,10 +177,9 @@ position, or proof step to revisit. The author can push a fix and re-request
 review. [Ready for first review](https://github.com/aviadr1/game-theory-lean/pulls?q=is%3Apr+is%3Aopen+draft%3Afalse+status%3Asuccess+review%3Anone) · [Changes requested](https://github.com/aviadr1/game-theory-lean/pulls?q=is%3Apr+is%3Aopen+review%3Achanges_requested)
 
 The review bot labels the parts of the diff that need attention and keeps one
-brief up to date as the author pushes. A PR can appear in several queues. For
-example, changing an accepted statement alongside its solution calls for checking
-the change in meaning as well as running Lean. Only a maintainer should apply
-the existing `statement-change` exception. [Problem reviews](https://github.com/aviadr1/game-theory-lean/pulls?q=is%3Apr+is%3Aopen+label%3A%22review%3A+problem%22)
+brief up to date as the author pushes. Several labels may point to files supporting
+one deliverable. The one-contribution check governs scope, and the separate
+`statement-change` exception covers corrections to accepted statements. [Problem reviews](https://github.com/aviadr1/game-theory-lean/pulls?q=is%3Apr+is%3Aopen+label%3A%22review%3A+problem%22)
 
 For solution revisions, the brief reports lines added and removed in solution
 files. Check whether work moved to a helper, whether a certificate shrank, or

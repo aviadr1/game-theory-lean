@@ -196,7 +196,7 @@ Open `Games/TicTacToe/Classic.lean` in the Lean editor to experiment with moves.
 You don't have to pick a brand-new problem to make a huge impact:
 
 - **Proof golfing & simplification:** Keep the frozen theorem identical and beat our current baselines — `Games/GobbletGobblers/Strategy.lean` (**55 canonical nodes** / **1,493 lines**), `Games/GobbletGobblers/LowerBound.lean` + `LowerBound/*.lean` (**1,671 nodes** / **11,001 lines**), or `Games/Coup/Endgame.lean` (**510 lines**).
-- **Tooling Arena:** Propose or build upgrades to our CI & video pipeline — [`ci-esta`](https://github.com/gigaverse-app/ci-esta) (runner CPU profiling & Lean diagnostics), [`dry-lint`](https://github.com/gigaverse-app/dry-lint) (catching duplicated proof/rule logic), [`selective-deps`](https://github.com/gigaverse-app/pytest-selective) (skipping unaffected CI lanes on docs/site PRs), and [`8bitgfx/drip`](https://github.com/8bitgfx/drip) (math-explainer `/drip:motion` presets). [Open a Tooling proposal](https://github.com/aviadr1/game-theory-lean/issues/new?template=tooling-improvement.yml)
+- **Tooling Arena:** Propose or build upgrades to our CI & video pipeline — [`ci-esta`](https://github.com/gigaverse-app/ci-esta) (runner CPU profiling & Lean diagnostics), [`dry-lint`](https://github.com/gigaverse-app/dry-lint) (catching duplicated proof/rule logic), [`selective-deps`](https://github.com/gigaverse-app/pytest-selective) (skipping unaffected CI lanes on docs/site PRs), and [`8bitgfx/drip`](https://github.com/8bitgfx/drip) (math-explainer `/drip:motion` presets). [Open a Tooling proposal](https://github.com/aviadr1/game-theory-lean/issues/new?labels=tooling)
 
 ## Repository layout
 

@@ -1,0 +1,45 @@
+name: Contribution scope
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+  issue_comment:
+    types: [created, edited, deleted]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Open PR number to recheck
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  scope:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request_target' &&
+       (github.event.action != 'edited' || github.event.changes.title || github.event.changes.base)) ||
+      (github.event.issue.pull_request &&
+       (startsWith(github.event.comment.body, '/scope-ok ') ||
+        contains(github.event.changes.body.from, '/scope-ok ')))
+    runs-on: ubuntu-latest
+    concurrency:
+      group: scope-${{ github.event.pull_request.number || github.event.issue.number || inputs.pr }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Check PR as data using main's policy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number || inputs.pr }}
+        run: python3 .github/review/scope_gate.py
