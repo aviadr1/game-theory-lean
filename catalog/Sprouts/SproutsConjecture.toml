@@ -1,0 +1,19 @@
+title = "The Sprouts Conjecture: Player 1 wins n-spot Sprouts iff n ≡ 3, 4, or 5 (mod 6)"
+category = "combinatorics"
+tier = 4
+status = "formalized"
+literature = "open"
+references = [
+  "D. Applegate, G. Jacobson, D. Sleator, 'Computer analysis of Sprouts', CMU-CS-91-144 (1991).",
+  "J. Lemoine, S. Viennot, 'Nimbers are inevitable', Theor. Comput. Sci. 462 (2012).",
+  "T. Čížek, M. Balko, M. Schmid, 'SPOTS: Solving Sprouts up to n = 62', AAAI (2026).",
+]
+needs = []
+formalized_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+Formalized via the exact planar combinatorial-map (boundary-region) representation
+in Games/Sprouts/Rules.lean (with 3n-1 termination and n=1 verified). Verified
+computationally for 89 values up to n=104 (including all n ≤ 62), open for general n.
+"""

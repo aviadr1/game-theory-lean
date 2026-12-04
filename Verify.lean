@@ -6,8 +6,22 @@ Audits every formalized statement and every solution in the catalog
 -/
 
 import GameTheory.Audit
+import Problems.CapSet.AsymptoticBelowEG
+import Problems.CapSet.Dim4Exact
+import Problems.CapSet.Dim6Exact
+import Problems.CapSet.Dim7UpperBound
+import Problems.Chomp.FirstPlayerWins
+import Problems.Chomp.GaleTopElementConjecture
+import Problems.Chomp.ThreeByNUniqueOpening
 import Problems.ConnectFour.FirstPlayerWins
+import Problems.Coup.ThreePlayerCorrelatedEq
 import Problems.GobbletGobblers.OptimalWinPly
+import Problems.KInARow.BreakerWins6
+import Problems.KInARow.BreakerWins7
+import Problems.KInARow.BreakerWins8
+import Problems.KInARow.BreakerWins9
+import Problems.KuhnPoker3.ExactNashEquilibrium
+import Problems.KuhnPoker3.NonInterchangeableNash
 import Problems.MNK.CornerFork
 import Problems.MNK.Gomoku
 import Problems.MNK.StrategyStealing
@@ -25,15 +39,34 @@ import Problems.RubiksCube.SingleCornerTwist
 import Problems.RubiksCube.SingleEdgeFlip
 import Problems.RubiksCube.SuperflipTwenty
 import Problems.RubiksCube.TwoEdgeSwap
+import Problems.Sprouts.Sprouts63
+import Problems.Sprouts.SproutsConjecture
 import Problems.SubtractionGame.Bachet
 import Problems.SubtractionGame.Mod4
+import Problems.SylverCoinage.HutchingsTheorem
+import Problems.SylverCoinage.NoCompositeWinningOpening
+import Problems.SylverCoinage.Opening16
 import Solutions.GobbletGobblers.OptimalWinPly
 import Solutions.MNK.TicTacToeDraw
 import Solutions.SubtractionGame.Mod4
 
 -- Open statements: well-formed `Prop`s, no `sorry`, no extra axioms.
+#audit_statement Problems.CapSet.AsymptoticBelowEG.statement
+#audit_statement Problems.CapSet.Dim4Exact.statement
+#audit_statement Problems.CapSet.Dim6Exact.statement
+#audit_statement Problems.CapSet.Dim7UpperBound.statement
+#audit_statement Problems.Chomp.FirstPlayerWins.statement
+#audit_statement Problems.Chomp.GaleTopElementConjecture.statement
+#audit_statement Problems.Chomp.ThreeByNUniqueOpening.statement
 #audit_statement Problems.ConnectFour.FirstPlayerWins.statement
+#audit_statement Problems.Coup.ThreePlayerCorrelatedEq.statement
 #audit_statement Problems.GobbletGobblers.OptimalWinPly.statement
+#audit_statement Problems.KInARow.BreakerWins6.statement
+#audit_statement Problems.KInARow.BreakerWins7.statement
+#audit_statement Problems.KInARow.BreakerWins8.statement
+#audit_statement Problems.KInARow.BreakerWins9.statement
+#audit_statement Problems.KuhnPoker3.ExactNashEquilibrium.statement
+#audit_statement Problems.KuhnPoker3.NonInterchangeableNash.statement
 #audit_statement Problems.MNK.CornerFork.statement
 #audit_statement Problems.MNK.Gomoku.statement
 #audit_statement Problems.MNK.StrategyStealing.statement
@@ -51,8 +84,13 @@ import Solutions.SubtractionGame.Mod4
 #audit_statement Problems.RubiksCube.SingleEdgeFlip.statement
 #audit_statement Problems.RubiksCube.SuperflipTwenty.statement
 #audit_statement Problems.RubiksCube.TwoEdgeSwap.statement
+#audit_statement Problems.Sprouts.Sprouts63.statement
+#audit_statement Problems.Sprouts.SproutsConjecture.statement
 #audit_statement Problems.SubtractionGame.Bachet.statement
 #audit_statement Problems.SubtractionGame.Mod4.statement
+#audit_statement Problems.SylverCoinage.HutchingsTheorem.statement
+#audit_statement Problems.SylverCoinage.NoCompositeWinningOpening.statement
+#audit_statement Problems.SylverCoinage.Opening16.statement
 
 -- Solutions: exactly the frozen statement, standard axioms only.
 #audit_solution Solutions.GobbletGobblers.OptimalWinPly.proof proves Problems.GobbletGobblers.OptimalWinPly.statement

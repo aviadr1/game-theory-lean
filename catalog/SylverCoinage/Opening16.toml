@@ -1,0 +1,18 @@
+title = "Conway's $1,000 Prize Problem: resolve opening move 16 in Sylver Coinage"
+category = "forced-lines"
+tier = 4
+status = "formalized"
+literature = "open"
+references = [
+  "E. R. Berlekamp, J. H. Conway, R. K. Guy, 'Winning Ways for Your Mathematical Plays', Vol. 3.",
+  "R. K. Guy, 'Twenty questions concerning Conway's sylver coinage', Amer. Math. Monthly 83 (1976).",
+]
+needs = []
+formalized_by = ["aviadr1"]
+solved_by = []
+ai_assisted = ""
+description = """
+16 is the smallest starting move in Sylver Coinage whose winner under optimal
+play is unknown (all smaller openings 1..15 are resolved). Either a proof
+(OpeningWins 16) or a disproof (¬ OpeningWins 16) resolves Conway's famous prize.
+"""
