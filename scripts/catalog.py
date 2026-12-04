@@ -24,6 +24,7 @@ import json
 import re
 import sys
 import tomllib
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -86,6 +87,11 @@ RANKS = [(0, "♟️ Pawn"), (10, "♞ Knight"), (30, "♝ Bishop"), (75, "♜ R
 
 def rank(points: int) -> str:
     return [name for floor, name in RANKS if points >= floor][-1]
+# Card art: catalog/<Game>/<Name>.svg, drawn as described in CONTRIBUTING.md.
+ART_REQUIRED = True
+ART_MAX_BYTES = 32_000
+ART_VIEWBOX = "0 0 200 200"
+SVG_NS = "{http://www.w3.org/2000/svg}"
 ID_RE = re.compile(r"^[A-Z][A-Za-z0-9]*/[A-Z][A-Za-z0-9]*$")
 HANDLE_RE = re.compile(r"^[A-Za-z0-9-]+$")
 
@@ -107,6 +113,43 @@ def lean_module(kind: str, pid: str) -> str:
 
 def lean_file(kind: str, pid: str) -> Path:
     return ROOT / kind / f"{pid}.lean"
+
+
+def art_file(pid: str) -> Path:
+    return CATALOG / f"{pid}.svg"
+
+
+def validate_art(path: Path) -> list[str]:
+    """Card art must be a small, self-contained SVG: no scripts, event handlers or
+    external references, because the homepage and PROBLEMS.md display it."""
+    where = path.relative_to(ROOT).as_posix()
+    data = path.read_bytes()
+    if len(data) > ART_MAX_BYTES:
+        return [f"{where}: {len(data):,} bytes; card art must be at most {ART_MAX_BYTES:,}"]
+    try:
+        root = ET.fromstring(data)
+    except ET.ParseError as err:
+        return [f"{where}: not well-formed XML ({err})"]
+    errors = []
+    if root.tag != f"{SVG_NS}svg":
+        errors.append(f"{where}: the root element must be <svg xmlns=\"http://www.w3.org/2000/svg\">")
+    if root.get("viewBox") != ART_VIEWBOX:
+        errors.append(f'{where}: use viewBox="{ART_VIEWBOX}"')
+    if root.find(f"{SVG_NS}title") is None or not (root.find(f"{SVG_NS}title").text or "").strip():
+        errors.append(f"{where}: add a <title> describing the challenge (for screen readers)")
+    for el in root.iter():
+        tag = el.tag.rsplit("}", 1)[-1]
+        if tag in ("script", "foreignObject", "iframe", "image", "use", "style"):
+            errors.append(f"{where}: <{tag}> is not allowed in card art")
+        for key, value in el.attrib.items():
+            name = key.rsplit("}", 1)[-1]
+            if name.lower().startswith("on"):
+                errors.append(f"{where}: event handler `{name}` is not allowed")
+            if name == "href" and not value.startswith("#"):
+                errors.append(f"{where}: external link `{value}` is not allowed")
+            if "url(" in value and not re.fullmatch(r"url\(#[\w-]+\)", value.strip()):
+                errors.append(f"{where}: `{value}` must point inside the file (url(#id))")
+    return sorted(set(errors))
 
 
 def validate(entries: list[dict]) -> list[str]:
@@ -182,7 +225,17 @@ def validate(entries: list[dict]) -> list[str]:
                 errors.append(f"Solutions/{pid}.lean: must prove `theorem {decl}` "
                               f"in `namespace {lean_module('Solutions', pid)}`")
 
+        if art_file(pid).exists():
+            errors += validate_art(art_file(pid))
+        elif ART_REQUIRED:
+            errors.append(f"catalog/{pid}.svg: every challenge needs card art (see CONTRIBUTING.md); "
+                          f"`python3 scripts/challenge_art.py {pid}` draws a starting point")
+
     known = {e["id"] for e in entries}
+    for svg in sorted(CATALOG.rglob("*.svg")):
+        pid = svg.relative_to(CATALOG).with_suffix("").as_posix()
+        if pid not in known:
+            errors.append(f"catalog/{pid}.svg: art without a catalog entry (catalog/{pid}.toml)")
     for kind in ("Problems", "Solutions"):
         for path in sorted((ROOT / kind).rglob("*.lean")):
             pid = path.relative_to(ROOT / kind).with_suffix("").as_posix()
@@ -283,6 +336,8 @@ def gen_problems_md(entries: list[dict]) -> str:
                 "|---|---|---|---|---|"]
         for e in sorted(rows, key=lambda e: (list(STATUSES).index(e["status"]), e["id"])):
             link = f"[`{e['id']}`](catalog/{e['id']}.toml)"
+            if art_file(e["id"]).exists():
+                link = f'<img src="catalog/{e["id"]}.svg" width="56" height="56" alt="" align="left"> ' + link
             if e["status"] != "proposed":
                 link += f" · [statement](Problems/{e['id']}.lean)"
             if e["status"] in ("solved", "disproved"):
@@ -415,6 +470,7 @@ def gen_site_json(entries: list[dict]) -> str:
         "proposed_by": e.get("proposed_by", []), "formalized_by": e.get("formalized_by", []),
         "ai_assisted": e["ai_assisted"], "videos": e.get("videos", []),
         "points": POINTS_SOLVE[e["tier"]],
+        "art": f"catalog/{e['id']}.svg" if art_file(e["id"]).exists() else None,
     } for e in entries]
     data = {
         "problems": problems,
