@@ -304,132 +304,155 @@ function initCatalog(catalog) {
   });
 }
 
-function initGobblet() {
-  const grid = byId("gob-grid");
-  const out = byId("gob-out");
-  const sizeGroup = byId("gob-size");
-  if (!grid || !out || !sizeGroup) return;
-  const squares = ["A1", "B1", "C1", "A2", "B2", "C2", "A3", "B3", "C3"];
-  const adjCorner = {
-    A1: "C1",
-    C1: "A1",
-    A3: "C3",
-    C3: "A3",
-    B1: "A1",
-    A2: "A1",
-    C2: "C1",
-    B3: "A3",
-  };
-  const corners = new Set(["A1", "C1", "A3", "C3"]);
-  let size = "L";
-  let p2Sq = "A1";
-
-  function draw() {
-    const gobble = size !== "L";
-    const p3Sq = gobble ? p2Sq : adjCorner[p2Sq];
-    const ply = size === "M" ? 9 : size === "S" ? 11 : 13;
-    const orbit = corners.has(p2Sq) ? "corner orbit" : "edge orbit";
-    grid.replaceChildren(
-      ...squares.map((sq) => {
-        const cell = element("button", undefined, "gob-cell");
-        cell.type = "button";
-        if (sq === "B2") {
-          cell.classList.add("p1");
-          cell.disabled = true;
-          cell.append("P1 L", element("small", "B2"));
-        } else if (sq === p2Sq && gobble) {
-          cell.classList.add("gobble");
-          cell.append("P1 L!", element("small", "on " + size));
-        } else if (sq === p2Sq) {
-          cell.classList.add("p2");
-          cell.append("P2 " + size, element("small", sq));
-        } else if (sq === p3Sq) {
-          cell.classList.add("p3");
-          cell.append("P1 L", element("small", "ply 3"));
-        } else {
-          cell.append(element("small", sq));
-        }
-        cell.setAttribute("aria-label", sq === "B2" ? "B2, Player 1 Large" : "Play Player 2 at " + sq);
-        if (sq !== "B2") {
-          cell.addEventListener("click", () => {
-            p2Sq = sq;
-            draw();
-          });
-        }
-        return cell;
-      }),
-    );
-    out.textContent = gobble
-      ? "Ply 3: gobble " + p2Sq + " with your second Large — forced win in ≤ " + ply + " plies (" + orbit + ", 55-node DAG)."
-      : "Ply 3: drop your second Large on adjacent corner " + p3Sq + " — forced win in ≤ 13 plies (" + orbit + ", sharp by no_win_in_11).";
+function initLessonPicker() {
+  const buttons = document.querySelectorAll(".lesson-picker button");
+  for (const choice of buttons) {
+    choice.addEventListener("click", () => {
+      for (const button of buttons) {
+        const active = button === choice;
+        button.setAttribute("aria-pressed", String(active));
+        byId(button.getAttribute("aria-controls")).hidden = !active;
+      }
+    });
   }
-
-  sizeGroup.addEventListener("click", (event) => {
-    const btn = event.target.closest("button[data-sz]");
-    if (!btn) return;
-    size = btn.dataset.sz;
-    for (const b of sizeGroup.querySelectorAll("button"))
-      b.setAttribute("aria-pressed", b === btn);
-    draw();
-  });
-  draw();
 }
 
-function initCoup() {
-  const pInput = byId("coup-p");
-  const cInput = byId("coup-c");
-  const evBox = byId("coup-ev");
-  const rc1 = byId("rc1");
-  const rc2 = byId("rc2");
-  const raceModeGroup = byId("race-mode");
-  if (!pInput || !cInput || !evBox || !rc1 || !rc2 || !raceModeGroup) return;
-  let mode = "duke";
+function initGobblet() {
+  const squares = ["A1", "B1", "C1", "A2", "B2", "C2", "A3", "B3", "C3"];
+  const corners = ["A1", "C1", "A3", "C3"];
+  const size = byId("gob-size");
+  const opponent = byId("gob-square");
+  const feedback = byId("gob-out");
+  const reveal = byId("gob-reply");
+  let reply = "";
+  for (const square of squares.filter((sq) => sq !== "B2"))
+    opponent.add(new Option(square, square));
 
-  function draw() {
-    const p = Number(pInput.value) / 100;
-    const c = Number(cInput.value) / 100;
-    const thresh = (1 - c) / 2;
-    const ev = 1 - 2 * p - c;
-    byId("coup-pv").textContent = Math.round(p * 100) + "%";
-    byId("coup-cv").textContent = c.toFixed(2);
-    const challenge = p < thresh;
-    evBox.className = "verdict " + (challenge ? "pos" : "neg");
-    evBox.replaceChildren(
-      element(
-        "span",
-        (challenge ? "Challenge Contessa" : "Do not challenge") +
-          " (threshold p_C < " +
-          (thresh * 100).toFixed(1) +
-          "%)",
-      ),
-      element("span", "EV = " + (ev >= 0 ? "+" : "") + ev.toFixed(2)),
-    );
-
-    const c1 = Math.max(0, Math.min(12, Number(rc1.value) || 0));
-    const c2 = Math.max(0, Math.min(12, Number(rc2.value) || 0));
-    if (mode === "duke") {
-      const p1Wins = c1 >= 7 || c1 >= c2;
-      byId("race-out").textContent =
-        (p1Wins ? "P1 forced win" : "P2 forced win") +
-        " (Duke-blocked: P1 wins iff c1 ≥ 7 or c1 ≥ c2). Assassin Nash: bluff 1/4 (1:1 ratio), V* = −3/10.";
-    } else {
-      const t1 = Math.ceil(Math.max(0, 7 - c1) / 2);
-      const t2 = Math.ceil(Math.max(0, 7 - c2) / 2);
-      byId("race-out").textContent =
-        (t1 <= t2 ? "P1 forced win" : "P2 forced win") +
-        " (" + t1 + " vs " + t2 + " Foreign-Aid turns to reach 7 coins). Turn-1 Duke Nash: bluff 26/77.";
-    }
+  function winningReplies() {
+    const sq = opponent.value;
+    if (size.value !== "Large") return [sq];
+    // Both reflected versions of the certified corner reply are valid.
+    return corners.filter((c) => c !== sq && (c[0] === sq[0] || c[1] === sq[1]));
   }
 
-  [pInput, cInput, rc1, rc2].forEach((el) => el.addEventListener("input", draw));
-  raceModeGroup.addEventListener("click", (event) => {
-    const btn = event.target.closest("button[data-rm]");
-    if (!btn) return;
-    mode = btn.dataset.rm;
-    for (const b of raceModeGroup.querySelectorAll("button"))
-      b.setAttribute("aria-pressed", b === btn);
-    draw();
+  const cells = squares.map((sq) => {
+    const cell = element("button");
+    cell.type = "button";
+    cell.className = "gob-cell";
+    cell.addEventListener("click", () => play(sq));
+    byId("gob-grid").append(cell);
+    return cell;
   });
+
+  function draw() {
+    byId("gob-position").textContent =
+      "Your large piece is on B2. Their " + size.value.toLowerCase() + " piece is on " + opponent.value + ".";
+    cells.forEach((cell, i) => {
+      const sq = squares[i];
+      const yours = sq === "B2" || sq === reply;
+      const theirs = sq === opponent.value;
+      const label = yours ? "You" : "Them";
+      const rank = yours ? "Large" : size.value;
+      cell.replaceChildren(element("small", sq));
+      if (yours || theirs) {
+        const piece = element("span", label, "gob-piece " + rank.toLowerCase());
+        piece.classList.toggle("yours", yours);
+        cell.append(piece);
+      }
+      const top = yours || theirs ? label + ", " + rank : "empty";
+      cell.setAttribute("aria-label", sq + ", " + top + (theirs && yours ? ", covering their piece" : ""));
+      cell.disabled = Boolean(reply) || sq === "B2";
+    });
+    reveal.textContent = reply ? "Try this position again" : "Show my move";
+  }
+
+  function play(sq) {
+    if (!winningReplies().includes(sq)) {
+      if (size.value !== "Large")
+        feedback.textContent = "That leaves their piece visible. Where could your large piece cover it?";
+      else if (sq === opponent.value)
+        feedback.textContent = "Those pieces are the same size, so yours cannot cover theirs. Try a corner.";
+      else
+        feedback.textContent = "Try an empty corner in the same row or column as their large piece.";
+      return;
+    }
+    reply = sq;
+    draw();
+    const reason = size.value === "Large"
+      ? "Their large piece cannot be covered. Your corner and center now threaten a diagonal."
+      : "You cover their " + size.value.toLowerCase() + " piece. They lose a visible square and you have two in line.";
+    feedback.textContent = "Play large on " + sq + ". " + reason + " This is the opening of the proved winning strategy.";
+    reveal.focus({ preventScroll: true });
+  }
+
+  function reset() {
+    reply = "";
+    draw();
+    feedback.textContent = "Choose a square for your large piece.";
+  }
+  size.addEventListener("change", reset);
+  opponent.addEventListener("change", reset);
+  reveal.addEventListener("click", () => {
+    if (reply) {
+      reset();
+      cells[0].focus({ preventScroll: true });
+    } else play(winningReplies()[0]);
+  });
+  reset();
+}
+
+function initBluffLesson() {
+  const chance = byId("coup-p");
+  const continuation = byId("coup-c");
+  const result = byId("coup-ev");
+  function reset() {
+    byId("coup-pv").textContent = chance.value + "%";
+    byId("coup-cv").textContent = (Number(continuation.value) / 100).toFixed(2);
+    chance.setAttribute("aria-valuetext", chance.value + " percent");
+    continuation.setAttribute("aria-valuetext", byId("coup-cv").textContent);
+    result.textContent = "";
+  }
+  for (const button of document.querySelectorAll("[data-call]")) {
+    button.addEventListener("click", () => {
+      const probability = Number(chance.value);
+      const challenge = 100 - 2 * probability;
+      const accept = Number(continuation.value);
+      const picked = button.dataset.call === "challenge" ? "challenge" : "accept the block";
+      const best = challenge > accept ? "Challenge" : "Accept the block";
+      const verdict = challenge === accept ? "Both choices are equally good." : best + " for the better average score.";
+      result.textContent = "You chose to " + picked + ". " + verdict + " A challenge wins " +
+        (100 - probability) + "% of the time and loses " + probability +
+        "%, averaging " + (challenge / 100).toFixed(2) + ". Accepting is worth " + (accept / 100).toFixed(2) + ".";
+    });
+  }
+  chance.addEventListener("input", reset);
+  continuation.addEventListener("input", reset);
+  reset();
+}
+
+function initCoinRace() {
+  const income = byId("race-income");
+  const mine = byId("rc1");
+  const theirs = byId("rc2");
+  function draw() {
+    const result = byId("race-out");
+    if ([mine, theirs].some((field) => field.value === "" || !field.validity.valid)) {
+      result.textContent = "Enter a whole number from 0 to 12 for each player.";
+      return;
+    }
+    const turns = (coins) => Math.ceil(Math.max(0, 7 - coins) / Number(income.value));
+    const myTurns = turns(mine.valueAsNumber);
+    const theirTurns = turns(theirs.valueAsNumber);
+    const winner = myTurns <= theirTurns ? "You win." : "They win.";
+    const count = (n) => n + (n === 1 ? " collecting turn" : " collecting turns");
+    const timing = myTurns === 0 ? "You can pay for a coup right now."
+      : myTurns === theirTurns ? "You go first, so you get to spend the seven coins first."
+      : "The player who finishes collecting sooner gets the first chance to spend seven.";
+    result.textContent = winner + " You need " + count(myTurns) + ". They need " + count(theirTurns) + ". " + timing;
+  }
+  income.addEventListener("change", draw);
+  mine.addEventListener("input", draw);
+  theirs.addEventListener("input", draw);
   draw();
 }
 
@@ -456,8 +479,10 @@ async function copyText(button, text, sourceEl) {
 }
 
 initPuzzle();
+initLessonPicker();
 initGobblet();
-initCoup();
+initBluffLesson();
+initCoinRace();
 document.addEventListener("click", (event) => {
   const copyBtn = event.target.closest(".copy-btn");
   if (copyBtn) {
