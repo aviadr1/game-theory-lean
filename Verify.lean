@@ -78,6 +78,7 @@ import Solutions.MNK.TicTacToeDraw
 import Solutions.MatrixClassics.PenaltyKickEquilibrium
 import Solutions.SubtractionGame.Mod4
 import Solutions.UnstableUnicorns.NeighWar
+import Solutions.Wythoff.BeattyCharacterization
 
 -- Open statements: well-formed `Prop`s, no `sorry`, no extra axioms.
 #audit_statement Problems.CapSet.AsymptoticBelowEG.statement
@@ -154,3 +155,4 @@ import Solutions.UnstableUnicorns.NeighWar
 #audit_solution Solutions.MatrixClassics.PenaltyKickEquilibrium.proof proves Problems.MatrixClassics.PenaltyKickEquilibrium.statement
 #audit_solution Solutions.SubtractionGame.Mod4.proof proves Problems.SubtractionGame.Mod4.statement
 #audit_solution Solutions.UnstableUnicorns.NeighWar.proof proves Problems.UnstableUnicorns.NeighWar.statement
+#audit_solution Solutions.Wythoff.BeattyCharacterization.proof proves Problems.Wythoff.BeattyCharacterization.statement
