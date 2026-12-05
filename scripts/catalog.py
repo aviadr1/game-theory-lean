@@ -141,6 +141,45 @@ ID_RE = re.compile(r"^[A-Z][A-Za-z0-9]*/[A-Z][A-Za-z0-9]*$")
 HANDLE_RE = re.compile(r"^[A-Za-z0-9-]+$")
 
 
+def research_directory() -> dict:
+    path = ROOT / "docs/research/programs.toml"
+    if not path.exists():
+        return {"theory_topics": [], "programs": {}}
+    with path.open("rb") as source:
+        return tomllib.load(source)
+
+
+def research_errors(directory: dict, ids: set[str]) -> list[str]:
+    errors = [f"unknown directory field: {k}" for k in directory.keys() - {"theory_topics", "programs"}]
+    topics = directory.get("theory_topics", [])
+    known_topics = {pid.split("/")[0] for pid in ids}
+    if not isinstance(topics, list) or not all(isinstance(t, str) and t in known_topics for t in topics):
+        errors.append("theory_topics must list existing catalog prefixes")
+    elif len(topics) != len(set(topics)):
+        errors.append("duplicate theory topic")
+    programs = directory.get("programs", {})
+    if not isinstance(programs, dict):
+        return errors + ["programs must be a table"]
+    for slug, program in programs.items():
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or not isinstance(program, dict):
+            errors.append(f"invalid program {slug!r}")
+            continue
+        errors.extend(f"{slug} has unknown field: {k}" for k in program.keys() - {"title", "description", "guide", "results"})
+        if not all(isinstance(program.get(k), str) and program[k].strip() for k in ("title", "description")):
+            errors.append(f"{slug} needs a title and description")
+        results = program.get("results")
+        if not isinstance(results, list) or not results or not all(isinstance(r, str) and r in ids for r in results):
+            errors.append(f"{slug} needs an ordered list of existing result IDs")
+        elif len(results) != len(set(results)):
+            errors.append(f"{slug} repeats a result")
+        if "guide" in program:
+            guide = program["guide"]
+            if (not isinstance(guide, str) or not guide.startswith("docs/") or ".." in Path(guide).parts
+                    or not guide.endswith(".md") or not (ROOT / guide).is_file()):
+                errors.append(f"{slug} needs a guide under docs/")
+    return errors
+
+
 def load() -> list[dict]:
     entries = []
     for path in sorted(CATALOG.rglob("*.toml"), key=lambda p: p.relative_to(CATALOG).as_posix()):
@@ -320,6 +359,7 @@ def validate(entries: list[dict]) -> list[str]:
             for path in sorted(directory.rglob("*.lean")):
                 if path.relative_to(ROOT).as_posix() not in expected:
                     errors.append(f"{path.relative_to(ROOT)} has no catalog entry on this track")
+    errors.extend(research_errors(research_directory(), known))
     return errors
 
 
@@ -362,17 +402,21 @@ def md_escape(s: str) -> str:
     return s.replace("|", "\\|")
 
 
-def game_shelf(entries: list[dict]) -> list[dict]:
+def game_shelf(entries: list[dict], *, theories: bool = False) -> list[dict]:
     """Per-game progress: how many of its problems are settled, open and proposed."""
-    games: dict[str, dict] = {}
+    theory_topics = set(research_directory().get("theory_topics", []))
+    shelves: dict[str, dict] = {}
+    key = "topic" if theories else "game"
     for e in entries:
-        g = games.setdefault(e["id"].split("/")[0], {"game": e["id"].split("/")[0], "total": 0,
-                                                     "settled": 0, "open": 0, "proposed": 0})
+        topic = e["id"].split("/")[0]
+        if (topic in theory_topics) != theories:
+            continue
+        g = shelves.setdefault(topic, {key: topic, "total": 0, "settled": 0, "open": 0, "proposed": 0})
         g["total"] += 1
         g["settled"] += e["status"] in ("solved", "disproved")
         g["open"] += e["status"] == "formalized"
         g["proposed"] += e["status"] == "proposed"
-    return sorted(games.values(), key=lambda g: (-g["settled"] / g["total"], -g["total"], g["game"]))
+    return sorted(shelves.values(), key=lambda g: (-g["settled"] / g["total"], -g["total"], g[key]))
 
 
 def progress_bar(done: int, total: int, width: int = 10) -> str:
@@ -407,6 +451,12 @@ def gen_problems_md(entries: list[dict]) -> str:
     for g in game_shelf(entries):
         out.append(f"| {g['game']} | `{progress_bar(g['settled'], g['total'])}` | "
                    f"{g['settled']} | {g['open']} | {g['proposed']} |")
+    if theory_shelf := game_shelf(entries, theories=True):
+        out.extend(["", "## Theory topics", "", "| Topic | Settled | Open | Proposed |",
+                    "| --- | ---: | ---: | ---: |"])
+        for t in theory_shelf:
+            out.append(f"| {t['topic']} | {t['settled']} | {t['open']} | {t['proposed']} |")
+        out.extend(["", f"[Research programs]({SITE}programs/)"])
     out.append("")
     for tier, tname in TIERS.items():
         rows = [e for e in entries if e["tier"] == tier]
@@ -459,6 +509,7 @@ def gen_problems_md(entries: list[dict]) -> str:
 
 def score(entries: list[dict]) -> list[dict]:
     """Leaderboard: points and achievements per GitHub handle (see RULES.md)."""
+    theory_topics = set(research_directory().get("theory_topics", []))
     players: dict[str, dict] = {}
 
     def p(h: str) -> dict:
@@ -482,8 +533,9 @@ def score(entries: list[dict]) -> list[dict]:
                 q["points"] += POINTS_SOLVE[e["tier"]]; q["solved"] += 1
                 q["_tiers"].add(e["tier"]); q["_cats"].add(e["category"])
                 q["_roles"].setdefault(pid, set()).add("solve")
-                q["_games"].setdefault(pid.split("/")[0], 0)
-                q["_games"][pid.split("/")[0]] += 1
+                topic = pid.split("/")[0]
+                if topic not in theory_topics:
+                    q["_games"][topic] = q["_games"].get(topic, 0) + 1
                 if e["category"] == "imperfect-information":
                     q["_open_cats"] += 1
                 if e["literature"] == "open":
@@ -504,7 +556,7 @@ def score(entries: list[dict]) -> list[dict]:
     # a game's board is cleared when all its formalized problems (≥ 2) are settled
     games: dict[str, list[dict]] = {}
     for e in entries:
-        if e["status"] != "proposed":
+        if e["status"] != "proposed" and e["id"].split("/")[0] not in theory_topics:
             games.setdefault(e["id"].split("/")[0], []).append(e)
     for g, es in games.items():
         if len(es) >= 2 and all(e["status"] in ("solved", "disproved") for e in es):
@@ -517,7 +569,7 @@ def score(entries: list[dict]) -> list[dict]:
             q["achievements"].add("bluff-master")
         if any(n >= 3 for n in q["_games"].values()):
             q["achievements"].add("hat-trick")
-        if len({pid.split("/")[0] for pid in q["_roles"]}) >= 5:
+        if len({pid.split("/")[0] for pid in q["_roles"]} - theory_topics) >= 5:
             q["achievements"].add("game-hopper")
         if q["proposed"] >= 5:
             q["achievements"].add("scout")
@@ -618,7 +670,12 @@ def youtube_id(href: str) -> str | None:
 
 
 def gen_site_json(entries: list[dict]) -> str:
+    research = research_directory()
+    programs = research.get("programs", {})
+    theories = set(research.get("theory_topics", []))
     problems = [{
+        "topic_kind": "theory" if e["id"].split("/")[0] in theories else "game",
+        "programs": [slug for slug, program in programs.items() if e["id"] in program["results"]],
         "id": e["id"], "game": e["id"].split("/")[0], "title": e["title"],
         "category": e["category"], "tier": e["tier"], "status": e["status"],
         "literature": e["literature"], "description": e["description"].strip(),
@@ -647,6 +704,8 @@ def gen_site_json(entries: list[dict]) -> str:
             "ranks": [{"points": f, "name": n} for f, n in RANKS],
         },
         "games": game_shelf(entries),
+        "theories": game_shelf(entries, theories=True),
+        "programs": programs,
         "tiers": {str(k): v for k, v in TIERS.items()},
         "categories": CATEGORIES,
     }

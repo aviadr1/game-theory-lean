@@ -35,6 +35,11 @@ Points are counted by [`scripts/catalog.py`](scripts/catalog.py) from the catalo
 so the leaderboard in [PROBLEMS.md](PROBLEMS.md) and on the homepage is always
 up to date. Co-authors each get the full points: teaming up is encouraged.
 
+Research challenges also earn the ordinary proposal, formalization and solve points.
+The catalog lists cross-game theory topics on their own shelf. Board Cleared, Game
+Hopper and Hat Trick count contributions to game prefixes. A theorem can appear
+in several research programs under its single catalog ID.
+
 ### Other ways to play
 
 Some contributions don't score points but earn public credit in the PR and its

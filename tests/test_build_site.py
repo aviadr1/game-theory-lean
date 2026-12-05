@@ -90,6 +90,18 @@ class BuildSiteTests(unittest.TestCase):
                 self.assertIn(f'href="../../../c/{related}/"', (folder / "index.html").read_text())
                 self.assertIn(f"## {label}\n- {related}", (folder / "agent.txt").read_text())
 
+    def test_program_routes_and_backlinks(self):
+        programs = json.loads((self.out / "api/programs.json").read_text())["programs"]
+        index = (self.out / "programs/index.html").read_text()
+        for slug, program in programs.items():
+            self.assertIn(f'id="{slug}"', index)
+            links = [f'href="../c/{pid}/"' for pid in program["results"]]
+            section = index.split(f'id="{slug}"', 1)[1].split("</section>", 1)[0]
+            self.assertEqual([section.index(link) for link in links], sorted(section.index(link) for link in links))
+            for pid in program["results"]:
+                self.assertIn(f'programs/#{slug}', (self.out / "c" / pid / "agent.txt").read_text())
+                self.assertIn(f'programs/#{slug}', (self.out / "c" / pid / "index.html").read_text())
+
     def test_llms_txt_indexes_every_challenge(self):
         llms = (self.out / "llms.txt").read_text(encoding="utf-8")
         self.assertTrue(llms.startswith("# Game Theory Lean\n\n> "), "llms.txt: H1, then a blockquote summary")

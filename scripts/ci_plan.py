@@ -28,6 +28,7 @@ AGGREGATOR_MODULES = frozenset({"GameTheory", "Games", "Verify"})
 CATALOG_INPUT_PREFIXES = ("catalog/", "Problems/", "Solutions/", "tests/",
                           "tools/mathlib/MathlibProblems/", "tools/mathlib/MathlibSolutions/")
 CATALOG_INPUT_FILES = frozenset({
+    "docs/research/programs.toml",
     "tools/mathlib/MathlibVerify.lean",
     "PROBLEMS.md",
     "Verify.lean",
