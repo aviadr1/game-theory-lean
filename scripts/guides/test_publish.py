@@ -54,7 +54,7 @@ class GuidePublishingTest(unittest.TestCase):
                 self.assertIn('href="https://example.org/watch"', screenings)
                 self.assertIn(f'<span class="film-title">{film}</span>', screenings)
                 self.assertIn('src="../../catalog/Example/Opening.svg"', screenings)
-                self.assertIn('src="https://i.ytimg.com/vi/123456789ab/hqdefault.jpg"', screenings)
+                self.assertIn('src="https://i.ytimg.com/vi/123456789ab/maxresdefault.jpg"', screenings)
                 self.assertIn('data-youtube-id="123456789ab"', screenings)
                 self.assertIn('href="../../drip-base.css"', screenings)
                 self.assertIn("@director", screenings)

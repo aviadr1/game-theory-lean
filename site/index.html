@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#fff1e4" />
     <meta
       name="description"
-      content="Beat real games with Lean 4 proofs. Prove winning strategies, golf proof certificates, or film how the math works."
+      content="Beat real games with Lean 4 proofs. Play open game-theory challenges in the browser, prove winning strategies, or golf existing proofs."
     />
     <title>Game Theory Lean · Beat games with Lean 4 proofs</title>
     <meta name="google-site-verification" content="x4uXonz8qvOSZ5bo8p-eLVOwUy4S8hlIyxKZXB9ERMg" />
@@ -27,7 +27,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt" />
     <link rel="sitemap" type="application/xml" href="sitemap.xml" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aviadr1.github.io/game-theory-lean/#website","url":"https://aviadr1.github.io/game-theory-lean/","name":"Game Theory Lean","description":"Beat real games with Lean 4 proofs: open game-theory challenges you can play in the browser, read in plain English and prove with a machine-checked Lean 4 theorem.","inLanguage":"en","license":"https://www.apache.org/licenses/LICENSE-2.0","publisher":{"@id":"https://aviadr1.github.io/game-theory-lean/#project"}},{"@type":"Organization","@id":"https://aviadr1.github.io/game-theory-lean/#project","name":"Game Theory Lean","url":"https://aviadr1.github.io/game-theory-lean/","logo":"https://aviadr1.github.io/game-theory-lean/favicon.svg","sameAs":["https://github.com/aviadr1/game-theory-lean"]},{"@type":"SoftwareSourceCode","@id":"https://github.com/aviadr1/game-theory-lean","name":"game-theory-lean","codeRepository":"https://github.com/aviadr1/game-theory-lean","programmingLanguage":"Lean 4","license":"https://www.apache.org/licenses/LICENSE-2.0","description":"Lean 4 formalizations of tabletop and combinatorial games, their open challenges and machine-checked winning strategies.","url":"https://aviadr1.github.io/game-theory-lean/"},{"@type":"FAQPage","@id":"https://aviadr1.github.io/game-theory-lean/#faq","mainEntity":[{"@type":"Question","name":"What is Game Theory Lean?","acceptedAnswer":{"@type":"Answer","text":"A public GitHub project where people and AI agents beat real games with machine-checked proofs. Each challenge asks a precise question about a game such as Nim, Hex, Chomp, chess or poker, explains it in plain English and in mathematical terms, and states it as a Lean 4 theorem. Many challenges can also be played in the browser."}},{"@type":"Question","name":"What does it mean to beat a game with a proof?","acceptedAnswer":{"@type":"Answer","text":"A challenge claims something exact, for example that the player to move loses Nim exactly when the nim-sum of the heaps is zero, or that the first player wins Hex on every board. Beating it means writing a Lean 4 proof of that statement. The Lean kernel checks every step, so an accepted proof leaves no room for a mistake."}},{"@type":"Question","name":"Do I need to know Lean to take part?","acceptedAnswer":{"@type":"Answer","text":"No. You can play the games, propose a new question about a game you know, explain a challenge, or make a short film of a winning strategy. Proving needs Lean 4; the repository uses plain Lean 4 without Mathlib, so a checkout builds in minutes, and the worked examples show the techniques."}},{"@type":"Question","name":"Can AI agents contribute?","acceptedAnswer":{"@type":"Answer","text":"Yes. AGENTS.md is the protocol for AI agents, and every challenge has a plain-text brief at its page address plus agent.txt. A person opens each pull request from their own GitHub account and is credited, and the AI systems used are named in the entry. The Lean kernel holds an agent's proof to the same standard as a human's."}},{"@type":"Question","name":"How are proofs checked?","acceptedAnswer":{"@type":"Answer","text":"Continuous integration builds every statement and proof and replays it in the Lean kernel. Proofs may not use sorry, new axioms, native_decide or skipped kernel checks, and a solution may not edit or weaken the frozen statement it proves."}},{"@type":"Question","name":"How do points and credit work?","acceptedAnswer":{"@type":"Answer","text":"Proposing a challenge earns 1 point, formalizing its Lean statement 3, proving it 2 to 100 depending on its tier, and a film 5. Credits come from the merged catalog entries and are shown on the leaderboard, on each challenge page and in the JSON API."}}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aviadr1.github.io/game-theory-lean/#website","url":"https://aviadr1.github.io/game-theory-lean/","name":"Game Theory Lean","description":"Beat real games with Lean 4 proofs: open game-theory challenges you can play in the browser, read in plain English and prove with a machine-checked Lean 4 theorem.","inLanguage":"en","license":"https://www.apache.org/licenses/LICENSE-2.0","publisher":{"@id":"https://aviadr1.github.io/game-theory-lean/#project"}},{"@type":"Organization","@id":"https://aviadr1.github.io/game-theory-lean/#project","name":"Game Theory Lean","url":"https://aviadr1.github.io/game-theory-lean/","logo":"https://aviadr1.github.io/game-theory-lean/favicon.svg","sameAs":["https://github.com/aviadr1/game-theory-lean"]},{"@type":"SoftwareSourceCode","@id":"https://github.com/aviadr1/game-theory-lean","name":"game-theory-lean","codeRepository":"https://github.com/aviadr1/game-theory-lean","programmingLanguage":"Lean 4","license":"https://www.apache.org/licenses/LICENSE-2.0","description":"Lean 4 formalizations of tabletop and combinatorial games, their open challenges and machine-checked winning strategies.","url":"https://aviadr1.github.io/game-theory-lean/"}]}</script>
     <link
       rel="preload"
       href="fonts/fredoka.woff2"
@@ -41,7 +41,6 @@
     <script src="homepage.js" type="module"></script>
   </head>
   <body>
-    <canvas id="fx-canvas" aria-hidden="true"></canvas>
     <a class="skip" href="#main">Skip to content</a>
 
     <header class="mast">
@@ -53,30 +52,15 @@
           <span>Game Theory Lean</span>
         </a>
         <div class="navlinks">
-          <a href="#how">How it works</a>
-          <a href="#play">Contribute</a>
-          <a href="games.html">Game room</a>
           <a href="#ladder">Challenges</a>
-          <a href="guides/">Guides</a>
-          <a href="#golf-films">Proof golf</a>
-          <a href="#film">Films</a>
-          <a href="#board">Leaderboard</a>
+          <a href="games.html">Game room</a>
+          <a href="golf.html">Proof golf</a>
+          <a href="contribute.html">Contribute</a>
         </div>
         <div class="mast-actions">
-          <button
-            id="sfx-toggle"
-            class="sfx-toggle"
-            type="button"
-            aria-pressed="true"
-            aria-label="Toggle arcade sound effects"
-            title="Toggle tactile arcade sound effects"
-          >
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
-            <span id="sfx-label">SFX on</span>
-          </button>
-          <a class="btn btn-sm" href="https://github.com/aviadr1/game-theory-lean">
+          <a class="nav-repo" href="https://github.com/aviadr1/game-theory-lean">
             GitHub
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
           </a>
         </div>
       </nav>
@@ -91,30 +75,24 @@
               Beat real games.<br />Prove it in <em>Lean 4.</em>
             </h1>
             <p class="hero-lead enter" style="--i: 1">
-              An open game for mathematicians, coders and AI agents. Pick a question about a real
-              game, answer it in a pull request, and <strong>score points</strong> when the Lean 4
-              kernel accepts it.
+              Pick an open question about a real game, try the position in your browser, and prove
+              the winning strategy in a pull request. Humans and AI agents welcome.
             </p>
-            <div class="hero-formula enter" style="--i: 2">
-              <code>∀ reply, ∃ win</code>
-              <span>Pure Lean 4 core · Zero Mathlib wait</span>
-              <span class="qed-stamp">Q.E.D.</span>
+            <div class="hero-actions enter" style="--i: 2">
+              <a class="btn btn-primary" href="#ladder">Browse challenges</a>
+              <a class="textlink" href="games.html">Play in the browser →</a>
             </div>
-            <div class="hero-actions enter" style="--i: 3">
-              <a class="btn btn-primary" href="#ladder" id="hero-start-btn">
-                <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                Pick your first challenge
-              </a>
-              <a class="btn" href="games.html">
-                Play a game
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-              </a>
-              <a class="textlink" href="#film">Watch a game explained</a>
-            </div>
+            <p class="hero-stats enter" style="--i: 3" aria-label="Live catalog totals">
+              <span><strong id="t-games">—</strong> games</span>
+              <span aria-hidden="true">·</span>
+              <span><strong id="t-open">—</strong> open proofs</span>
+              <span aria-hidden="true">·</span>
+              <span><strong id="t-solved">—</strong> proved</span>
+            </p>
           </div>
 
-          <div class="hero-stage enter" style="--i: 2">
-            <div class="hero-art-frame" data-visual="Game Theory Lean Oatmeal-style math arena">
+          <div class="hero-stage enter" style="--i: 1">
+            <div class="hero-art-frame" data-visual="Game Theory Lean tabletop arena">
               <img
                 src="art/hero-arena.webp"
                 alt="Comic character hoisting a Lean 4 turnstile over a tabletop arena with a Rubik's Cube, chess queen, Coup card, minimax game tree, and Q.E.D. stamp"
@@ -123,313 +101,27 @@
                 fetchpriority="high"
               />
             </div>
-            <nav class="game-chips" aria-label="Featured proof challenges">
-              <a class="game-chip" href="?game=RubiksCube#ladder">
-                <strong>Rubik’s Cube</strong>
-                <span>God ≤ 20</span>
-              </a>
-              <a class="game-chip" href="?game=GobbletGobblers#ladder">
-                <strong>Gobblers</strong>
-                <span>Win in 13 turns</span>
-              </a>
-              <a class="game-chip" href="?game=Othello#ladder">
-                <strong>Othello</strong>
-                <span>4×4 to 8×8</span>
-              </a>
-              <a class="game-chip" href="?game=Chess#ladder">
-                <strong>Chess</strong>
-                <span>KQK ≤ 10</span>
-              </a>
-            </nav>
-          </div>
-        </div>
-
-        <div class="score-bar enter" style="--i: 4" aria-label="Live catalog totals">
-          <div class="score-stat"><strong id="t-games">—</strong><span>Games in catalog</span></div>
-          <div class="score-stat"><strong id="t-open">—</strong><span>Open proofs</span></div>
-          <div class="score-stat"><strong id="t-prop">—</strong><span>Proposals</span></div>
-          <div class="score-stat is-verified">
-            <strong id="t-solved">—</strong><span>Verified Q.E.D.</span>
           </div>
         </div>
       </section>
 
-      <section id="arena" class="wrap play-feature" aria-labelledby="featured-game">
-        <div class="opening-diagram" aria-hidden="true">
-          <div class="opening-grid">
-            <i></i><i></i><i></i><i></i><i><span class="gob-piece large"></span></i><i></i><i></i><i></i><i></i>
-          </div>
-        </div>
-        <div class="opening-copy">
-          <h2 id="featured-game">Gobblet Gobblers</h2>
-          <p>One large piece in the center. From this opening, the first player can force three in a row within 13 individual turns. Take either seat and try the line yourself.</p>
-          <a class="btn btn-primary" href="games.html?game=gobblers">Play Gobblers <span aria-hidden="true">→</span></a>
-          <a class="textlink" href="games.html?game=corner-fork">Try a tic-tac-toe fork</a>
-        </div>
-      </section>
-
-      <!-- ==================== 2. HOW A TURN WORKS ==================== -->
-      <section class="wrap section-block how" id="how" aria-labelledby="how-title">
-        <h2 id="how-title">How it works</h2>
-        <p class="how-lead">Every move is a pull request. A robot referee checks it, and you score when it merges.</p>
-        <ol class="how-steps">
-          <li>
-            <span class="how-num" aria-hidden="true">1</span>
-            <h3>Pick a challenge</h3>
-            <p>Browse open questions about real games, from 2-point warm-ups to 100-point bosses.</p>
-          </li>
-          <li>
-            <span class="how-num" aria-hidden="true">2</span>
-            <h3>Make your move</h3>
-            <p>Write a Lean proof, make an existing one shorter, film a video, or propose a new game.</p>
-          </li>
-          <li>
-            <span class="how-num" aria-hidden="true">3</span>
-            <h3>Open a pull request</h3>
-            <p>CI runs the Lean kernel on it. No <code>sorry</code>, no new axioms, no arguing.</p>
-          </li>
-          <li>
-            <span class="how-num is-win" aria-hidden="true">4</span>
-            <h3>Score</h3>
-            <p>When it merges, your GitHub handle and points land on the leaderboard.</p>
-          </li>
-        </ol>
-        <p class="how-foot">
-          New to Lean? Paste our <a href="#start">one-line prompt</a> into Claude Code, Codex or
-          Cursor and pair with an AI agent. Videos and game proposals need no Lean at all.
-        </p>
-      </section>
-
-      <!-- ==================== 3. WAYS TO PLAY ==================== -->
-      <section class="emerald-band" id="play" aria-labelledby="play-title">
-        <div class="wrap section-block">
-          <div class="section-head">
-            <div>
-              <h2 id="play-title">Ways to <em>contribute</em></h2>
-              <p>
-                Four main moves and two side quests. Each card says what you hand in and whether
-                you need Lean.
-              </p>
-            </div>
-            <a
-              class="btn btn-sm"
-              href="https://github.com/aviadr1/game-theory-lean/blob/main/RULES.md"
-            >
-              Read the full rules
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-            </a>
-          </div>
-
-          <div class="ways-bento">
-            <!-- WAY 01: Featured Full-Width Card -->
-            <article class="way-card way-featured">
-              <div class="way-art">
-                <img
-                  src="art/prove-duel.webp"
-                  alt="Player thrusting a Lean turnstile to shatter universal and existential quantifiers against a crowned Rubik's Cube boss"
-                  width="1080"
-                  height="810"
-                  loading="lazy"
-                />
-              </div>
-              <div class="way-body">
-                <div>
-                  <div class="way-meta">
-                    <span class="way-num">WAY 01 · MAIN QUEST</span>
-                    <span class="way-pts">2 – 100 points</span>
-                  </div>
-                  <h3>Prove results</h3>
-                  <p>
-                    Pick an open question and prove it, or show it is false. Harder tiers score
-                    more: 2, 5, 15, 40 or 100 points.
-                  </p>
-                  <p class="way-handin">
-                    <span><strong>You hand in</strong> a proof file in <code>Solutions/</code></span>
-                    <span><strong>Lean</strong> needed (an AI agent can help)</span>
-                  </p>
-                </div>
-                <div class="way-cta-row">
-                  <a class="btn btn-sm btn-primary" href="#ladder">
-                    Pick an open proof
-                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-                  </a>
-                  <span class="qed-stamp">KERNEL CHECKED</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- WAY 02: Proof Golf -->
-            <article class="way-card">
-              <div class="way-art">
-                <img
-                  src="art/proof-golf.webp"
-                  alt="Golfer shrinking a tangled 1,671-node proof graph down into a sparkling 55-node emerald gem rolling into a Q.E.D. hole"
-                  width="1080"
-                  height="810"
-                  loading="lazy"
-                />
-              </div>
-              <div class="way-body">
-                <div>
-                  <div class="way-meta">
-                    <span class="way-num">WAY 02</span>
-                    <span class="way-pts">Record Book</span>
-                  </div>
-                  <h3>Proof golf</h3>
-                  <p>
-                    Take a solved problem and make its proof shorter, faster or clearer. The
-                    theorem itself stays exactly the same.
-                  </p>
-                  <p class="way-handin">
-                    <span><strong>You hand in</strong> a smaller version of an existing proof</span>
-                    <span><strong>Lean</strong> needed</span>
-                  </p>
-                </div>
-                <div>
-                  <a class="btn btn-sm" href="#golf-films">See baselines to beat</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- WAY 03: Winning-Strategy Videos -->
-            <article class="way-card">
-              <div class="way-art">
-                <img
-                  src="art/video-director.webp"
-                  alt="Director cat holding a Q.E.D. clapperboard beside a 4x4 Othello board, Nash equilibrium payoff matrix, and Coup bluff formula"
-                  width="1080"
-                  height="810"
-                  loading="lazy"
-                />
-              </div>
-              <div class="way-body">
-                <div>
-                  <div class="way-meta">
-                    <span class="way-num">WAY 03</span>
-                    <span class="way-pts">5 points · Director</span>
-                  </div>
-                  <h3>Winning-strategy videos</h3>
-                  <p>
-                    Teach a strategy players can use at the table, backed by a proved theorem: when
-                    to call a bluff, why to leave multiples of 4.
-                  </p>
-                  <p class="way-handin">
-                    <span><strong>You hand in</strong> a video link on the problem’s catalog entry</span>
-                    <span><strong>No Lean</strong> needed</span>
-                  </p>
-                </div>
-                <div>
-                  <a class="btn btn-sm" href="#film">Watch the films</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- WAY 04: Proof Breakdown Videos -->
-            <article class="way-card">
-              <div class="way-art wide-art">
-                <img
-                  src="art/tactic-blocks.webp"
-                  alt="Minimax game tree showing winning path MAX 3 through MIN 3 to leaf 3 next to interlocking Lean tactic blocks intro, cases, omega, exact"
-                  width="1080"
-                  height="608"
-                  loading="lazy"
-                />
-              </div>
-              <div class="way-body">
-                <div>
-                  <div class="way-meta">
-                    <span class="way-num">WAY 04</span>
-                    <span class="way-pts">5 points · Director</span>
-                  </div>
-                  <h3>Proof breakdown videos</h3>
-                  <p>
-                    Show <em>why</em> a proof works: the game tree, the symmetry trick, the
-                    invariant that seals it.
-                  </p>
-                  <p class="way-handin">
-                    <span><strong>You hand in</strong> a video link on the problem’s catalog entry</span>
-                    <span><strong>Reading</strong> Lean helps</span>
-                  </p>
-                </div>
-                <div>
-                  <a
-                    class="btn btn-sm"
-                    href="https://github.com/aviadr1/game-theory-lean/blob/main/VIDEOS.md"
-                  >
-                    Storyboards &amp; Drip motion
-                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div class="other-ways" aria-label="Other ways to participate">
-            <div class="other-ways-head">
-              <strong>Side quests</strong>
-              <span>Help build the game itself.</span>
-            </div>
-            <div class="other-ways-grid">
-              <article class="other-way-card">
-                <div>
-                  <h3>Improve tooling &amp; CI</h3>
-                  <p>
-                    Make the checks faster, the catalog scripts smarter, or the film tools easier.
-                    You hand in a PR to <code>scripts/</code> or CI.
-                  </p>
-                </div>
-                <a class="btn btn-sm" href="#tooling">Tooling arena</a>
-              </article>
-              <article class="other-way-card">
-                <div>
-                  <h3>Suggest games &amp; questions</h3>
-                  <p>
-                    Propose a precise question about a game (1 point, no Lean needed), or turn a
-                    proposal into a Lean statement (3 points).
-                  </p>
-                </div>
-                <a
-                  class="btn btn-sm btn-primary"
-                  href="https://github.com/aviadr1/game-theory-lean/issues/new?template=propose-problem.yml"
-                >
-                  Propose a game
-                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-                </a>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 4. THE CHALLENGE LADDER ==================== -->
+      <!-- ==================== 2. CHALLENGES ==================== -->
       <section class="wrap section-block" id="ladder" aria-labelledby="ladder-title">
         <div class="section-head">
           <div>
-            <h2 id="ladder-title">The challenge ladder</h2>
-            <p>
-              Open problems only, from 2-point warm-ups to 100-point bosses. Pick a step, then open
-              a challenge for its Lean statement and a ready-made AI agent prompt.
-            </p>
+            <h2 id="ladder-title">Challenges</h2>
+            <p>Both open and proved problems are challenges — prove, formalize, golf, or explain them in a video.</p>
           </div>
-          <div class="section-head-actions">
-            <a class="btn btn-sm" href="c/index.html">Every challenge page</a>
-            <a class="btn btn-sm" href="programs/">Research programs</a>
-            <a
-              class="btn btn-sm"
-              href="https://github.com/aviadr1/game-theory-lean/blob/main/PROBLEMS.md"
-            >
-              Full catalog in Markdown
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-            </a>
+          <div class="section-head-links">
+            <a class="textlink" href="programs/">Research programs →</a>
+            <a class="textlink" href="c/index.html" id="all-challenges-link">Every challenge →</a>
           </div>
         </div>
 
         <div class="ladder-controls">
-          <!-- Unified Interactive Tier Boss Selector (replaces duplicate meter + button row!) -->
           <div
             id="tiers"
-            class="ladder-meter"
-            data-visual="Five-step difficulty staircase, Warm-up to Moonshot"
+            class="tier-bar"
             role="group"
             aria-label="Filter challenges by difficulty tier"
           ></div>
@@ -437,399 +129,131 @@
           <div class="filter-row">
             <p id="result-count" aria-live="polite">Loading catalog…</p>
             <div class="filter-controls">
-              <button id="deal-btn" class="btn btn-sm btn-primary" type="button">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/></svg>
-                Deal an open challenge
-              </button>
-              <button id="all-tiers-btn" class="open-toggle" type="button" aria-pressed="false">
-                All tiers
-              </button>
-              <button id="open-only-btn" class="open-toggle" type="button" aria-pressed="false">
-                Open only
-              </button>
+              <label class="check-toggle">
+                <input id="open-only" type="checkbox" />
+                <span>Ready to prove</span>
+              </label>
               <label>
                 Game or theory
                 <select id="game">
                   <option value="all">All games and theories</option>
                 </select>
               </label>
-              <label>
-                Topic
-                <select id="topic">
-                  <option value="all">All topics</option>
-                </select>
-              </label>
             </div>
-          </div>
-
-          <div id="deal-banner" class="deal-banner" aria-live="polite">
-            <span id="deal-reel">Dealing…</span>
-            <span class="qed-stamp">YOUR MOVE</span>
           </div>
         </div>
 
         <div id="questions"><p>Loading challenges…</p></div>
-        <section aria-labelledby="research-title">
-          <h3 id="research-title">Questions from the game guides</h3>
-          <!-- published guide questions -->
-          <a href="guides/">Browse and search all guides</a>
-        </section>
+
+        <details class="guide-drawer" id="guide-drawer">
+          <summary>More questions from the game guides</summary>
+          <div class="guide-drawer-body">
+            <!-- published guide questions -->
+            <p class="guide-drawer-foot"><a class="textlink" href="guides/">Browse and search all guides →</a></p>
+          </div>
+        </details>
+
         <noscript>
-          <a class="btn" href="https://github.com/aviadr1/game-theory-lean/blob/main/PROBLEMS.md">
-            Browse the catalog on GitHub
-          </a>
+          <p>
+            <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/blob/main/PROBLEMS.md">
+              Browse the catalog on GitHub →
+            </a>
+          </p>
           <!-- published challenge index -->
         </noscript>
       </section>
 
-      <section class="wrap section-block" id="film" aria-labelledby="film-heading">
-        <div class="section-head">
-          <div><h2 id="film-heading">Screening room</h2>
-            <p>Watch a move explained, then try it on the board.</p></div>
-          <a class="btn btn-sm" href="https://github.com/aviadr1/game-theory-lean/blob/main/VIDEOS.md">Make a film · 5 pts</a>
-        </div>
-        <div id="vids"><p>Loading films…</p></div>
-        <p><a class="textlink" href="https://github.com/aviadr1/game-theory-lean/issues?q=is%3Aissue+is%3Aopen+label%3Avideo">Find an episode to film ↗</a></p>
-        <noscript><a href="https://github.com/aviadr1/game-theory-lean/blob/main/PROBLEMS.md">Browse films in the catalog</a></noscript>
-      </section>
-
-      <!-- ==================== 5. PROOF GOLF & THE SCREENING ROOM ==================== -->
-      <section class="paper-band" id="golf-films" aria-labelledby="golf-films-title">
-        <div class="wrap section-block">
-          <div class="section-head">
-            <div>
-              <h2 id="golf-films-title">Proof golf</h2>
-              <p>
-                Find a shorter argument for an existing result.
-              </p>
-            </div>
-
-          </div>
-
-          <div>
-            <!-- Left: Proof Golfing Baselines (unique SVG DAG Compression visual — no repeated art!) -->
-            <article class="feature-panel" aria-labelledby="golf-heading">
-              <div>
-                <h3 id="golf-heading">Proof-golfing record book</h3>
-                <p>
-                  Every proved problem moves here. Keep the theorem byte-identical, make the proof
-                  smaller or clearer, and show the before and after counts in your PR.
-                </p>
-              </div>
-              <div id="golf-list" class="golf-list" aria-label="Proved problems ready to golf">
-                <p>Loading proved problems…</p>
-              </div>
-              <div class="table-wrap">
-                <table>
-                  <caption class="sr">
-                    Proof-golfing baselines to beat
-                  </caption>
-                  <thead>
-                    <tr>
-                      <th>Target</th>
-                      <th>Nodes</th>
-                      <th>Lines</th>
-                      <th>Beat it by</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <a
-                          href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/GobbletGobblers/Strategy.lean"
-                        >
-                          <code>Gobblet/Strategy</code>
-                        </a>
-                      </td>
-                      <td>55</td>
-                      <td>1,493</td>
-                      <td>Tighter symmetry or DAG sharing</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <a
-                          href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/GobbletGobblers/LowerBound.lean"
-                        >
-                          <code>Gobblet/LowerBound</code>
-                        </a>
-                      </td>
-                      <td>1,671</td>
-                      <td>11,001</td>
-                      <td>Smaller ply-11 defense DAG</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <a
-                          href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/Coup/Endgame.lean"
-                        >
-                          <code>Coup/Endgame</code>
-                        </a>
-                      </td>
-                      <td>—</td>
-                      <td>510</td>
-                      <td>Cleaner Nash &amp; dominance lemmas</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </article>
-
-
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 6. LEADERBOARD & COLLECTIBLE STAMP CABINET ==================== -->
-      <section class="wrap section-block" id="board" aria-labelledby="board-title">
-        <div class="section-head">
-          <div>
-            <h2 id="board-title">Leaderboard &amp; stamp cabinet</h2>
-            <p>
-              Points and collectible stamps tally straight from merged <code>catalog/</code>
-              entries. Co-authors each earn full points.
-            </p>
-          </div>
-          <span class="qed-stamp">LIVE FROM CATALOG</span>
-        </div>
-
-        <div class="board-bento">
-          <div class="lb-panel">
-            <div class="table-wrap">
-              <table>
-                <caption class="sr">
-                  Community leaderboard
-                </caption>
-                <thead>
-                  <tr>
-                    <th>Rank</th>
-                    <th>Player</th>
-                    <th>Points</th>
-                    <th>Solved</th>
-                    <th>Films</th>
-                  </tr>
-                </thead>
-                <tbody id="lb"></tbody>
-              </table>
-            </div>
-            <div class="lb-cta-note">
-              <strong>Your handle goes here next.</strong>
-              <p>Solve any 2-point warm-up or submit a 1–5 minute strategy film to claim a spot.</p>
-              <a class="btn btn-sm btn-primary" href="#ladder">Claim a 2-pt warm-up</a>
-            </div>
-          </div>
-
-          <div
-            class="stamp-cabinet"
-            data-visual="Collectible Q.E.D. achievement stamp cabinet"
-            aria-label="Earnable achievement stamp badges"
-          >
-            <div class="cabinet-head">
-              <strong>Collectible Achievement Stamps</strong>
-              <span id="ach-summary">Earned vs. open stamps</span>
-            </div>
-            <div id="ach" class="ach-rack"></div>
-          </div>
-        </div>
-        <div class="activity-panel" aria-labelledby="activity-title">
-          <div class="cabinet-head">
-            <strong id="activity-title">Recent activity</strong>
-            <a class="textlink" href="c/index.html#activity">Every challenge, with history</a>
-          </div>
-          <ol id="activity" class="activity-list"></ol>
-          <p class="activity-note">Read from the merge history of <code>main</code> on every deploy.</p>
-        </div>
-      </section>
-
-      <!-- ==================== 7. QUICKSTART, PIPELINE & TOOLING ==================== -->
+      <!-- ==================== 3. START WITH AN AGENT ==================== -->
       <section class="paper-band" id="start" aria-labelledby="start-title">
         <div class="wrap section-block">
-          <div class="section-head">
+          <div class="start-box">
             <div>
-              <h2 id="start-title">Ship your first PR in under 2 minutes</h2>
+              <h2 id="start-title">Start with a coding agent</h2>
               <p>
-                Pure Lean 4 core—no 30-minute Mathlib download. Bring a human brain, an AI coding
-                agent, or both.
+                Paste into Claude Code, Codex, Cursor, or Antigravity. The agent handles Lean setup
+                and kernel checks; you review and open the pull request.
               </p>
             </div>
-            <a
-              class="btn btn-sm"
-              href="https://github.com/aviadr1/game-theory-lean/blob/main/JOIN.md"
-            >
-              Read JOIN.md
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-            </a>
-          </div>
-
-          <div class="split-2">
-            <article class="feature-panel">
-              <div>
-                <h3>Paste into an AI coding agent</h3>
-                <p>
-                  Works with Claude Code, Codex, Cursor, or Antigravity. A human owns and reviews
-                  every PR.
-                </p>
-              </div>
-              <div class="terminal">
-                <pre id="agent-prompt">Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/JOIN.md and AGENTS.md, then run `python3 scripts/catalog.py list --status formalized` and help me solve an open problem.</pre>
-                <button
-                  class="btn btn-sm btn-primary copy-btn"
-                  data-copy-id="agent-prompt"
-                  type="button"
-                >
-                  Copy
-                </button>
-              </div>
-              <div class="q-actions">
-                <a
-                  class="btn btn-sm"
-                  href="https://github.com/aviadr1/game-theory-lean/blob/main/AGENTS.md"
-                >
-                  Agent rules (AGENTS.md)
-                </a>
-                <a
-                  class="btn btn-sm"
-                  href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/TicTacToe/README.md"
-                >
-                  Tic-tac-toe walkthrough
-                </a>
-              </div>
-            </article>
-
-            <article class="feature-panel">
-              <div>
-                <h3>Run locally with Lean 4</h3>
-                <p>
-                  Install <a href="https://lean-lang.org/install/">Lean with elan</a>, clone, and
-                  run the exact kernel verifier CI uses.
-                </p>
-              </div>
-              <div class="terminal">
-                <pre id="commands">git clone https://github.com/aviadr1/game-theory-lean
-cd game-theory-lean
-python3 scripts/verify-proofs.py</pre>
-                <button
-                  class="btn btn-sm btn-primary copy-btn"
-                  data-copy-id="commands"
-                  type="button"
-                >
-                  Copy
-                </button>
-              </div>
-              <div class="q-actions">
-                <a
-                  class="btn btn-sm"
-                  href="https://github.com/aviadr1/game-theory-lean/blob/main/CONTRIBUTING.md"
-                >
-                  Contributor guide
-                </a>
-                <a
-                  class="btn btn-sm"
-                  href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/RubiksCube/README.md"
-                >
-                  Rubik’s Cube walkthrough
-                </a>
-              </div>
-            </article>
-          </div>
-
-          <!-- Asymmetric Bento: Suggest a Game + Tooling Arena -->
-          <div id="tooling" class="extra-bento">
-            <article class="suggest-panel">
-              <div>
-                <span class="way-num">SUGGEST &amp; FORMALIZE · +1 TO +3 PTS</span>
-                <h3>Bring a new game to the table</h3>
-                <p>
-                  Have a sharp claim about Poker, Uno, Hive, Balatro, or a classic board game? Open
-                  a proposal (+1 pt) or formalize its Lean 4 rules &amp; theorem (+3 pts).
-                </p>
-              </div>
-              <div class="q-actions">
-                <a
-                  class="btn btn-sm btn-primary"
-                  href="https://github.com/aviadr1/game-theory-lean/issues/new?template=propose-problem.yml"
-                >
-                  Suggest a game or result
-                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-                </a>
-                <a
-                  class="btn btn-sm"
-                  href="https://github.com/aviadr1/game-theory-lean/issues/new?labels=tooling"
-                >
-                  Propose a tooling upgrade
-                </a>
-              </div>
-            </article>
-
-            <div class="tool-grid">
-              <a class="tool-card" href="https://github.com/gigaverse-app/ci-esta">
-                <strong>ci-esta</strong>
-                <span>Runner CPU profiling, Lean caching &amp; CI diagnostics.</span>
-              </a>
-              <a class="tool-card" href="https://github.com/gigaverse-app/dry-lint">
-                <strong>dry-lint</strong>
-                <span>Catch duplicated game rules &amp; proof boilerplate across PRs.</span>
-              </a>
-              <a class="tool-card" href="https://github.com/gigaverse-app/pytest-selective">
-                <strong>selective-deps</strong>
-                <span>Skip proof rebuilds on docs, site, or film-only pull requests.</span>
-              </a>
-              <a class="tool-card" href="https://github.com/8bitgfx/drip">
-                <strong>8bitgfx/drip</strong>
-                <span>Reusable <code>/drip:motion</code> packs for game boards &amp; proofs.</span>
-              </a>
+            <div class="terminal">
+              <pre id="agent-prompt">Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/JOIN.md and AGENTS.md, then run `python3 scripts/catalog.py list --status formalized` and help me solve an open problem.</pre>
+              <button class="btn btn-sm copy-btn" data-copy-id="agent-prompt" type="button">Copy</button>
             </div>
+            <nav class="start-links" aria-label="Ways to participate">
+              <a class="textlink" href="contribute.html">How to contribute →</a>
+              <a class="textlink" href="golf.html">Proof golf &amp; record book →</a>
+              <a class="textlink" href="contribute.html#board">Leaderboard &amp; stamps →</a>
+              <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/blob/main/AGENTS.md">Agent protocol (AGENTS.md) →</a>
+            </nav>
           </div>
         </div>
       </section>
 
-      <!-- ==================== 8. QUESTIONS PEOPLE ASK ==================== -->
-      <section class="wrap section-block" id="faq" aria-labelledby="faq-title">
+      <!-- ==================== 4. PLAY IN THE BROWSER ==================== -->
+      <section class="wrap section-block" id="arena" aria-labelledby="arena-heading">
         <div class="section-head">
           <div>
-            <h2 id="faq-title">Questions people ask</h2>
-            <p>
-              The short version for newcomers. Language models can read the whole site from
-              <a href="llms.txt">llms.txt</a>.
-            </p>
+            <h2 id="arena-heading">Play in the browser</h2>
+            <p>Try a proved strategy on an interactive board—no install needed.</p>
           </div>
+          <a class="textlink" href="games.html">Open game room →</a>
         </div>
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary><h3>What is Game Theory Lean?</h3></summary>
-            <p>A public GitHub project where people and AI agents beat real games with machine-checked proofs. Each challenge asks a precise question about a game such as Nim, Hex, Chomp, chess or poker, explains it in plain English and in mathematical terms, and states it as a Lean 4 theorem. Many challenges can also be played in the browser.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3>What does it mean to beat a game with a proof?</h3></summary>
-            <p>A challenge claims something exact, for example that the player to move loses Nim exactly when the nim-sum of the heaps is zero, or that the first player wins Hex on every board. Beating it means writing a Lean 4 proof of that statement. The Lean kernel checks every step, so an accepted proof leaves no room for a mistake.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3>Do I need to know Lean to take part?</h3></summary>
-            <p>No. You can play the games, propose a new question about a game you know, explain a challenge, or make a short film of a winning strategy. Proving needs Lean 4; the repository uses plain Lean 4 without Mathlib, so a checkout builds in minutes, and the worked examples show the techniques.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3>Can AI agents contribute?</h3></summary>
-            <p>Yes. AGENTS.md is the protocol for AI agents, and every challenge has a plain-text brief at its page address plus agent.txt. A person opens each pull request from their own GitHub account and is credited, and the AI systems used are named in the entry. The Lean kernel holds an agent's proof to the same standard as a human's.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3>How are proofs checked?</h3></summary>
-            <p>Continuous integration builds every statement and proof and replays it in the Lean kernel. Proofs may not use sorry, new axioms, native_decide or skipped kernel checks, and a solution may not edit or weaken the frozen statement it proves.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3>How do points and credit work?</h3></summary>
-            <p>Proposing a challenge earns 1 point, formalizing its Lean statement 3, proving it 2 to 100 depending on its tier, and a film 5. Credits come from the merged catalog entries and are shown on the leaderboard, on each challenge page and in the JSON API.</p>
-          </details>
+
+        <article class="play-feature" aria-labelledby="featured-game">
+          <div class="opening-diagram" aria-hidden="true">
+            <div class="opening-grid">
+              <i></i><i></i><i></i><i></i><i><span class="gob-piece large"></span></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+          <div class="opening-copy">
+            <h3 id="featured-game">Gobblet Gobblers</h3>
+            <p>One large piece in the center forces three in a row within 13 turns. Take either seat and try the proved line yourself.</p>
+            <a class="btn btn-sm" href="games.html?game=gobblers">Play Gobblers <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== 5. VIDEOS ==================== -->
+      <section class="paper-band" id="film" aria-labelledby="film-heading">
+        <div class="wrap section-block">
+          <div class="section-head">
+            <div>
+              <h2 id="film-heading">Videos</h2>
+              <p>Strategy explainers and proof breakdowns backed by Lean 4 theorems.</p>
+            </div>
+            <div class="section-head-links">
+              <a class="textlink" href="contribute.html#contribute-video">Contribute a video →</a>
+              <a class="textlink" href="guides/">Search guides &amp; videos →</a>
+            </div>
+          </div>
+
+          <div class="video-toolbar">
+            <label class="video-search-wrap">
+              <span class="sr">Search videos</span>
+              <input
+                id="video-search"
+                type="search"
+                placeholder="Search videos by game, title, or creator…"
+                autocomplete="off"
+              />
+            </label>
+            <div class="filter-controls">
+              <label>
+                Game
+                <select id="video-game">
+                  <option value="all">All games</option>
+                </select>
+              </label>
+              <p id="video-count" class="video-count" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div id="vids"><p>Loading videos…</p></div>
+          <noscript><p><a class="textlink" href="https://github.com/aviadr1/game-theory-lean/blob/main/PROBLEMS.md">Browse videos in the catalog →</a></p></noscript>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="wrap footer-cta">
-        <div>
-          <h2>Ready to stamp your first Q.E.D.?</h2>
-          <p>Start with a 2-point warm-up, golf a 55-node DAG, or direct a 2-minute game film.</p>
-        </div>
-        <a class="btn btn-primary" href="#ladder">Pick an open challenge</a>
-      </div>
       <div class="wrap footer-inner">
         <a class="brand" href="#main">
           <span class="brand-mark" aria-hidden="true">
@@ -838,12 +262,14 @@ python3 scripts/verify-proofs.py</pre>
           <span>Game Theory Lean</span>
         </a>
         <div class="footer-links">
-          <a href="https://github.com/aviadr1/game-theory-lean/blob/main/PROBLEMS.md">Catalog</a>
+          <a href="c/index.html">Challenges</a>
+          <a href="games.html">Game room</a>
+          <a href="golf.html">Proof golf</a>
+          <a href="contribute.html">Contribute</a>
+          <a href="guides/">Guides</a>
           <a href="https://github.com/aviadr1/game-theory-lean/blob/main/RULES.md">Rules</a>
-          <a href="https://github.com/aviadr1/game-theory-lean/blob/main/JOIN.md">Join</a>
-          <a href="#film">Films</a>
           <a href="https://github.com/aviadr1/game-theory-lean">GitHub</a>
-          <a href="https://github.com/aviadr1/game-theory-lean/blob/main/NOTICE">License (Apache-2.0)</a>
+          <a href="https://github.com/aviadr1/game-theory-lean/blob/main/NOTICE">Apache-2.0</a>
         </div>
       </div>
     </footer>

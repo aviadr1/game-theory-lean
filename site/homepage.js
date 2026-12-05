@@ -5,7 +5,7 @@ const repository = "https://github.com/aviadr1/game-theory-lean/blob/main/";
 const statuses = {
   proposed: "Proposed",
   formalized: "Open",
-  solved: "Q.E.D.",
+  solved: "Proved",
   disproved: "Disproved",
 };
 const withoutEmoji = (text) => text.replace(/^\S+\s/, "");
@@ -23,161 +23,26 @@ function link(text, href, className) {
   return node;
 }
 
-/* ================= TACTILE ARCADE WEB AUDIO ENGINE ================= */
-const sfx = (() => {
-  let enabled = true;
-  let ctx = null;
-  const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function ensure() {
-    if (!enabled || reduced()) return null;
-    if (!ctx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) ctx = new AC();
-    }
-    if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
-    return ctx;
-  }
-
-  function tone(freq, dur = 0.07, type = "triangle", gainVal = 0.08, delay = 0) {
-    const ac = ensure();
-    if (!ac) return;
-    const now = ac.currentTime + delay;
-    const osc = ac.createOscillator();
-    const g = ac.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, now);
-    g.gain.setValueAtTime(0.0001, now);
-    g.gain.exponentialRampToValueAtTime(gainVal, now + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-    osc.connect(g);
-    g.connect(ac.destination);
-    osc.start(now);
-    osc.stop(now + dur + 0.02);
-  }
-
-  return {
-    get enabled() {
-      return enabled;
-    },
-    setEnabled(val) {
-      enabled = Boolean(val);
-    },
-    click() {
-      tone(520, 0.045, "triangle", 0.06);
-    },
-    tick() {
-      tone(660, 0.03, "square", 0.025);
-    },
-    nope() {
-      tone(210, 0.1, "sawtooth", 0.04);
-      tone(170, 0.12, "sawtooth", 0.04, 0.07);
-    },
-    win() {
-      tone(523.25, 0.09, "triangle", 0.08, 0);
-      tone(659.25, 0.09, "triangle", 0.08, 0.07);
-      tone(783.99, 0.14, "triangle", 0.09, 0.14);
-      tone(1046.5, 0.22, "triangle", 0.09, 0.22);
-    },
-    stamp() {
-      tone(140, 0.09, "square", 0.07, 0);
-      tone(880, 0.16, "triangle", 0.08, 0.05);
-      tone(1174.66, 0.25, "triangle", 0.09, 0.12);
-    },
-  };
-})();
-
-/* ================= MATH-CONFETTI CANVAS ENGINE (hidden when idle!) ================= */
-const fx = (() => {
-  const canvas = byId("fx-canvas");
-  if (!canvas) return { burst() {} };
-  const ctx = canvas.getContext("2d");
-  const symbols = ["⊢", "∀", "∃", "✓", "★", "⊕"];
-  const colors = ["#e8542a", "#2a8fd6", "#ffc83d", "#2eb872", "#1f5b4a"];
-  let particles = [];
-  let raf = 0;
-
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.floor(window.innerWidth * dpr);
-    canvas.height = Math.floor(window.innerHeight * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  resize();
-  window.addEventListener("resize", resize);
-
-  function frame() {
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    particles = particles.filter((p) => p.life > 0);
-    for (const p of particles) {
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += 0.32;
-      p.rot += p.vrot;
-      p.life -= 1;
-      ctx.save();
-      ctx.globalAlpha = Math.max(0, Math.min(1, p.life / 24));
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-      ctx.fillStyle = p.color;
-      if (p.sym) {
-        ctx.font = `700 ${p.size}px "DM Sans", sans-serif`;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(p.sym, 0, 0);
-      } else {
-        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
-      }
-      ctx.restore();
-    }
-    if (particles.length) {
-      raf = requestAnimationFrame(frame);
-    } else {
-      raf = 0;
-      canvas.classList.remove("active");
-    }
-  }
-
-  function burst(originEl, count = 26) {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    canvas.classList.add("active");
-    let cx = window.innerWidth / 2;
-    let cy = window.innerHeight * 0.35;
-    if (originEl && originEl.getBoundingClientRect) {
-      const r = originEl.getBoundingClientRect();
-      cx = r.left + r.width / 2;
-      cy = r.top + r.height / 2;
-    }
-    for (let i = 0; i < count; i++) {
-      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
-      const speed = 4 + Math.random() * 7.5;
-      particles.push({
-        x: cx,
-        y: cy,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 4.5,
-        rot: Math.random() * Math.PI,
-        vrot: (Math.random() - 0.5) * 0.22,
-        size: i % 3 === 0 ? 18 : 10,
-        sym: i % 3 === 0 ? symbols[i % symbols.length] : null,
-        color: colors[i % colors.length],
-        life: 44 + Math.floor(Math.random() * 24),
-      });
-    }
-    if (!raf) raf = requestAnimationFrame(frame);
-  }
-
-  return { burst };
-})();
-
-// Keep published bookmarks pointing to the same activity after the room move.
-const previousTables = {
-  "#lab": "gobblers", "#gob-lesson": "gobblers", "#station-ttt": "corner-fork",
-  "#station-stones": "takeaway",
+// Keep published bookmarks pointing to the same destination after page splits.
+const legacyRedirects = {
+  "#lab": "games.html?game=gobblers",
+  "#gob-lesson": "games.html?game=gobblers",
+  "#station-ttt": "games.html?game=corner-fork",
+  "#station-stones": "games.html?game=takeaway",
+  "#golf-films": "golf.html",
+  "#how": "contribute.html#how",
+  "#play": "contribute.html#ways",
+  "#tooling": "contribute.html#tooling",
+  "#board": "contribute.html#board",
+  "#stamps": "contribute.html#stamps",
+  "#films": "contribute.html#videos",
+  "#videos": "contribute.html#videos",
+  "#faq": "contribute.html#faq",
 };
-if (previousTables[location.hash]) location.replace("games.html?game=" + previousTables[location.hash]);
+if (byId("ladder") && legacyRedirects[location.hash]) {
+  location.replace(legacyRedirects[location.hash]);
+}
 
-/* ================= CATALOG, LADDER & DEAL SLOT MACHINE ================= */
 function gameName(id) {
   const names = {
     MNK: "Grid games (Tic-Tac-Toe & Gomoku)",
@@ -191,7 +56,6 @@ function gameName(id) {
   return names[id] || id.replace(/([a-z])([A-Z])/g, "$1 $2");
 }
 
-/* One icon per game (Tabler, MIT) on a soft tile tinted per game */
 const gameTints = ["#ffe1cf", "#d9ecff", "#dff1e8", "#fff0c9", "#f1e3ff"];
 function gameThumb(id) {
   let hash = 0;
@@ -201,39 +65,26 @@ function gameThumb(id) {
   const img = document.createElement("img");
   img.src = "icons/games/" + id + ".svg";
   img.alt = "";
-  img.width = 30;
-  img.height = 30;
+  img.width = 28;
+  img.height = 28;
   img.loading = "lazy";
   img.addEventListener("error", () => img.remove());
   thumb.append(img);
   return thumb;
 }
 
-/* The challenge's own card art (catalog/<Game>/<Name>.svg); the game icon if it can't load */
 function challengeThumb(p) {
   if (!p.art) return gameThumb(p.game);
   const thumb = element("span", undefined, "q-thumb q-art");
   const img = document.createElement("img");
   img.src = p.art;
   img.alt = "";
-  img.width = 56;
-  img.height = 56;
+  img.width = 48;
+  img.height = 48;
   img.loading = "lazy";
   img.addEventListener("error", () => thumb.replaceWith(gameThumb(p.game)));
   thumb.append(img);
   return thumb;
-}
-
-function challengeArt(p) {
-  const img = document.createElement("img");
-  img.className = "q-card-art";
-  img.src = p.art;
-  img.alt = p.title;
-  img.width = 160;
-  img.height = 160;
-  img.loading = "lazy";
-  img.addEventListener("error", () => img.remove());
-  return img;
 }
 
 const isProved = (p) => p.status === "solved" || p.status === "disproved";
@@ -246,34 +97,7 @@ function setRowOpen(row, open) {
   if (body) body.hidden = !open;
 }
 
-/* "Proposed Dec 4, 2026 (#2) · Formalized … · Solved …", read from git at build time */
-function challengeHistory(p, catalog) {
-  const h = p.history || {};
-  const steps = [
-    ["proposed", "Proposed"],
-    ["formalized", "Formalized"],
-    ["solved", p.status === "disproved" ? "Disproved" : "Solved"],
-  ].filter(([key]) => h[key]);
-  if (!steps.length) return null;
-  const line = element("p", undefined, "challenge-history");
-  steps.forEach(([key, label], i) => {
-    if (i) line.append(" · ");
-    const when = new Date(h[key].date + "T12:00:00Z").toLocaleDateString(undefined, {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    });
-    line.append(label + " " + when);
-    if (h[key].pr && catalog.repository) {
-      line.append(" (");
-      line.append(link("#" + h[key].pr, catalog.repository + "/pull/" + h[key].pr));
-      line.append(")");
-    }
-  });
-  return line;
-}
-
-function problemRow(p, catalog) {
+function problemRow(p, { golf = false } = {}) {
   const row = element("article", undefined, "question");
   const trigger = element("button", undefined, "question-trigger");
   trigger.type = "button";
@@ -281,10 +105,8 @@ function problemRow(p, catalog) {
 
   const main = element("div", undefined, "q-main");
   const meta = element("div", undefined, "q-meta");
-  meta.append(
-    element("span", gameName(p.game), "game-name"),
-    element("span", "+" + p.points + " pts", "pts-chip"),
-  );
+  meta.append(element("span", gameName(p.game), "game-name"));
+  if (!isProved(p)) meta.append(element("span", "+" + p.points + " pts", "pts-chip"));
   main.append(meta, element("span", p.title, "question-title"));
 
   const end = element("div", undefined, "row-end");
@@ -295,90 +117,126 @@ function problemRow(p, catalog) {
 
   const body = element("div", undefined, "question-body");
   body.hidden = true;
-  if (p.art) body.append(challengeArt(p));
-  if (p.plain) body.append(element("p", p.plain, "challenge-plain"));
-  if (p.purpose) body.append(element("p", p.purpose, "challenge-purpose"));
+
+  if (p.plain) {
+    body.append(element("p", p.plain, "challenge-plain"));
+  } else if (p.description) {
+    body.append(element("p", p.description, "challenge-plain"));
+  }
   if (p.math) {
     const math = element("div", undefined, "challenge-math");
     math.append(element("strong", "The math"), element("p", p.math));
     body.append(math);
   }
-  body.append(
-    element("p", p.description, p.plain ? "challenge-notes" : undefined),
-    element(
-      "p",
-      [
-        catalog.categories[p.category],
-        p.literature === "known" ? "Known in the literature" : "Open in the literature",
-      ].join(" · "),
-    ),
-  );
   if (p.solved_by.length) {
     body.append(
       element(
         "p",
-        "Credited to " +
+        "Proved by " +
           p.solved_by.map((h) => "@" + h).join(", ") +
           (p.ai_assisted ? " with " + p.ai_assisted : "") +
           ".",
+        "challenge-notes",
       ),
     );
   }
-  if (p.needs.length) body.append(element("p", "Needed: " + p.needs.join(", ")));
-  const story = challengeHistory(p, catalog);
-  if (story) body.append(story);
-  const pageLine = element("p", undefined, "challenge-links");
-  pageLine.append(link("Open the challenge page →", "c/" + p.id + "/index.html", "challenge-page-link"));
-  body.append(pageLine);
+
+  const videoPrompt = isProved(p)
+    ? "Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/VIDEOS.md, AGENTS.md, and https://aviadr1.github.io/game-theory-lean/c/" +
+      p.id +
+      "/agent.txt. Help me plan or create a video explaining the winning strategy or Lean proof of " +
+      p.id +
+      " (" +
+      p.title +
+      ") in my own style. Once I upload it to YouTube, add the YouTube link, title, and [[videos]] metadata to catalog/" +
+      p.id +
+      ".toml and prepare a [video] pull request with the link and description."
+    : "Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/VIDEOS.md, AGENTS.md, and https://aviadr1.github.io/game-theory-lean/c/" +
+      p.id +
+      "/agent.txt. Help me plan or create a video about " +
+      p.id +
+      " (" +
+      p.title +
+      ") in my own style. Once I upload it to YouTube, add the YouTube link, title, and [[videos]] metadata to catalog/" +
+      p.id +
+      ".toml and prepare a [video] pull request with the link and description.";
+
+  const golfPrompt =
+    "Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/JOIN.md and AGENTS.md, then help me golf Solutions/" +
+    p.id +
+    ".lean (" +
+    p.title +
+    ") while keeping Problems/" +
+    p.id +
+    ".lean byte-identical.";
 
   const actions = element("div", undefined, "q-actions");
-  if (p.play) {
-    const position = new URL(p.play, location.href).searchParams.has("challenge");
-    actions.append(link(position ? "Play this position" : "Explore related game", p.play, "btn btn-sm btn-primary"));
+  if (golf) {
+    const golfBtn = element("button", "Copy golf prompt", "btn btn-sm btn-primary");
+    golfBtn.type = "button";
+    golfBtn.dataset.copyText = golfPrompt;
+    actions.append(golfBtn);
+
+    const videoBtn = element("button", "Copy video prompt", "btn btn-sm");
+    videoBtn.type = "button";
+    videoBtn.dataset.copyText = videoPrompt;
+    actions.append(videoBtn);
+
+    actions.append(link("Read proof", repository + "Solutions/" + p.id + ".lean", "btn btn-sm"));
+  } else {
+    if (p.play) {
+      const position = new URL(p.play, location.href).searchParams.has("challenge");
+      actions.append(
+        link(position ? "Play this position" : "Explore related game", p.play, "btn btn-sm btn-primary"),
+      );
+    } else {
+      actions.append(link("Open challenge →", "c/" + p.id + "/index.html", "btn btn-sm btn-primary"));
+    }
+
+    const agentBtn = element(
+      "button",
+      isProved(p) ? "Copy golf prompt" : "Copy AI prompt",
+      "btn btn-sm",
+    );
+    agentBtn.type = "button";
+    agentBtn.dataset.copyText = isProved(p)
+      ? golfPrompt
+      : "Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/JOIN.md and AGENTS.md, then help me " +
+        (p.status === "proposed" ? "formalize" : "prove") +
+        " " +
+        p.id +
+        " (" +
+        p.title +
+        ").";
+    actions.append(agentBtn);
+
+    const videoBtn = element("button", "Copy video prompt", "btn btn-sm");
+    videoBtn.type = "button";
+    videoBtn.dataset.copyText = videoPrompt;
+    actions.append(videoBtn);
   }
-  actions.append(link("Catalog TOML", repository + "catalog/" + p.id + ".toml", "btn btn-sm"));
+
+  const links = element("span", undefined, "q-inline-links");
+  if (golf || p.play) {
+    links.append(link("Full page →", "c/" + p.id + "/index.html", "textlink"));
+  }
   if (p.status !== "proposed") {
-    actions.append(
-      link("Lean statement", repository + "Problems/" + p.id + ".lean", "btn btn-sm"),
-    );
+    links.append(link("Lean statement", repository + "Problems/" + p.id + ".lean", "textlink"));
   }
-  if (["solved", "disproved"].includes(p.status)) {
-    actions.append(
-      link("Read proof", repository + "Solutions/" + p.id + ".lean", "btn btn-sm"),
-    );
+  if (!golf && isProved(p)) {
+    links.append(link("Read proof", repository + "Solutions/" + p.id + ".lean", "textlink"));
   }
-  p.videos.forEach((v) => actions.append(link(v.title, v.url, "btn btn-sm")));
-
-  const pitch = new URL("https://github.com/aviadr1/game-theory-lean/issues/new");
-  pitch.search = new URLSearchParams({ template: "film.yml", target: p.id, title: "[film] " + p.id + " " });
-  actions.append(link("Film this challenge", pitch.href, "btn btn-sm"));
-
-  const verb =
-    p.status === "proposed"
-      ? "formalize"
-      : p.status === "formalized"
-        ? "prove"
-        : "golf or film";
-  const agentBtn = element("button", "Copy AI agent prompt", "btn btn-sm btn-primary");
-  agentBtn.type = "button";
-  agentBtn.dataset.copyText =
-    "Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/JOIN.md and AGENTS.md, then help me " +
-    verb +
-    " " +
-    p.id +
-    " (" +
-    p.title +
-    ").";
-  actions.append(agentBtn);
+  if (golf && p.play) {
+    links.append(link("Play position", p.play, "textlink"));
+  }
+  if (links.childElementCount) actions.append(links);
 
   body.append(actions);
   row.dataset.id = p.id;
   row.append(trigger, body);
 
   trigger.addEventListener("click", () => {
-    const next = !row.classList.contains("is-open");
-    setRowOpen(row, next);
-    sfx.click();
+    setRowOpen(row, !row.classList.contains("is-open"));
   });
 
   return row;
@@ -401,33 +259,36 @@ function badgeSvg(id) {
   wrap.className = "stamp-icon";
   wrap.setAttribute("aria-hidden", "true");
   const paths = badgeIcons[id] || '<polyline points="20 6 9 17 4 12"/>';
-  wrap.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+  wrap.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
   return wrap;
 }
 
-function initCatalog(catalog) {
+function initLadder(catalog) {
   const problems = catalog.problems;
   const games = [...new Set(problems.map((p) => p.game))];
+  const provedCount = problems.filter(isProved).length;
+  const openCount = problems.filter((p) => p.status === "formalized").length;
 
-  const totals = (key) => problems.filter((p) => p.status === key).length;
   const setTxt = (id, val) => {
     const el = byId(id);
     if (el) el.textContent = String(val);
   };
-  setTxt("t-games", catalog.games.length);
-  setTxt("t-open", totals("formalized"));
-  setTxt("t-prop", totals("proposed"));
-  setTxt("t-solved", totals("solved") + totals("disproved"));
+  setTxt("t-games", (catalog.games || games).length);
+  setTxt("t-open", openCount);
+  setTxt("t-solved", provedCount);
+
+  const allLink = byId("all-challenges-link");
+  if (allLink) allLink.textContent = `All ${problems.length} challenges →`;
 
   const game = byId("game");
-  const topic = byId("topic");
   const tiersEl = byId("tiers");
-  const allTiersBtn = byId("all-tiers-btn");
   const questionsEl = byId("questions");
-  if (!game || !topic || !tiersEl || !questionsEl) return;
+  const openCheckbox = byId("open-only");
+  if (!game || !tiersEl || !questionsEl) return;
 
-  const guideGames = Array.from(document.querySelectorAll("[data-guide-game]"), (el) => el.dataset.guideGame);
-  const filterGames = [...new Set([...games, ...guideGames.filter(Boolean)])];
+  const guideNodes = Array.from(document.querySelectorAll("[data-guide-game]"));
+  const guideGames = guideNodes.map((el) => el.dataset.guideGame).filter(Boolean);
+  const filterGames = [...new Set([...games, ...guideGames])];
   filterGames.sort((a, b) => gameName(a).localeCompare(gameName(b)));
   const theoryIds = new Set((catalog.theories || []).map((item) => item.topic));
   const theoryOptions = document.createElement("optgroup");
@@ -441,239 +302,114 @@ function initCatalog(catalog) {
   const featuredGame = new URLSearchParams(location.search).get("game");
   if (filterGames.includes(featuredGame)) game.value = featuredGame;
 
-  const defaultTier = "1"; // Classic
-  let tier = game.value === "all" ? defaultTier : "all";
+  let tier = game.value === "all" ? "0" : "all";
   let openOnly = false;
 
-  const tierNames = { all: "All tiers" };
+  const tierNames = { all: "All challenges", proved: "Proved (golf & video)" };
   for (const [value, name] of Object.entries(catalog.tiers)) {
     tierNames[value] = withoutEmoji(name);
   }
 
-  Object.entries(catalog.categories).forEach(([id, name]) => topic.add(new Option(name, id)));
-
-  // Build unified interactive Tier Boss Selector tiles (merges progress bars + filter buttons!)
   tiersEl.replaceChildren();
-  for (const [tierKey, label] of Object.entries(catalog.tiers)) {
-    const inTier = problems.filter((p) => String(p.tier) === tierKey);
-    const solved = inTier.filter((p) => ["solved", "disproved"].includes(p.status)).length;
-    const open = inTier.filter((p) => p.status === "formalized").length;
-    const total = Math.max(1, inTier.length);
-
-    const tile = element("button", undefined, "meter-tile");
-    tile.type = "button";
-    tile.value = tierKey;
-    const head = element("span", undefined, "meter-head");
-    const name = element("span", undefined, "meter-name");
-    name.append(
-      element("span", tierKey, "meter-disc" + (tierKey === "4" ? " is-boss" : "")),
-      element("span", withoutEmoji(label)),
-    );
-    head.append(name, element("span", catalog.rules.solve[tierKey] + " pts", "meter-pts"));
-    const track = element("span", undefined, "meter-track");
-    const sBar = element("span", undefined, "meter-solved");
-    sBar.style.width = `${Math.round((solved / total) * 100)}%`;
-    const oBar = element("span", undefined, "meter-open");
-    oBar.style.width = `${Math.round((open / total) * 100)}%`;
-    track.append(sBar, oBar);
-    tile.append(
-      head,
-      track,
-      element("span", `${open} open · ${solved} proved`, "meter-foot"),
-    );
-    tile.addEventListener("click", () => {
-      tier = tierKey;
-      sfx.click();
+  const makePill = (value, label, sub) => {
+    const btn = element("button", undefined, "tier-pill");
+    btn.type = "button";
+    btn.value = value;
+    btn.append(element("span", label, "tier-label"));
+    if (sub) btn.append(element("span", sub, "tier-sub"));
+    btn.addEventListener("click", () => {
+      tier = value;
       filter();
     });
-    tiersEl.append(tile);
-  }
+    return btn;
+  };
 
-  const statusOrder = { solved: 0, disproved: 0, formalized: 1, proposed: 2 };
+  for (const [tierKey, label] of Object.entries(catalog.tiers)) {
+    tiersEl.append(makePill(tierKey, withoutEmoji(label), catalog.rules.solve[tierKey] + " pts"));
+  }
+  tiersEl.append(makePill("all", "All", String(problems.length)));
+  tiersEl.append(makePill("proved", "Proved", String(provedCount)));
+
+  const statusOrder = { formalized: 0, solved: 1, disproved: 1, proposed: 2 };
 
   function filter() {
+    const showingProved = tier === "proved";
     const items = problems
-      .filter(
-        (p) =>
-          !isProved(p) &&
-          (game.value === "all" || p.game === game.value) &&
-          (tier === "all" || String(p.tier) === tier) &&
-          (topic.value === "all" || p.category === topic.value) &&
-          (!openOnly || p.status === "formalized"),
-      )
-      .sort((a, b) => (statusOrder[a.status] ?? 9) - (statusOrder[b.status] ?? 9));
+      .filter((p) => {
+        if (game.value !== "all" && p.game !== game.value) return false;
+        if (showingProved) return isProved(p);
+        if (tier !== "all" && String(p.tier) !== tier) return false;
+        if (openOnly && p.status !== "formalized") return false;
+        return true;
+      })
+      .sort((a, b) =>
+        showingProved
+          ? b.tier - a.tier || a.title.localeCompare(b.title)
+          : (statusOrder[a.status] ?? 9) - (statusOrder[b.status] ?? 9) || a.tier - b.tier,
+      );
 
     const name =
       game.value === "all" ? tierNames[tier] : gameName(game.value) + " · " + tierNames[tier];
     byId("result-count").textContent =
       name +
-      (openOnly ? " (Open only)" : "") +
+      (!showingProved && openOnly ? " (ready to prove)" : "") +
       " · " +
       items.length +
       (items.length === 1 ? " challenge" : " challenges");
 
-    for (const guide of document.querySelectorAll("[data-guide-game]")) {
-      guide.hidden = game.value !== "all" && guide.dataset.guideGame !== game.value;
+    if (openCheckbox) {
+      openCheckbox.disabled = showingProved;
+      openCheckbox.closest(".check-toggle").hidden = showingProved;
     }
-    questionsEl.replaceChildren(...items.map((p) => problemRow(p, catalog)));
+
+    let visibleGuides = 0;
+    for (const guide of guideNodes) {
+      const hidden = game.value !== "all" && guide.dataset.guideGame !== game.value;
+      guide.hidden = hidden;
+      if (!hidden) visibleGuides += 1;
+    }
+    const drawer = byId("guide-drawer");
+    if (drawer) drawer.hidden = guideNodes.length > 0 && visibleGuides === 0;
+
+    questionsEl.replaceChildren(...items.map((p) => problemRow(p)));
     if (!items.length) {
       questionsEl.append(
-        element(
-          "p",
-          "Nothing open matches this filter. Try All tiers, or golf a proved one in the record book below.",
-        ),
+        element("p", "No challenges match this filter. Try All or switch games.", "empty-note"),
       );
     }
     for (const button of tiersEl.children) {
       button.setAttribute("aria-pressed", String(button.value === tier));
     }
-    if (allTiersBtn) {
-      allTiersBtn.setAttribute("aria-pressed", String(tier === "all"));
-    }
-  }
-
-  if (allTiersBtn) {
-    allTiersBtn.addEventListener("click", () => {
-      tier = tier === "all" ? defaultTier : "all";
-      sfx.click();
-      filter();
-    });
   }
 
   game.addEventListener("change", () => {
-    tier = "all";
-    sfx.click();
-    filter();
-  });
-  topic.addEventListener("change", () => {
-    sfx.click();
+    if (tier !== "proved") tier = "all";
     filter();
   });
 
-  const openBtn = byId("open-only-btn");
-  if (openBtn) {
-    openBtn.addEventListener("click", () => {
-      openOnly = !openOnly;
-      openBtn.setAttribute("aria-pressed", String(openOnly));
-      sfx.click();
+  if (openCheckbox) {
+    openCheckbox.addEventListener("change", () => {
+      openOnly = openCheckbox.checked;
       filter();
-    });
-  }
-
-  for (const chip of document.querySelectorAll(".game-chip")) {
-    chip.addEventListener("click", (e) => {
-      const targetGame = new URL(chip.href).searchParams.get("game");
-      if (targetGame && games.includes(targetGame)) {
-        e.preventDefault();
-        game.value = targetGame;
-        topic.value = "all";
-        tier = "all";
-        openOnly = false;
-        if (openBtn) openBtn.setAttribute("aria-pressed", "false");
-        sfx.click();
-        filter();
-        byId("ladder").scrollIntoView({ behavior: "smooth" });
-      }
-    });
-  }
-
-  // Slot-machine Deal an Open Challenge button
-  const dealBtn = byId("deal-btn");
-  const dealBanner = byId("deal-banner");
-  const dealReel = byId("deal-reel");
-  if (dealBtn) {
-    let lastDealt = "";
-    let spinning = false;
-    dealBtn.addEventListener("click", () => {
-      if (spinning) return;
-      const open = problems.filter(
-        (p) =>
-          p.status === "formalized" &&
-          (game.value === "all" || p.game === game.value) &&
-          (topic.value === "all" || p.category === topic.value),
-      );
-      const pool = open.length ? open : problems.filter((p) => p.status === "formalized");
-      if (!pool.length) return;
-      const choices = pool.filter((p) => p.id !== lastDealt);
-      const pick = (choices.length ? choices : pool)[
-        Math.floor(Math.random() * (choices.length ? choices.length : pool.length))
-      ];
-      lastDealt = pick.id;
-
-      spinning = true;
-      if (dealBanner) dealBanner.classList.add("active");
-      let ticks = 0;
-      const maxTicks = 7;
-      const timer = setInterval(() => {
-        const rand = pool[Math.floor(Math.random() * pool.length)];
-        if (dealReel) {
-          dealReel.textContent = "Dealing… " + gameName(rand.game) + " (+" + rand.points + " pts)";
-        }
-        sfx.tick();
-        ticks += 1;
-        if (ticks >= maxTicks) {
-          clearInterval(timer);
-          spinning = false;
-          tier = String(pick.tier);
-          if (game.value !== "all" && pick.game !== game.value) game.value = "all";
-          if (topic.value !== "all" && pick.category !== topic.value) topic.value = "all";
-          filter();
-          if (dealReel) {
-            dealReel.textContent =
-              "DEALT: " + gameName(pick.game) + " — " + pick.title + " (+" + pick.points + " pts)";
-          }
-          const target = questionsEl.querySelector(`[data-id="${CSS.escape(pick.id)}"]`);
-          if (target) {
-            setRowOpen(target, true);
-            target.classList.add("dealt-flash");
-            setTimeout(() => target.classList.remove("dealt-flash"), 1600);
-            target.scrollIntoView({ block: "nearest", behavior: "smooth" });
-            sfx.win();
-            fx.burst(dealBtn, 22);
-          }
-        }
-      }, 55);
     });
   }
 
   filter();
+}
 
-  // Proved problems leave the ladder and become golf targets
+function initCatalog(catalog) {
+  const problems = catalog.problems;
+
+  if (byId("ladder")) initLadder(catalog);
+
   const golfList = byId("golf-list");
   if (golfList) {
-    const proved = problems.filter(isProved).sort((a, b) => b.tier - a.tier);
-    golfList.replaceChildren(...proved.map((p) => problemRow(p, catalog)));
-    if (!proved.length) golfList.append(element("p", "The first proof opens the course."));
+    const proved = problems.filter(isProved).sort((a, b) => b.tier - a.tier || a.title.localeCompare(b.title));
+    golfList.replaceChildren(...proved.map((p) => problemRow(p, { golf: true })));
+    if (!proved.length) golfList.append(element("p", "The first proof opens the course.", "empty-note"));
   }
 
-  // Recent activity: proposals, formalizations and proofs, newest first (from git history).
-  const activity = byId("activity");
-  if (activity) {
-    const verbs = { proposed: "Proposed", formalized: "Formalized", solved: "Settled" };
-    const items = (catalog.activity || []).slice(0, 8).map((a) => {
-      const item = element("li");
-      item.append(element("span", verbs[a.stage] || a.stage, "activity-stage " + a.stage));
-      item.append(link(a.title, "c/" + a.id + "/index.html", "activity-title"));
-      const when = new Date(a.date + "T12:00:00Z").toLocaleDateString(undefined, { month: "short", day: "numeric" });
-      const meta = element("span", when, "activity-meta");
-      if (a.pr && catalog.repository) {
-        meta.append(" · ");
-        meta.append(link("#" + a.pr, catalog.repository + "/pull/" + a.pr));
-      }
-      item.append(meta);
-      return item;
-    });
-    activity.replaceChildren(...items);
-    activity.closest(".activity-panel").hidden = !items.length;
-  }
-
-  // Leaderboard & Collectible Achievement Stamp Cabinet
   const lb = byId("lb");
-  const ach = byId("ach");
-  const achSummary = byId("ach-summary");
-  const achievements = catalog.rules.achievements;
-  const earnedIds = new Set(catalog.leaderboard.flatMap((p) => p.achievements || []));
-
   if (lb) {
     lb.replaceChildren();
     for (const [i, player] of catalog.leaderboard.entries()) {
@@ -700,39 +436,118 @@ function initCatalog(catalog) {
     }
   }
 
+  const activity = byId("activity");
+  if (activity) {
+    const verbs = { proposed: "Proposed", formalized: "Formalized", solved: "Proved" };
+    const items = (catalog.activity || []).slice(0, 5).map((a) => {
+      const item = element("li");
+      item.append(element("span", verbs[a.stage] || a.stage, "activity-stage " + a.stage));
+      item.append(link(a.title, "c/" + a.id + "/index.html", "activity-title"));
+      const when = new Date(a.date + "T12:00:00Z").toLocaleDateString(undefined, {
+        month: "short",
+        day: "numeric",
+      });
+      const meta = element("span", when, "activity-meta");
+      if (a.pr && catalog.repository) {
+        meta.append(" · ");
+        meta.append(link("#" + a.pr, catalog.repository + "/pull/" + a.pr));
+      }
+      item.append(meta);
+      return item;
+    });
+    activity.replaceChildren(...items);
+    activity.closest(".activity-panel").hidden = !items.length;
+  }
+
+  const ach = byId("ach");
   if (ach) {
-    ach.replaceChildren();
-    const entries = Object.entries(achievements);
+    const earnedIds = new Set(catalog.leaderboard.flatMap((p) => p.achievements || []));
+    const entries = Object.entries(catalog.rules.achievements || {});
     let earnedCount = 0;
-    entries.forEach(([id, a]) => {
+    ach.replaceChildren();
+    for (const [id, a] of entries) {
       const earned = earnedIds.has(id);
       if (earned) earnedCount += 1;
       const card = element("div", undefined, "ach-sticker" + (earned ? " is-earned" : ""));
       const top = element("div", undefined, "ach-top");
-      top.append(badgeSvg(id), element("span", earned ? "EARNED" : "OPEN", "ach-pill"));
+      top.append(badgeSvg(id), element("span", earned ? "Earned" : "Open", "ach-pill"));
       card.append(top, element("strong", withoutEmoji(a.name)), element("span", a.how));
       ach.append(card);
-    });
-    if (achSummary) {
-      achSummary.textContent = `${earnedCount} of ${entries.length} stamps unlocked`;
     }
+    const achSummary = byId("ach-summary");
+    if (achSummary) achSummary.textContent = `${earnedCount} of ${entries.length} unlocked`;
   }
 
   const vids = byId("vids");
-  renderScreenings(vids, problems);
-  if (!vids.childElementCount) vids.append(element("p", "The first screening is open for submissions."));
-  if (location.hash.startsWith("#film/")) byId(location.hash.slice(1))?.scrollIntoView();
+  if (vids) {
+    const withVideos = problems.filter((p) => p.videos.length);
+    const searchInput = byId("video-search");
+    const gameSelect = byId("video-game");
+    const countEl = byId("video-count");
 
+    if (gameSelect) {
+      const videoGames = [...new Set(withVideos.map((p) => p.game))].sort((a, b) =>
+        gameName(a).localeCompare(gameName(b)),
+      );
+      videoGames.forEach((id) => gameSelect.add(new Option(gameName(id), id)));
+    }
+
+    const renderFilteredVideos = () => {
+      const q = (searchInput?.value || "").trim().toLowerCase();
+      const selectedGame = gameSelect?.value || "all";
+      const filtered = [];
+      for (const p of withVideos) {
+        if (selectedGame !== "all" && p.game !== selectedGame) continue;
+        if (!q) {
+          filtered.push(p);
+          continue;
+        }
+        const challengeHay = `${p.id} ${p.title} ${gameName(p.game)}`.toLowerCase();
+        if (challengeHay.includes(q)) {
+          filtered.push(p);
+          continue;
+        }
+        const matchingVideos = p.videos.filter((v) => {
+          const videoHay = `${v.title} ${(v.by || []).join(" ")}`.toLowerCase();
+          return videoHay.includes(q);
+        });
+        if (matchingVideos.length) {
+          filtered.push({ ...p, videos: matchingVideos });
+        }
+      }
+
+      const totalCount = filtered.reduce((n, p) => n + p.videos.length, 0);
+      if (countEl) {
+        countEl.textContent = totalCount === 1 ? "1 video" : `${totalCount} videos`;
+      }
+
+      renderScreenings(vids, filtered);
+      if (!vids.childElementCount) {
+        const empty = element("p", undefined, "empty-note");
+        if (q || selectedGame !== "all") {
+          empty.append("No videos match that search. ");
+          empty.append(link("Contribute a video for this topic →", "contribute.html#contribute-video", "textlink"));
+        } else {
+          empty.append("The first video is open for submissions. ");
+          empty.append(link("How to contribute a video →", "contribute.html#contribute-video", "textlink"));
+        }
+        vids.append(empty);
+      }
+    };
+
+    searchInput?.addEventListener("input", renderFilteredVideos);
+    gameSelect?.addEventListener("change", renderFilteredVideos);
+    renderFilteredVideos();
+
+    if (location.hash.startsWith("#film/")) byId(location.hash.slice(1))?.scrollIntoView();
+  }
 }
 
-/* ================= COPY & SFX CONTROLS ================= */
 async function copyText(button, text, sourceEl) {
   const original = button.textContent;
-  sfx.click();
   try {
     await navigator.clipboard.writeText(text);
     button.textContent = "Copied";
-    fx.burst(button, 14);
   } catch {
     if (sourceEl) {
       const range = document.createRange();
@@ -750,18 +565,6 @@ async function copyText(button, text, sourceEl) {
   }, 1800);
 }
 
-const sfxToggle = byId("sfx-toggle");
-if (sfxToggle) {
-  sfxToggle.addEventListener("click", () => {
-    const next = !sfx.enabled;
-    sfx.setEnabled(next);
-    sfxToggle.setAttribute("aria-pressed", String(next));
-    const lbl = byId("sfx-label");
-    if (lbl) lbl.textContent = next ? "SFX on" : "SFX off";
-    if (next) sfx.click();
-  });
-}
-
 document.addEventListener("click", (event) => {
   const copyBtn = event.target.closest(".copy-btn");
   if (copyBtn) {
@@ -773,15 +576,19 @@ document.addEventListener("click", (event) => {
   if (textBtn) copyText(textBtn, textBtn.dataset.copyText);
 });
 
-
-loadFilmCatalog()
-  .then(initCatalog)
-  .catch(() => {
-    byId("vids").replaceChildren(link("Browse films on GitHub", repository + "PROBLEMS.md"));
-    const q = byId("questions");
-    if (q) {
-      q.replaceChildren(
-        link("Browse the challenge catalog on GitHub", repository + "PROBLEMS.md", "btn btn-sm"),
-      );
-    }
-  });
+if (byId("ladder") || byId("golf-list") || byId("ach") || byId("vids") || byId("lb")) {
+  loadFilmCatalog()
+    .then(initCatalog)
+    .catch(() => {
+      const vids = byId("vids");
+      if (vids) vids.replaceChildren(link("Browse videos on GitHub", repository + "PROBLEMS.md"));
+      for (const id of ["questions", "golf-list"]) {
+        const el = byId(id);
+        if (el) {
+          el.replaceChildren(
+            link("Browse the challenge catalog on GitHub", repository + "PROBLEMS.md", "textlink"),
+          );
+        }
+      }
+    });
+}

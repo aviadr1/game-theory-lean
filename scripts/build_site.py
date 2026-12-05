@@ -40,10 +40,10 @@ NEXT_STEP = {
                  "challenge claims. Formalizing earns {formalize} points."),
     "formalized": ("Prove it", "The statement is frozen. Prove it (or its negation) in `{solution}`; the "
                    "Lean kernel is the referee. A proof earns {solve} points."),
-    "solved": ("Golf it or film it", "It's proved. Make the proof shorter or faster, or make a short film that "
-               "explains the idea. A film earns {video} points."),
-    "disproved": ("Golf it or film it", "It's settled. Make the disproof shorter or faster, or make a short film "
-                  "that explains it. A film earns {video} points."),
+    "solved": ("Golf it or make a video", "It's proved. Make the proof shorter or faster, or make a short video that "
+               "explains the idea. A video earns {video} points."),
+    "disproved": ("Golf it or make a video", "It's settled. Make the disproof shorter or faster, or make a short video "
+                  "that explains it. A video earns {video} points."),
 }
 
 
@@ -126,11 +126,12 @@ def page(title: str, description: str, depth: int, canonical: str, body: str, im
       <nav class="wrap mast-inner" aria-label="Main navigation">
         <a class="brand" href="{up}index.html"><span class="brand-mark" aria-hidden="true"></span><span>Game Theory Lean</span></a>
         <div class="navlinks">
-          <a href="{up}c/index.html">All challenges</a>
+          <a href="{up}c/index.html">Challenges</a>
           <a href="{up}games.html">Game room</a>
-          <a href="{up}index.html#board">Leaderboard</a>
+          <a href="{up}golf.html">Proof golf</a>
+          <a href="{up}contribute.html">Contribute</a>
         </div>
-        <div class="mast-actions"><a class="btn btn-sm" href="{REPO}">GitHub</a></div>
+        <div class="mast-actions"><a class="nav-repo" href="{REPO}">GitHub</a></div>
       </nav>
     </header>
     <main id="main" class="wrap cp-main">
@@ -234,7 +235,7 @@ def challenge_page(p: dict, entry: dict, siblings: list[dict], data: dict) -> st
 
     if p["videos"]:
         parts.append(f"""      <section class="cp-card" aria-labelledby="films">
-        <h2 id="films">Films</h2>
+        <h2 id="films">Videos</h2>
         <ul>{film_links(p["videos"])}</ul>
       </section>""")
 
@@ -242,11 +243,16 @@ def challenge_page(p: dict, entry: dict, siblings: list[dict], data: dict) -> st
     how = how.format(solution=solution_source, formalize=rules["formalize"], solve=p["points"], video=rules["video"])
     prompt = (f"Read {REPO}/blob/main/AGENTS.md and {SITE_URL}c/{pid}/agent.txt, then help me "
               f"{label.split()[0].lower()} the challenge {pid}.")
+    video_prompt = (f"Read {REPO}/blob/main/VIDEOS.md, {REPO}/blob/main/AGENTS.md, and {SITE_URL}c/{pid}/agent.txt. "
+                    f"Help me plan or create a video about {pid} ({p['title']}) in my own style. Once I upload it "
+                    f"to YouTube, add the YouTube link, title, and [[videos]] metadata to catalog/{pid}.toml and "
+                    f"open a [video] pull request with the link and description.")
     parts.append(f"""      <section class="cp-card cp-next" aria-labelledby="next">
         <h2 id="next">{label}</h2>
         <p>{how.replace("`", "")}</p>
         <div class="cp-actions">
           <button class="btn btn-primary" type="button" data-copy="{esc(prompt)}">Copy an AI agent prompt</button>
+          <button class="btn" type="button" data-copy="{esc(video_prompt)}">Copy a video prompt</button>
           <a class="btn" href="agent.txt">Agent brief</a>
           <a class="btn" href="{REPO}/blob/main/CONTRIBUTING.md">Contributor guide</a>
         </div>
@@ -527,6 +533,8 @@ def llms_txt(data: dict) -> str:
         f"- [Homepage]({SITE_URL}): what the project is, the challenge ladder, films and the leaderboard",
         f"- [Every challenge]({SITE_URL}c/): all challenges by game, with status and recent activity",
         f"- [Game room]({SITE_URL}games.html): play the games in the browser, with hints tied to the math",
+        f"- [Proof golf]({SITE_URL}golf.html): proved challenges and baselines ready to shorten in Lean 4",
+        f"- [How to contribute]({SITE_URL}contribute.html): ways to participate, AI agent setup, tooling, stamps and FAQ",
         f"- [Guides and questions]({SITE_URL}guides/): strategy guides and worked questions by game",
         f"- [Agent protocol]({REPO}/blob/main/AGENTS.md): how an AI agent picks a challenge, writes a proof and verifies it",
         f"- [Contributing guide]({REPO}/blob/main/CONTRIBUTING.md): rules for statements, proofs, films and PRs",
@@ -628,7 +636,7 @@ def build(out: Path, *, with_dependencies: bool = False) -> int:
 
     changed = {p["id"]: (p.get("history") or {}).get("updated", {}).get("date") for p in problems}
     latest = max((d for d in changed.values() if d), default=None)
-    urls = [("", latest), ("games.html", None), ("c/", latest), ("programs/", None), ("guides/", None)]
+    urls = [("", latest), ("games.html", None), ("golf.html", None), ("contribute.html", None), ("c/", latest), ("programs/", None), ("guides/", None)]
     urls += [(f"c/{p['id']}/", changed[p["id"]]) for p in problems]
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

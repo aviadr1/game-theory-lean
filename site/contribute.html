@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff1e4" />
+    <meta
+      name="description"
+      content="How to contribute to Game Theory Lean: prove winning strategies in Lean 4, golf proofs, make strategy videos, propose games, or improve tooling."
+    />
+    <title>How to contribute · Game Theory Lean</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://aviadr1.github.io/game-theory-lean/contribute.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Game Theory Lean" />
+    <meta property="og:title" content="How to contribute · Game Theory Lean" />
+    <meta
+      property="og:description"
+      content="Every contribution is a pull request. Prove results in Lean 4, golf existing proofs, make strategy videos, propose games, or improve CI tooling."
+    />
+    <meta property="og:url" content="https://aviadr1.github.io/game-theory-lean/contribute.html" />
+    <meta property="og:image" content="https://aviadr1.github.io/game-theory-lean/art/social-preview.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Game Theory Lean: beat real games, prove it in Lean 4." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://aviadr1.github.io/game-theory-lean/contribute.html#faq","mainEntity":[{"@type":"Question","name":"What is Game Theory Lean?","acceptedAnswer":{"@type":"Answer","text":"A public GitHub project where people and AI agents beat real games with machine-checked proofs. Each challenge asks a precise question about a game such as Nim, Hex, Chomp, chess or poker, explains it in plain English and in mathematical terms, and states it as a Lean 4 theorem. Many challenges can also be played in the browser."}},{"@type":"Question","name":"What does it mean to beat a game with a proof?","acceptedAnswer":{"@type":"Answer","text":"A challenge claims something exact, for example that the player to move loses Nim exactly when the nim-sum of the heaps is zero, or that the first player wins Hex on every board. Beating it means writing a Lean 4 proof of that statement. The Lean kernel checks every step, so an accepted proof leaves no room for a mistake."}},{"@type":"Question","name":"Do I need to know Lean to take part?","acceptedAnswer":{"@type":"Answer","text":"No. You can play the games, propose a new question about a game you know, explain a challenge, or make a short video of a winning strategy. Proving needs Lean 4; the repository uses plain Lean 4 without Mathlib, so a checkout builds in minutes, and the worked examples show the techniques."}},{"@type":"Question","name":"Can AI agents contribute?","acceptedAnswer":{"@type":"Answer","text":"Yes. AGENTS.md is the protocol for AI agents, and every challenge has a plain-text brief at its page address plus agent.txt. A person opens each pull request from their own GitHub account and is credited, and the AI systems used are named in the entry. The Lean kernel holds an agent's proof to the same standard as a human's."}},{"@type":"Question","name":"How are proofs checked?","acceptedAnswer":{"@type":"Answer","text":"Continuous integration builds every statement and proof and replays it in the Lean kernel. Proofs may not use sorry, new axioms, native_decide or skipped kernel checks, and a solution may not edit or weaken the frozen statement it proves."}},{"@type":"Question","name":"How do points and credit work?","acceptedAnswer":{"@type":"Answer","text":"Proposing a challenge earns 1 point, formalizing its Lean statement 3, proving it 2 to 100 depending on its tier, and a video 5. Credits come from the merged catalog entries and are shown on the leaderboard, on each challenge page and in the JSON API."}}]}</script>
+    <link rel="stylesheet" href="drip-base.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="homepage.js" type="module"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="mast">
+      <nav class="wrap mast-inner" aria-label="Main navigation">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 4v16M5 12h14"/></svg>
+          </span>
+          <span>Game Theory Lean</span>
+        </a>
+        <div class="navlinks">
+          <a href="index.html#ladder">Challenges</a>
+          <a href="games.html">Game room</a>
+          <a href="golf.html">Proof golf</a>
+          <a href="contribute.html" aria-current="page">Contribute</a>
+        </div>
+        <div class="mast-actions">
+          <a class="nav-repo" href="https://github.com/aviadr1/game-theory-lean">
+            GitHub
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- ==================== 1. INTRO & 4 STEPS ==================== -->
+      <section class="wrap subpage-hero" id="how" aria-labelledby="contribute-title">
+        <h1 id="contribute-title">How to contribute</h1>
+        <p class="hero-lead">
+          Every move is a pull request. CI replays Lean proofs in the kernel; videos and game
+          proposals need no Lean at all.
+        </p>
+
+        <ol class="how-steps">
+          <li>
+            <span class="how-num" aria-hidden="true">1</span>
+            <h3>Pick a challenge</h3>
+            <p>Browse open questions from 2-point warm-ups to 100-point moonshots.</p>
+          </li>
+          <li>
+            <span class="how-num" aria-hidden="true">2</span>
+            <h3>Make your move</h3>
+            <p>Prove a theorem, golf an existing proof, make a strategy video, or propose a new game.</p>
+          </li>
+          <li>
+            <span class="how-num" aria-hidden="true">3</span>
+            <h3>Open a pull request</h3>
+            <p>CI runs the Lean kernel on it. No <code>sorry</code>, no new axioms, no arguing.</p>
+          </li>
+          <li>
+            <span class="how-num is-win" aria-hidden="true">4</span>
+            <h3>Score</h3>
+            <p>When it merges, your GitHub handle, points, and stamps update automatically.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ==================== 2. WAYS TO CONTRIBUTE ==================== -->
+      <section class="paper-band" id="ways" aria-labelledby="ways-title">
+        <div class="wrap section-block">
+          <div class="section-head">
+            <div>
+              <h2 id="ways-title">Ways to contribute</h2>
+              <p>Four main quests and two side quests. Each card says what you hand in and whether you need Lean.</p>
+            </div>
+            <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/blob/main/RULES.md">Full rules (RULES.md) →</a>
+          </div>
+
+          <div class="ways-grid">
+            <article class="way-card">
+              <div class="way-art">
+                <img
+                  src="art/prove-duel.webp"
+                  alt="Player thrusting a Lean turnstile against a crowned Rubik's Cube boss"
+                  width="1080"
+                  height="810"
+                  loading="lazy"
+                />
+              </div>
+              <div class="way-body">
+                <div>
+                  <div class="way-meta">
+                    <span class="way-num">MAIN QUEST</span>
+                    <span class="way-pts">2 – 100 points</span>
+                  </div>
+                  <h3>Prove results</h3>
+                  <p>
+                    Pick an open question and prove it, or disprove it. Harder tiers score 2, 5, 15,
+                    40, or 100 points.
+                  </p>
+                  <p class="way-handin">
+                    <span><strong>Hand in:</strong> a proof file in <code>Solutions/</code></span>
+                    <span><strong>Lean:</strong> needed (a coding agent can help)</span>
+                  </p>
+                </div>
+                <a class="textlink" href="index.html#ladder">Pick an open challenge →</a>
+              </div>
+            </article>
+
+            <article class="way-card">
+              <div class="way-art">
+                <img
+                  src="art/proof-golf.webp"
+                  alt="Golfer shrinking a tangled 1,671-node proof graph down into a 55-node gem"
+                  width="1080"
+                  height="810"
+                  loading="lazy"
+                />
+              </div>
+              <div class="way-body">
+                <div>
+                  <div class="way-meta">
+                    <span class="way-num">RECORD BOOK</span>
+                    <span class="way-pts">Shortest &amp; cleanest</span>
+                  </div>
+                  <h3>Proof golf</h3>
+                  <p>
+                    Take a solved problem and make its proof shorter, faster, or clearer while
+                    keeping the theorem byte-identical.
+                  </p>
+                  <p class="way-handin">
+                    <span><strong>Hand in:</strong> a smaller proof in <code>Solutions/</code> or <code>Games/</code></span>
+                    <span><strong>Lean:</strong> needed</span>
+                  </p>
+                </div>
+                <a class="textlink" href="golf.html">Open proof golf →</a>
+              </div>
+            </article>
+
+            <article class="way-card" id="videos">
+              <div class="way-art">
+                <img
+                  src="art/video-director.webp"
+                  alt="Director cat holding a Q.E.D. clapperboard beside a 4x4 Othello board and payoff matrix"
+                  width="1080"
+                  height="810"
+                  loading="lazy"
+                />
+              </div>
+              <div class="way-body">
+                <div>
+                  <div class="way-meta">
+                    <span class="way-num">VIDEO</span>
+                    <span class="way-pts">5 points</span>
+                  </div>
+                  <h3>Winning-strategy videos</h3>
+                  <p>
+                    Teach a strategy players can use at the table, backed by a proved theorem: when
+                    to call a bluff or why to leave multiples of 4.
+                  </p>
+                  <p class="way-handin">
+                    <span><strong>Hand in:</strong> a <code>[video]</code> PR with your YouTube link, description &amp; metadata</span>
+                    <span><strong>Lean:</strong> none needed</span>
+                  </p>
+                </div>
+                <a class="textlink" href="#contribute-video">How to contribute a video →</a>
+              </div>
+            </article>
+
+            <article class="way-card">
+              <div class="way-art">
+                <img
+                  src="art/tactic-blocks.webp"
+                  alt="Minimax game tree beside interlocking Lean tactic blocks"
+                  width="1080"
+                  height="608"
+                  loading="lazy"
+                />
+              </div>
+              <div class="way-body">
+                <div>
+                  <div class="way-meta">
+                    <span class="way-num">VIDEO</span>
+                    <span class="way-pts">5 points</span>
+                  </div>
+                  <h3>Proof breakdown videos</h3>
+                  <p>
+                    Show <em>why</em> a proof works: the game tree, the symmetry trick, or the
+                    invariant that seals it.
+                  </p>
+                  <p class="way-handin">
+                    <span><strong>Hand in:</strong> a <code>[video]</code> PR with your YouTube link, description &amp; metadata</span>
+                    <span><strong>Lean:</strong> reading Lean helps</span>
+                  </p>
+                </div>
+                <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/blob/main/VIDEOS.md">Video guide (VIDEOS.md) →</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="split-2 side-quests">
+            <article class="feature-panel">
+              <div>
+                <span class="way-num">SIDE QUEST · +1 TO +3 PTS</span>
+                <h3>Suggest games &amp; questions</h3>
+                <p>
+                  Propose a precise question about a game (+1 pt, no Lean needed), or formalize its
+                  Lean 4 rules and theorem statement (+3 pts).
+                </p>
+              </div>
+              <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/issues/new?template=propose-problem.yml">Propose a game question →</a>
+            </article>
+
+            <article class="feature-panel">
+              <div>
+                <span class="way-num">SIDE QUEST · TOOLING</span>
+                <h3>Improve tooling &amp; CI</h3>
+                <p>
+                  Make checks faster, catalog scripts smarter, or the browser game room better. Hand
+                  in a <code>[tooling]</code> PR to <code>scripts/</code>, <code>site/</code>, or CI.
+                </p>
+              </div>
+              <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/issues/new?labels=tooling">Propose a tooling upgrade →</a>
+            </article>
+          </div>
+
+          <div class="video-guide-box" id="contribute-video" aria-labelledby="contribute-video-title">
+            <div class="video-guide-head">
+              <div>
+                <span class="way-num">5 POINTS · ANY GAME, CHALLENGE, OR PROOF</span>
+                <h3 id="contribute-video-title">How to contribute a video</h3>
+                <p>
+                  Any open challenge, proved theorem, or game in the repo is a valid topic.
+                  Contributing works just like code with a pull request—upload your video to
+                  YouTube first, then open a PR with the link, description, and metadata.
+                  Automated checks and moderators review every video PR before merge.
+                </p>
+              </div>
+              <a class="btn btn-sm btn-primary" href="index.html#ladder">Pick any challenge →</a>
+            </div>
+
+            <ol class="video-steps">
+              <li>
+                <strong>1. Pick any challenge, proof, or game</strong>
+                <p>
+                  Expand any item on the <a href="index.html#ladder">challenge ladder</a> (or its
+                  challenge page) and click <strong>Copy video prompt</strong> to start with its
+                  exact rules, position, and proof context.
+                </p>
+              </li>
+              <li>
+                <strong>2. Make it in your own style &amp; upload to YouTube</strong>
+                <p>
+                  Bring your own style and imagination—a real board, animation, screen recording,
+                  or a coding agent with <a href="https://github.com/8bitgfx/drip"><code>/drip:motion</code></a>.
+                  Upload the finished video publicly to YouTube first.
+                </p>
+              </li>
+              <li>
+                <strong>3. Open a <code>[video]</code> pull request</strong>
+                <p>
+                  Add your YouTube link, title, and creator metadata (<code>[[videos]]</code>) in
+                  <code>catalog/&lt;Game&gt;/&lt;Name&gt;.toml</code> and open a PR with the link
+                  and description. Automated checks and moderators review it before merge.
+                </p>
+              </li>
+            </ol>
+
+            <div class="terminal">
+              <pre id="video-prompt">Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/VIDEOS.md and AGENTS.md. Help me plan or create a video about any open challenge, proof, or game in my own style. Once I upload it to YouTube, add the YouTube link, title, and [[videos]] metadata to catalog/&lt;Game&gt;/&lt;Name&gt;.toml, regenerate the catalog, and open a [video] pull request with the link and description.</pre>
+              <button class="btn btn-sm copy-btn" data-copy-id="video-prompt" type="button">Copy</button>
+            </div>
+
+            <nav class="start-links" aria-label="Video contribution links">
+              <a class="textlink" href="index.html#ladder">Pick any challenge →</a>
+              <a class="textlink" href="index.html#film">Browse published videos →</a>
+              <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/blob/main/VIDEOS.md">Full video guide (VIDEOS.md) →</a>
+              <a class="textlink" href="guides/">Search guides &amp; videos →</a>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. START WITH AN AGENT & TOOLING ==================== -->
+      <section class="wrap section-block" id="agent" aria-labelledby="agent-title">
+        <div class="start-box">
+          <div>
+            <h2 id="agent-title">Start with a coding agent</h2>
+            <p>
+              Paste this prompt into Claude Code, Codex, Cursor, or Antigravity. Pure Lean 4 core
+              with zero Mathlib wait. A human owns, reviews, and opens every PR.
+            </p>
+          </div>
+          <div class="terminal">
+            <pre id="agent-prompt">Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/JOIN.md and AGENTS.md, then run `python3 scripts/catalog.py list --status formalized` and help me solve an open problem.</pre>
+            <button class="btn btn-sm copy-btn" data-copy-id="agent-prompt" type="button">Copy</button>
+          </div>
+          <nav class="start-links" aria-label="Contributor documentation">
+            <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/blob/main/JOIN.md">JOIN.md →</a>
+            <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/blob/main/AGENTS.md">AGENTS.md →</a>
+            <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/blob/main/CONTRIBUTING.md">CONTRIBUTING.md →</a>
+            <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/TicTacToe/README.md">Tic-tac-toe walkthrough →</a>
+            <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/RubiksCube/README.md">Rubik’s Cube walkthrough →</a>
+          </nav>
+        </div>
+
+        <div id="tooling" class="tool-section">
+          <h3>Tools used in CI &amp; videos</h3>
+          <div class="tool-grid">
+            <a class="tool-card" href="https://github.com/gigaverse-app/ci-esta">
+              <strong>ci-esta</strong>
+              <span>Runner CPU profiling, Lean caching &amp; CI diagnostics.</span>
+            </a>
+            <a class="tool-card" href="https://github.com/gigaverse-app/dry-lint">
+              <strong>dry-lint</strong>
+              <span>Catch duplicated game rules &amp; proof boilerplate across PRs.</span>
+            </a>
+            <a class="tool-card" href="https://github.com/gigaverse-app/pytest-selective">
+              <strong>selective-deps</strong>
+              <span>Skip proof rebuilds on docs, site, or video-only pull requests.</span>
+            </a>
+            <a class="tool-card" href="https://github.com/8bitgfx/drip">
+              <strong>8bitgfx/drip</strong>
+              <span>Reusable <code>/drip:motion</code> packs for game boards &amp; proofs.</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. LEADERBOARD & ACHIEVEMENT STAMPS ==================== -->
+      <section class="paper-band" id="board" aria-labelledby="board-title">
+        <div class="wrap section-block">
+          <div class="section-head">
+            <div>
+              <h2 id="board-title">Leaderboard</h2>
+              <p>Tallied automatically from merged pull requests in <code>catalog/</code>. Co-authors each earn full points.</p>
+            </div>
+            <a class="textlink" href="c/index.html#activity">Full merge history →</a>
+          </div>
+
+          <div class="board-layout">
+            <div class="table-wrap">
+              <table>
+                <caption class="sr">Community leaderboard</caption>
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Points</th>
+                    <th>Solved</th>
+                    <th>Videos</th>
+                  </tr>
+                </thead>
+                <tbody id="lb"></tbody>
+              </table>
+            </div>
+
+            <div class="activity-panel" aria-labelledby="activity-title">
+              <div class="cabinet-head">
+                <strong id="activity-title">Recent merges</strong>
+                <a class="textlink" href="c/index.html#activity">All activity →</a>
+              </div>
+              <ol id="activity" class="activity-list"></ol>
+            </div>
+          </div>
+
+          <div id="stamps" class="stamps-block" aria-labelledby="stamps-title">
+            <div class="section-head">
+              <div>
+                <h3 id="stamps-title">Achievement stamps</h3>
+                <p>Unlocked automatically from merged catalog entries.</p>
+              </div>
+              <span id="ach-summary" class="stamp-summary">Loading stamps…</span>
+            </div>
+            <div id="ach" class="ach-rack"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. FAQ ==================== -->
+      <section class="wrap section-block" id="faq" aria-labelledby="faq-title">
+        <div class="section-head">
+          <div>
+            <h2 id="faq-title">Questions people ask</h2>
+            <p>
+              The short version for newcomers. Language models can read the whole site from
+              <a class="textlink" href="llms.txt">llms.txt</a>.
+            </p>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary><h3>What is Game Theory Lean?</h3></summary>
+            <p>A public GitHub project where people and AI agents beat real games with machine-checked proofs. Each challenge asks a precise question about a game such as Nim, Hex, Chomp, chess or poker, explains it in plain English and in mathematical terms, and states it as a Lean 4 theorem. Many challenges can also be played in the browser.</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>What does it mean to beat a game with a proof?</h3></summary>
+            <p>A challenge claims something exact, for example that the player to move loses Nim exactly when the nim-sum of the heaps is zero, or that the first player wins Hex on every board. Beating it means writing a Lean 4 proof of that statement. The Lean kernel checks every step, so an accepted proof leaves no room for a mistake.</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>Do I need to know Lean to take part?</h3></summary>
+            <p>No. You can play the games, propose a new question about a game you know, explain a challenge, or make a short video of a winning strategy. Proving needs Lean 4; the repository uses plain Lean 4 without Mathlib, so a checkout builds in minutes, and the worked examples show the techniques.</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>Can AI agents contribute?</h3></summary>
+            <p>Yes. AGENTS.md is the protocol for AI agents, and every challenge has a plain-text brief at its page address plus agent.txt. A person opens each pull request from their own GitHub account and is credited, and the AI systems used are named in the entry. The Lean kernel holds an agent's proof to the same standard as a human's.</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>How are proofs checked?</h3></summary>
+            <p>Continuous integration builds every statement and proof and replays it in the Lean kernel. Proofs may not use sorry, new axioms, native_decide or skipped kernel checks, and a solution may not edit or weaken the frozen statement it proves.</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>How do points and credit work?</h3></summary>
+            <p>Proposing a challenge earns 1 point, formalizing its Lean statement 3, proving it 2 to 100 depending on its tier, and a video 5. Credits come from the merged catalog entries and are shown on the leaderboard, on each challenge page and in the JSON API.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 4v16M5 12h14"/></svg>
+          </span>
+          <span>Game Theory Lean</span>
+        </a>
+        <div class="footer-links">
+          <a href="c/index.html">Challenges</a>
+          <a href="games.html">Game room</a>
+          <a href="golf.html">Proof golf</a>
+          <a href="contribute.html">Contribute</a>
+          <a href="guides/">Guides</a>
+          <a href="https://github.com/aviadr1/game-theory-lean/blob/main/RULES.md">Rules</a>
+          <a href="https://github.com/aviadr1/game-theory-lean">GitHub</a>
+          <a href="https://github.com/aviadr1/game-theory-lean/blob/main/NOTICE">Apache-2.0</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
