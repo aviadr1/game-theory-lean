@@ -103,7 +103,7 @@ kernel-replays those modules.
 
 The optional verifier checks the generated statement and solution declarations and
 kernel-replays project modules. CI runs it for changes to this project, shared audit
-code and toolchain updates, with a scheduled integration check for changes in core imports.
+code and toolchain updates, and core Lean changes whenever optional consumers exist.
 
 ### The rules for proofs
 

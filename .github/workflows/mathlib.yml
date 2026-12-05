@@ -5,7 +5,12 @@ on:
       - 'tools/mathlib/**'
       - 'docs/research/**/*.lean'
       - '.github/workflows/mathlib.yml'
-      - 'GameTheory/Audit.lean'
+      - 'GameTheory/**'
+      - 'Games/**/*.lean'
+      - 'Problems/**'
+      - 'Solutions/**'
+      - 'Games.lean'
+      - 'GameTheory.lean'
       - 'scripts/audit-proofs.lean'
       - 'lean-toolchain'
       - 'lakefile.toml'
@@ -25,10 +30,25 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: |
+          fetch-depth: 0
+      - name: Select optional proof checks
+        id: consumers
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HAS_CONSUMERS: ${{ hashFiles('tools/mathlib/MathlibProblems/**/*.lean', 'tools/mathlib/MathlibSolutions/**/*.lean', 'docs/research/**/*.lean') }}
+        run: |
+          # Core-only changes have no optional dependents in an empty track.
+          if [[ -z "$HAS_CONSUMERS" && -n "$BASE" ]] && git diff --quiet "$BASE" HEAD -- tools/mathlib/ .github/workflows/mathlib.yml scripts/audit-proofs.lean lean-toolchain lakefile.toml lake-manifest.json; then
+            exit 0
+          fi
+          echo 'verify=true' >> "$GITHUB_OUTPUT"
+      - name: Install Lean
+        if: steps.consumers.outputs.verify == 'true'
+        run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch compiled imports and audit optional proof modules
+        if: steps.consumers.outputs.verify == 'true'
         working-directory: tools/mathlib
         run: |
           lake exe cache get

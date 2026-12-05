@@ -30,6 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalog  # noqa: E402
+import proof_dependencies  # noqa: E402
 
 SITE_URL = catalog.SITE.rstrip("/") + "/"
 REPO = catalog.REPOSITORY
@@ -264,6 +265,11 @@ def challenge_page(p: dict, entry: dict, siblings: list[dict], data: dict) -> st
         {"".join(notes)}
       </section>""")
 
+    for key, label in (("uses", "Uses"), ("used_by", "Used by")):
+        if related := p.get(key):
+            links = "".join(f'<li><a href="{up}c/{esc(pid)}/">{esc(pid)}</a></li>' for pid in related)
+            parts.append(f'<section class="cp-card"><h2>{label}</h2><ul class="cp-list">{links}</ul></section>')
+
     if siblings:
         items = "".join(f'<li><a href="{up}c/{esc(s["id"])}/index.html">{esc(s["title"])}</a> '
                         f'<span class="status {esc(s["status"])}">{STATUS_LABEL[s["status"]]}</span></li>'
@@ -359,6 +365,9 @@ def agent_brief(p: dict, entry: dict) -> str:
     lines += ["## Notes", entry["description"].strip(), ""]
     if entry["references"]:
         lines += ["## References", *("- " + r for r in entry["references"]), ""]
+    for key, label in (("uses", "Uses"), ("used_by", "Used by")):
+        if related := p.get(key):
+            lines += [f"## {label}", *(f"- {pid}: {SITE_URL}c/{pid}/" for pid in related), ""]
     task = {
         "proposed": f"Formalize it: add {catalog.source_path('Problems', p)} with `def statement : Prop` in namespace "
                     f"{catalog.lean_module('Problems', p)}, set status = \"formalized\", run "
@@ -536,15 +545,18 @@ def llms_full_txt(data: dict, by_id: dict) -> str:
     return "\n".join(parts) + "\n"
 
 
-def build(out: Path) -> int:
+def build(out: Path, *, with_dependencies: bool = False) -> int:
     entries = catalog.load()
     errors = catalog.validate(entries)
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
     data = json.loads(catalog.gen_site_json(entries))
+    if with_dependencies:
+        proof_dependencies.attach(data["problems"], proof_dependencies.extract(entries))
     for name, gen in catalog.BUILT.items():  # catalog.json, challenge-setups.json
-        (out / Path(name).relative_to("site")).write_text(gen(entries), encoding="utf-8")
+        content = json.dumps(data, ensure_ascii=False, indent=1) + "\n" if name == "site/catalog.json" else gen(entries)
+        (out / Path(name).relative_to("site")).write_text(content, encoding="utf-8")
     for svg in catalog.CATALOG.rglob("*.svg"):  # card art, at the paths catalog.json names
         target = out / "catalog" / svg.relative_to(catalog.CATALOG)
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -570,6 +582,7 @@ def build(out: Path) -> int:
     dump("challenges.json", {"repository": REPO, "challenges": challenges})
     dump("solved.json", {"repository": REPO, "solved": [
         {k: c[k] for k in ("id", "title", "status", "solved_by", "ai_assisted", "page")} |
+        {k: c[k] for k in ("uses", "used_by") if k in c} |
         {"solution": f"{REPO}/blob/main/{catalog.source_path('Solutions', c)}", "when": (c.get("history") or {}).get("solved")}
         for c in challenges if c["status"] in ("solved", "disproved")]})
     dump("activity.json", {"repository": REPO, "activity": data.get("activity", [])})
@@ -598,4 +611,9 @@ def build(out: Path) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(build(Path(sys.argv[1] if len(sys.argv) > 1 else "site")))
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("out", nargs="?", type=Path, default=Path("site"))
+    parser.add_argument("--with-dependencies", action="store_true", help="Build and index the cataloged Lean proofs")
+    args = parser.parse_args()
+    sys.exit(build(args.out, with_dependencies=args.with_dependencies))
