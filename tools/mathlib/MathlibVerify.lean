@@ -14,6 +14,7 @@ import MathlibProblems.FiniteOrder.CovarianceFromMinors
 import MathlibProblems.FiniteOrder.WeightedTest
 import MathlibSolutions.CompetingUrns.IntervalReportsFromTiltedCounts
 import MathlibSolutions.CompetingUrns.OrientationComparison
+import MathlibSolutions.CompetingUrns.TiltedCountNA
 import MathlibSolutions.FiniteOrder.CovarianceFromMinors
 import MathlibSolutions.FiniteOrder.WeightedTest
 
@@ -28,5 +29,6 @@ import MathlibSolutions.FiniteOrder.WeightedTest
 -- Solutions: exactly the frozen statement, standard axioms only.
 #audit_solution MathlibSolutions.CompetingUrns.IntervalReportsFromTiltedCounts.proof proves MathlibProblems.CompetingUrns.IntervalReportsFromTiltedCounts.statement
 #audit_solution MathlibSolutions.CompetingUrns.OrientationComparison.proof proves MathlibProblems.CompetingUrns.OrientationComparison.statement
+#audit_solution MathlibSolutions.CompetingUrns.TiltedCountNA.proof proves MathlibProblems.CompetingUrns.TiltedCountNA.statement
 #audit_solution MathlibSolutions.FiniteOrder.CovarianceFromMinors.proof proves MathlibProblems.FiniteOrder.CovarianceFromMinors.statement
 #audit_solution MathlibSolutions.FiniteOrder.WeightedTest.proof proves MathlibProblems.FiniteOrder.WeightedTest.statement
