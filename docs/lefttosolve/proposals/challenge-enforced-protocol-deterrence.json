@@ -1,0 +1,22 @@
+{
+  "id": "challenge-enforced-protocol-deterrence",
+  "title": "Simultaneous versus sequential deterrence in n-player hypergeometric claim-challenge games",
+  "statement": "Let $n \\ge 3$, $D \\ge n$, and $2 \\le k \\le D - 1$ be integers, and let $\\delta \\in (0, \\frac{1}{n(n-1)})$ and $b \\ge 0$ be real numbers. Consider the $n$-player binary-evidence hypergeometric claim-challenge game $\\mathcal{G}(n, D, k, \\delta, b)$:\n\n1. Nature deals $k$ target cards uniformly without replacement from a deck of $D$ cards; claimant $P_0$ and bystanders $P_1, \\dots, P_{n-1}$ each privately observe one card $X_j \\in \\{0, 1\\}$.\n2. If $X_0 = 1$, $P_0$ claims truthfully with probability $1$. If $X_0 = 0$, $P_0$ bluffs (claims) with probability $\\beta \\in [0, 1]$ and passes with probability $1 - \\beta$. Passing yields payoff $0$ to every player.\n3. When $P_0$ claims, if no bystander challenges then $P_0$ receives $\\delta$ and each bystander receives $-\\frac{\\delta}{n-1}$. If a nonempty set $C \\subseteq \\{1, \\dots, n-1\\}$ challenges, a single challenger $j \\in C$ is selected—uniformly from $C$ under the simultaneous protocol $\\Pi_{\\mathrm{sim}}$, or as $j = \\min C$ under the sequential protocol $\\Pi_{\\mathrm{seq}}$. If $X_0 = 0$, then $P_0$ receives $-\\frac{1}{n}$, $j$ receives $\\frac{1}{n(n-1)} + b$, and each bystander $i \\notin \\{0, j\\}$ receives $\\frac{1}{n(n-1)} - \\frac{b}{n-2}$. If $X_0 = 1$, then $j$ receives $-\\frac{1}{n}$, $P_0$ receives $\\frac{1}{n(n-1)} + \\delta$, and each bystander $i \\notin \\{0, j\\}$ receives $\\frac{1}{n(n-1)} - \\frac{\\delta}{n-2}$.\n\nLet $\\beta_{\\mathrm{sim}}^*$ be the infimum of bluffing probabilities $\\beta \\in [0, 1]$ over all symmetric Bayesian Nash equilibria of $\\Pi_{\\mathrm{sim}}$ (where all bystanders use a common strategy $q : \\{0, 1\\} \\to [0, 1]$), and let $\\beta_{\\mathrm{seq}}^*$ be the infimum of $\\beta \\in [0, 1]$ over all Perfect Bayesian Equilibria of $\\Pi_{\\mathrm{seq}}$ (where bystander $j$ chooses $q_j : \\{0, 1\\} \\to [0, 1]$ upon observing that bystanders $1, \\dots, j-1$ passed).\n\nDoes $\\beta_{\\mathrm{seq}}^* \\le \\beta_{\\mathrm{sim}}^*$ hold for all valid parameters $(n, D, k, \\delta, b)$?",
+  "why_open": "In multiplayer decentralized verification games—such as the tabletop game Coup (whose rulebook leaves challenge priority order unspecified) and optimistic rollup dispute games—challenging is a volunteer's dilemma with negatively correlated private evidence and an $(n-1):1$ personal risk-reward dilution. Sequential challenge order introduces two opposing effects relative to simultaneous challenging: strategic buck-passing concentrates enforcement burden on later bystanders, whereas Bayesian updating after earlier passes lowers later bystanders' posterior belief that the claim is a bluff. Which effect dominates across all $(n, D, k, \\delta, b)$ is open.",
+  "references": [
+    "https://github.com/aviadr1/game-theory-lean/blob/main/docs/lefttosolve/challenge-enforced-games-open-problems.md",
+    "https://arxiv.org/abs/2308.16017",
+    "https://arxiv.org/abs/2406.01794",
+    "https://arxiv.org/abs/2504.05094"
+  ],
+  "fields": [
+    "Game Theory & Economics",
+    "Probability"
+  ],
+  "authors": [
+    "Aviad Rozenhek",
+    "Gemini 4 Neon"
+  ],
+  "year": 2026,
+  "proposer": "aviadr1"
+}

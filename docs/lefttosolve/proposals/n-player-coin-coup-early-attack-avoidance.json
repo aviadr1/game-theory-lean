@@ -1,0 +1,21 @@
+{
+  "id": "n-player-coin-coup-early-attack-avoidance",
+  "title": "Voluntary early-attack avoidance in finite-cap n-player coin-and-coup elimination games",
+  "statement": "Let $n \\ge 3$, $\\kappa \\ge 1$, and $C_{\\max} > \\kappa$ be integers. Define the finite deterministic turn-based $n$-player elimination game $\\mathcal{E}(n, \\kappa, C_{\\max})$ as follows:\n\n- A state $(A, c, i)$ consists of a nonempty subset of alive players $A \\subseteq \\{0, \\dots, n-1\\}$, a coin vector $c : \\{0, \\dots, n-1\\} \\to \\{0, \\dots, C_{\\max}\\}$, and an active player $i \\in A$.\n- States with $|A| = 1$ are terminal: the unique survivor receives payoff $1$ and all eliminated players receive $0$.\n- At any non-terminal state $(A, c, i)$ with $|A| \\ge 2$, the legal moves for player $i$ are: (1) accumulate (`income`), legal iff $c(i) \\lt C_{\\max}$, which increments $c(i)$ by $1$ and advances turn to the next element of $A$ in cyclic order modulo $n$; and (2) eliminate (`coup` $j$) for some $j \\in A \\setminus \\{i\\}$, legal iff $c(i) \\ge \\kappa$, which replaces $c(i)$ by $c(i) - \\kappa$, removes $j$ from $A$, and advances turn to the next element of $A \\setminus \\{j\\}$ after $i$ in cyclic order modulo $n$.\n\nBecause $|A|$ decreases on every elimination and at most $n C_{\\max}$ accumulations occur between eliminations, $\\mathcal{E}(n, \\kappa, C_{\\max})$ is finite and acyclic. A Markov strategy profile $\\sigma$ assigns a probability distribution over legal moves at every non-terminal state; $\\sigma$ is a Markov Perfect Equilibrium (MPE) if at every non-terminal state $(A, c, i)$, every move in the support of $\\sigma(A, c, i)$ maximizes player $i$'s expected terminal payoff given $\\sigma$ at successor states. Call $\\sigma$ hoard-until-forced if at every state $(A, c, i)$ reachable with positive probability under $\\sigma$ from $(\\{0,\\dots,n-1\\}, \\mathbf{0}, 0)$ with $|A| \\ge 3$ and $c(i) \\lt C_{\\max}$, player $i$ chooses `income` with probability $1$.\n\nFor every $n \\ge 3$, $\\kappa \\ge 1$, and $C_{\\max} > \\kappa$, does $\\mathcal{E}(n, \\kappa, C_{\\max})$ admit a hoard-until-forced Markov Perfect Equilibrium?",
+  "why_open": "Static n-player elimination games (truels and n-uels) have been studied extensively, including stationary equilibrium existence in Static Nuel Games with Terminal Payoff (2024). Adding resource accumulation, costly unrewarded elimination, and a mandatory attack cap captures the deterministic endgame of multiplayer Coup ($\\kappa = 7, C_{\\max} = 10$). Because launching an elimination depletes the attacker while benefiting all $n-2$ bystanders, players have an incentive to hoard until forced at $C_{\\max}$, yet when $C_{\\max}$ is large relative to $\\kappa$ preemptive strikes can alter elimination order. Whether a hoard-until-forced MPE exists for all $(n, \\kappa, C_{\\max})$ is open.",
+  "references": [
+    "https://github.com/aviadr1/game-theory-lean/blob/main/docs/lefttosolve/challenge-enforced-games-open-problems.md",
+    "https://arxiv.org/abs/2409.01681",
+    "https://arxiv.org/abs/2608.15868"
+  ],
+  "fields": [
+    "Game Theory & Economics",
+    "Combinatorics"
+  ],
+  "authors": [
+    "Aviad Rozenhek",
+    "Gemini 4 Neon"
+  ],
+  "year": 2026,
+  "proposer": "aviadr1"
+}
