@@ -638,6 +638,27 @@ function initCatalog(catalog) {
     if (!proved.length) golfList.append(element("p", "The first proof opens the course."));
   }
 
+  // Recent activity: proposals, formalizations and proofs, newest first (from git history).
+  const activity = byId("activity");
+  if (activity) {
+    const verbs = { proposed: "Proposed", formalized: "Formalized", solved: "Settled" };
+    const items = (catalog.activity || []).slice(0, 8).map((a) => {
+      const item = element("li");
+      item.append(element("span", verbs[a.stage] || a.stage, "activity-stage " + a.stage));
+      item.append(link(a.title, "c/" + a.id + "/index.html", "activity-title"));
+      const when = new Date(a.date + "T12:00:00Z").toLocaleDateString(undefined, { month: "short", day: "numeric" });
+      const meta = element("span", when, "activity-meta");
+      if (a.pr && catalog.repository) {
+        meta.append(" · ");
+        meta.append(link("#" + a.pr, catalog.repository + "/pull/" + a.pr));
+      }
+      item.append(meta);
+      return item;
+    });
+    activity.replaceChildren(...items);
+    activity.closest(".activity-panel").hidden = !items.length;
+  }
+
   // Leaderboard & Collectible Achievement Stamp Cabinet
   const lb = byId("lb");
   const ach = byId("ach");

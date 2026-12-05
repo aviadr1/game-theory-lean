@@ -1923,3 +1923,64 @@ main.section {
 main.section summary {
   font-weight: 700;
 }
+
+/* Ladder header with two actions; recent activity under the leaderboard. */
+.section-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.activity-panel {
+  margin-top: 24px;
+  padding: 20px;
+  background: var(--paper-card);
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+  box-shadow: var(--shadow-ink);
+}
+.activity-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.activity-list li {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: baseline;
+}
+.activity-stage {
+  font-weight: 800;
+  font-size: var(--sz-small);
+}
+.activity-stage.solved {
+  color: var(--band);
+}
+.activity-title {
+  color: var(--ink);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.activity-meta,
+.activity-note {
+  font-size: var(--sz-small);
+}
+.activity-note {
+  margin: 14px 0 0;
+}
+.activity-meta a {
+  color: var(--accent);
+}
+@media (max-width: 640px) {
+  .activity-list li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+.mast-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
