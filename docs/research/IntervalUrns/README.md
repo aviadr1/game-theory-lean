@@ -6,6 +6,8 @@ arbitrary ball-specific laws, including product log-concave occupancy weights.
 The two unconditional targets are open in the Lean catalog.
 [Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [Chan, Question 7.1](https://arxiv.org/html/2509.06273v1#S7.SS1)
 
+**Shortest Lean proof to date.** The theorem `interval_CNA_of_orientation_bounds` derives the frozen interval-report statement from Kahn–Neiman’s Lemma 8 alone. Write each urn count as a sum of threshold bits. On a slice with one urn’s count fixed, the other counts have fixed total. A Feder–Mihail pivot then lifts comparisons of individual tails to comparisons of arbitrary increasing tests on the other urns. Mixing exact slices and applying the pivot argument to disjoint groups gives negative association. The kernel checks the entire implication, including impossible conditioning events. Lemma 8 remains an explicit premise. [Threshold proof](CountThresholds.lean) · [Graph comparison used as input](https://arxiv.org/pdf/1001.0610#page=9)
+
 ## Catalog results
 
 | Claim | Lean status |
@@ -33,7 +35,7 @@ Lean also proves the homogeneous Feder–Mihail theorem, including zero-mass sli
 
 For any pattern of revealed slots, Lean identifies the assignment marginal as a positive constant times a new product of nonnegative log-concave count weights. Impossible patterns give zero mass. The proof uses a transposition of two free slots to obtain the exact sampling-without-replacement likelihood. [Pinning proof](SlotPinning.lean)
 
-The remaining unconditional obligation is the pinned pair inequality. The manuscript derives it from Kahn–Neiman’s graph comparison and a one-urn ultra-log-concavity bound. End-to-end Lean verification and independent mathematical review remain open. The argument uses the product law of ball assignments. The broader question for arbitrary strongly Rayleigh measures remains open here.
+On the manuscript’s slot route, the remaining obligation is the pinned pair inequality. The threshold proof above bypasses it. End-to-end Lean verification and independent mathematical review remain open. The argument uses the product law of ball assignments. The broader question for arbitrary strongly Rayleigh measures remains open here.
 
 The original proof notebook and exact enumeration include 35,589 same-urn and 61,491 cross-urn pair comparisons in two nonidentical examples. An additional seeded check exercised sparse rows, deterministic destinations and bins of width at least three. In 5,547 conditional event comparisons, 488 had both events nonconstant. All comparisons used integer arithmetic. [Original notebook and slot enumerator](https://github.com/aviadr1/open-math-agents/blob/2f0fe07e805215cea3c68dc234e79455337fbe61/research/strongly-rayleigh-sequential-truncation-monotonicity/CompetingUrnIntervals.md) · [Conditional-event check](check_intervals.py)
 
