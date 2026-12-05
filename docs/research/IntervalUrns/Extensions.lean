@@ -24,15 +24,15 @@ This module builds directly on the merged unconditional proofs of
 
 1. **Weight constructors & closure** (constants, external fields, intervals, thresholds,
    reversed truncations, Binomial thinning likelihoods, interval support).
-2. **Chan's Question 7.1**, **CNA+ (external fields)**, **soft Bayesian log-concave
+2. **Chan's Question 7.1**, **exponential tilts of the underlying counts**, **soft Bayesian log-concave
    observations**, and **Binomial thinning CNA**.
 3. **Antitone and mixed-monotonicity covariance** (`Cov(f, g) ≤ 0` for antitone pairs;
    `Cov(f, g) ≥ 0` for monotone-vs-antitone pairs).
 4. **Multi-block product inequalities**, **Negative Upper/Lower Orthant Dependence
    (NUOD / NLOD)**, **MGF product bounds**, and **Chernoff–Markov tail bounds**.
-5. **Random / log-concavely weighted total ball count CNA** and **block-sum aggregation CNA**.
+5. **Random / log-concavely weighted total ball count CNA** and **negative association of disjoint block totals**.
 6. **Poisson-ULC marginal support convexity** and a **general Monotone Likelihood-Ratio (MLR)
-   stochastic monotonicity theorem** (unifying manuscript Corollary 1, upward interval-report
+   stochastic monotonicity theorem** (unifying the manuscript’s regression corollary, upward interval-report
    shifts, external-field increases, and higher Binomial-thinning observations — without
    requiring the compared likelihoods on the perturbed urn to be log-concave).
 -/
@@ -225,7 +225,7 @@ lemma ordered_interval_support {q : ℕ → ℝ} (hq0 : ∀ k, 0 ≤ q k) (hq : 
   intro k₁ k₂ k h1 h2 hle1 hle2
   exact haux (k₂ - k₁) k₁ k₂ k rfl h1 h2 hle1 hle2
 
-/-! ## 2. Chan's Question 7.1, External Fields (CNA+), and Soft / Binomial Conditioning -/
+/-! ## 2. Chan's Question 7.1, Count Tilts, and Soft / Binomial Conditioning -/
 
 /-- **Chan's Question 7.1** (unweighted generalized competing urns conditioned on monotone
 interval reports on a subset `C` of urns). -/
@@ -239,8 +239,8 @@ theorem chan_question_7_1 {m n : ℕ} (p : Fin m → Fin n → ℝ) (hp : ∀ u 
     m n p hp (fun _ _ => 1) (fun _ _ => zero_le_one) (fun _ => ordered_const 1)
     b hb C I J v hIJ f g hf hg
 
-/-- **CNA+ (External Field Invariance)**: multiplying each urn's log-concave weight by
-an arbitrary exponential tilt `c_j ^ k` (`c_j ≥ 0`) preserves interval-report CNA. -/
+/-- Multiplying the underlying count weight at level `k` by `c_j ^ k` (`c_j ≥ 0`)
+preserves conditional negative association of the resulting interval reports. -/
 theorem cna_with_external_fields {m n : ℕ} (p : Fin m → Fin n → ℝ) (hp : ∀ u j, 0 ≤ p u j)
     (w : Fin n → ℕ → ℝ) (hw0 : ∀ j k, 0 ≤ w j k) (hw : ∀ j, Ordered (w j))
     (c : Fin n → ℝ) (hc : ∀ j, 0 ≤ c j)
@@ -816,9 +816,9 @@ theorem random_ball_count_cna {m n : ℕ}
 def blockSums {n r : ℕ} (π : Fin n → Fin r) (x : Counts n) : Counts r :=
   fun t => ∑ j ∈ Finset.univ.filter (fun j => π j = t), x j
 
-/-- **Block-Sum Aggregation CNA**: aggregating disjoint groups of urns into block totals
-preserves negative association under any product `Ordered` tilt `w` on the original urns. -/
-theorem block_sum_cna {m n r : ℕ} (p : Fin m → Fin n → ℝ) (hp : ∀ u j, 0 ≤ p u j)
+/-- The totals of disjoint groups of urns are negatively associated under any
+product `Ordered` tilt on the original counts. -/
+theorem block_sum_na {m n r : ℕ} (p : Fin m → Fin n → ℝ) (hp : ∀ u j, 0 ≤ p u j)
     (w : Fin n → ℕ → ℝ) (hw0 : ∀ j k, 0 ≤ w j k) (hw : ∀ j, Ordered (w j))
     (π : Fin n → Fin r) (T₁ T₂ : Finset (Fin r)) (hT : Disjoint T₁ T₂)
     (f g : Counts r → ℝ) (hf : localTest T₁ f) (hg : localTest T₂ g) :
@@ -1172,11 +1172,9 @@ def fiberSum {m n : ℕ} (p : Fin m → Fin n → ℝ) (w : Fin n → ℕ → �
     (q : Fin n) (f : Counts n → ℝ) (k : ℕ) : ℝ :=
   ∑ a : Fin m → Fin n, if occupancy a q = k then mass p w a * f (occupancy a) else 0
 
-/-- **Manuscript Corollary 1 (`exact_count_regression_antitone`)**:
-conditioning an observed urn `q ∉ I` on a higher exact count `k₂ ≥ k₁` weakly decreases the
-conditional expectation of any monotone local test `f` on `I`!
-Proved directly in ~30 lines by applying `TiltedCountNA` to adjacent 2-point intervals
-`{k, k + 1}` and chaining via `marginal_interval_support`. -/
+/-- At supported levels of urn `q ∉ I`, the conditional mean of an increasing
+test on `I` decreases weakly as the count in `q` increases. The proof compares
+adjacent levels and chains them using contiguous marginal support. -/
 theorem exact_count_regression_antitone {m n : ℕ}
     (p : Fin m → Fin n → ℝ) (hp : ∀ u j, 0 ≤ p u j)
     (w : Fin n → ℕ → ℝ) (hw0 : ∀ j k, 0 ≤ w j k) (hw : ∀ j, Ordered (w j))
@@ -1319,12 +1317,10 @@ theorem exact_count_regression_antitone {m n : ℕ}
           exact le_of_mul_le_mul_left hmul hpos_j1
       exact hchain (k₂ - k₁) k₁ le_rfl (by omega)
 
-/-- **General Monotone Likelihood-Ratio (MLR) Stochastic Monotonicity**:
-Let `u, v : ℕ → ℝ` be ANY two weight multipliers on urn `q ∉ I` (NOT required to be
-log-concave or even nonnegative!) satisfying the MLR order `u ⪯_lr v`
-(`∀ i ≤ j, u j * v i ≤ u i * v j`).
-Replacing urn `q`'s weight from `w q * u` to `w q * v` weakly decreases the conditional
-expectation of every increasing local test `f` on `I`! -/
+/-- A cross-multiplied comparison for real multipliers `u, v` satisfying
+`∀ i ≤ j, u j * v i ≤ u i * v j`. For nonnegative multipliers producing
+positive total masses, normalization shows that shifting from `u` to `v`
+weakly lowers the mean of every increasing test on urns outside `q`. -/
 theorem mlr_tilt_regression_antitone {m n : ℕ}
     (p : Fin m → Fin n → ℝ) (hp : ∀ u j, 0 ≤ p u j)
     (w : Fin n → ℕ → ℝ) (hw0 : ∀ j k, 0 ≤ w j k) (hw : ∀ j, Ordered (w j))
