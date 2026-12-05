@@ -183,11 +183,11 @@
                     to call a bluff or why to leave multiples of 4.
                   </p>
                   <p class="way-handin">
-                    <span><strong>Hand in:</strong> a video link on the challenge’s catalog entry</span>
+                    <span><strong>Hand in:</strong> a <code>[video]</code> PR with your YouTube link, description &amp; metadata</span>
                     <span><strong>Lean:</strong> none needed</span>
                   </p>
                 </div>
-                <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/issues?q=is%3Aissue+is%3Aopen+label%3Avideo">Find a video topic →</a>
+                <a class="textlink" href="#contribute-video">How to contribute a video →</a>
               </div>
             </article>
 
@@ -213,7 +213,7 @@
                     invariant that seals it.
                   </p>
                   <p class="way-handin">
-                    <span><strong>Hand in:</strong> a video link on the challenge’s catalog entry</span>
+                    <span><strong>Hand in:</strong> a <code>[video]</code> PR with your YouTube link, description &amp; metadata</span>
                     <span><strong>Lean:</strong> reading Lean helps</span>
                   </p>
                 </div>
@@ -251,51 +251,54 @@
           <div class="video-guide-box" id="contribute-video" aria-labelledby="contribute-video-title">
             <div class="video-guide-head">
               <div>
-                <span class="way-num">5 POINTS · NO LEAN NEEDED</span>
+                <span class="way-num">5 POINTS · ANY GAME, CHALLENGE, OR PROOF</span>
                 <h3 id="contribute-video-title">How to contribute a video</h3>
                 <p>
-                  Explain a winning strategy or a proof breakdown in 1–5 minutes. You can submit a
-                  finished link without Git, or have your coding agent open the catalog PR.
+                  Any open challenge, proved theorem, or game in the repo is a valid topic.
+                  Contributing works just like code with a pull request—upload your video to
+                  YouTube first, then open a PR with the link, description, and metadata.
+                  Automated checks and moderators review every video PR before merge.
                 </p>
               </div>
-              <a class="btn btn-sm btn-primary" href="https://github.com/aviadr1/game-theory-lean/issues/new?template=film.yml">Submit a video link →</a>
+              <a class="btn btn-sm btn-primary" href="index.html#ladder">Pick any challenge →</a>
             </div>
 
             <ol class="video-steps">
               <li>
-                <strong>1. Pick a topic</strong>
+                <strong>1. Pick any challenge, proof, or game</strong>
                 <p>
-                  Browse <a href="https://github.com/aviadr1/game-theory-lean/issues?q=is%3Aissue+is%3Aopen+label%3Avideo">open video topics</a>
-                  or pick any challenge on the <a href="index.html#ladder">challenge ladder</a>.
+                  Expand any item on the <a href="index.html#ladder">challenge ladder</a> (or its
+                  challenge page) and click <strong>Copy video prompt</strong> to start with its
+                  exact rules, position, and proof context.
                 </p>
               </li>
               <li>
-                <strong>2. Record or animate</strong>
+                <strong>2. Make it in your own style &amp; upload to YouTube</strong>
                 <p>
-                  Use a phone over a real board, screen recording, Manim, or ask your agent with
-                  <a href="https://github.com/8bitgfx/drip"><code>/drip:motion</code></a>. Upload
-                  publicly (YouTube, Vimeo, or PeerTube) and put the playable board link in the description.
+                  Bring your own style and imagination—a real board, animation, screen recording,
+                  or a coding agent with <a href="https://github.com/8bitgfx/drip"><code>/drip:motion</code></a>.
+                  Upload the finished video publicly to YouTube first.
                 </p>
               </li>
               <li>
-                <strong>3. Submit for credit</strong>
+                <strong>3. Open a <code>[video]</code> pull request</strong>
                 <p>
-                  Paste your link in the <a href="https://github.com/aviadr1/game-theory-lean/issues/new?template=film.yml">submission form</a>
-                  (no Git required), or add a <code>[[videos]]</code> entry in a
-                  <code>[video]</code> pull request.
+                  Add your YouTube link, title, and creator metadata (<code>[[videos]]</code>) in
+                  <code>catalog/&lt;Game&gt;/&lt;Name&gt;.toml</code> and open a PR with the link
+                  and description. Automated checks and moderators review it before merge.
                 </p>
               </li>
             </ol>
 
             <div class="terminal">
-              <pre id="video-prompt">Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/VIDEOS.md and AGENTS.md, then help me add my video (or create one with /drip:motion) as a [[videos]] entry in catalog/&lt;Game&gt;/&lt;Name&gt;.toml and open a [video] pull request.</pre>
+              <pre id="video-prompt">Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/VIDEOS.md and AGENTS.md. Help me plan or create a video about any open challenge, proof, or game in my own style. Once I upload it to YouTube, add the YouTube link, title, and [[videos]] metadata to catalog/&lt;Game&gt;/&lt;Name&gt;.toml, regenerate the catalog, and open a [video] pull request with the link and description.</pre>
               <button class="btn btn-sm copy-btn" data-copy-id="video-prompt" type="button">Copy</button>
             </div>
 
             <nav class="start-links" aria-label="Video contribution links">
-              <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/issues?q=is%3Aissue+is%3Aopen+label%3Avideo">Open video topics →</a>
-              <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/blob/main/VIDEOS.md">Full video guide (VIDEOS.md) →</a>
+              <a class="textlink" href="index.html#ladder">Pick any challenge →</a>
               <a class="textlink" href="index.html#film">Browse published videos →</a>
+              <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/blob/main/VIDEOS.md">Full video guide (VIDEOS.md) →</a>
               <a class="textlink" href="guides/">Search guides &amp; videos →</a>
             </nav>
           </div>

@@ -39,10 +39,10 @@ NEXT_STEP = {
                  "challenge claims. Formalizing earns {formalize} points."),
     "formalized": ("Prove it", "The statement is frozen. Prove it (or its negation) in `Solutions/{id}.lean`; the "
                    "Lean kernel is the referee. A proof earns {solve} points."),
-    "solved": ("Golf it or film it", "It's proved. Make the proof shorter or faster, or make a short film that "
-               "explains the idea. A film earns {video} points."),
-    "disproved": ("Golf it or film it", "It's settled. Make the disproof shorter or faster, or make a short film "
-                  "that explains it. A film earns {video} points."),
+    "solved": ("Golf it or make a video", "It's proved. Make the proof shorter or faster, or make a short video that "
+               "explains the idea. A video earns {video} points."),
+    "disproved": ("Golf it or make a video", "It's settled. Make the disproof shorter or faster, or make a short video "
+                  "that explains it. A video earns {video} points."),
 }
 
 
@@ -232,7 +232,7 @@ def challenge_page(p: dict, entry: dict, siblings: list[dict], data: dict) -> st
 
     if p["videos"]:
         parts.append(f"""      <section class="cp-card" aria-labelledby="films">
-        <h2 id="films">Films</h2>
+        <h2 id="films">Videos</h2>
         <ul>{film_links(p["videos"])}</ul>
       </section>""")
 
@@ -240,11 +240,16 @@ def challenge_page(p: dict, entry: dict, siblings: list[dict], data: dict) -> st
     how = how.format(id=esc(pid), formalize=rules["formalize"], solve=p["points"], video=rules["video"])
     prompt = (f"Read {REPO}/blob/main/AGENTS.md and {SITE_URL}c/{pid}/agent.txt, then help me "
               f"{label.split()[0].lower()} the challenge {pid}.")
+    video_prompt = (f"Read {REPO}/blob/main/VIDEOS.md, {REPO}/blob/main/AGENTS.md, and {SITE_URL}c/{pid}/agent.txt. "
+                    f"Help me plan or create a video about {pid} ({p['title']}) in my own style. Once I upload it "
+                    f"to YouTube, add the YouTube link, title, and [[videos]] metadata to catalog/{pid}.toml and "
+                    f"open a [video] pull request with the link and description.")
     parts.append(f"""      <section class="cp-card cp-next" aria-labelledby="next">
         <h2 id="next">{label}</h2>
         <p>{how.replace("`", "")}</p>
         <div class="cp-actions">
           <button class="btn btn-primary" type="button" data-copy="{esc(prompt)}">Copy an AI agent prompt</button>
+          <button class="btn" type="button" data-copy="{esc(video_prompt)}">Copy a video prompt</button>
           <a class="btn" href="agent.txt">Agent brief</a>
           <a class="btn" href="{REPO}/blob/main/CONTRIBUTING.md">Contributor guide</a>
         </div>

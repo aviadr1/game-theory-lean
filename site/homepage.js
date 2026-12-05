@@ -170,7 +170,7 @@ function problemRow(p, { golf = false } = {}) {
         ? "formalize"
         : p.status === "formalized"
           ? "prove"
-          : "golf or make a video for";
+          : "golf";
     const agentBtn = element("button", "Copy AI prompt", "btn btn-sm");
     agentBtn.type = "button";
     agentBtn.dataset.copyText =
@@ -182,6 +182,20 @@ function problemRow(p, { golf = false } = {}) {
       p.title +
       ").";
     actions.append(agentBtn);
+
+    const videoBtn = element("button", "Copy video prompt", "btn btn-sm");
+    videoBtn.type = "button";
+    videoBtn.dataset.copyText =
+      "Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/VIDEOS.md, AGENTS.md, and https://aviadr1.github.io/game-theory-lean/c/" +
+      p.id +
+      "/agent.txt. Help me plan or create a video about " +
+      p.id +
+      " (" +
+      p.title +
+      ") in my own style. Once I upload it to YouTube, add the YouTube link, title, and [[videos]] metadata to catalog/" +
+      p.id +
+      ".toml and prepare a [video] pull request with the link and description.";
+    actions.append(videoBtn);
   }
 
   const links = element("span", undefined, "q-inline-links");
