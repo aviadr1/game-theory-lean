@@ -141,19 +141,47 @@ function problemRow(p, { golf = false } = {}) {
     );
   }
 
+  const videoPrompt = isProved(p)
+    ? "Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/VIDEOS.md, AGENTS.md, and https://aviadr1.github.io/game-theory-lean/c/" +
+      p.id +
+      "/agent.txt. Help me plan or create a video explaining the winning strategy or Lean proof of " +
+      p.id +
+      " (" +
+      p.title +
+      ") in my own style. Once I upload it to YouTube, add the YouTube link, title, and [[videos]] metadata to catalog/" +
+      p.id +
+      ".toml and prepare a [video] pull request with the link and description."
+    : "Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/VIDEOS.md, AGENTS.md, and https://aviadr1.github.io/game-theory-lean/c/" +
+      p.id +
+      "/agent.txt. Help me plan or create a video about " +
+      p.id +
+      " (" +
+      p.title +
+      ") in my own style. Once I upload it to YouTube, add the YouTube link, title, and [[videos]] metadata to catalog/" +
+      p.id +
+      ".toml and prepare a [video] pull request with the link and description.";
+
+  const golfPrompt =
+    "Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/JOIN.md and AGENTS.md, then help me golf Solutions/" +
+    p.id +
+    ".lean (" +
+    p.title +
+    ") while keeping Problems/" +
+    p.id +
+    ".lean byte-identical.";
+
   const actions = element("div", undefined, "q-actions");
   if (golf) {
-    const golfBtn = element("button", "Copy AI golf prompt", "btn btn-sm btn-primary");
+    const golfBtn = element("button", "Copy golf prompt", "btn btn-sm btn-primary");
     golfBtn.type = "button";
-    golfBtn.dataset.copyText =
-      "Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/JOIN.md and AGENTS.md, then help me golf Solutions/" +
-      p.id +
-      ".lean (" +
-      p.title +
-      ") while keeping Problems/" +
-      p.id +
-      ".lean byte-identical.";
+    golfBtn.dataset.copyText = golfPrompt;
     actions.append(golfBtn);
+
+    const videoBtn = element("button", "Copy video prompt", "btn btn-sm");
+    videoBtn.type = "button";
+    videoBtn.dataset.copyText = videoPrompt;
+    actions.append(videoBtn);
+
     actions.append(link("Read proof", repository + "Solutions/" + p.id + ".lean", "btn btn-sm"));
   } else {
     if (p.play) {
@@ -165,36 +193,26 @@ function problemRow(p, { golf = false } = {}) {
       actions.append(link("Open challenge →", "c/" + p.id + "/index.html", "btn btn-sm btn-primary"));
     }
 
-    const verb =
-      p.status === "proposed"
-        ? "formalize"
-        : p.status === "formalized"
-          ? "prove"
-          : "golf";
-    const agentBtn = element("button", "Copy AI prompt", "btn btn-sm");
+    const agentBtn = element(
+      "button",
+      isProved(p) ? "Copy golf prompt" : "Copy AI prompt",
+      "btn btn-sm",
+    );
     agentBtn.type = "button";
-    agentBtn.dataset.copyText =
-      "Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/JOIN.md and AGENTS.md, then help me " +
-      verb +
-      " " +
-      p.id +
-      " (" +
-      p.title +
-      ").";
+    agentBtn.dataset.copyText = isProved(p)
+      ? golfPrompt
+      : "Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/JOIN.md and AGENTS.md, then help me " +
+        (p.status === "proposed" ? "formalize" : "prove") +
+        " " +
+        p.id +
+        " (" +
+        p.title +
+        ").";
     actions.append(agentBtn);
 
     const videoBtn = element("button", "Copy video prompt", "btn btn-sm");
     videoBtn.type = "button";
-    videoBtn.dataset.copyText =
-      "Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/VIDEOS.md, AGENTS.md, and https://aviadr1.github.io/game-theory-lean/c/" +
-      p.id +
-      "/agent.txt. Help me plan or create a video about " +
-      p.id +
-      " (" +
-      p.title +
-      ") in my own style. Once I upload it to YouTube, add the YouTube link, title, and [[videos]] metadata to catalog/" +
-      p.id +
-      ".toml and prepare a [video] pull request with the link and description.";
+    videoBtn.dataset.copyText = videoPrompt;
     actions.append(videoBtn);
   }
 
@@ -280,7 +298,7 @@ function initLadder(catalog) {
   let tier = game.value === "all" ? "0" : "all";
   let openOnly = false;
 
-  const tierNames = { all: "All open", proved: "Proved" };
+  const tierNames = { all: "All challenges", proved: "Proved (golf & video)" };
   for (const [value, name] of Object.entries(catalog.tiers)) {
     tierNames[value] = withoutEmoji(name);
   }
@@ -302,10 +320,10 @@ function initLadder(catalog) {
   for (const [tierKey, label] of Object.entries(catalog.tiers)) {
     tiersEl.append(makePill(tierKey, withoutEmoji(label), catalog.rules.solve[tierKey] + " pts"));
   }
-  tiersEl.append(makePill("all", "All open"));
+  tiersEl.append(makePill("all", "All", String(problems.length)));
   tiersEl.append(makePill("proved", "Proved", String(provedCount)));
 
-  const statusOrder = { formalized: 0, proposed: 1, solved: 2, disproved: 2 };
+  const statusOrder = { formalized: 0, solved: 1, disproved: 1, proposed: 2 };
 
   function filter() {
     const showingProved = tier === "proved";
@@ -313,7 +331,6 @@ function initLadder(catalog) {
       .filter((p) => {
         if (game.value !== "all" && p.game !== game.value) return false;
         if (showingProved) return isProved(p);
-        if (isProved(p)) return false;
         if (tier !== "all" && String(p.tier) !== tier) return false;
         if (openOnly && p.status !== "formalized") return false;
         return true;
@@ -350,7 +367,7 @@ function initLadder(catalog) {
     questionsEl.replaceChildren(...items.map((p) => problemRow(p)));
     if (!items.length) {
       questionsEl.append(
-        element("p", "No challenges match this filter. Try All open or switch games.", "empty-note"),
+        element("p", "No challenges match this filter. Try All or switch games.", "empty-note"),
       );
     }
     for (const button of tiersEl.children) {

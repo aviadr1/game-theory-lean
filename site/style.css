@@ -1330,6 +1330,15 @@ tbody td a {
   font-weight: 700;
   color: var(--band);
 }
+.table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.table-actions .btn {
+  white-space: nowrap;
+}
 
 .activity-panel {
   padding: 18px 20px;
