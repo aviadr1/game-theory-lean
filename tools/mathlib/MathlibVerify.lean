@@ -8,6 +8,7 @@ Audits every formalized statement and every solution in the catalog
 import GameTheory.Audit
 import MathlibProblems.FiniteOrder.CovarianceFromMinors
 import MathlibProblems.FiniteOrder.WeightedTest
+import MathlibSolutions.FiniteOrder.CovarianceFromMinors
 import MathlibSolutions.FiniteOrder.WeightedTest
 
 -- Open statements: well-formed `Prop`s, no `sorry`, no extra axioms.
@@ -15,4 +16,5 @@ import MathlibSolutions.FiniteOrder.WeightedTest
 #audit_statement MathlibProblems.FiniteOrder.WeightedTest.statement
 
 -- Solutions: exactly the frozen statement, standard axioms only.
+#audit_solution MathlibSolutions.FiniteOrder.CovarianceFromMinors.proof proves MathlibProblems.FiniteOrder.CovarianceFromMinors.statement
 #audit_solution MathlibSolutions.FiniteOrder.WeightedTest.proof proves MathlibProblems.FiniteOrder.WeightedTest.statement
