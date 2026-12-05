@@ -57,10 +57,10 @@ def firstCount {m n} (lr : EndpointPairs m n) (o : Orientation lr) :=
 def secondCount {m n} (lr : EndpointPairs m n) (o : Orientation lr) :=
   occupancy (orientationPair lr.val.1 lr.val.2 o).2
 
-private def pooled {m n} (lr : EndpointPairs m n) (j : Fin n) :=
+def pooled {m n} (lr : EndpointPairs m n) (j : Fin n) :=
   occupancy lr.val.1 j + occupancy lr.val.2 j
 
-private theorem count_conserved {m n} (lr : EndpointPairs m n) (o : Orientation lr) (j : Fin n) :
+theorem count_conserved {m n} (lr : EndpointPairs m n) (o : Orientation lr) (j : Fin n) :
     firstCount lr o j + secondCount lr o j = pooled lr j := by
   simp only [pooled, firstCount, secondCount, occupancy, Finset.card_filter]
   rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
@@ -99,7 +99,7 @@ offset to both copies and are removed before applying the orientation lemma. -/
 def loopCount {m n} (lr : EndpointPairs m n) (j : Fin n) :=
   (Finset.univ.filter fun u => lr.val.1 u = lr.val.2 u ∧ lr.val.1 u = j).card
 
-private theorem loop_le {m n} (lr : EndpointPairs m n) (o : Orientation lr) (j : Fin n) :
+theorem loop_le {m n} (lr : EndpointPairs m n) (o : Orientation lr) (j : Fin n) :
     loopCount lr j ≤ firstCount lr o j ∧ loopCount lr j ≤ secondCount lr o j := by
   let ab := MathlibSolutions.CompetingUrns.OrientationComparison.orientationEquiv lr.val.1 lr.val.2 o
   have H := fiber_counts ab j
