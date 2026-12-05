@@ -37,7 +37,7 @@ STATUS_LABEL = {"proposed": "Proposed", "formalized": "Open", "solved": "Proved"
 NEXT_STEP = {
     "proposed": ("Formalize it", "Write the Lean statement: a `def statement : Prop` that says exactly what the "
                  "challenge claims. Formalizing earns {formalize} points."),
-    "formalized": ("Prove it", "The statement is frozen. Prove it (or its negation) in `Solutions/{id}.lean`; the "
+    "formalized": ("Prove it", "The statement is frozen. Prove it (or its negation) in `{solution}`; the "
                    "Lean kernel is the referee. A proof earns {solve} points."),
     "solved": ("Golf it or film it", "It's proved. Make the proof shorter or faster, or make a short film that "
                "explains the idea. A film earns {video} points."),
@@ -169,8 +169,10 @@ def people(handles: list[str]) -> str:
 def challenge_page(p: dict, entry: dict, siblings: list[dict], data: dict) -> str:
     pid, status = p["id"], p["status"]
     up = "../../../"
-    statement = read(catalog.lean_file("Problems", pid))
-    solution_path = catalog.lean_file("Solutions", pid)
+    statement_path = catalog.source_path("Problems", p)
+    statement = read(catalog.ROOT / statement_path)
+    solution_source = catalog.source_path("Solutions", p)
+    solution_path = catalog.ROOT / solution_source
     rules = data["rules"]
     parts: list[str] = []
 
@@ -185,8 +187,8 @@ def challenge_page(p: dict, entry: dict, siblings: list[dict], data: dict) -> st
           <div class="cp-actions">
             {f'<a class="btn btn-primary" href="{up}{esc(p["play"])}">▶ Play this game</a>' if p["play"] else ""}
             <a class="btn" href="{REPO}/blob/main/catalog/{esc(pid)}.toml">Catalog entry</a>
-            {f'<a class="btn" href="{REPO}/blob/main/Problems/{esc(pid)}.lean">Lean statement</a>' if statement else ""}
-            {f'<a class="btn" href="{REPO}/blob/main/Solutions/{esc(pid)}.lean">Read the proof</a>' if solution_path.exists() else ""}
+            {f'<a class="btn" href="{REPO}/blob/main/{statement_path}">Lean statement</a>' if statement else ""}
+            {f'<a class="btn" href="{REPO}/blob/main/{solution_source}">Read the proof</a>' if solution_path.exists() else ""}
           </div>
         </div>
       </section>""")
@@ -236,7 +238,7 @@ def challenge_page(p: dict, entry: dict, siblings: list[dict], data: dict) -> st
       </section>""")
 
     label, how = NEXT_STEP[status]
-    how = how.format(id=esc(pid), formalize=rules["formalize"], solve=p["points"], video=rules["video"])
+    how = how.format(solution=solution_source, formalize=rules["formalize"], solve=p["points"], video=rules["video"])
     prompt = (f"Read {REPO}/blob/main/AGENTS.md and {SITE_URL}c/{pid}/agent.txt, then help me "
               f"{label.split()[0].lower()} the challenge {pid}.")
     parts.append(f"""      <section class="cp-card cp-next" aria-labelledby="next">
@@ -291,7 +293,7 @@ def challenge_structured(p: dict, entry: dict, data: dict) -> dict:
         question["acceptedAnswer"] = {
             "@type": "Answer",
             "text": f"{verdict} in Lean 4 and checked by the Lean kernel. " + (p["plain"] or ""),
-            "url": f"{REPO}/blob/main/Solutions/{pid}.lean",
+            "url": f"{REPO}/blob/main/{catalog.source_path('Solutions', p)}",
             **({"author": [person(x) for x in entry["solved_by"]]} if entry["solved_by"] else {}),
             **({"dateCreated": h["solved"]["date"]} if "solved" in h else {}),
         }
@@ -328,7 +330,7 @@ def challenge_structured(p: dict, entry: dict, data: dict) -> dict:
     if p["status"] != "proposed":
         resource["hasPart"] = {"@type": "SoftwareSourceCode", "name": f"Lean statement of {pid}",
                                "programmingLanguage": "Lean 4", "codeRepository": REPO,
-                               "url": f"{REPO}/blob/main/Problems/{pid}.lean"}
+                               "url": f"{REPO}/blob/main/{catalog.source_path('Problems', p)}"}
     crumbs = [("Game Theory Lean", SITE_URL), ("Every challenge", SITE_URL + "c/"),
               (game, f"{SITE_URL}c/#{p['game']}"), (p["title"], url)]
     breadcrumbs = {"@type": "BreadcrumbList", "itemListElement": [
@@ -338,7 +340,8 @@ def challenge_structured(p: dict, entry: dict, data: dict) -> dict:
 
 def agent_brief(p: dict, entry: dict) -> str:
     pid = p["id"]
-    statement = read(catalog.lean_file("Problems", pid))
+    statement_path = catalog.source_path("Problems", p)
+    statement = read(catalog.ROOT / statement_path)
     lines = [
         f"# {p['title']}",
         f"challenge: {pid}",
@@ -349,20 +352,22 @@ def agent_brief(p: dict, entry: dict) -> str:
         "## In plain words", p["plain"] or entry["description"].strip(), "",
         "## The math", p["math"] or "(not written yet)", "",
     ]
+    if "mathlib" in (catalog.track("Problems", p), catalog.track("Solutions", p)):
+        lines += ["## Dependencies", "Optional Mathlib track. In tools/mathlib run `lake exe cache get` and `lake build`.", ""]
     if statement:
-        lines += ["## Frozen Lean statement (Problems/" + pid + ".lean)", "", statement.strip(), ""]
+        lines += [f"## Frozen Lean statement ({catalog.source_path('Problems', p)})", "", statement.strip(), ""]
     lines += ["## Notes", entry["description"].strip(), ""]
     if entry["references"]:
         lines += ["## References", *("- " + r for r in entry["references"]), ""]
     task = {
-        "proposed": f"Formalize it: add Problems/{pid}.lean with `def statement : Prop` in namespace "
-                    f"Problems.{pid.replace('/', '.')}, set status = \"formalized\", run "
+        "proposed": f"Formalize it: add {catalog.source_path('Problems', p)} with `def statement : Prop` in namespace "
+                    f"{catalog.lean_module('Problems', p)}, set status = \"formalized\", run "
                     "`python3 scripts/catalog.py generate`, and open a `[formalization] " + pid + "` PR.",
-        "formalized": f"Prove it: add Solutions/{pid}.lean with `theorem proof : statement` (or `theorem disproof : "
-                      f"¬ statement`) in namespace Solutions.{pid.replace('/', '.')}, set status and solved_by, "
+        "formalized": f"Prove it: add {catalog.source_path('Solutions', p)} with `theorem proof : statement` (or `theorem disproof : "
+                      f"¬ statement`) in namespace {catalog.lean_module('Solutions', p)}, set status and solved_by, "
                       "and open a `[solution] " + pid + "` PR.",
-        "solved": f"Golf the proof in Solutions/{pid}.lean (`[golf] {pid}`), or make a film (`[video] {pid}`).",
-        "disproved": f"Golf the disproof in Solutions/{pid}.lean (`[golf] {pid}`), or make a film (`[video] {pid}`).",
+        "solved": f"Golf the proof in {catalog.source_path('Solutions', p)} (`[golf] {pid}`), or make a film (`[video] {pid}`).",
+        "disproved": f"Golf the disproof in {catalog.source_path('Solutions', p)} (`[golf] {pid}`), or make a film (`[video] {pid}`).",
     }[p["status"]]
     lines += [
         "## Your task", task, "",
@@ -560,12 +565,12 @@ def build(out: Path) -> int:
     def dump(name: str, value: object):
         (api / name).write_text(json.dumps(value, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     challenges = [{**p, "page": f"{SITE_URL}c/{p['id']}/", "agent_brief": f"{SITE_URL}c/{p['id']}/agent.txt",
-                   "statement": f"{REPO}/blob/main/Problems/{p['id']}.lean" if p["status"] != "proposed" else None}
+                   "statement": f"{REPO}/blob/main/{catalog.source_path('Problems', p)}" if p["status"] != "proposed" else None}
                   for p in problems]
     dump("challenges.json", {"repository": REPO, "challenges": challenges})
     dump("solved.json", {"repository": REPO, "solved": [
         {k: c[k] for k in ("id", "title", "status", "solved_by", "ai_assisted", "page")} |
-        {"solution": f"{REPO}/blob/main/Solutions/{c['id']}.lean", "when": (c.get("history") or {}).get("solved")}
+        {"solution": f"{REPO}/blob/main/{catalog.source_path('Solutions', c)}", "when": (c.get("history") or {}).get("solved")}
         for c in challenges if c["status"] in ("solved", "disproved")]})
     dump("activity.json", {"repository": REPO, "activity": data.get("activity", [])})
     dump("games.json", {"games": data["games"]})
