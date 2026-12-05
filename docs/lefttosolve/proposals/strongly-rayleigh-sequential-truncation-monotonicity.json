@@ -1,0 +1,23 @@
+{
+  "id": "strongly-rayleigh-sequential-truncation-monotonicity",
+  "title": "Stochastic monotonicity of block-sum strongly Rayleigh measures under sequential threshold truncation",
+  "statement": "Let $m \\ge 2$ and $h \\ge 2$ be integers, and let $\\Omega = \\{0, 1\\}^{\\{0, \\dots, m\\} \\times \\{1, \\dots, h\\}}$. Let $\\mu : \\Omega \\to [0, 1]$ be a probability distribution ($\\sum_{\\omega \\in \\Omega} \\mu(\\omega) = 1$) that is strongly Rayleigh, meaning its multivariate generating polynomial $P_\\mu(z) = \\sum_{\\omega \\in \\Omega} \\mu(\\omega) \\prod_{j=0}^{m} \\prod_{r=1}^{h} z_{j,r}^{\\omega(j,r)}$ has no zeros in the open upper half-plane $\\{z \\in \\mathbb{C}^{\\{0,\\dots,m\\} \\times \\{1,\\dots,h\\}} : \\operatorname{Im}(z_{j,r}) > 0 \\text{ for all } j, r\\}$.\n\nFor each block $j \\in \\{0, \\dots, m\\}$, define the block sum $X_j(\\omega) = \\sum_{r=1}^{h} \\omega(j,r) \\in \\{0, \\dots, h\\}$. Let $1 \\le r \\le m - 1$, let $\\tau_1, \\dots, \\tau_r \\in \\{0, \\dots, h\\}$ be integer thresholds, and define the sequential downward-truncation event $E = \\{\\omega \\in \\Omega : X_j(\\omega) \\le \\tau_j \\text{ for all } 1 \\le j \\le r\\}$. Fix an unconditioned block $i \\in \\{r+1, \\dots, m\\}$, set $S = \\{0, r+1, \\dots, m\\} \\setminus \\{i\\}$, and let $f : \\{0, \\dots, h\\}^S \\to \\mathbb{R}$ be any coordinatewise non-decreasing function.\n\nIs it true that for all such $m, h, \\mu, r, \\tau, i, f$ and all integers $0 \\le c_1 \\lt c_2 \\le h$ satisfying $\\mu(E \\cap \\{X_i = c_1\\}) > 0$ and $\\mu(E \\cap \\{X_i = c_2\\}) > 0$, we have\n$$\\mathbb{E}_\\mu\\!\\left[f(X_S) \\mid E \\cap \\{X_i = c_2\\}\\right] \\le \\mathbb{E}_\\mu\\!\\left[f(X_S) \\mid E \\cap \\{X_i = c_1\\}\\right]?$$",
+  "why_open": "Borcea, Branden, and Liggett (2009) proved that strongly Rayleigh (SR) measures satisfy conditional negative association and stochastic dominance under coordinate conditioning and total-sum conditioning, and Pemantle and Peres (2014) strengthened this to the stochastic covering property. However, as surveyed by Pemantle (2022), SR measures are not generally closed under multi-level subset or partition threshold truncations (such as conditioning on block sums $X_j \\le \\tau_j$ for $h \\ge 2$). Whether downward block-sum threshold conditioning nevertheless preserves coordinatewise stochastic monotonicity of the remaining block sums is open, and directly governs the existence of monotone threshold Perfect Bayesian Equilibria in sequential decentralized claim-challenge games with finite-pool priors (including Coup and Cheat).",
+  "references": [
+    "https://github.com/aviadr1/game-theory-lean/blob/main/docs/lefttosolve/challenge-enforced-games-open-problems.md",
+    "https://arxiv.org/abs/0707.2340",
+    "https://arxiv.org/abs/1902.02775",
+    "https://arxiv.org/abs/2504.17679"
+  ],
+  "fields": [
+    "Game Theory & Economics",
+    "Probability",
+    "Combinatorics"
+  ],
+  "authors": [
+    "Aviad Rozenhek",
+    "Gemini 4 Neon"
+  ],
+  "year": 2026,
+  "proposer": "aviadr1"
+}
