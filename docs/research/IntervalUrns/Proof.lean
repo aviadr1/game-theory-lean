@@ -3,6 +3,7 @@ module
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Basic.Real.Basic
@@ -51,6 +52,31 @@ theorem centered_product {w : ℕ → ℝ} (h : Ordered w) (offset degree k : �
   have step := h (offset+k) (offset+(degree-(k+1))) (by omega)
   have last : offset+(degree-(k+1))+1 = offset+(degree-k) := by omega
   simpa only [last, Nat.add_assoc] using step
+
+/-- Lift an orientation-count comparison at every vector of lower degree bounds
+to a comparison with products of centered nonnegative layer increments.
+In the manuscript, depth is the minimum of in- and outdegree. -/
+theorem weighted_orientation_comparison {Ω V : Type*} [Fintype V] {M : ℕ}
+    (A B : Finset Ω) (depth : Ω → V → ℕ) (Δ : V → Fin (M+1) → ℝ)
+    (hΔ : ∀ v k, 0 ≤ Δ v k)
+    (bounds : ∀ k : V → Fin (M+1),
+      (∑ o ∈ A, ∏ v, (if (k v : ℕ) ≤ depth o v then (1:ℝ) else 0)) ≤
+       ∑ o ∈ B, ∏ v, (if (k v : ℕ) ≤ depth o v then (1:ℝ) else 0)) :
+    (∑ o ∈ A, ∏ v, ∑ k : Fin (M+1), if (k : ℕ) ≤ depth o v then Δ v k else 0) ≤
+     ∑ o ∈ B, ∏ v, ∑ k : Fin (M+1), if (k : ℕ) ≤ depth o v then Δ v k else 0 := by
+  classical
+  let hit (o : Ω) (v : V) (k : Fin (M+1)) : ℝ := if (k : ℕ) ≤ depth o v then 1 else 0
+  have expand (S : Finset Ω) :
+      (∑ o ∈ S, ∏ v, ∑ k : Fin (M+1), if (k : ℕ) ≤ depth o v then Δ v k else 0) =
+      ∑ k : V → Fin (M+1), (∏ v, Δ v (k v)) * ∑ o ∈ S, ∏ v, hit o v (k v) := by
+    have entry (o : Ω) (v : V) (k : Fin (M+1)) :
+        (if (k : ℕ) ≤ depth o v then Δ v k else 0) = Δ v k * hit o v k := by
+      by_cases h : (k : ℕ) ≤ depth o v <;> simp [hit, h]
+    simp_rw [entry, Fintype.prod_sum, Finset.prod_mul_distrib, Finset.mul_sum]
+    exact Finset.sum_comm
+  rw [expand A, expand B]
+  exact Finset.sum_le_sum fun k _ => mul_le_mul_of_nonneg_left (bounds k)
+    (Finset.prod_nonneg fun v _ => hΔ v (k v))
 
 /-- An ordered two-by-two mass comparison controls the expectation of every increasing
 test. The conclusion uses unnormalized masses, so zero cells are allowed. -/
