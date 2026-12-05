@@ -31,6 +31,7 @@ CATALOG_INPUT_FILES = frozenset({
     "Verify.lean",
     "scripts/catalog.py",
     "scripts/build_site.py",  # tests/test_build_site.py runs in the catalog lane
+    "scripts/indexnow.py",  # tests/test_indexnow.py too
     ".github/workflows/ci.yml",
 })
 CI_TEST_INPUT_PREFIXES = ("scripts/",)
