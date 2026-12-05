@@ -312,7 +312,7 @@ def index_page(data: dict) -> str:
           <h1>Every challenge</h1>
           <p class="cp-lead">{len(data["problems"])} questions about {len(by_game)} games: {counts["solved"] + counts["disproved"]} settled,
           {counts["formalized"]} open with a frozen Lean statement, {counts["proposed"]} waiting to be formalized.
-          Each one has a page, a game to play and a brief for AI agents.</p>
+          Each page includes the mathematical challenge and a brief for AI agents. Playable challenges also link to a game.</p>
           <div class="cp-actions"><a class="btn btn-primary" href="../games.html">▶ Game room</a>
           <a class="btn" href="../api/index.json">JSON API</a></div>
         </div>

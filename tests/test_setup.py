@@ -19,6 +19,17 @@ class SetupTests(unittest.TestCase):
         self.assertEqual(catalog.play_url(e), "games.html?game=nim&challenge=Nim/Bouton")
         self.assertFalse([err for err in catalog.validate([e]) if "setup" in err])
 
+    def test_research_challenge_can_omit_room_but_keeps_its_math(self):
+        e = entry(math_only=True)
+        del e["play"]
+        def problems(row):
+            return [err for err in catalog.validate([row]) if err.startswith("catalog/Nim/Bouton.toml:")]
+        self.assertEqual(problems(e), [])
+        self.assertIsNone(catalog.play_url(e))
+        self.assertTrue(problems(e | {"setup": {"prompt": "Choose"}}))
+        self.assertTrue(problems(e | {"math": ""}))
+        self.assertTrue(problems(e | {"math_only": False}))
+
     def test_setup_needs_a_prompt_and_a_room(self):
         for bad, message in (({"heaps": [1]}, "prompt"),
                              ({"prompt": "x", "game": "nim"}, "remove `game`")):
