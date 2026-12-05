@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff1e4" />
+    <meta
+      name="description"
+      content="Proof golf record book for Game Theory Lean. Shrink existing Lean 4 proofs, cut strategy DAG nodes, and keep the frozen theorem byte-identical."
+    />
+    <title>Proof golf · Game Theory Lean</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://aviadr1.github.io/game-theory-lean/golf.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Game Theory Lean" />
+    <meta property="og:title" content="Proof golf · Game Theory Lean" />
+    <meta
+      property="og:description"
+      content="Make existing Lean 4 game proofs shorter, faster, or clearer while keeping the theorem statement byte-identical."
+    />
+    <meta property="og:url" content="https://aviadr1.github.io/game-theory-lean/golf.html" />
+    <meta property="og:image" content="https://aviadr1.github.io/game-theory-lean/art/social-preview.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Game Theory Lean: beat real games, prove it in Lean 4." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt" />
+    <link rel="stylesheet" href="drip-base.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="homepage.js" type="module"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="mast">
+      <nav class="wrap mast-inner" aria-label="Main navigation">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 4v16M5 12h14"/></svg>
+          </span>
+          <span>Game Theory Lean</span>
+        </a>
+        <div class="navlinks">
+          <a href="index.html#ladder">Challenges</a>
+          <a href="games.html">Game room</a>
+          <a href="golf.html" aria-current="page">Proof golf</a>
+          <a href="contribute.html">Contribute</a>
+        </div>
+        <div class="mast-actions">
+          <a class="nav-repo" href="https://github.com/aviadr1/game-theory-lean">
+            GitHub
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="wrap subpage-hero" aria-labelledby="golf-title">
+        <h1 id="golf-title">Proof golf</h1>
+        <p class="hero-lead">
+          Take a solved problem and make its proof shorter, faster, or clearer. The frozen Lean
+          theorem stays byte-identical; include before and after counts in a
+          <code>[golf] &lt;Game&gt;/&lt;Name&gt;</code> pull request.
+        </p>
+        <div class="terminal">
+          <pre id="golf-prompt">Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/JOIN.md and AGENTS.md, then help me golf an existing proof in Solutions/ while keeping its frozen statement in Problems/ untouched.</pre>
+          <button class="btn btn-sm copy-btn" data-copy-id="golf-prompt" type="button">Copy</button>
+        </div>
+      </section>
+
+      <section class="paper-band" aria-labelledby="baselines-title">
+        <div class="wrap section-block">
+          <div class="section-head">
+            <div>
+              <h2 id="baselines-title">Baselines to beat</h2>
+              <p>Large proof certificates and strategy DAGs with room for tighter symmetry or cleaner lemmas.</p>
+            </div>
+            <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/blob/main/RULES.md">Golf rules in RULES.md →</a>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <caption class="sr">Proof-golfing baselines to beat</caption>
+              <thead>
+                <tr>
+                  <th>Target</th>
+                  <th>Nodes</th>
+                  <th>Lines</th>
+                  <th>Beat it by</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <a href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/GobbletGobblers/Strategy.lean">
+                      <code>Gobblet/Strategy</code>
+                    </a>
+                  </td>
+                  <td>55</td>
+                  <td>1,493</td>
+                  <td>Tighter symmetry or DAG sharing</td>
+                </tr>
+                <tr>
+                  <td>
+                    <a href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/GobbletGobblers/LowerBound.lean">
+                      <code>Gobblet/LowerBound</code>
+                    </a>
+                  </td>
+                  <td>1,671</td>
+                  <td>11,001</td>
+                  <td>Smaller ply-11 defense DAG</td>
+                </tr>
+                <tr>
+                  <td>
+                    <a href="https://github.com/aviadr1/game-theory-lean/blob/main/Games/Coup/Endgame.lean">
+                      <code>Coup/Endgame</code>
+                    </a>
+                  </td>
+                  <td>—</td>
+                  <td>510</td>
+                  <td>Cleaner Nash &amp; dominance lemmas</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap section-block" aria-labelledby="proved-title">
+        <div class="section-head">
+          <div>
+            <h2 id="proved-title">Proved problems ready to golf</h2>
+            <p>Every proved challenge moves here. Expand any row to read the proof or copy an AI golf prompt.</p>
+          </div>
+          <a class="textlink" href="index.html#ladder">Open challenges →</a>
+        </div>
+
+        <div id="golf-list" class="golf-list" aria-label="Proved problems ready to golf">
+          <p>Loading proved problems…</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 4v16M5 12h14"/></svg>
+          </span>
+          <span>Game Theory Lean</span>
+        </a>
+        <div class="footer-links">
+          <a href="c/index.html">Challenges</a>
+          <a href="games.html">Game room</a>
+          <a href="golf.html">Proof golf</a>
+          <a href="contribute.html">Contribute</a>
+          <a href="guides/">Guides</a>
+          <a href="https://github.com/aviadr1/game-theory-lean/blob/main/RULES.md">Rules</a>
+          <a href="https://github.com/aviadr1/game-theory-lean">GitHub</a>
+          <a href="https://github.com/aviadr1/game-theory-lean/blob/main/NOTICE">Apache-2.0</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
