@@ -1,0 +1,51 @@
+Game Theory Lean
+Copyright 2026 the Game Theory Lean authors
+
+Everything in this repository is published under the Apache License 2.0 (see LICENSE),
+except the third-party files listed at the end. Nobody transfers copyright to the project:
+each author keeps the copyright in what they wrote and publishes it under Apache-2.0.
+
+Who owns what
+-------------
+
+Challenges. A challenge belongs to the people who issued it. The question and its
+explanations in catalog/<Game>/<Name>.toml belong to the people named in `proposed_by`;
+its Lean statement in Problems/<Game>/<Name>.lean belongs to the people named in
+`formalized_by` (or, if that field is empty, in `proposed_by`).
+
+Proofs. A proof in Solutions/<Game>/<Name>.lean belongs to the provers named in `solved_by`.
+When the result was already known (`literature = "known"` in the catalog entry), the
+provers own their Lean proof, but the theorem and its discovery remain credited to the
+original authors cited in `references`: the entry records a machine-checked formalization,
+not a new discovery.
+
+Films. A film belongs to the people named in its `videos.by`. Films are hosted elsewhere,
+under that host's terms; this repository holds only their links and descriptions.
+
+The site and its tooling. The website (site/), the tooling (scripts/, tests/, .github/),
+the game rules and libraries (GameTheory/, Games/), the generated pages and card art, and
+the design belong to the Game Theory Lean authors who wrote them, as recorded in git history.
+
+The name. "Game Theory Lean" and its logo are not licensed for use beyond describing this
+project accurately (Apache-2.0, section 6). Names of commercial games are trademarks of
+their owners; this project describes their mechanics and is not affiliated with them.
+
+Contributing
+------------
+
+By opening a pull request you agree that your contribution is published under the Apache
+License 2.0, and you confirm that you have the right to publish it. You keep your copyright,
+and your credit is recorded in the catalog entry (`proposed_by`, `formalized_by`,
+`solved_by`, `videos.by`).
+
+Contributions merged before this notice was added were submitted without an explicit
+licence. They are published under the same terms; any author who disagrees can ask for
+their files to be removed by opening an issue.
+
+Third-party files
+-----------------
+
+site/fonts/fredoka.woff2   Fredoka, SIL Open Font License 1.1 (site/fonts/fredoka-LICENSE.txt)
+site/fonts/dm-sans.woff2   DM Sans, SIL Open Font License 1.1 (site/fonts/dm-sans-LICENSE.txt)
+site/icons/games/          Tabler Icons, MIT License (site/icons/games/LICENSE-tabler.txt)
+site/drip-base.css         adapted from the drip base kit, https://github.com/8bitgfx/drip (MIT)

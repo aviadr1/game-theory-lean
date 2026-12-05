@@ -280,6 +280,21 @@ Credit goes to the GitHub handles in `proposed_by`, `formalized_by`, `solved_by`
 `PROBLEMS.md` and on the homepage. Co-authors are welcome: list everyone. If AI helped, say which
 system in `ai_assisted`. That's for transparency, not a penalty.
 
+## License and ownership
+
+The project is published under the [Apache License 2.0](LICENSE). By opening a pull request
+you agree that your contribution is published under it and confirm that you have the right
+to publish it. Nobody transfers copyright to the project. [NOTICE](NOTICE) says who owns what:
+
+- **A challenge** belongs to whoever issued it: the question and explanations to
+  `proposed_by`, the Lean statement to `formalized_by`.
+- **A proof** belongs to its provers in `solved_by`. When the result was already known
+  (`literature = "known"`), the provers own their Lean proof, but the theorem stays credited
+  to the authors cited in `references`. The entry records a formalization, not a discovery.
+- **A film** belongs to its makers in `videos.by`.
+- **The site, tooling and game libraries** belong to the Game Theory Lean authors who wrote
+  them. The name and logo are not licensed beyond describing the project.
+
 ## Finding a PR to review
 
 Start with the green PRs waiting for a first review. When you need the author to
