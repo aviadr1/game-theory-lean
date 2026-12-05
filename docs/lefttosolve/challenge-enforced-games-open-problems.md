@@ -91,7 +91,7 @@ Let $\beta_{\text{sim}}^*$ be the infimum of bluffing probabilities $\beta \in [
 
 ### Resolution (Disproved — Strict Regime Reversal)
 
-**Answer: No.** Formalized over any linearly ordered field $R$ (including $\mathbb{Q}$ and $\mathbb{R}$) in [`Games/Coup/ProtocolReversal.lean`](../../Games/Coup/ProtocolReversal.lean) (`high_delta_sim_beats_seq`, `low_delta_seq_beats_sim`, `protocol_deterrence_reversal`):
+**Answer: No.** Formalized over any linearly ordered field $R$ (including $\mathbb{Q}$ and $\mathbb{R}$) in [`Games/Coup/ProtocolReversal.lean`](https://github.com/aviadr1/game-theory-lean/blob/8b026ae5a967432afb000c164877f14df3310dfa/Games/Coup/ProtocolReversal.lean) (`high_delta_sim_beats_seq`, `low_delta_seq_beats_sim`, `protocol_deterrence_reversal`):
 
 * **High-stakes counterexample (`δ = 21/145` at `(n, D, k, b) = (3, 15, 3, 0)`):** A symmetric simultaneous BNE exists at $q(0)=0, q(1)=\frac{3}{4}$ with $\beta_{\mathrm{sim}} = \frac{23173}{114816} \approx 0.2018$, whereas *every* sequential PBE satisfies $\beta \ge \frac{1011}{4576} \approx 0.2209 > \beta_{\mathrm{sim}}$. Thus $\beta_{\mathrm{sim}}^* < \beta_{\mathrm{seq}}^*$.
 * **Low-stakes reversal (`δ = 51/1303` at `(n, D, k, b) = (3, 15, 3, 0)`):** A sequential PBE exists at $q_1 \equiv 0, q_2(0)=0, q_2(1)=\frac{51}{104}$ with $\beta_{\mathrm{seq}} = \frac{2453}{8736} \approx 0.2808$, whereas *every* symmetric simultaneous BNE satisfies $\beta \ge \frac{84603}{291200} \approx 0.2905 > \beta_{\mathrm{seq}}$. Thus $\beta_{\mathrm{seq}}^* < \beta_{\mathrm{sim}}^*$.
@@ -124,7 +124,7 @@ Call an MPE $\sigma$ **hoard-until-forced** if at every state $(A, c, i)$ reacha
 
 ### Resolution (Proved — Pure Hoard-Until-Forced SPE Always Exists)
 
-**Answer: Yes** (in fact, a **pure** hoard-until-forced subgame-perfect equilibrium always exists). Formalized in [`Games/Coup/CoinCoup.lean`](../../Games/Coup/CoinCoup.lean) (`not_onlyWin_of_turnInvariant`, `hoard_until_forced_pure_spe_exists`):
+**Answer: Yes** (in fact, a **pure** hoard-until-forced subgame-perfect equilibrium always exists). Formalized in [`Games/Coup/CoinCoup.lean`](https://github.com/aviadr1/game-theory-lean/blob/6b1374c1e4c2fe18e6a4ec4194371070d70499bb/Games/Coup/CoinCoup.lean) (`not_onlyWin_of_turnInvariant`, `hoard_until_forced_pure_spe_exists`):
 
 * **Punishability Lemma (`not_onlyWin_of_turnInvariant`):** Whenever a state $s$ with $|s| \ge 2$ satisfies the turn-order coin invariant for player $p$ (every player ahead of $p$ in cyclic order has at least $c(p)$ coins, every player behind $p$ has at least $c(p) + 1$ coins, and at least one opponent precedes $p$ or has $\ge c(p) + 1$ coins), $p$ cannot win in every pure SPE ($W(s) \neq \{p\}$); hence there exists a pure SPE from $s$ in which $p$ loses.
 * **Global Hoarding Invariant (`hoardSpeWin_of_inv`):** Along any hoard-until-forced trajectory from $(0, \dots, 0)$, every voluntary early coup by an active player $a$ drops $a$ to the back of the turn order with $c(a) - \kappa \le c(q)$ for every surviving opponent $q$, satisfying the Punishability Lemma and deterring every early coup.
@@ -189,7 +189,7 @@ always hold?
 
 ### Resolution (Proved — Universal Guaranteed-SPE Wealth Monotonicity)
 
-**Answer: Yes.** Formalized for all $1 \le \kappa \le C_{\max}$ and all valid states in [`Games/Coup/CoinCoup.lean`](../../Games/Coup/CoinCoup.lean) (`guaranteed_spe_opponent_antimonotone`, `guaranteed_spe_coin_monotone`):
+**Answer: Yes.** Formalized for all $1 \le \kappa \le C_{\max}$ and all valid states in [`Games/Coup/CoinCoup.lean`](https://github.com/aviadr1/game-theory-lean/blob/6b1374c1e4c2fe18e6a4ec4194371070d70499bb/Games/Coup/CoinCoup.lean) (`guaranteed_spe_opponent_antimonotone`, `guaranteed_spe_coin_monotone`):
 
 * First, **opponent coin anti-monotonicity** (`guaranteed_spe_opponent_antimonotone`): for any opponent $q \neq p$, removing one coin from $q$ preserves $W(s) = \{p\}$ (proved by well-founded induction on $(|s|, \sum_j (C_{\max} - c_j))$).
 * Second, **self coin monotonicity** (`guaranteed_spe_coin_monotone`): at any non-terminal state with $W(s) = \{p\}$, every active opponent $a \neq p$ must satisfy $c(a) < \kappa$ (otherwise $a$ could legally eliminate $p$, destroying $W(s) = \{p\}$). When $p$ is active and $c(p) = C_{\max} - 1$ wins via `income`, unrolling one full round of forced opponent `income` moves brings the turn back to $p$ with $c(p) = C_{\max}$ and every opponent at $c(q) + 1$; applying `guaranteed_spe_opponent_antimonotone` once per opponent cancels the $+1$ coins and yields $W(s + e_p) = \{p\}$.
