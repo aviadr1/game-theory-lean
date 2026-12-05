@@ -442,10 +442,65 @@ function initCatalog(catalog) {
 
   const vids = byId("vids");
   if (vids) {
-    renderScreenings(vids, problems);
-    if (!vids.childElementCount) {
-      vids.append(element("p", "The first video is open for submissions."));
+    const withVideos = problems.filter((p) => p.videos.length);
+    const searchInput = byId("video-search");
+    const gameSelect = byId("video-game");
+    const countEl = byId("video-count");
+
+    if (gameSelect) {
+      const videoGames = [...new Set(withVideos.map((p) => p.game))].sort((a, b) =>
+        gameName(a).localeCompare(gameName(b)),
+      );
+      videoGames.forEach((id) => gameSelect.add(new Option(gameName(id), id)));
     }
+
+    const renderFilteredVideos = () => {
+      const q = (searchInput?.value || "").trim().toLowerCase();
+      const selectedGame = gameSelect?.value || "all";
+      const filtered = [];
+      for (const p of withVideos) {
+        if (selectedGame !== "all" && p.game !== selectedGame) continue;
+        if (!q) {
+          filtered.push(p);
+          continue;
+        }
+        const challengeHay = `${p.id} ${p.title} ${gameName(p.game)}`.toLowerCase();
+        if (challengeHay.includes(q)) {
+          filtered.push(p);
+          continue;
+        }
+        const matchingVideos = p.videos.filter((v) => {
+          const videoHay = `${v.title} ${(v.by || []).join(" ")}`.toLowerCase();
+          return videoHay.includes(q);
+        });
+        if (matchingVideos.length) {
+          filtered.push({ ...p, videos: matchingVideos });
+        }
+      }
+
+      const totalCount = filtered.reduce((n, p) => n + p.videos.length, 0);
+      if (countEl) {
+        countEl.textContent = totalCount === 1 ? "1 video" : `${totalCount} videos`;
+      }
+
+      renderScreenings(vids, filtered);
+      if (!vids.childElementCount) {
+        const empty = element("p", undefined, "empty-note");
+        if (q || selectedGame !== "all") {
+          empty.append("No videos match that search. ");
+          empty.append(link("Contribute a video for this topic →", "contribute.html#contribute-video", "textlink"));
+        } else {
+          empty.append("The first video is open for submissions. ");
+          empty.append(link("How to contribute a video →", "contribute.html#contribute-video", "textlink"));
+        }
+        vids.append(empty);
+      }
+    };
+
+    searchInput?.addEventListener("input", renderFilteredVideos);
+    gameSelect?.addEventListener("change", renderFilteredVideos);
+    renderFilteredVideos();
+
     if (location.hash.startsWith("#film/")) byId(location.hash.slice(1))?.scrollIntoView();
   }
 }

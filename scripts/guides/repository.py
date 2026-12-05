@@ -38,19 +38,23 @@ FILM_INTRO = "Watch a winning strategy unfold, then explore the proof behind it.
 
 def film_card(video, art):
     video_id = youtube_id(video["url"])
-    poster = f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg" if video_id else art
+    poster = f"https://i.ytimg.com/vi/{video_id}/maxresdefault.jpg" if video_id else art
     return f'''<article class="film-card">
 <a class="film-watch" data-youtube-id="{video_id or ''}" href="{escape(video["url"])}">
-<span class="film-poster"><img src="{poster}" data-fallback="{art}" alt="" width="480" height="270">
+<span class="film-poster"><img src="{poster}" data-fallback="{art}" alt="" width="1280" height="720">
 <span class="film-play" aria-hidden="true">▶ Watch</span></span>
 <span class="film-title">{escape(video["title"])}</span></a>
-<small>Film by {people(video["by"])}</small></article>'''
+<small>Video by {people(video["by"])}</small></article>'''
 
 
 def film_directory(entries, site_root, asset_root):
-    lines = ['title: Game films', '',
-             '<header class="film-marquee"><h1 id="game-films">Game films</h1>',
-             f'<p>{FILM_INTRO}</p></header>']
+    lines = ['title: Videos', '',
+             '<header class="film-marquee"><h1 id="game-videos">Videos</h1>',
+             f'<p>{FILM_INTRO}</p>',
+             '<div class="video-toolbar"><label class="video-search-wrap"><span class="sr">Search videos</span>',
+             '<input id="dir-video-search" type="search" placeholder="Search videos by game, title, or creator…" autocomplete="off"></label>',
+             f'<div class="section-head-links"><a class="textlink" href="{site_root}contribute.html#contribute-video">Contribute a video →</a>',
+             '<a class="textlink" href="../">Search all guides →</a></div></div></header>']
     screenings = [entry for entry in entries if entry.get("videos")]
     for entry in screenings:
         challenge = escape(entry["id"])
@@ -61,9 +65,9 @@ def film_directory(entries, site_root, asset_root):
                       f'<h2>{name}</h2><p>{escape(entry["title"])}</p>',
                       f'<div class="film-cards">{cards}</div>',
                       f'<div class="cp-actions"><a class="btn btn-sm" href="{site_root}c/{challenge}/">Explore the challenge</a>',
-                      f'<a class="btn btn-sm" href="{site_root}#film/{challenge}">Open the screening room</a></div></section>'])
+                      f'<a class="btn btn-sm" href="{site_root}#film/{challenge}">Watch on homepage</a></div></section>'])
     if not screenings:
-        lines.append("<p>The first film will appear here when its catalog entry is merged.</p>")
+        lines.append("<p>The first video will appear here when its catalog entry is merged.</p>")
     return "\n".join(lines)
 
 
@@ -71,7 +75,7 @@ def on_post_page(output, page, config):
     if page.file.src_uri == "films.md":
         asset_root = "../tabletop/" if standalone_preview else "../../"
         body = page.content + f'<script type="module" src="{asset_root}film-directory.mjs"></script>'
-        return site_page("Game films", FILM_INTRO, 2, "guides/films/", body,
+        return site_page("Videos", FILM_INTRO, 2, "guides/films/", body,
                          site_root=SITE_URL if standalone_preview else None, asset_root=asset_root)
     return output
 

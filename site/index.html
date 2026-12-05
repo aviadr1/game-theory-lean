@@ -217,7 +217,31 @@
               <h2 id="film-heading">Videos</h2>
               <p>Strategy explainers and proof breakdowns backed by Lean 4 theorems.</p>
             </div>
-            <a class="textlink" href="contribute.html#videos">Submit a video →</a>
+            <div class="section-head-links">
+              <a class="textlink" href="contribute.html#contribute-video">Contribute a video →</a>
+              <a class="textlink" href="guides/">Search guides &amp; videos →</a>
+            </div>
+          </div>
+
+          <div class="video-toolbar">
+            <label class="video-search-wrap">
+              <span class="sr">Search videos</span>
+              <input
+                id="video-search"
+                type="search"
+                placeholder="Search videos by game, title, or creator…"
+                autocomplete="off"
+              />
+            </label>
+            <div class="filter-controls">
+              <label>
+                Game
+                <select id="video-game">
+                  <option value="all">All games</option>
+                </select>
+              </label>
+              <p id="video-count" class="video-count" aria-live="polite"></p>
+            </div>
           </div>
 
           <div id="vids"><p>Loading videos…</p></div>

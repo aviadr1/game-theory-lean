@@ -247,6 +247,58 @@
               <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/issues/new?labels=tooling">Propose a tooling upgrade →</a>
             </article>
           </div>
+
+          <div class="video-guide-box" id="contribute-video" aria-labelledby="contribute-video-title">
+            <div class="video-guide-head">
+              <div>
+                <span class="way-num">5 POINTS · NO LEAN NEEDED</span>
+                <h3 id="contribute-video-title">How to contribute a video</h3>
+                <p>
+                  Explain a winning strategy or a proof breakdown in 1–5 minutes. You can submit a
+                  finished link without Git, or have your coding agent open the catalog PR.
+                </p>
+              </div>
+              <a class="btn btn-sm btn-primary" href="https://github.com/aviadr1/game-theory-lean/issues/new?template=film.yml">Submit a video link →</a>
+            </div>
+
+            <ol class="video-steps">
+              <li>
+                <strong>1. Pick a topic</strong>
+                <p>
+                  Browse <a href="https://github.com/aviadr1/game-theory-lean/issues?q=is%3Aissue+is%3Aopen+label%3Avideo">open video topics</a>
+                  or pick any challenge on the <a href="index.html#ladder">challenge ladder</a>.
+                </p>
+              </li>
+              <li>
+                <strong>2. Record or animate</strong>
+                <p>
+                  Use a phone over a real board, screen recording, Manim, or ask your agent with
+                  <a href="https://github.com/8bitgfx/drip"><code>/drip:motion</code></a>. Upload
+                  publicly (YouTube, Vimeo, or PeerTube) and put the playable board link in the description.
+                </p>
+              </li>
+              <li>
+                <strong>3. Submit for credit</strong>
+                <p>
+                  Paste your link in the <a href="https://github.com/aviadr1/game-theory-lean/issues/new?template=film.yml">submission form</a>
+                  (no Git required), or add a <code>[[videos]]</code> entry in a
+                  <code>[video]</code> pull request.
+                </p>
+              </li>
+            </ol>
+
+            <div class="terminal">
+              <pre id="video-prompt">Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/VIDEOS.md and AGENTS.md, then help me add my video (or create one with /drip:motion) as a [[videos]] entry in catalog/&lt;Game&gt;/&lt;Name&gt;.toml and open a [video] pull request.</pre>
+              <button class="btn btn-sm copy-btn" data-copy-id="video-prompt" type="button">Copy</button>
+            </div>
+
+            <nav class="start-links" aria-label="Video contribution links">
+              <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/issues?q=is%3Aissue+is%3Aopen+label%3Avideo">Open video topics →</a>
+              <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/blob/main/VIDEOS.md">Full video guide (VIDEOS.md) →</a>
+              <a class="textlink" href="index.html#film">Browse published videos →</a>
+              <a class="textlink" href="guides/">Search guides &amp; videos →</a>
+            </nav>
+          </div>
         </div>
       </section>
 
