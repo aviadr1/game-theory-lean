@@ -14,9 +14,7 @@ Settle every formalized problem of a game to earn 🏁 *Board Cleared*.
 
 | Game | Progress | ✅ settled | 📜 open | 💡 proposed |
 |---|---|---:|---:|---:|
-| FiniteOrder | `██████████` | 2 | 0 | 0 |
 | GobbletGobblers | `███████░░░` | 2 | 0 | 1 |
-| CompetingUrns | `█████░░░░░` | 2 | 2 | 0 |
 | SubtractionGame | `█████░░░░░` | 1 | 1 | 0 |
 | Wythoff | `█████░░░░░` | 1 | 1 | 0 |
 | CockroachPoker | `███░░░░░░░` | 1 | 1 | 1 |
@@ -60,6 +58,8 @@ Settle every formalized problem of a game to earn 🏁 *Board Cleared*.
 
 | Topic | Settled | Open | Proposed |
 | --- | ---: | ---: | ---: |
+| FiniteOrder | 2 | 0 | 0 |
+| CompetingUrns | 2 | 2 | 0 |
 | EliminationContest | 0 | 8 | 6 |
 | ClaimVerification | 0 | 0 | 7 |
 | DeckResampling | 0 | 0 | 3 |

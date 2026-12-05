@@ -89,7 +89,8 @@ second tested vertex on the right. The former outdegree bound dominates both
 new bounds, and the sums agree at every vertex. Incompatible pooled totals
 or a tested count below $h_v$ give zero on both sides. This proves the
 comparison in every group, including parallel edges. An equal-destination
-ball has one paired assignment, which explains its removal before counting.
+ball has one paired assignment. Lemma 8 counts a graph loop in two
+orientations, so we apply it to the loopless graph after recording the offsets.
 
 For total weight $Z$, $Z^2\Cov(B_1,B_2)$ equals the sum over $i<i',j<j'$ of
 $(i'-i)(j'-j)(P_{ij}P_{i'j'}-P_{ij'}P_{i'j})$, by expanding the covariance
@@ -178,9 +179,12 @@ smaller one below by it.
 \paragraph{Scope.}
 The grouping of assignment pairs in Lemma~\ref{cross} uses independence of
 the balls. Arbitrary strongly Rayleigh measures need not have this
-factorization. The accompanying Lean file checks finite inequalities in the
-slot argument. The orientation, Lorentzian, and homogeneous CNA reductions
-above are manuscript proofs. This draft used AI assistance.
+factorization. The Lean companion verifies the assignment-pair bijection, its common
+weight and degree identities, summation over all fibers, the weighted extension of degree bounds,
+and finite inequalities in the slot argument. The catalog also verifies the
+reduction from interval reports to tilted counts. Applying Lemma 8 at the
+tested vertices, the Lorentzian argument and the homogeneous CNA
+step remain manuscript proofs. This draft used AI assistance.
 
 \begin{thebibliography}{9}
 \bibitem{bbl} J. Borcea, P. Br\"and\'en and T. M. Liggett,
