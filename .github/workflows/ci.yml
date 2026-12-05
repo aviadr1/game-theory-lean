@@ -88,7 +88,7 @@ jobs:
           planned-lanes: ${{ steps.plan.outputs.planned-lanes }}
           lane-keys: '{"catalog":["catalog"]}'
           allow-reuse: ${{ steps.plan.outputs.allow-reuse }}
-          input-paths: '["catalog","Problems","Solutions","PROBLEMS.md","Verify.lean","scripts/catalog.py","scripts/build_site.py","tests",".github/workflows/ci.yml"]'
+          input-paths: '["catalog","Problems","Solutions","PROBLEMS.md","Verify.lean","scripts/catalog.py","scripts/build_site.py","scripts/indexnow.py","tests",".github/workflows/ci.yml"]'
           reuse-after-merge: 'true'
 
       - name: Resolve CI tests lane evidence
