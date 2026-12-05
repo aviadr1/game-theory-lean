@@ -6,8 +6,8 @@
 \newcommand{\Cov}{\operatorname{Cov}}
 \newcommand{\E}{\mathbb E}
 \title{Interval reports in generalized competing urns}
-\author{Research draft for review}
-\date{}
+\author{Aviad Rozenhek}
+\date{Research draft, revised December 5, 2026}
 \setlength{\emergencystretch}{1em}
 \begin{document}
 \maketitle
@@ -19,6 +19,8 @@ log-concave weights on the occupancies. A uniform slot representation turns the
 question into two pair comparisons. Across urns the comparison follows from
 an orientation inequality of Kahn and Neiman. Within one urn it follows from
 a Lorentzian multiplier and log-concavity under deletion of a slot.
+A second proof uses deterministic thresholds and a grouped Feder--Mihail
+argument. Both proofs are formalized in Lean~4.
 \end{abstract}
 
 \section{Statement}
@@ -120,7 +122,7 @@ same bivariate characterization once more. For a single urn the marginal is
 deterministic.
 \end{proof}
 
-\section{Slots and conditioning}
+\section{Shuffled slots and conditioning}
 Replace each urn by $m$ labeled binary slots. Given $B$, fill a uniform
 $B_j$-subset of its slots independently in each urn. Exactly $m$ slots are
 filled in all. A pinning in urn $j$ that prescribes $a$ ones and $d$ zeros
@@ -176,7 +178,7 @@ larger conditional mean above by the common conditional mean, and the
 smaller one below by it.
 \end{proof}
 
-\paragraph{A second proof, checked in Lean.}
+\paragraph{Alternative proof using deterministic thresholds.}
 For each urn $j$ encode $B_j$ by the truth values of $B_j>t$ for $0\leq t<m$. Fixing one of these bits restricts the tilt
 to an interval. On an exact slice $B_i=k$, the threshold bits outside urn
 $i$ sum to $m-k$. For two such slices, Lemma~\ref{cross} orders every exterior
@@ -185,16 +187,22 @@ The homogeneous Feder--Mihail pivot argument lifts the comparison to every
 increasing exterior test. Mixing exact slices above and below a threshold
 then orders the same test across the threshold. A second pivot induction
 applied to tests on disjoint groups of urns proves Theorem~\ref{main}.
-Only exterior comparisons enter this induction: when a pivot belongs to
-one test's group, its influence on the other test is nonpositive.
+When a pivot belongs to one test's group, the exterior comparison gives
+its nonpositive influence on the other test.
 
-The \href{https://github.com/aviadr1/game-theory-lean/tree/main/docs/research/IntervalUrns}{Lean development}
-checks the threshold argument, including a proof of Kahn--Neiman's Lemma~8
-by edge splicing and induction. The declaration
-\textit{chan\_interval\_reports} specializes to the product assignment law.
-The grouping of assignment pairs uses independence of the balls. The general
-strongly Rayleigh question lies outside this theorem. This draft and its
-formalization used AI assistance.
+\paragraph{Formal statements and verification.}
+The Lean proofs share a formalization of Kahn--Neiman's Lemma~8 by edge
+splicing and induction. The
+\href{https://github.com/aviadr1/game-theory-lean/blob/01bf575/docs/research/IntervalUrns/SlotProof.lean\#L1038-L1067}{shuffled-slot proof}
+and the
+\href{https://github.com/aviadr1/game-theory-lean/blob/01bf575/docs/research/IntervalUrns/IntervalTheorem.lean\#L55-L62}{deterministic-threshold proof}
+establish the same interval-report theorem. In the
+\href{https://github.com/aviadr1/game-theory-lean/blob/01bf575/docs/research/IntervalUrns/IntervalTheorem.lean\#L64-L73}{unit-weight specialization},
+choose each report map to be the interval index for that urn.
+Dividing the formal inequality by the square of the observed event's
+positive probability gives the conditional covariance bound in Question~7.1.
+Both proofs use independence of the balls when grouping assignment pairs.
+The manuscript and formalization used AI assistance.
 
 \begin{thebibliography}{9}
 \bibitem{bbl} J. Borcea, P. Br\"and\'en and T. M. Liggett,
