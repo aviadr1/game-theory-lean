@@ -17,12 +17,18 @@ run_cmd do
   for mod in projectModules do
     let some idx := env.getModuleIdx? mod
       | throwError "could not load {mod}"
-    if Name.isPrefixOf `Problems mod && mod != `Problems then
+    if (Name.isPrefixOf `Problems mod && mod != `Problems) ||
+       (Name.isPrefixOf `MathlibProblems mod && mod != `MathlibProblems) then
       let stmt := mod ++ `statement
       unless env.getModuleIdxFor? stmt == some idx && (env.find? stmt).any (·.type == mkSort .zero) do
         throwError "{mod} must define {stmt} : Prop"
-    if Name.isPrefixOf `Solutions mod && mod != `Solutions then
-      let problem := mod.replacePrefix `Solutions `Problems
+    if (Name.isPrefixOf `Solutions mod && mod != `Solutions) ||
+       (Name.isPrefixOf `MathlibSolutions mod && mod != `MathlibSolutions) then
+      let candidate := mod.replacePrefix `MathlibSolutions `MathlibProblems
+      let problem := if Name.isPrefixOf `MathlibSolutions mod then
+        if (env.getModuleIdx? candidate).isSome then candidate
+        else mod.replacePrefix `MathlibSolutions `Problems
+      else mod.replacePrefix `Solutions `Problems
       let stmt := problem ++ `statement
       unless (env.getModuleIdx? problem).isSome do
         throwError "{mod} needs a matching problem module {problem}"
