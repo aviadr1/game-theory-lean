@@ -1,0 +1,22 @@
+name = "game-theory-mathlib"
+version = "0.1.0"
+defaultTargets = ["MathlibVerify"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[require]]
+name = "game-theory-lean"
+path = "../.."
+
+[[lean_lib]]
+name = "MathlibProblems"
+
+[[lean_lib]]
+name = "MathlibSolutions"
+
+[[lean_lib]]
+name = "MathlibVerify"
