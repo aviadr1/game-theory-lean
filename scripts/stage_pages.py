@@ -60,6 +60,21 @@ def build_guides(source: Path, output: Path) -> None:
     homepage.write_text(template.replace(marker, "\n".join(groups)))
 
 
+def publish_challenge_index(output: Path) -> None:
+    """Fill the homepage's no-JavaScript list of challenges from the built catalog, so crawlers
+    and readers without JavaScript reach every challenge page from the homepage."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from build_site import challenge_links_html
+
+    homepage = output / "index.html"
+    marker = "<!-- published challenge index -->"
+    template = homepage.read_text()
+    if template.count(marker) != 1:
+        raise ValueError(f"Expected one challenge index marker in {homepage}")
+    data = json.loads((output / "catalog.json").read_text())
+    homepage.write_text(template.replace(marker, challenge_links_html(data)))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
@@ -67,4 +82,5 @@ if __name__ == "__main__":
     parser.add_argument("revision")
     args = parser.parse_args()
     stage(args.source, args.output, args.revision)
+    publish_challenge_index(args.output)
     build_guides(args.source, args.output)

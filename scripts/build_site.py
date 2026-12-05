@@ -16,7 +16,9 @@ Outputs (paths relative to the site root):
     api/solved.json                 proved and disproved challenges, with credits
     api/activity.json               newest-first proposals, formalizations and solutions
     api/games.json                  the game shelf
-    sitemap.xml                     (submit it in Search Console; a project site has no root robots.txt)
+    sitemap.xml                     with lastmod from git (submit it in Search Console; a project
+                                    site has no root robots.txt)
+    llms.txt, llms-full.txt         https://llmstxt.org: an index and the full text for language models
 """
 from __future__ import annotations
 
@@ -57,11 +59,45 @@ def read(path: Path) -> str | None:
     return path.read_text(encoding="utf-8") if path.exists() else None
 
 
+SITE_NAME = "Game Theory Lean"
+# Social previews need a raster image; the card art is SVG, which most platforms do not render.
+SHARE_IMAGE = SITE_URL + "art/hero-arena.webp"
+WEBSITE_ID = SITE_URL + "#website"
+
+
+def tier_name(data: dict, tier: int) -> str:
+    """"Warm-up" from "🟢 Warm-up": the tier without its badge, for machine-readable text."""
+    return data["tiers"][str(tier)].split(" ", 1)[-1]
+
+
+def summary(text: str, limit: int = 158) -> str:
+    """One line for meta descriptions: whole words, at most `limit` characters."""
+    text = " ".join(str(text).split())
+    if len(text) <= limit:
+        return text
+    cut = text[: limit - 1].rsplit(" ", 1)[0].rstrip(",;:—-")
+    return cut + "…"
+
+
+def json_ld(data: dict) -> str:
+    """A JSON-LD block, safe to inline in HTML (no closing script tag can appear)."""
+    text = json.dumps({"@context": "https://schema.org", **data}, ensure_ascii=False, separators=(",", ":"))
+    return '\n    <script type="application/ld+json">' + text.replace("</", "<\\/") + "</script>"
+
+
 def page(title: str, description: str, depth: int, canonical: str, body: str, image: str | None = None,
-         *, site_root: str | None = None, asset_root: str | None = None) -> str:
+         *, site_root: str | None = None, asset_root: str | None = None, structured: dict | None = None,
+         og_type: str = "article") -> str:
     up = site_root or "../" * depth
     assets = asset_root or up
-    og_image = f'\n    <meta property="og:image" content="{esc(SITE_URL + image)}" />' if image else ""
+    description = summary(description)
+    share = SITE_URL + image if image and not image.endswith(".svg") else SHARE_IMAGE
+    og_image = (f'\n    <meta property="og:image" content="{esc(share)}" />'
+                f'\n    <meta name="twitter:card" content="summary_large_image" />'
+                f'\n    <meta name="twitter:title" content="{esc(title)}" />'
+                f'\n    <meta name="twitter:description" content="{esc(description)}" />'
+                f'\n    <meta name="twitter:image" content="{esc(share)}" />')
+    ld = json_ld(structured) if structured else ""
     return f"""<!doctype html>
 <html lang="en">
   <head>
@@ -70,11 +106,14 @@ def page(title: str, description: str, depth: int, canonical: str, body: str, im
     <meta name="theme-color" content="#fff1e4" />
     <title>{esc(title)} · Game Theory Lean</title>
     <meta name="description" content="{esc(description)}" />
+    <link rel="icon" href="{SITE_URL}favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href="{esc(SITE_URL + canonical)}" />
-    <meta property="og:type" content="article" />
+    <meta property="og:type" content="{og_type}" />
+    <meta property="og:site_name" content="{SITE_NAME}" />
     <meta property="og:title" content="{esc(title)}" />
     <meta property="og:description" content="{esc(description)}" />
     <meta property="og:url" content="{esc(SITE_URL + canonical)}" />{og_image}
+    <link rel="alternate" type="text/plain" title="llms.txt" href="{SITE_URL}llms.txt" />{ld}
     <link rel="stylesheet" href="{assets}drip-base.css" />
     <link rel="stylesheet" href="{assets}style.css" />
     <link rel="stylesheet" href="{assets}challenge-page.css" />
@@ -229,7 +268,68 @@ def challenge_page(p: dict, entry: dict, siblings: list[dict], data: dict) -> st
         <ul class="cp-list">{items}</ul>
       </section>""")
 
-    return page(p["title"], p["plain"] or p["description"], 3, f"c/{pid}/", "\n".join(parts), p["art"])
+    return page(p["title"], p["plain"] or p["description"], 3, f"c/{pid}/", "\n".join(parts), p["art"],
+                structured=challenge_structured(p, entry, data))
+
+
+def person(handle: str) -> dict:
+    return {"@type": "Person", "name": handle, "url": f"https://github.com/{handle}"}
+
+
+def challenge_structured(p: dict, entry: dict, data: dict) -> dict:
+    """schema.org for a challenge: a learning resource whose main entity is the question it
+    asks. Only a proof merged into Solutions/ is presented as an answer."""
+    pid, url = p["id"], f"{SITE_URL}c/{p['id']}/"
+    h = p.get("history") or {}
+    game = game_name(p["game"])
+    question = {"@type": "Question", "name": p["title"], "text": p["math"] or p["plain"] or p["title"]}
+    if p["status"] in ("solved", "disproved"):
+        verdict = "Disproved" if p["status"] == "disproved" else "Proved"
+        question["acceptedAnswer"] = {
+            "@type": "Answer",
+            "text": f"{verdict} in Lean 4 and checked by the Lean kernel. " + (p["plain"] or ""),
+            "url": f"{REPO}/blob/main/Solutions/{pid}.lean",
+            **({"author": [person(x) for x in entry["solved_by"]]} if entry["solved_by"] else {}),
+            **({"dateCreated": h["solved"]["date"]} if "solved" in h else {}),
+        }
+    resource = {
+        "@type": "LearningResource",
+        "@id": url,
+        "url": url,
+        "name": p["title"],
+        "headline": p["title"],
+        "description": summary(p["plain"] or p["description"], 300),
+        "inLanguage": "en",
+        "isPartOf": {"@id": WEBSITE_ID},
+        "learningResourceType": "Problem",
+        "educationalLevel": tier_name(data, p["tier"]),
+        "about": [{"@type": "Thing", "name": game}, {"@type": "Thing", "name": "Game theory"},
+                  {"@type": "Thing", "name": "Lean 4 theorem proving"}],
+        "keywords": ", ".join([game, "game theory", "Lean 4", "formal proof", p["category"].replace("-", " ")]),
+        "creativeWorkStatus": STATUS_LABEL[p["status"]],
+        "isBasedOn": f"{REPO}/blob/main/catalog/{pid}.toml",
+        "mainEntity": question,
+    }
+    if entry.get("purpose"):
+        resource["teaches"] = entry["purpose"].strip()
+    if p["art"]:
+        resource["image"] = SITE_URL + p["art"]
+    if "proposed" in h:
+        resource["dateCreated"] = h["proposed"]["date"]
+    if "updated" in h:
+        resource["dateModified"] = h["updated"]["date"]
+    authors = entry.get("proposed_by", []) + [x for x in entry.get("formalized_by", []) if x not in entry.get("proposed_by", [])]
+    if authors:
+        resource["author"] = [person(x) for x in authors]
+    if p["status"] != "proposed":
+        resource["hasPart"] = {"@type": "SoftwareSourceCode", "name": f"Lean statement of {pid}",
+                               "programmingLanguage": "Lean 4", "codeRepository": REPO,
+                               "url": f"{REPO}/blob/main/Problems/{pid}.lean"}
+    crumbs = [("Game Theory Lean", SITE_URL), ("Every challenge", SITE_URL + "c/"),
+              (game, f"{SITE_URL}c/#{p['game']}"), (p["title"], url)]
+    breadcrumbs = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": name, "item": item} for i, (name, item) in enumerate(crumbs, 1)]}
+    return {"@graph": [resource, breadcrumbs]}
 
 
 def agent_brief(p: dict, entry: dict) -> str:
@@ -289,6 +389,19 @@ def game_name(game: str) -> str:
     return GAME_NAMES.get(game) or "".join(" " + c if c.isupper() and i else c for i, c in enumerate(game)).strip()
 
 
+def challenge_links_html(data: dict, prefix: str = "c/") -> str:
+    """Every challenge as plain links grouped by game, for readers and crawlers without JavaScript."""
+    by_game: dict[str, list[dict]] = {}
+    for p in data["problems"]:
+        by_game.setdefault(p["game"], []).append(p)
+    groups = "".join(
+        f"<h4>{esc(game_name(game))}</h4><ul>" + "".join(
+            f'<li><a href="{prefix}{esc(p["id"])}/">{esc(p["title"])}</a> ({STATUS_LABEL[p["status"]]})</li>'
+            for p in sorted(by_game[game], key=lambda p: (p["tier"], p["title"]))) + "</ul>"
+        for game in sorted(by_game, key=lambda g: game_name(g).lower()))
+    return f'<nav class="challenge-index-static" aria-label="Every challenge"><h3>Every challenge</h3>{groups}</nav>'
+
+
 def index_page(data: dict) -> str:
     by_game: dict[str, list[dict]] = {}
     for p in data["problems"]:
@@ -319,7 +432,97 @@ def index_page(data: dict) -> str:
       </section>
       {activity}
       <div class="cp-grid">{"".join(sections)}</div>"""
-    return page("Every challenge", "All Game Theory Lean challenges, by game.", 1, "c/", body)
+    description = (f"{len(data['problems'])} game-theory challenges about {len(by_game)} games, from Nim and Hex "
+                   "to chess and poker, each stated in Lean 4 with a playable game and plain-English explanation.")
+    modified = max((p.get("history") or {}).get("updated", {}).get("date", "") for p in data["problems"]) or None
+    collection = {
+        "@type": "CollectionPage", "@id": SITE_URL + "c/", "url": SITE_URL + "c/", "name": "Every challenge",
+        "description": description, "isPartOf": {"@id": WEBSITE_ID},
+        "mainEntity": {"@type": "ItemList", "numberOfItems": len(data["problems"]), "itemListElement": [
+            {"@type": "ListItem", "position": i, "url": f"{SITE_URL}c/{p['id']}/", "name": p["title"]}
+            for i, p in enumerate(data["problems"], 1)]},
+    }
+    dataset = {
+        "@type": "Dataset", "@id": SITE_URL + "api/challenges.json#dataset", "name": "Game Theory Lean challenges",
+        "description": description + " Includes status, explanations, Lean statement links and contributor credits.",
+        "url": SITE_URL + "c/", "isAccessibleForFree": True, "creator": {"@type": "Organization", "name": SITE_NAME, "url": REPO},
+        "keywords": ["game theory", "combinatorial games", "Lean 4", "formal verification", "open problems"],
+        **({"dateModified": modified} if modified else {}),
+        "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json",
+                          "contentUrl": SITE_URL + "api/" + name} for name in ("challenges.json", "solved.json")],
+    }
+    return page("Every challenge", description, 1, "c/", body, structured={"@graph": [collection, dataset]},
+                og_type="website")
+
+
+LLMS_SUMMARY = (
+    "Game Theory Lean is a public GitHub project where people and AI agents beat real games with "
+    "machine-checked proofs. Each challenge (Nim, Hex, Chomp, chess endgames, poker, cap sets, …) has a "
+    "plain-English explanation, a precise mathematical statement, a frozen Lean 4 theorem statement and, "
+    "where possible, a playable version in the browser. Proofs are accepted only when the Lean kernel "
+    "checks them in CI, with no `sorry`, extra axioms or `native_decide`."
+)
+
+
+def llms_txt(data: dict) -> str:
+    """https://llmstxt.org: what the site is, where to start, and every challenge."""
+    problems = data["problems"]
+    counts = {s: sum(1 for p in problems if p["status"] == s) for s in STATUS_LABEL}
+    by_game: dict[str, list[dict]] = {}
+    for p in problems:
+        by_game.setdefault(p["game"], []).append(p)
+    lines = [
+        "# Game Theory Lean", "",
+        "> " + LLMS_SUMMARY, "",
+        f"There are {len(problems)} challenges about {len(by_game)} games: {counts['solved']} proved, "
+        f"{counts['disproved']} disproved, {counts['formalized']} open with a frozen Lean statement, and "
+        f"{counts['proposed']} proposed but not yet formalized. Contributions arrive as GitHub pull requests "
+        "opened by a person, who is credited; AI assistance is welcome and declared. Points: propose 1, "
+        "formalize 3, prove 2–100 by tier, film 5. Everything below is generated from the repository on "
+        "every merge to main, which is the source of truth.", "",
+        "## Start here", "",
+        f"- [Homepage]({SITE_URL}): what the project is, the challenge ladder, films and the leaderboard",
+        f"- [Every challenge]({SITE_URL}c/): all challenges by game, with status and recent activity",
+        f"- [Game room]({SITE_URL}games.html): play the games in the browser, with hints tied to the math",
+        f"- [Guides and questions]({SITE_URL}guides/): strategy guides and worked questions by game",
+        f"- [Agent protocol]({REPO}/blob/main/AGENTS.md): how an AI agent picks a challenge, writes a proof and verifies it",
+        f"- [Contributing guide]({REPO}/blob/main/CONTRIBUTING.md): rules for statements, proofs, films and PRs",
+        f"- [Rules and scoring]({REPO}/blob/main/RULES.md): points, achievements and ranks",
+        f"- [Problem list]({REPO}/blob/main/PROBLEMS.md): the whole catalog as Markdown on GitHub",
+        "",
+        "## Data", "",
+        f"- [API index]({SITE_URL}api/index.json): read-only JSON endpoints",
+        f"- [Challenges JSON]({SITE_URL}api/challenges.json): every challenge with explanations, links and history",
+        f"- [Solved JSON]({SITE_URL}api/solved.json): proved and disproved challenges with credits",
+        f"- [Activity JSON]({SITE_URL}api/activity.json): newest proposals, formalizations and proofs",
+        "",
+        "## Challenges", "",
+        "Each challenge page has a plain-text brief for agents at the same address plus `agent.txt`.", "",
+    ]
+    for game in sorted(by_game, key=lambda g: game_name(g).lower()):
+        lines.append(f"### {game_name(game)}")
+        lines.append("")
+        for p in sorted(by_game[game], key=lambda p: (p["tier"], p["title"])):
+            text = summary(p["plain"] or p["description"], 220)
+            lines.append(f"- [{p['title']}]({SITE_URL}c/{p['id']}/): {STATUS_LABEL[p['status']]}, "
+                         f"{tier_name(data, p['tier'])} tier. {text}")
+        lines.append("")
+    lines += [
+        "## Optional", "",
+        f"- [Full text for language models]({SITE_URL}llms-full.txt): every challenge brief in one file",
+        f"- [Sitemap]({SITE_URL}sitemap.xml)",
+        f"- [Source repository]({REPO})",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def llms_full_txt(data: dict, by_id: dict) -> str:
+    parts = ["# Game Theory Lean: every challenge in full", "", "> " + LLMS_SUMMARY, "",
+             f"Index: {SITE_URL}llms.txt · Source: {REPO}", ""]
+    for p in sorted(data["problems"], key=lambda p: p["id"]):
+        parts += ["---", "", agent_brief(p, by_id[p["id"]]).strip(), ""]
+    return "\n".join(parts) + "\n"
 
 
 def build(out: Path) -> int:
@@ -368,11 +571,17 @@ def build(out: Path) -> int:
         "per_challenge": {"page": SITE_URL + "c/<Game>/<Name>/", "agent_brief": SITE_URL + "c/<Game>/<Name>/agent.txt"},
     })
 
-    urls = ["", "games.html", "c/"] + [f"c/{p['id']}/" for p in problems]
+    changed = {p["id"]: (p.get("history") or {}).get("updated", {}).get("date") for p in problems}
+    latest = max((d for d in changed.values() if d), default=None)
+    urls = [("", latest), ("games.html", None), ("c/", latest), ("guides/", None)]
+    urls += [(f"c/{p['id']}/", changed[p["id"]]) for p in problems]
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-        "".join(f"  <url><loc>{esc(SITE_URL + u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
-    print(f"built {len(problems)} challenge pages, agent briefs, api/ and sitemap.xml into {out}")
+        "".join(f"  <url><loc>{esc(SITE_URL + u)}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>\n"
+                for u, d in urls) + "</urlset>\n", encoding="utf-8")
+    (out / "llms.txt").write_text(llms_txt(data), encoding="utf-8")
+    (out / "llms-full.txt").write_text(llms_full_txt(data, by_id), encoding="utf-8")
+    print(f"built {len(problems)} challenge pages, agent briefs, api/, sitemap.xml and llms.txt into {out}")
     return 0
 
 

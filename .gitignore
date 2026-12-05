@@ -14,3 +14,5 @@ site/c/
 site/api/
 site/catalog/
 site/sitemap.xml
+site/llms.txt
+site/llms-full.txt

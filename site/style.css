@@ -1984,3 +1984,31 @@ main.section summary {
   flex-wrap: wrap;
   gap: 16px;
 }
+
+/* Questions people ask (homepage FAQ). */
+.faq-list {
+  display: grid;
+  gap: 12px;
+  max-width: 900px;
+}
+.faq-item {
+  padding: 16px 20px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: var(--paper-card);
+}
+.faq-item summary {
+  cursor: pointer;
+  list-style-position: outside;
+}
+.faq-item summary h3 {
+  display: inline;
+  font-size: var(--sz-lead);
+}
+.faq-item p {
+  margin: 10px 0 0;
+  max-width: 72ch;
+}
+.challenge-index-static ul {
+  columns: 2 22rem;
+}
