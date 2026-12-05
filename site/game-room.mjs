@@ -604,6 +604,7 @@ select.addEventListener("change", () => {
   if (setup?.opener) document.querySelector('input[name="gob-opener"][value="computer"]').checked = true;
   setup = undefined;
   roomIntro.textContent = defaultIntro;
+  $("room-about").hidden = true;
   url.searchParams.delete("challenge");
   url.searchParams.set("game", select.value);
   if (location.protocol !== "file:") window.history.replaceState(null, "", url);
@@ -627,12 +628,10 @@ if (params.has("challenge")) {
     const preset = presets[params.get("challenge")];
     if (!games.has(requested) || preset?.game !== requested) throw new Error("Unknown position");
     setup = preset;
-    roomIntro.textContent = setup.prompt + " ";
-    const about = document.createElement("a");
-    about.className = "textlink";
-    about.href = `c/${params.get("challenge")}/index.html`;
-    about.textContent = "About this challenge →";
-    roomIntro.append(about);
+    roomIntro.textContent = setup.prompt;
+    const about = $("room-about");
+    about.querySelector("a").href = `c/${params.get("challenge")}/index.html`;
+    about.hidden = false;
     if (setup.opener) document.querySelector(`input[name="gob-opener"][value="${setup.opener}"]`).checked = true;
   } catch {
     roomIntro.textContent = "This challenge position is unavailable. Choose a game below to play a standard match.";
