@@ -1,0 +1,21 @@
+{
+  "id": "third-party-retaliation-suppression-characterization",
+  "title": "Characterization of universal third-party suppression of truthful challenging in n-player elimination games",
+  "statement": "Let $n \\ge 4$, let $1 \\le k \\le n - 2$ be an integer, and let $c, c_r \\gt 0$ be real numbers. Consider the finite three-stage perfect-information game $\\mathcal{R}(n, k, c, c_r)$ among players $\\{0, 1, \\dots, n - 1\\}$ (claimant $P_0$, designated checker $P_1$, and bystanders $P_2, \\dots, P_{n-1}$):\n\n1. Stage 1 (Certain-bluff challenge): $P_1$ observes a known false claim by $P_0$ and chooses either Challenge (removing $P_0$, leaving active set $A_1 = \\{1, \\dots, n - 1\\}$) or Pass (leaving active set $A_1 = \\{0, 1, \\dots, n - 1\\}$).\n2. Stage 2 (Sequential third-party intervention): For $i = 2, 3, \\dots, n - 1$ in order, if $i$ belongs to the current active set $A$, player $i$ chooses either Pass (cost $0$, leaving $A$ unchanged) or Attack $t$ for any $t \\in A \\setminus \\{i\\}$ (cost $c_r$ paid by $i$, removing $t$ from $A$).\n3. Stage 3 (Checker's follow-up attacks): If $1 \\in A$, player $1$ chooses an integer $j \\in \\{0, 1, \\dots, \\min(k, |A| - 1)\\}$ and a subset $T \\subseteq A \\setminus \\{1\\}$ of size $j$ to remove at cost $j c$ paid by $P_1$, leaving final survivor set $A_{\\mathrm{fin}} = A \\setminus T$. If $1 \\notin A$, then $A_{\\mathrm{fin}} = A$.\n4. Payoffs: Each survivor $i \\in A_{\\mathrm{fin}}$ receives equal prize share $\\frac{1}{|A_{\\mathrm{fin}}|}$ minus any attack costs paid by $i$; each eliminated player $i \\notin A_{\\mathrm{fin}}$ receives $0$ minus any attack costs paid by $i$.\n\nLet $\\mathrm{SPE}_1(\\mathrm{Pass})$ and $\\mathrm{SPE}_1(\\mathrm{Challenge})$ denote the sets of payoffs to player $1$ across all pure subgame-perfect equilibria of the Stage-2-and-3 subgames following Pass and Challenge, respectively. Say that $(n, k)$ admits universal pure-SPE challenge suppression if there exist real numbers $c, c_r \\gt 0$ such that every $u \\in \\mathrm{SPE}_1(\\mathrm{Pass})$ and every $v \\in \\mathrm{SPE}_1(\\mathrm{Challenge})$ satisfy $u \\gt v$.\n\nFor every integer $n \\ge 6$ and every $k \\in \\{1, \\dots, n - 2\\}$, does $(n, k)$ admit universal pure-SPE challenge suppression if and only if $k \\neq n - 3$?",
+  "why_open": "In multiplayer decentralized verification games with subsequent elimination rounds (such as Coup), catching a certain bluff shrinks the survivor pool and activates the checker's follow-up attack threat, which can induce an uninvolved third-party bystander to eliminate the checker immediately afterward. When all n - 2 bystanders move sequentially and both bystanders and the checker choose targets strategically in pure SPE, two opposing effects interact: early bystanders can be deterred by subsequent bystander-on-bystander cascades, and after a Pass an early bystander can trigger a two-for-one provocation chain by eliminating P_0 to provoke later bystanders into eliminating P_1. Exact critical-interval backward induction for n in {4, 5, 6, 7} shows that universal suppression holds for (4, 2), (5, 1), (5, 2), (5, 3), (6, 1), (6, 2), (6, 4), (7, 1), (7, 2), (7, 3), and (7, 5), while failing for (4, 1), (6, 3), and (7, 4) — singling out k = n - 3 (where the checker leaves exactly one bystander alive after a challenge) for all n >= 6. Whether this exact characterization holds for all n >= 6 is open.",
+  "references": [
+    "https://github.com/aviadr1/game-theory-lean/blob/main/docs/lefttosolve/challenge-enforced-games-open-problems.md",
+    "https://github.com/aviadr1/game-theory-lean/issues/88",
+    "https://arxiv.org/abs/2409.01681"
+  ],
+  "fields": [
+    "Game Theory & Economics",
+    "Combinatorics"
+  ],
+  "authors": [
+    "Aviad Rozenhek",
+    "Gemini 4 Neon"
+  ],
+  "year": 2026,
+  "proposer": "aviadr1"
+}

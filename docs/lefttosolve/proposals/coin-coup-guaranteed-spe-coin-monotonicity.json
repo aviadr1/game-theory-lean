@@ -1,0 +1,20 @@
+{
+  "id": "coin-coup-guaranteed-spe-coin-monotonicity",
+  "title": "Wealth monotonicity of guaranteed subgame-perfect wins in n-player Coin-Coup",
+  "statement": "Let $n \\ge 3$ and $1 \\le \\kappa \\le C_{\\max}$ be integers. Consider the finite deterministic turn-based $n$-player elimination game $\\mathcal{E}(n, \\kappa, C_{\\max})$ whose states are triples $s = (A, c, i)$ with nonempty living-player set $A \\subseteq \\{0, \\dots, n - 1\\}$, coin vector $c : \\{0, \\dots, n - 1\\} \\to \\{0, \\dots, C_{\\max}\\}$, and active player $i \\in A$. States with $|A| = 1$ are terminal, with the unique survivor winning. At any state $s = (A, c, i)$ with $|A| \\ge 2$, the legal moves for player $i$ are:\n\n1. Income (legal iff $c(i) \\lt C_{\\max}$): increment $c(i)$ by $1$ and advance the turn to the next element of $A$ in cyclic order modulo $n$.\n2. Coup $j$ for any $j \\in A \\setminus \\{i\\}$ (legal iff $c(i) \\ge \\kappa$): decrement $c(i)$ by $\\kappa$, remove $j$ from $A$, and advance the turn to the next element of $A \\setminus \\{j\\}$ after $i$ in cyclic order modulo $n$.\n\nBecause every Coup removes a player and at most $n C_{\\max}$ consecutive Income moves can occur, the game tree is finite and acyclic. Define recursively the set $W(s) \\subseteq A$ of terminal winners achievable in pure subgame-perfect equilibria (SPE) from state $s$: if $|A| = 1$, then $W(s) = A$; if $|A| \\ge 2$, then $w \\in W(s)$ if and only if there exists a legal move $m_0$ at $s$ with $w \\in W(\\mathrm{step}(s, m_0))$ such that for every legal move $m'$ at $s$, there exists $w' \\in W(\\mathrm{step}(s, m'))$ satisfying $(w' = i \\implies w = i)$.\n\nFor any state $s = (A, c, i)$ and any player $p \\in A$ with $c(p) \\lt C_{\\max}$, let $s + e_p$ denote the identical state except that player $p$'s coin count is increased from $c(p)$ to $c(p) + 1$.\n\nMust it hold for every $n \\ge 3$, every $1 \\le \\kappa \\le C_{\\max}$, every state $s = (A, c, i)$ with $|A| \\ge 3$, and every $p \\in A$ with $c(p) \\lt C_{\\max}$ that if $W(s) = \\{p\\}$ (player $p$ wins in every pure SPE from $s$), then $W(s + e_p) = \\{p\\}$?",
+  "why_open": "In multiplayer elimination games with a mandatory attack cap (such as deterministic n-player Coin-Coup, where the 10-coin rule forces an attack that depletes coins), extra wealth can be a strict liability. Exact backward induction for n = 3, kappa = 7, C_max = 10 exhibits 196 violations of best-case pure-SPE monotonicity (for instance, from (0, 0, 3) to (0, 0, 4), player 2's best pure-SPE win collapses from 1 to 0) and 303 violations of canonical uniform-tie-breaking symmetric-SPE monotonicity (for instance, from (6, 6, 6) to (6, 7, 6), player 1's win probability drops from 1/2 to 0). Yet exhaustive computation across over 2,500 guaranteed-win transitions for n = 3 (1 <= kappa <= 7, kappa <= C_max <= kappa + 5) and n = 4 (kappa in {1, 2}, kappa <= C_max <= 7) finds zero counterexamples to worst-case pure-SPE coin monotonicity. Naive induction on n fails because intermediate (n - 1)-player subgames have non-unique SPEs and non-monotone best-case payoffs.",
+  "references": [
+    "https://github.com/aviadr1/game-theory-lean/blob/main/docs/lefttosolve/challenge-enforced-games-open-problems.md",
+    "https://arxiv.org/abs/2409.01681"
+  ],
+  "fields": [
+    "Game Theory & Economics",
+    "Combinatorics"
+  ],
+  "authors": [
+    "Aviad Rozenhek",
+    "Gemini 4 Neon"
+  ],
+  "year": 2026,
+  "proposer": "aviadr1"
+}
