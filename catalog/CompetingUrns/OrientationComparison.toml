@@ -1,0 +1,15 @@
+title = "Lift graph orientation inequalities to weighted urn assignments"
+category = "combinatorics"
+tier = 3
+status = "formalized"
+literature = "known"
+math_only = true
+statement_track = "mathlib"
+references = ["https://arxiv.org/abs/1001.0610", "https://arxiv.org/abs/2509.06273"]
+needs = []
+solved_by = []
+ai_assisted = "Formalized with OpenAI Codex."
+purpose = "Reduce a two-copy urn inequality to one comparison per labeled graph."
+plain = "If a comparison holds for every way of pairing destinations, does it survive arbitrary independent ball-specific assignment weights?"
+math = "For every pair of count tests F and G, a weighted orientation-sum inequality on each endpoint graph implies the corresponding inequality for two assignments under a product occupancy tilt."
+description = "Sort the two destinations of each ball and orient only the edges with distinct endpoints. Both copies together contribute the same nonnegative product of assignment weights throughout each fiber, even at zero probabilities."
