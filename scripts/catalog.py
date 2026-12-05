@@ -59,7 +59,8 @@ REQUIRED = {
     "references": list, "needs": list, "solved_by": list, "ai_assisted": str, "description": str,
 }
 OPTIONAL = {"purpose": str, "proposed_by": list, "formalized_by": list, "videos": list,
-            "play": str, "plain": str, "math": str, "setup": dict, "math_only": bool}
+            "play": str, "plain": str, "math": str, "setup": dict, "math_only": bool,
+            "statement_track": str, "proof_track": str}
 # Guide fields: `play` names the game that plays the challenge (a game-room id, opened at
 # games.html?game=<id>, or a homepage anchor such as index.html#lab); `plain` explains it
 # for a newcomer; `math` states it precisely. (`purpose`, what a player learns, is checked
@@ -140,6 +141,45 @@ ID_RE = re.compile(r"^[A-Z][A-Za-z0-9]*/[A-Z][A-Za-z0-9]*$")
 HANDLE_RE = re.compile(r"^[A-Za-z0-9-]+$")
 
 
+def research_directory() -> dict:
+    path = ROOT / "docs/research/programs.toml"
+    if not path.exists():
+        return {"theory_topics": [], "programs": {}}
+    with path.open("rb") as source:
+        return tomllib.load(source)
+
+
+def research_errors(directory: dict, ids: set[str]) -> list[str]:
+    errors = [f"unknown directory field: {k}" for k in directory.keys() - {"theory_topics", "programs"}]
+    topics = directory.get("theory_topics", [])
+    known_topics = {pid.split("/")[0] for pid in ids}
+    if not isinstance(topics, list) or not all(isinstance(t, str) and t in known_topics for t in topics):
+        errors.append("theory_topics must list existing catalog prefixes")
+    elif len(topics) != len(set(topics)):
+        errors.append("duplicate theory topic")
+    programs = directory.get("programs", {})
+    if not isinstance(programs, dict):
+        return errors + ["programs must be a table"]
+    for slug, program in programs.items():
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or not isinstance(program, dict):
+            errors.append(f"invalid program {slug!r}")
+            continue
+        errors.extend(f"{slug} has unknown field: {k}" for k in program.keys() - {"title", "description", "guide", "results"})
+        if not all(isinstance(program.get(k), str) and program[k].strip() for k in ("title", "description")):
+            errors.append(f"{slug} needs a title and description")
+        results = program.get("results")
+        if not isinstance(results, list) or not results or not all(isinstance(r, str) and r in ids for r in results):
+            errors.append(f"{slug} needs an ordered list of existing result IDs")
+        elif len(results) != len(set(results)):
+            errors.append(f"{slug} repeats a result")
+        if "guide" in program:
+            guide = program["guide"]
+            if (not isinstance(guide, str) or not guide.startswith("docs/") or ".." in Path(guide).parts
+                    or not guide.endswith(".md") or not (ROOT / guide).is_file()):
+                errors.append(f"{slug} needs a guide under docs/")
+    return errors
+
+
 def load() -> list[dict]:
     entries = []
     for path in sorted(CATALOG.rglob("*.toml"), key=lambda p: p.relative_to(CATALOG).as_posix()):
@@ -151,12 +191,21 @@ def load() -> list[dict]:
     return entries
 
 
-def lean_module(kind: str, pid: str) -> str:
-    return f"{kind}.{pid.replace('/', '.')}"
+MATHLIB_PROJECT = "tools/mathlib"
 
 
-def lean_file(kind: str, pid: str) -> Path:
-    return ROOT / kind / f"{pid}.lean"
+def track(kind: str, entry: dict) -> str:
+    statement = entry.get("statement_track", "core")
+    return statement if kind == "Problems" else entry.get("proof_track", statement)
+
+
+def source_path(kind: str, entry: dict) -> str:
+    prefix = f"{MATHLIB_PROJECT}/Mathlib" if track(kind, entry) == "mathlib" else ""
+    return f"{prefix}{kind}/{entry['id']}.lean"
+
+
+def lean_module(kind: str, entry: dict) -> str:
+    return source_path(kind, entry).removeprefix(MATHLIB_PROJECT + "/").removesuffix(".lean").replace("/", ".")
 
 
 def art_file(pid: str) -> Path:
@@ -211,6 +260,11 @@ def validate(entries: list[dict]) -> list[str]:
         for key, typ in OPTIONAL.items():
             if key in e and not isinstance(e[key], typ):
                 errors.append(f"{where}: field `{key}` must be {typ.__name__}")
+        for kind in ("Problems", "Solutions"):
+            if track(kind, e) not in ("core", "mathlib"):
+                errors.append(f"{where}: unknown {kind} dependency track")
+        if track("Problems", e) == "mathlib" and track("Solutions", e) == "core":
+            errors.append(f"{where}: a Mathlib statement requires a Mathlib proof")
         math_only = e.get("math_only") is True
         if math_only and ("play" in e or "setup" in e):
             errors.append(f"{where}: math_only entries omit play and setup")
@@ -262,8 +316,8 @@ def validate(entries: list[dict]) -> list[str]:
                 if not isinstance(h, str) or not HANDLE_RE.match(h):
                     errors.append(f"{where}: videos[{i}].by entries are GitHub handles (got {h!r})")
 
-        has_problem = lean_file("Problems", pid).exists()
-        has_solution = lean_file("Solutions", pid).exists()
+        has_problem = (ROOT / source_path("Problems", e)).exists()
+        has_solution = (ROOT / source_path("Solutions", e)).exists()
         status = e["status"]
         if status == "proposed" and has_problem:
             errors.append(f"{where}: status is 'proposed' but Problems/{pid}.lean exists; use 'formalized'")
@@ -277,16 +331,16 @@ def validate(entries: list[dict]) -> list[str]:
         elif has_solution:
             errors.append(f"{where}: Solutions/{pid}.lean exists; set status to 'solved' or 'disproved'")
         if has_problem:
-            text = lean_file("Problems", pid).read_text(encoding="utf-8")
-            if f"namespace {lean_module('Problems', pid)}" not in text or "def statement : Prop" not in text:
+            text = (ROOT / source_path("Problems", e)).read_text(encoding="utf-8")
+            if f"namespace {lean_module('Problems', e)}" not in text or "def statement : Prop" not in text:
                 errors.append(f"Problems/{pid}.lean: must define `def statement : Prop` "
-                              f"in `namespace {lean_module('Problems', pid)}`")
+                              f"in `namespace {lean_module('Problems', e)}`")
         if has_solution:
-            text = lean_file("Solutions", pid).read_text(encoding="utf-8")
+            text = (ROOT / source_path("Solutions", e)).read_text(encoding="utf-8")
             decl = "disproof" if status == "disproved" else "proof"
-            if f"namespace {lean_module('Solutions', pid)}" not in text or f"theorem {decl} " not in text:
+            if f"namespace {lean_module('Solutions', e)}" not in text or f"theorem {decl} " not in text:
                 errors.append(f"Solutions/{pid}.lean: must prove `theorem {decl}` "
-                              f"in `namespace {lean_module('Solutions', pid)}`")
+                              f"in `namespace {lean_module('Solutions', e)}`")
 
         if art_file(pid).exists():
             errors += validate_art(art_file(pid))
@@ -300,16 +354,18 @@ def validate(entries: list[dict]) -> list[str]:
         if pid not in known:
             errors.append(f"catalog/{pid}.svg: art without a catalog entry (catalog/{pid}.toml)")
     for kind in ("Problems", "Solutions"):
-        for path in sorted((ROOT / kind).rglob("*.lean")):
-            pid = path.relative_to(ROOT / kind).with_suffix("").as_posix()
-            if pid not in known:
-                errors.append(f"{kind}/{pid}.lean has no catalog entry catalog/{pid}.toml")
+        expected = {source_path(kind, e) for e in entries}
+        for directory in (ROOT / kind, ROOT / MATHLIB_PROJECT / ("Mathlib" + kind)):
+            for path in sorted(directory.rglob("*.lean")):
+                if path.relative_to(ROOT).as_posix() not in expected:
+                    errors.append(f"{path.relative_to(ROOT)} has no catalog entry on this track")
+    errors.extend(research_errors(research_directory(), known))
     return errors
 
 
 # ---------------------------------------------------------------- generators
 
-def gen_verify(entries: list[dict]) -> str:
+def gen_verify(entries: list[dict], project: str = "core") -> str:
     lines = [
         "/-",
         "AUTO-GENERATED by `python3 scripts/catalog.py generate` — do not edit by hand.",
@@ -322,17 +378,19 @@ def gen_verify(entries: list[dict]) -> str:
     ]
     formal = [e for e in entries if e["status"] != "proposed"]
     solved = [e for e in formal if e["status"] in ("solved", "disproved")]
-    lines += [f"import {lean_module('Problems', e['id'])}" for e in formal]
-    lines += [f"import {lean_module('Solutions', e['id'])}" for e in solved]
+    formal = [e for e in formal if track("Problems", e) == project]
+    solved = [e for e in solved if track("Solutions", e) == project]
+    lines += [f"import {lean_module('Problems', e)}" for e in formal]
+    lines += [f"import {lean_module('Solutions', e)}" for e in solved]
     lines.append("")
     lines.append("-- Open statements: well-formed `Prop`s, no `sorry`, no extra axioms.")
     for e in formal:
-        lines.append(f"#audit_statement {lean_module('Problems', e['id'])}.statement")
+        lines.append(f"#audit_statement {lean_module('Problems', e)}.statement")
     lines.append("")
     lines.append("-- Solutions: exactly the frozen statement, standard axioms only.")
     for e in solved:
-        p = lean_module("Problems", e["id"]) + ".statement"
-        s = lean_module("Solutions", e["id"])
+        p = lean_module("Problems", e) + ".statement"
+        s = lean_module("Solutions", e)
         if e["status"] == "solved":
             lines.append(f"#audit_solution {s}.proof proves {p}")
         else:
@@ -344,17 +402,21 @@ def md_escape(s: str) -> str:
     return s.replace("|", "\\|")
 
 
-def game_shelf(entries: list[dict]) -> list[dict]:
+def game_shelf(entries: list[dict], *, theories: bool = False) -> list[dict]:
     """Per-game progress: how many of its problems are settled, open and proposed."""
-    games: dict[str, dict] = {}
+    theory_topics = set(research_directory().get("theory_topics", []))
+    shelves: dict[str, dict] = {}
+    key = "topic" if theories else "game"
     for e in entries:
-        g = games.setdefault(e["id"].split("/")[0], {"game": e["id"].split("/")[0], "total": 0,
-                                                     "settled": 0, "open": 0, "proposed": 0})
+        topic = e["id"].split("/")[0]
+        if (topic in theory_topics) != theories:
+            continue
+        g = shelves.setdefault(topic, {key: topic, "total": 0, "settled": 0, "open": 0, "proposed": 0})
         g["total"] += 1
         g["settled"] += e["status"] in ("solved", "disproved")
         g["open"] += e["status"] == "formalized"
         g["proposed"] += e["status"] == "proposed"
-    return sorted(games.values(), key=lambda g: (-g["settled"] / g["total"], -g["total"], g["game"]))
+    return sorted(shelves.values(), key=lambda g: (-g["settled"] / g["total"], -g["total"], g[key]))
 
 
 def progress_bar(done: int, total: int, width: int = 10) -> str:
@@ -389,6 +451,12 @@ def gen_problems_md(entries: list[dict]) -> str:
     for g in game_shelf(entries):
         out.append(f"| {g['game']} | `{progress_bar(g['settled'], g['total'])}` | "
                    f"{g['settled']} | {g['open']} | {g['proposed']} |")
+    if theory_shelf := game_shelf(entries, theories=True):
+        out.extend(["", "## Theory topics", "", "| Topic | Settled | Open | Proposed |",
+                    "| --- | ---: | ---: | ---: |"])
+        for t in theory_shelf:
+            out.append(f"| {t['topic']} | {t['settled']} | {t['open']} | {t['proposed']} |")
+        out.extend(["", f"[Research programs]({SITE}programs/)"])
     out.append("")
     for tier, tname in TIERS.items():
         rows = [e for e in entries if e["tier"] == tier]
@@ -402,9 +470,9 @@ def gen_problems_md(entries: list[dict]) -> str:
             if art_file(e["id"]).exists():
                 link = f'<img src="catalog/{e["id"]}.svg" width="56" height="56" alt="" align="left"> ' + link
             if e["status"] != "proposed":
-                link += f" · [statement](Problems/{e['id']}.lean)"
+                link += f" · [statement]({source_path('Problems', e)})"
             if e["status"] in ("solved", "disproved"):
-                link += f" · [proof](Solutions/{e['id']}.lean)"
+                link += f" · [proof]({source_path('Solutions', e)})"
             who = ", ".join(f"@{h}" for h in e["solved_by"])
             if e["ai_assisted"]:
                 who += f" (with {md_escape(e['ai_assisted'])})"
@@ -441,6 +509,7 @@ def gen_problems_md(entries: list[dict]) -> str:
 
 def score(entries: list[dict]) -> list[dict]:
     """Leaderboard: points and achievements per GitHub handle (see RULES.md)."""
+    theory_topics = set(research_directory().get("theory_topics", []))
     players: dict[str, dict] = {}
 
     def p(h: str) -> dict:
@@ -464,8 +533,9 @@ def score(entries: list[dict]) -> list[dict]:
                 q["points"] += POINTS_SOLVE[e["tier"]]; q["solved"] += 1
                 q["_tiers"].add(e["tier"]); q["_cats"].add(e["category"])
                 q["_roles"].setdefault(pid, set()).add("solve")
-                q["_games"].setdefault(pid.split("/")[0], 0)
-                q["_games"][pid.split("/")[0]] += 1
+                topic = pid.split("/")[0]
+                if topic not in theory_topics:
+                    q["_games"][topic] = q["_games"].get(topic, 0) + 1
                 if e["category"] == "imperfect-information":
                     q["_open_cats"] += 1
                 if e["literature"] == "open":
@@ -486,7 +556,7 @@ def score(entries: list[dict]) -> list[dict]:
     # a game's board is cleared when all its formalized problems (≥ 2) are settled
     games: dict[str, list[dict]] = {}
     for e in entries:
-        if e["status"] != "proposed":
+        if e["status"] != "proposed" and e["id"].split("/")[0] not in theory_topics:
             games.setdefault(e["id"].split("/")[0], []).append(e)
     for g, es in games.items():
         if len(es) >= 2 and all(e["status"] in ("solved", "disproved") for e in es):
@@ -499,7 +569,7 @@ def score(entries: list[dict]) -> list[dict]:
             q["achievements"].add("bluff-master")
         if any(n >= 3 for n in q["_games"].values()):
             q["achievements"].add("hat-trick")
-        if len({pid.split("/")[0] for pid in q["_roles"]}) >= 5:
+        if len({pid.split("/")[0] for pid in q["_roles"]} - theory_topics) >= 5:
             q["achievements"].add("game-hopper")
         if q["proposed"] >= 5:
             q["achievements"].add("scout")
@@ -557,7 +627,7 @@ def history() -> dict:
 
     def walk(*extra: str):
         lines = git_lines("log", "--first-parent", "-m", "--name-only", "--format=@@%H|%cI|%s",
-                          *extra, "HEAD", "--", *STAGES) or []
+                          *extra, "HEAD", "--", *STAGES, f"{MATHLIB_PROJECT}/MathlibProblems", f"{MATHLIB_PROJECT}/MathlibSolutions") or []
         commit = None
         for line in lines:
             if line.startswith("@@"):
@@ -565,7 +635,7 @@ def history() -> dict:
                 pr = re.search(r"#(\d+)", subject)
                 commit = {"date": date[:10], "time": date, "commit": sha[:12], "pr": int(pr[1]) if pr else None}
             elif line and commit:
-                top, _, rest = line.partition("/")
+                top, _, rest = line.removeprefix(f"{MATHLIB_PROJECT}/Mathlib").partition("/")
                 if top in STAGES and rest.endswith(STAGES[top][1]):
                     yield rest[: -len(STAGES[top][1])], STAGES[top][0], commit
 
@@ -600,7 +670,12 @@ def youtube_id(href: str) -> str | None:
 
 
 def gen_site_json(entries: list[dict]) -> str:
+    research = research_directory()
+    programs = research.get("programs", {})
+    theories = set(research.get("theory_topics", []))
     problems = [{
+        "topic_kind": "theory" if e["id"].split("/")[0] in theories else "game",
+        "programs": [slug for slug, program in programs.items() if e["id"] in program["results"]],
         "id": e["id"], "game": e["id"].split("/")[0], "title": e["title"],
         "category": e["category"], "tier": e["tier"], "status": e["status"],
         "literature": e["literature"], "description": e["description"].strip(),
@@ -610,6 +685,7 @@ def gen_site_json(entries: list[dict]) -> str:
         "ai_assisted": e["ai_assisted"], "videos": [{**v, "youtube_id": youtube_id(v["url"])} for v in e.get("videos", [])],
         "points": POINTS_SOLVE[e["tier"]],
         "art": f"catalog/{e['id']}.svg" if art_file(e["id"]).exists() else None,
+        **{k: e[k] for k in ("statement_track", "proof_track") if k in e},
         **({"math_only": True} if e.get("math_only") else {}),
         "play": play_url(e),
         "plain": e.get("plain", "").strip(),
@@ -628,6 +704,8 @@ def gen_site_json(entries: list[dict]) -> str:
             "ranks": [{"points": f, "name": n} for f, n in RANKS],
         },
         "games": game_shelf(entries),
+        "theories": game_shelf(entries, theories=True),
+        "programs": programs,
         "tiers": {str(k): v for k, v in TIERS.items()},
         "categories": CATEGORIES,
     }
@@ -637,6 +715,7 @@ def gen_site_json(entries: list[dict]) -> str:
 # Committed outputs: read on GitHub or by Lean, so `check` insists they are up to date.
 GENERATED = {
     "Verify.lean": gen_verify,
+    f"{MATHLIB_PROJECT}/MathlibVerify.lean": lambda entries: gen_verify(entries, "mathlib"),
     "PROBLEMS.md": gen_problems_md,
 }
 # Built outputs: written by `generate` for local previews and by the Pages build, never

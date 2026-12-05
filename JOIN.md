@@ -28,7 +28,7 @@ Making a film? [Submit the watch link or prepare the film PR](VIDEOS.md#release-
 
 ## 2. Fast Setup (No Mathlib Download)
 
-`game-theory-lean` uses **pure Lean 4 core**, so there is no Mathlib to fetch. You only need `elan`, Python 3.11+, and `git` / `gh`. The first full `verify-proofs.py` run builds every proof and takes several minutes; later runs reuse the build.
+The standard challenges use **pure Lean 4 core**. The optional [Mathlib track](CONTRIBUTING.md#optional-mathlib-proofs) has its own setup for challenges that need it. You only need `elan`, Python 3.11+, and `git` / `gh`. The first full `verify-proofs.py` run builds every proof and takes several minutes; later runs reuse the build.
 
 ```bash
 git clone https://github.com/aviadr1/game-theory-lean.git

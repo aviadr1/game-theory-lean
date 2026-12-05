@@ -1,0 +1,14 @@
+theory_topics = ["ClaimVerification", "DeckResampling", "EliminationContest"]
+
+[programs.challenge-enforced-games]
+title = "Challenge-enforced games"
+description = "How do private evidence, challenge order, and elimination risk change the incentive to bluff? Follow the questions from finite decks to dynamic play."
+guide = "docs/lefttosolve/challenge-enforced-games-open-problems.md"
+results = [
+  "ClaimVerification/BlockCountMonotonicity",
+  "ClaimVerification/FiniteDeckChallengePriority",
+  "ClaimVerification/ProtocolBluffInfimum",
+  "EliminationContest/HoardUntilForced",
+  "DeckResampling/PatientLimitValue",
+  "Coup/HistoryDependentTells",
+]

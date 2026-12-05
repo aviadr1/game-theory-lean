@@ -7,6 +7,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -67,10 +68,39 @@ class BuildSiteTests(unittest.TestCase):
         self.assertEqual({s["id"] for s in solved},
                          {e["id"] for e in self.entries if e["status"] in ("solved", "disproved")})
         for s in solved:
-            self.assertTrue((ROOT / "Solutions" / f"{s['id']}.lean").exists())
+            self.assertTrue((ROOT / s["solution"].removeprefix(catalog.REPOSITORY + "/blob/main/")).exists())
         index = json.loads((self.out / "api" / "index.json").read_text(encoding="utf-8"))
         for url in index["endpoints"].values():
             self.assertTrue((self.out / url.removeprefix(catalog.SITE)).exists(), url)
+
+    def test_dependency_links_in_pages_briefs_and_api(self):
+        upstream, downstream = [e["id"] for e in self.entries if e["status"] == "solved"][:2]
+        with tempfile.TemporaryDirectory() as tmp, patch.object(
+            build_site.proof_dependencies, "extract", return_value={downstream: [upstream], upstream: []}
+        ):
+            out = Path(tmp)
+            self.assertEqual(build_site.build(out, with_dependencies=True), 0)
+            for name in ("challenges", "solved"):
+                rows = {r["id"]: r for r in json.loads((out / "api" / f"{name}.json").read_text())[name]}
+                self.assertEqual(rows[upstream]["used_by"], [downstream])
+                self.assertEqual(rows[downstream]["uses"], [upstream])
+            for pid, related, label in ((upstream, downstream, "Used by"), (downstream, upstream, "Uses")):
+                folder = out / "c" / pid
+                self.assertIn(f'<h2>{label}</h2>', (folder / "index.html").read_text())
+                self.assertIn(f'href="../../../c/{related}/"', (folder / "index.html").read_text())
+                self.assertIn(f"## {label}\n- {related}", (folder / "agent.txt").read_text())
+
+    def test_program_routes_and_backlinks(self):
+        programs = json.loads((self.out / "api/programs.json").read_text())["programs"]
+        index = (self.out / "programs/index.html").read_text()
+        for slug, program in programs.items():
+            self.assertIn(f'id="{slug}"', index)
+            links = [f'href="../c/{pid}/"' for pid in program["results"]]
+            section = index.split(f'id="{slug}"', 1)[1].split("</section>", 1)[0]
+            self.assertEqual([section.index(link) for link in links], sorted(section.index(link) for link in links))
+            for pid in program["results"]:
+                self.assertIn(f'programs/#{slug}', (self.out / "c" / pid / "agent.txt").read_text())
+                self.assertIn(f'programs/#{slug}', (self.out / "c" / pid / "index.html").read_text())
 
     def test_llms_txt_indexes_every_challenge(self):
         llms = (self.out / "llms.txt").read_text(encoding="utf-8")

@@ -25,8 +25,11 @@ ROOT = Path(__file__).resolve().parents[1]
 LIBRARIES = ("GameTheory", "Games", "Problems", "Solutions")
 AGGREGATOR_MODULES = frozenset({"GameTheory", "Games", "Verify"})
 
-CATALOG_INPUT_PREFIXES = ("catalog/", "Problems/", "Solutions/", "tests/")
+CATALOG_INPUT_PREFIXES = ("catalog/", "Problems/", "Solutions/", "tests/",
+                          "tools/mathlib/MathlibProblems/", "tools/mathlib/MathlibSolutions/")
 CATALOG_INPUT_FILES = frozenset({
+    "docs/research/programs.toml",
+    "tools/mathlib/MathlibVerify.lean",
     "PROBLEMS.md",
     "Verify.lean",
     "scripts/catalog.py",
@@ -524,7 +527,7 @@ def plan_ci(
 
     # Statement-freeze only applies to pull requests touching Problems/ (or fallback).
     statement_freeze = event_name == "pull_request" and (
-        fallback or any(f.startswith("Problems/") for f in files)
+        fallback or any(f.startswith(("Problems/", "tools/mathlib/MathlibProblems/")) for f in files)
     )
 
     catalog = full_checkpoint or any(

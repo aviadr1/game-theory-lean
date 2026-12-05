@@ -30,6 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalog  # noqa: E402
+import proof_dependencies  # noqa: E402
 
 SITE_URL = catalog.SITE.rstrip("/") + "/"
 REPO = catalog.REPOSITORY
@@ -37,7 +38,7 @@ STATUS_LABEL = {"proposed": "Proposed", "formalized": "Open", "solved": "Proved"
 NEXT_STEP = {
     "proposed": ("Formalize it", "Write the Lean statement: a `def statement : Prop` that says exactly what the "
                  "challenge claims. Formalizing earns {formalize} points."),
-    "formalized": ("Prove it", "The statement is frozen. Prove it (or its negation) in `Solutions/{id}.lean`; the "
+    "formalized": ("Prove it", "The statement is frozen. Prove it (or its negation) in `{solution}`; the "
                    "Lean kernel is the referee. A proof earns {solve} points."),
     "solved": ("Golf it or make a video", "It's proved. Make the proof shorter or faster, or make a short video that "
                "explains the idea. A video earns {video} points."),
@@ -170,8 +171,10 @@ def people(handles: list[str]) -> str:
 def challenge_page(p: dict, entry: dict, siblings: list[dict], data: dict) -> str:
     pid, status = p["id"], p["status"]
     up = "../../../"
-    statement = read(catalog.lean_file("Problems", pid))
-    solution_path = catalog.lean_file("Solutions", pid)
+    statement_path = catalog.source_path("Problems", p)
+    statement = read(catalog.ROOT / statement_path)
+    solution_source = catalog.source_path("Solutions", p)
+    solution_path = catalog.ROOT / solution_source
     rules = data["rules"]
     parts: list[str] = []
 
@@ -186,8 +189,8 @@ def challenge_page(p: dict, entry: dict, siblings: list[dict], data: dict) -> st
           <div class="cp-actions">
             {f'<a class="btn btn-primary" href="{up}{esc(p["play"])}">▶ Play this game</a>' if p["play"] else ""}
             <a class="btn" href="{REPO}/blob/main/catalog/{esc(pid)}.toml">Catalog entry</a>
-            {f'<a class="btn" href="{REPO}/blob/main/Problems/{esc(pid)}.lean">Lean statement</a>' if statement else ""}
-            {f'<a class="btn" href="{REPO}/blob/main/Solutions/{esc(pid)}.lean">Read the proof</a>' if solution_path.exists() else ""}
+            {f'<a class="btn" href="{REPO}/blob/main/{statement_path}">Lean statement</a>' if statement else ""}
+            {f'<a class="btn" href="{REPO}/blob/main/{solution_source}">Read the proof</a>' if solution_path.exists() else ""}
           </div>
         </div>
       </section>""")
@@ -237,7 +240,7 @@ def challenge_page(p: dict, entry: dict, siblings: list[dict], data: dict) -> st
       </section>""")
 
     label, how = NEXT_STEP[status]
-    how = how.format(id=esc(pid), formalize=rules["formalize"], solve=p["points"], video=rules["video"])
+    how = how.format(solution=solution_source, formalize=rules["formalize"], solve=p["points"], video=rules["video"])
     prompt = (f"Read {REPO}/blob/main/AGENTS.md and {SITE_URL}c/{pid}/agent.txt, then help me "
               f"{label.split()[0].lower()} the challenge {pid}.")
     video_prompt = (f"Read {REPO}/blob/main/VIDEOS.md, {REPO}/blob/main/AGENTS.md, and {SITE_URL}c/{pid}/agent.txt. "
@@ -268,6 +271,16 @@ def challenge_page(p: dict, entry: dict, siblings: list[dict], data: dict) -> st
         {"".join(notes)}
       </section>""")
 
+    if p.get("programs"):
+        links = "".join(f'<li><a href="{up}programs/#{esc(slug)}">{esc(data["programs"][slug]["title"])}</a></li>'
+                        for slug in p["programs"])
+        parts.append(f'<section class="cp-card"><h2>Research programs</h2><ul class="cp-list">{links}</ul></section>')
+
+    for key, label in (("uses", "Uses"), ("used_by", "Used by")):
+        if related := p.get(key):
+            links = "".join(f'<li><a href="{up}c/{esc(pid)}/">{esc(pid)}</a></li>' for pid in related)
+            parts.append(f'<section class="cp-card"><h2>{label}</h2><ul class="cp-list">{links}</ul></section>')
+
     if siblings:
         items = "".join(f'<li><a href="{up}c/{esc(s["id"])}/index.html">{esc(s["title"])}</a> '
                         f'<span class="status {esc(s["status"])}">{STATUS_LABEL[s["status"]]}</span></li>'
@@ -297,7 +310,7 @@ def challenge_structured(p: dict, entry: dict, data: dict) -> dict:
         question["acceptedAnswer"] = {
             "@type": "Answer",
             "text": f"{verdict} in Lean 4 and checked by the Lean kernel. " + (p["plain"] or ""),
-            "url": f"{REPO}/blob/main/Solutions/{pid}.lean",
+            "url": f"{REPO}/blob/main/{catalog.source_path('Solutions', p)}",
             **({"author": [person(x) for x in entry["solved_by"]]} if entry["solved_by"] else {}),
             **({"dateCreated": h["solved"]["date"]} if "solved" in h else {}),
         }
@@ -334,7 +347,7 @@ def challenge_structured(p: dict, entry: dict, data: dict) -> dict:
     if p["status"] != "proposed":
         resource["hasPart"] = {"@type": "SoftwareSourceCode", "name": f"Lean statement of {pid}",
                                "programmingLanguage": "Lean 4", "codeRepository": REPO,
-                               "url": f"{REPO}/blob/main/Problems/{pid}.lean"}
+                               "url": f"{REPO}/blob/main/{catalog.source_path('Problems', p)}"}
     crumbs = [("Game Theory Lean", SITE_URL), ("Every challenge", SITE_URL + "c/"),
               (game, f"{SITE_URL}c/#{p['game']}"), (p["title"], url)]
     breadcrumbs = {"@type": "BreadcrumbList", "itemListElement": [
@@ -344,7 +357,8 @@ def challenge_structured(p: dict, entry: dict, data: dict) -> dict:
 
 def agent_brief(p: dict, entry: dict) -> str:
     pid = p["id"]
-    statement = read(catalog.lean_file("Problems", pid))
+    statement_path = catalog.source_path("Problems", p)
+    statement = read(catalog.ROOT / statement_path)
     lines = [
         f"# {p['title']}",
         f"challenge: {pid}",
@@ -355,20 +369,27 @@ def agent_brief(p: dict, entry: dict) -> str:
         "## In plain words", p["plain"] or entry["description"].strip(), "",
         "## The math", p["math"] or "(not written yet)", "",
     ]
+    if "mathlib" in (catalog.track("Problems", p), catalog.track("Solutions", p)):
+        lines += ["## Dependencies", "Optional Mathlib track. In tools/mathlib run `lake exe cache get` and `lake build`.", ""]
     if statement:
-        lines += ["## Frozen Lean statement (Problems/" + pid + ".lean)", "", statement.strip(), ""]
+        lines += [f"## Frozen Lean statement ({catalog.source_path('Problems', p)})", "", statement.strip(), ""]
     lines += ["## Notes", entry["description"].strip(), ""]
     if entry["references"]:
         lines += ["## References", *("- " + r for r in entry["references"]), ""]
+    if p.get("programs"):
+        lines += ["## Research programs", *(f"- {SITE_URL}programs/#{slug}" for slug in p["programs"]), ""]
+    for key, label in (("uses", "Uses"), ("used_by", "Used by")):
+        if related := p.get(key):
+            lines += [f"## {label}", *(f"- {pid}: {SITE_URL}c/{pid}/" for pid in related), ""]
     task = {
-        "proposed": f"Formalize it: add Problems/{pid}.lean with `def statement : Prop` in namespace "
-                    f"Problems.{pid.replace('/', '.')}, set status = \"formalized\", run "
+        "proposed": f"Formalize it: add {catalog.source_path('Problems', p)} with `def statement : Prop` in namespace "
+                    f"{catalog.lean_module('Problems', p)}, set status = \"formalized\", run "
                     "`python3 scripts/catalog.py generate`, and open a `[formalization] " + pid + "` PR.",
-        "formalized": f"Prove it: add Solutions/{pid}.lean with `theorem proof : statement` (or `theorem disproof : "
-                      f"¬ statement`) in namespace Solutions.{pid.replace('/', '.')}, set status and solved_by, "
+        "formalized": f"Prove it: add {catalog.source_path('Solutions', p)} with `theorem proof : statement` (or `theorem disproof : "
+                      f"¬ statement`) in namespace {catalog.lean_module('Solutions', p)}, set status and solved_by, "
                       "and open a `[solution] " + pid + "` PR.",
-        "solved": f"Golf the proof in Solutions/{pid}.lean (`[golf] {pid}`), or make a film (`[video] {pid}`).",
-        "disproved": f"Golf the disproof in Solutions/{pid}.lean (`[golf] {pid}`), or make a film (`[video] {pid}`).",
+        "solved": f"Golf the proof in {catalog.source_path('Solutions', p)} (`[golf] {pid}`), or make a film (`[video] {pid}`).",
+        "disproved": f"Golf the disproof in {catalog.source_path('Solutions', p)} (`[golf] {pid}`), or make a film (`[video] {pid}`).",
     }[p["status"]]
     lines += [
         "## Your task", task, "",
@@ -412,18 +433,35 @@ def challenge_links_html(data: dict, prefix: str = "c/") -> str:
     return f'<nav class="challenge-index-static" aria-label="Every challenge"><h3>Every challenge</h3>{groups}</nav>'
 
 
+def program_index(data: dict) -> str:
+    challenges = {p["id"]: p for p in data["problems"]}
+    sections = []
+    for slug, program in data["programs"].items():
+        items = "".join(f'<li><a href="../c/{esc(pid)}/">{esc(challenges[pid]["title"])}</a> '
+                        f'<span class="status {esc(challenges[pid]["status"])}">{STATUS_LABEL[challenges[pid]["status"]]}</span></li>'
+                        for pid in program["results"])
+        guide = program.get("guide")
+        link = f'<p><a href="{REPO}/blob/main/{esc(guide)}">Read the research guide</a></p>' if guide else ""
+        sections.append(f'<section id="{esc(slug)}" class="cp-card"><h2>{esc(program["title"])}</h2>'
+                        f'<p>{esc(program["description"])}</p>{link}<ol>{items}</ol></section>')
+    title = "Research programs"
+    body = f'<h1>{title}</h1>' + "".join(sections)
+    return page(title, "Research questions and their cataloged results in reading order.", 1, "programs/", body)
+
+
 def index_page(data: dict) -> str:
     by_game: dict[str, list[dict]] = {}
     for p in data["problems"]:
         by_game.setdefault(p["game"], []).append(p)
     counts = {s: sum(1 for p in data["problems"] if p["status"] == s) for s in STATUS_LABEL}
     sections = []
-    for game in sorted(by_game, key=lambda g: game_name(g).lower()):
+    for game in sorted(by_game, key=lambda g: (by_game[g][0]["topic_kind"] == "theory", game_name(g).lower())):
         rows = "".join(
             f'<li><a href="{esc(p["id"])}/index.html">{esc(p["title"])}</a> '
             f'<span class="status {esc(p["status"])}">{STATUS_LABEL[p["status"]]}</span></li>'
             for p in sorted(by_game[game], key=lambda p: (p["tier"], p["title"])))
-        sections.append(f'<section class="cp-card" id="{esc(game)}"><h2>{esc(game_name(game))}</h2>'
+        kind = "Theory topic · " if by_game[game][0]["topic_kind"] == "theory" else ""
+        sections.append(f'<section class="cp-card" id="{esc(game)}"><h2>{kind}{esc(game_name(game))}</h2>'
                         f'<ul class="cp-list">{rows}</ul></section>')
     feed = "".join(
         f'<li><strong>{a["stage"].capitalize()}</strong> <a href="{esc(a["id"])}/index.html">{esc(a["title"])}</a>'
@@ -433,17 +471,17 @@ def index_page(data: dict) -> str:
     body = f"""      <section class="cp-hero cp-hero-index">
         <div class="cp-hero-text">
           <h1>Every challenge</h1>
-          <p class="cp-lead">{len(data["problems"])} questions about {len(by_game)} games: {counts["solved"] + counts["disproved"]} settled,
+          <p class="cp-lead">{len(data["problems"])} questions about {len(data["games"])} games and {len(data["theories"])} theory topics: {counts["solved"] + counts["disproved"]} settled,
           {counts["formalized"]} open with a frozen Lean statement, {counts["proposed"]} waiting to be formalized.
           Each page includes the mathematical challenge and a brief for AI agents. Playable challenges also link to a game.</p>
           <div class="cp-actions"><a class="btn btn-primary" href="../games.html">▶ Game room</a>
-          <a class="btn" href="../api/index.json">JSON API</a></div>
+          <a class="btn" href="../programs/">Research programs</a><a class="btn" href="../api/index.json">JSON API</a></div>
         </div>
       </section>
       {activity}
       <div class="cp-grid">{"".join(sections)}</div>"""
-    description = (f"{len(data['problems'])} game-theory challenges about {len(by_game)} games, from Nim and Hex "
-                   "to chess and poker, each stated in Lean 4 with a playable game and plain-English explanation.")
+    description = (f"{len(data['problems'])} game-theory challenges across games and theory topics, from Nim and Hex "
+                   "to chess and poker, each linked to its statement when formalized.")
     modified = max((p.get("history") or {}).get("updated", {}).get("date", "") for p in data["problems"]) or None
     collection = {
         "@type": "CollectionPage", "@id": SITE_URL + "c/", "url": SITE_URL + "c/", "name": "Every challenge",
@@ -484,7 +522,7 @@ def llms_txt(data: dict) -> str:
     lines = [
         "# Game Theory Lean", "",
         "> " + LLMS_SUMMARY, "",
-        f"There are {len(problems)} challenges about {len(by_game)} games: {counts['solved']} proved, "
+        f"There are {len(problems)} challenges about {len(data['games'])} games and {len(data['theories'])} theory topics: {counts['solved']} proved, "
         f"{counts['disproved']} disproved, {counts['formalized']} open with a frozen Lean statement, and "
         f"{counts['proposed']} proposed but not yet formalized. Contributions arrive as GitHub pull requests "
         "opened by a person, who is credited; AI assistance is welcome and declared. Points: propose 1, "
@@ -512,7 +550,7 @@ def llms_txt(data: dict) -> str:
         "## Challenges", "",
         "Each challenge page has a plain-text brief for agents at the same address plus `agent.txt`.", "",
     ]
-    for game in sorted(by_game, key=lambda g: game_name(g).lower()):
+    for game in sorted(by_game, key=lambda g: (by_game[g][0]["topic_kind"] == "theory", game_name(g).lower())):
         lines.append(f"### {game_name(game)}")
         lines.append("")
         for p in sorted(by_game[game], key=lambda p: (p["tier"], p["title"])):
@@ -523,6 +561,7 @@ def llms_txt(data: dict) -> str:
     lines += [
         "## Optional", "",
         f"- [Full text for language models]({SITE_URL}llms-full.txt): every challenge brief in one file",
+        f"- [Research programs]({SITE_URL}programs/)",
         f"- [Sitemap]({SITE_URL}sitemap.xml)",
         f"- [Source repository]({REPO})",
         f"- [License and ownership]({REPO}/blob/main/NOTICE): Apache-2.0; each author keeps the copyright in their work",
@@ -539,15 +578,18 @@ def llms_full_txt(data: dict, by_id: dict) -> str:
     return "\n".join(parts) + "\n"
 
 
-def build(out: Path) -> int:
+def build(out: Path, *, with_dependencies: bool = False) -> int:
     entries = catalog.load()
     errors = catalog.validate(entries)
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
     data = json.loads(catalog.gen_site_json(entries))
+    if with_dependencies:
+        proof_dependencies.attach(data["problems"], proof_dependencies.extract(entries))
     for name, gen in catalog.BUILT.items():  # catalog.json, challenge-setups.json
-        (out / Path(name).relative_to("site")).write_text(gen(entries), encoding="utf-8")
+        content = json.dumps(data, ensure_ascii=False, indent=1) + "\n" if name == "site/catalog.json" else gen(entries)
+        (out / Path(name).relative_to("site")).write_text(content, encoding="utf-8")
     for svg in catalog.CATALOG.rglob("*.svg"):  # card art, at the paths catalog.json names
         target = out / "catalog" / svg.relative_to(catalog.CATALOG)
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -563,32 +605,38 @@ def build(out: Path) -> int:
         (folder / "agent.txt").write_text(agent_brief(p, by_id[p["id"]]), encoding="utf-8")
     (out / "c" / "index.html").write_text(index_page(data), encoding="utf-8")
 
+    programs = out / "programs"
+    programs.mkdir(exist_ok=True)
+    (programs / "index.html").write_text(program_index(data), encoding="utf-8")
     api = out / "api"
     api.mkdir(exist_ok=True)
     def dump(name: str, value: object):
         (api / name).write_text(json.dumps(value, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     challenges = [{**p, "page": f"{SITE_URL}c/{p['id']}/", "agent_brief": f"{SITE_URL}c/{p['id']}/agent.txt",
-                   "statement": f"{REPO}/blob/main/Problems/{p['id']}.lean" if p["status"] != "proposed" else None}
+                   "statement": f"{REPO}/blob/main/{catalog.source_path('Problems', p)}" if p["status"] != "proposed" else None}
                   for p in problems]
     dump("challenges.json", {"repository": REPO, "challenges": challenges})
     dump("solved.json", {"repository": REPO, "solved": [
-        {k: c[k] for k in ("id", "title", "status", "solved_by", "ai_assisted", "page")} |
-        {"solution": f"{REPO}/blob/main/Solutions/{c['id']}.lean", "when": (c.get("history") or {}).get("solved")}
+        {k: c[k] for k in ("id", "title", "status", "solved_by", "ai_assisted", "page", "topic_kind", "programs")} |
+        {k: c[k] for k in ("uses", "used_by") if k in c} |
+        {"solution": f"{REPO}/blob/main/{catalog.source_path('Solutions', c)}", "when": (c.get("history") or {}).get("solved")}
         for c in challenges if c["status"] in ("solved", "disproved")]})
     dump("activity.json", {"repository": REPO, "activity": data.get("activity", [])})
     dump("games.json", {"games": data["games"]})
+    dump("theories.json", {"theories": data["theories"]})
+    dump("programs.json", {"programs": data["programs"]})
     dump("index.json", {
         "about": "Read-only JSON built from the catalog on every merge to main. The repository is the source of truth.",
         "license": {"name": "Apache-2.0", "url": LICENSE_URL, "ownership": f"{REPO}/blob/main/NOTICE"},
         "repository": REPO,
         "endpoints": {name: SITE_URL + "api/" + name for name in
-                      ("challenges.json", "solved.json", "activity.json", "games.json")},
+                      ("challenges.json", "solved.json", "activity.json", "games.json", "theories.json", "programs.json")},
         "per_challenge": {"page": SITE_URL + "c/<Game>/<Name>/", "agent_brief": SITE_URL + "c/<Game>/<Name>/agent.txt"},
     })
 
     changed = {p["id"]: (p.get("history") or {}).get("updated", {}).get("date") for p in problems}
     latest = max((d for d in changed.values() if d), default=None)
-    urls = [("", latest), ("games.html", None), ("golf.html", None), ("contribute.html", None), ("c/", latest), ("guides/", None)]
+    urls = [("", latest), ("games.html", None), ("golf.html", None), ("contribute.html", None), ("c/", latest), ("programs/", None), ("guides/", None)]
     urls += [(f"c/{p['id']}/", changed[p["id"]]) for p in problems]
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -601,4 +649,9 @@ def build(out: Path) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(build(Path(sys.argv[1] if len(sys.argv) > 1 else "site")))
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("out", nargs="?", type=Path, default=Path("site"))
+    parser.add_argument("--with-dependencies", action="store_true", help="Build and index the cataloged Lean proofs")
+    args = parser.parse_args()
+    sys.exit(build(args.out, with_dependencies=args.with_dependencies))

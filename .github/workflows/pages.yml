@@ -10,7 +10,17 @@ on:
     paths: &content
       - 'site/**'
       - 'catalog/**'
-      - 'Games/**/*.md'
+      - 'Games/**'
+      - 'GameTheory/**'
+      - 'Games.lean'
+      - 'GameTheory.lean'
+      - 'lean-toolchain'
+      - 'lake*.toml'
+      - 'lake-manifest.json'
+      - 'tools/mathlib/**'
+      - 'scripts/proof-dependencies.lean'
+      - 'scripts/proof_dependencies.py'
+      - 'tests/test_proof_dependencies.py'
       - 'docs/**'
       - 'scripts/guides/**'
       - 'scripts/build_site.py'
@@ -43,8 +53,18 @@ jobs:
       - run: python -m pip install -r scripts/guides/requirements.txt
       - name: Verify Markdown and film publishing
         run: python -m unittest discover -s scripts/guides -v
+      - name: Install Lean for the proof index
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled Mathlib imports when the catalog contains optional solutions
+        if: hashFiles('tools/mathlib/MathlibSolutions/**/*.lean') != ''
+        working-directory: tools/mathlib
+        run: lake exe cache get
+      - name: Test proof-term indexing
+        run: python3 -m unittest discover -s tests -p test_proof_dependencies.py
       - name: Build catalog.json, challenge pages, agent briefs, api/ and sitemap from the repo
-        run: python3 scripts/build_site.py site
+        run: python3 scripts/build_site.py site --with-dependencies
       - name: Stage site and build guides with release-specific asset URLs
         run: python3 scripts/stage_pages.py site "${RUNNER_TEMP}/pages" "${GITHUB_SHA}"
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3

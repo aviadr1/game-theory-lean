@@ -273,7 +273,7 @@ function initLadder(catalog) {
     const el = byId(id);
     if (el) el.textContent = String(val);
   };
-  setTxt("t-games", games.length);
+  setTxt("t-games", (catalog.games || games).length);
   setTxt("t-open", openCount);
   setTxt("t-solved", provedCount);
 
@@ -290,8 +290,15 @@ function initLadder(catalog) {
   const guideGames = guideNodes.map((el) => el.dataset.guideGame).filter(Boolean);
   const filterGames = [...new Set([...games, ...guideGames])];
   filterGames.sort((a, b) => gameName(a).localeCompare(gameName(b)));
-  filterGames.forEach((id) => game.add(new Option(gameName(id), id)));
-
+  const theoryIds = new Set((catalog.theories || []).map((item) => item.topic));
+  const theoryOptions = document.createElement("optgroup");
+  theoryOptions.label = "Theory topics";
+  filterGames.forEach((id) => {
+    const option = new Option(gameName(id), id);
+    if (theoryIds.has(id)) theoryOptions.append(option);
+    else game.add(option);
+  });
+  if (theoryOptions.childElementCount) game.append(theoryOptions);
   const featuredGame = new URLSearchParams(location.search).get("game");
   if (filterGames.includes(featuredGame)) game.value = featuredGame;
 
