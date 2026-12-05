@@ -1,4 +1,4 @@
-# Challenge-Enforced Lifts of Games: Four Open Problems in Decentralized Verification, Negative Dependence, and Elimination Dynamics
+# Challenge-Enforced Lifts of Games: Six Open Problems in Decentralized Verification, Negative Dependence, and Elimination Dynamics
 
 *Authors: Aviad Rozenhek (in collaboration with Gemini 4 Neon)*
 
@@ -14,7 +14,7 @@ Let $\Gamma$ be a dynamic $n$-player game in which each player $i \in \{1, \dots
 
 In particular, the tabletop card game **Coup** ($n \in \{2, \dots, 6\}$) is the Challenge-Enforced Lift of a five-role resource-and-elimination game with zero challenger bounty ($b = 0$), finite-deck without-replacement private types (hand size $h \in \{1, 2\}$), a mandatory elimination cap ($C_{\max} = 10$ vs. attack cost $\kappa = 7$), and endogenous deck resampling (*Ambassador* exchanges and successful-challenge redraws).
 
-Removing the referee exposes four sharp mathematical boundaries in probability, Bayesian game theory, combinatorial elimination games, and stochastic games. Below we formulate four self-contained open problems that isolate each boundary cleanly.
+Removing the referee exposes sharp mathematical boundaries in probability, Bayesian game theory, combinatorial elimination games, third-party retaliation dynamics, and stochastic games. Below we formulate six self-contained open problems that isolate each boundary cleanly.
 
 ---
 
@@ -134,6 +134,67 @@ Assume the **uniform Dobrushin contraction condition**: there exists $\rho \in [
 $$\frac{1}{2} \sum_{\tilde\theta \in \Theta} \bigl|K(s, a_1, a_2, \theta)(\tilde\theta) - K(s, a_1, a_2, \theta')(\tilde\theta)\bigr| \le \rho.$$
 
 **Open Question 4.** Under this uniform Dobrushin contraction condition, must the limit $\lim_{\gamma \to 1^-} v_\gamma(s, \beta)$ exist for every finite game $(S, \Theta_1, \Theta_2, A_1, A_2, r, T, K)$ and every $(s, \beta) \in S \times \Delta(\Theta)$?
+
+---
+
+## 6. Open Problem 5: Wealth Monotonicity of Guaranteed Subgame-Perfect Wins in $n$-Player Coin-Coup
+
+**ID:** `coin-coup-guaranteed-spe-coin-monotonicity`
+
+### Background and Motivation
+
+In two-player deterministic resource-and-elimination games (such as 1v1 Coin-Coup), an extra coin can never hurt its holder. In multiplayer ($n \ge 3$) elimination games with a mandatory attack cap $C_{\max}$, however, **wealth liability** is pervasive: an extra coin can push a player into the mandatory Coup threshold one turn earlier, forcing them to attack first, deplete their coins, and be eliminated by the surviving rival.
+
+In the deterministic $n$-player Coin-Coup game $\mathcal{E}(n, \kappa, C_{\max})$ defined in Section 4, exact backward induction for standard 3-player parameters ($n = 3, \kappa = 7, C_{\max} = 10$) reveals a striking asymmetry across equilibrium refinements:
+* **Best-case pure SPE payoffs violate monotonicity** (196 violations across $11^3 \times 3$ transitions): for example, from coin state $(0, 0, 3)$ (player $0$ to move), player $2$ wins in some pure SPE, whereas adding one coin to player $2$ yields $(0, 0, 4)$, where player $2$ loses in *every* pure SPE.
+* **Canonical uniform-tie-breaking symmetric SPE payoffs violate monotonicity** (303 violations, with drops up to $1/2$): from $(6, 6, 6)$, player $1$ has win probability $1/2$, whereas from $(6, 7, 6)$ player $1$'s win probability collapses to $0$.
+* **Worst-case (guaranteed) pure SPE wins appear strictly monotone**: exhaustive computation across over $2{,}500$ guaranteed-win transitions for $n = 3$ ($1 \le \kappa \le 7$, $\kappa \le C_{\max} \le \kappa + 5$) and $n = 4$ ($\kappa \in \{1, 2\}$, $\kappa \le C_{\max} \le 7$) finds **zero** states where an extra coin destroys a guaranteed pure-SPE win.
+
+### Formal Statement
+
+Let $n \ge 3$ and $1 \le \kappa \le C_{\max}$ be integers, and consider the finite acyclic perfect-information game $\mathcal{E}(n, \kappa, C_{\max})$ of Section 4 (allowing $\kappa = C_{\max}$ as well as $\kappa < C_{\max}$). For any state $s = (A, c, i)$ with $i \in A$, let $W(s) \subseteq A$ denote the set of terminal winners achievable in **pure subgame-perfect equilibria** of the subgame rooted at $s$:
+* If $|A| = 1$, then $W(s) = A$.
+* If $|A| \ge 2$, then $w \in W(s)$ iff there exists a legal move $m_0$ at $s$ with $w \in W(\mathrm{step}(s, m_0))$ such that for every legal move $m'$ at $s$, there exists $w' \in W(\mathrm{step}(s, m'))$ satisfying $(w' = i \implies w = i)$.
+
+Say that player $p \in A$ has a **guaranteed pure-SPE win** at $s$ if $W(s) = \{p\}$ (equivalently, every pure SPE from $s$ terminates with $p$ as the sole survivor). For any $p \in A$ with $c(p) < C_{\max}$, let $s + e_p$ denote the identical state except that player $p$'s coin count is increased from $c(p)$ to $c(p) + 1$.
+
+**Open Question 5.** For every $n \ge 3$, every $1 \le \kappa \le C_{\max}$, every state $s = (A, c, i)$ with $|A| \ge 3$, and every player $p \in A$ with $c(p) < C_{\max}$, does
+$$W(s) = \{p\} \implies W(s + e_p) = \{p\}$$
+always hold?
+
+---
+
+## 7. Open Problem 6: Characterization of Universal Third-Party Suppression of Truthful Challenging
+
+**ID:** `third-party-retaliation-suppression-characterization`
+
+### Background and Motivation
+
+In multiplayer decentralized verification games with subsequent elimination rounds, catching a dishonest claimant does not merely remove a rival—it shrinks the survivor pool and can activate the checker's own follow-up attack power, making the checker the primary threat to uninvolved bystanders. Anticipating third-party retaliation by a beneficiary of the elimination, a checker who knows **with certainty** ($p = 1$) that a claim is a bluff may strictly prefer to pass.
+
+When all $n - 2$ bystanders move sequentially and both the bystanders and the checker choose targets strategically in pure subgame-perfect equilibrium, two competing forces interact:
+1. **Endogenous deterrence of bystanders** (for small $n$ or low bystander cost $c_r$, attacking the checker can leave a smaller subgame in which a later bystander eliminates the intervenor).
+2. **Two-for-one provocation chains** (after the checker passes, an early bystander can attack the claimant to trigger the checker's follow-up threat so that a later bystander eliminates the checker for free).
+
+Exact critical-interval backward induction for $n \in \{4, 5, 6, 7\}$ reveals an unexpected structural boundary at $k = n - 3$ (where the checker leaves exactly one bystander alive after a challenge):
+* For $n = 4$: universal suppression exists for $k = 2$, and is **impossible** for $k = 1 = n - 3$.
+* For $n = 5$: universal suppression exists for all $k \in \{1, 2, 3\}$ (with $k = 2$ succeeding via a cooperative cascade regime with $c_r > \frac{1}{n-2}$).
+* For $n = 6$: universal suppression exists for $k \in \{1, 2, 4\}$, and is **impossible** for $k = 3 = n - 3$.
+* For $n = 7$: universal suppression exists for $k \in \{1, 2, 3, 5\}$, and is **impossible** for $k = 4 = n - 3$.
+
+### Formal Statement
+
+Let $n \ge 4$, let $1 \le k \le n - 2$ be an integer, and let $c, c_r > 0$ be real numbers. Consider the finite three-stage perfect-information game $\mathcal{R}(n, k, c, c_r)$ among players $\{0, 1, \dots, n - 1\}$ (claimant $P_0$, designated checker $P_1$, and bystanders $P_2, \dots, P_{n-1}$):
+
+1. **Stage 1 (Certain-bluff challenge):** $P_1$ observes a known false claim by $P_0$ and chooses either `Challenge` (removing $P_0$, leaving active set $A_1 = \{1, \dots, n - 1\}$) or `Pass` (leaving $A_1 = \{0, 1, \dots, n - 1\}$).
+2. **Stage 2 (Sequential third-party intervention):** For $i = 2, 3, \dots, n - 1$ in order, if $i$ is still in the active set $A$, player $i$ chooses either `Pass` (cost $0$, active set unchanged) or `Attack t` for any $t \in A \setminus \{i\}$ (cost $c_r$ paid by $i$, removing $t$ from $A$).
+3. **Stage 3 (Checker's follow-up attacks):** If $1 \in A$, player $1$ chooses an integer $j \in \{0, 1, \dots, \min(k, |A| - 1)\}$ and a subset $T \subseteq A \setminus \{1\}$ of size $j$ to remove at cost $j c$ paid by $P_1$, leaving final survivor set $A_{\mathrm{fin}} = A \setminus T$. If $1 \notin A$, then $A_{\mathrm{fin}} = A$.
+4. **Payoffs:** Each survivor $i \in A_{\mathrm{fin}}$ receives equal prize share $\frac{1}{|A_{\mathrm{fin}}|}$ minus any attack costs paid by $i$; each eliminated player $i \notin A_{\mathrm{fin}}$ receives $0$ minus any attack costs paid by $i$.
+
+Let $\mathrm{SPE}_1(\mathrm{Pass})$ and $\mathrm{SPE}_1(\mathrm{Challenge})$ denote the sets of payoffs to player $1$ across all pure subgame-perfect equilibria of the Stage-2-and-3 subgames following `Pass` and `Challenge`, respectively. Say that $(n, k)$ admits **universal pure-SPE challenge suppression** if there exist $c, c_r > 0$ such that
+$$\forall u \in \mathrm{SPE}_1(\mathrm{Pass}),\ \forall v \in \mathrm{SPE}_1(\mathrm{Challenge}),\quad u > v.$$
+
+**Open Question 6.** For every integer $n \ge 6$ and every $k \in \{1, \dots, n - 2\}$, does $(n, k)$ admit universal pure-SPE challenge suppression if and only if $k \ne n - 3$?
 
 ---
 
