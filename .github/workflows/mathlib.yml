@@ -3,6 +3,7 @@ on:
   pull_request:
     paths: &inputs
       - 'tools/mathlib/**'
+      - 'docs/research/**/*.lean'
       - '.github/workflows/mathlib.yml'
       - 'GameTheory/Audit.lean'
       - 'scripts/audit-proofs.lean'
