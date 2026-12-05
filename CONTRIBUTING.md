@@ -150,9 +150,9 @@ What the question is, why it's interesting, and hints or milestones.
 """
 ```
 
-Add its card art next to it, `catalog/<Game>/<Name>.svg` (see [Card art](#card-art)),
-fill its three guide fields (see [Explain and link the challenge](#explain-and-link-the-challenge)),
-then run `python3 scripts/catalog.py generate`.
+Fill the [guide fields](#explain-and-link-the-challenge) for a playable or math-only
+challenge. For playable challenges, add [card art](#card-art) beside the entry.
+Then run `python3 scripts/catalog.py generate`.
 
 What makes a good problem:
 
