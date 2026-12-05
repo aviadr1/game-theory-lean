@@ -21,7 +21,7 @@ class GuidePublishingTest(unittest.TestCase):
                 directory.mkdir(parents=True)
             shutil.copytree(Path(__file__).parent, root / "scripts" / "guides")
             scripts = Path(__file__).resolve().parents[1]
-            for module in ("catalog.py", "build_site.py"):
+            for module in ("catalog.py", "build_site.py", "proof_dependencies.py"):
                 shutil.copy(scripts / module, root / "scripts")
             shutil.copy(scripts.parent / "site/homepage.js", site)
             catalog = root / "catalog" / "Example"
@@ -54,7 +54,7 @@ class GuidePublishingTest(unittest.TestCase):
                 self.assertIn('href="https://example.org/watch"', screenings)
                 self.assertIn(f'<span class="film-title">{film}</span>', screenings)
                 self.assertIn('src="../../catalog/Example/Opening.svg"', screenings)
-                self.assertIn('src="https://i.ytimg.com/vi/123456789ab/hqdefault.jpg"', screenings)
+                self.assertIn('src="https://i.ytimg.com/vi/123456789ab/maxresdefault.jpg"', screenings)
                 self.assertIn('data-youtube-id="123456789ab"', screenings)
                 self.assertIn('href="../../drip-base.css"', screenings)
                 self.assertIn("@director", screenings)

@@ -91,6 +91,11 @@ lake exe cache get
 python3 verify.py
 ```
 
+For a theorem another proof can import or a contributor can golf independently,
+give it a catalog ID with a frozen statement and matching solution.
+[Publishing reusable research results](docs/research-results.md) walks through two
+composable results and how a manuscript cites them.
+
 Research notes can keep an unscored Lean companion beside the manuscript in
 `docs/research/Topic/Proof.lean`. Use Lean identifiers for the directory and file
 names so that Lake can import `research.Topic.Proof`. The same verifier builds and
@@ -98,7 +103,7 @@ kernel-replays those modules.
 
 The optional verifier checks the generated statement and solution declarations and
 kernel-replays project modules. CI runs it for changes to this project, shared audit
-code and toolchain updates, with a scheduled integration check for changes in core imports.
+code and toolchain updates, and core Lean changes whenever optional consumers exist.
 
 ### The rules for proofs
 
