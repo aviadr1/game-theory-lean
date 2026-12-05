@@ -98,7 +98,8 @@ def check(title, base, head):
         raise ValueError("Generated outputs alone do not describe a contribution.")
     if kind == "tooling":
         tooling_dirs = (".github/", "scripts/", "tools/", "tests/", "site/", "assets/", "GameTheory/", "docs/")
-        tooling_files = {"GameTheory.lean", "lakefile.toml", "lakefile.lean", "lake-manifest.json", "lean-toolchain"}
+        tooling_files = {"GameTheory.lean", "lakefile.toml", "lakefile.lean", "lake-manifest.json", "lean-toolchain",
+                         "LICENSE", "NOTICE"}
         extra = {p for p in paths if not (p.startswith(tooling_dirs) or p in tooling_files
                  or ("/" not in p and (p.endswith(".md") or p.startswith("."))))}
         if extra:

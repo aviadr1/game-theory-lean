@@ -25,6 +25,7 @@ Mention kernel time and anything surprising. -->
 - [ ] A new challenge has `plain` and `math`, plus an existing `play` game or `math_only = true`
 - [ ] A new playable challenge includes its card art, `catalog/<Game>/<Name>.svg` (see CONTRIBUTING.md, "Card art")
 - [ ] Credit fields (`proposed_by`, `formalized_by`, `solved_by`, `videos.by`) list every human author's GitHub handle
+- [ ] I publish this contribution under the Apache License 2.0 and have the right to; I keep my copyright (see NOTICE)
 
 ## AI assistance
 

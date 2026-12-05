@@ -98,3 +98,10 @@ The [game shelf](PROBLEMS.md#game-shelf) ranges from Nim, Mancala, and Exploding
 | [Left to Solve](https://explainx.ai/blog/left-to-solve-ai-agents-open-math-lean-erdos-november-2026) | Humans and agents can work on the same open question. Lean checks the proof whoever wrote it. |
 | [open-math-problems](https://github.com/evand/open-math-problems) | A tiered catalog lets a first proof about a handful of stones sit on the same ladder as a chess endgame. |
 | [Riemann Hypothesis in Lean](https://github.com/leanprover-community/riemann-hypothesis) | An accepted proof gives the next contributor something to improve. Our proof-golf challenges credit shorter arguments and smaller certificates. |
+
+## License
+
+[Apache License 2.0](LICENSE). Each author keeps the copyright in their work: challenges belong
+to the people who issued them, proofs to their provers, films to their makers, and the site
+and tooling to the Game Theory Lean authors. [NOTICE](NOTICE) has the details, including
+third-party fonts and icons.
