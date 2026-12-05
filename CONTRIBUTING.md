@@ -66,6 +66,35 @@ For a larger example, compare the Gobblet Gobblers
 [solution](Solutions/GobbletGobblers/OptimalWinPly.lean): the statement is two lines,
 and the certificate behind it is thousands.
 
+### Optional Mathlib proofs
+
+Run `lake build` in the repository root for the standard Lean track. Its manifest has no
+external packages. The second Lake project in `tools/mathlib/` uses the same Lean
+toolchain and can import the core project. Its dependencies download only when you
+work in that project. Open that directory as your editor workspace for a Mathlib proof.
+
+| What needs Mathlib? | Catalog TOML | Source directories |
+| --- | --- | --- |
+| Neither file | Omit both fields | `Problems/`, `Solutions/` |
+| The proof alone | `proof_track = "mathlib"` | `Problems/`, `tools/mathlib/MathlibSolutions/` |
+| The statement and its proof | `statement_track = "mathlib"` | `tools/mathlib/MathlibProblems/`, `tools/mathlib/MathlibSolutions/` |
+
+Keep the usual `Game/Name.lean` suffix. The optional module namespaces begin with
+`MathlibProblems` and `MathlibSolutions`. A Mathlib proof of a core challenge imports
+the original frozen `Problems.Game.Name` and proves its `statement` directly.
+Run `python3 scripts/catalog.py generate` from the root after catalog changes.
+To install the optional dependencies and check the proofs:
+
+```sh
+cd tools/mathlib
+lake exe cache get
+python3 verify.py
+```
+
+The optional verifier checks the generated statement and solution declarations and
+kernel-replays project modules. CI runs it for changes to this project, shared audit
+code and toolchain updates, with a scheduled integration check for changes in core imports.
+
 ### The rules for proofs
 
 - No `sorry`, no new `axiom`, **no `native_decide`**. The audit allows only

@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tomllib
 
-from catalog import BUILT, GENERATED, ID_RE
+from catalog import BUILT, GENERATED, ID_RE, source_path
 
 KINDS = ("formalization", "solution", "golf", "tooling", "video", "seed")
 SEED_DIRS = ("Games/", "Problems/", "Solutions/", "catalog/")
@@ -102,6 +102,7 @@ def check(title, base, head):
                          "LICENSE", "NOTICE"}
         extra = {p for p in paths if not (p.startswith(tooling_dirs) or p in tooling_files
                  or ("/" not in p and (p.endswith(".md") or p.startswith("."))))}
+        extra.update(p for p in paths if p.startswith(("tools/mathlib/MathlibSolutions/", "tools/mathlib/MathlibProblems/")))
         if extra:
             raise ValueError("Outside repository tooling: " + ", ".join(sorted(extra)))
         website = any(p.startswith("site/") for p in paths)
@@ -124,6 +125,12 @@ def check(title, base, head):
     statement = f"Problems/{target}.lean"
     solution = f"Solutions/{target}.lean"
     catalog = f"catalog/{target}.toml"
+    if not game_only:
+        metadata_file = subprocess.run(
+            ["git", "cat-file", "-e", f"{head}:{catalog}"], stderr=subprocess.DEVNULL).returncode == 0
+        if metadata_file:
+            entry = {**tomllib.loads(content(head, catalog)), "id": target}
+            statement, solution = (source_path(k, entry) for k in ("Problems", "Solutions"))
     allowed = set()
     if game_only:
         allowed = {p for p in paths if p.startswith(f"Games/{target}/")}
@@ -177,7 +184,7 @@ def check(title, base, head):
         if kind in ("solution", "golf"):
             permitted = {"solved_by", "ai_assisted"}
             if kind == "solution":
-                permitted.add("status")
+                permitted.update(("status", "proof_track"))
             if fields - permitted:
                 raise ValueError("Only matching solution status and attribution belong with the proof.")
         if kind == "formalization" and (old.get("solved_by", []) != new.get("solved_by", []) or
