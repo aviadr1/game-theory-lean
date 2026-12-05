@@ -176,15 +176,25 @@ larger conditional mean above by the common conditional mean, and the
 smaller one below by it.
 \end{proof}
 
-\paragraph{Scope.}
-The grouping of assignment pairs in Lemma~\ref{cross} uses independence of
-the balls. Arbitrary strongly Rayleigh measures need not have this
-factorization. The Lean companion verifies the assignment-pair bijection, its common
-weight and degree identities, summation over all fibers, the weighted extension of degree bounds,
-and finite inequalities in the slot argument. The catalog also verifies the
-reduction from interval reports to tilted counts. Applying Lemma 8 at the
-tested vertices, the Lorentzian argument and the homogeneous CNA
-step remain manuscript proofs. This draft used AI assistance.
+\paragraph{A second proof, checked in Lean.}
+For each urn $j$ encode $B_j$ by the truth values of $B_j>t$ for $0\leq t<m$. Fixing one of these bits restricts the tilt
+to an interval. On an exact slice $B_i=k$, the threshold bits outside urn
+$i$ sum to $m-k$. For two such slices, Lemma~\ref{cross} orders every exterior
+one-bit mean, including after any further exterior threshold pins.
+The homogeneous Feder--Mihail pivot argument lifts the comparison to every
+increasing exterior test. Mixing exact slices above and below a threshold
+then orders the same test across the threshold. A second pivot induction
+applied to tests on disjoint groups of urns proves Theorem~\ref{main}.
+Only exterior comparisons enter this induction: when a pivot belongs to
+one test's group, its influence on the other test is nonpositive.
+
+The \href{https://github.com/aviadr1/game-theory-lean/tree/main/docs/research/IntervalUrns}{Lean development}
+checks the threshold argument, including a proof of Kahn--Neiman's Lemma~8
+by edge splicing and induction. The declaration
+\textit{chan\_interval\_reports} specializes to the product assignment law.
+The grouping of assignment pairs uses independence of the balls. The general
+strongly Rayleigh question lies outside this theorem. This draft and its
+formalization used AI assistance.
 
 \begin{thebibliography}{9}
 \bibitem{bbl} J. Borcea, P. Br\"and\'en and T. M. Liggett,

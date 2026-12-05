@@ -227,12 +227,10 @@ private theorem pin_tilt {m n} (p : Fin m → Fin n → ℝ) (q : Fin n → ℕ 
     simp only [mass,Finset.prod_mul_distrib,H,pin,reaches]
     by_cases he : ok (occupancy a i.1) <;> simp_all [ok]
 
-/-- The frozen conditional interval-report theorem follows from the labeled
-multigraph orientation inequality alone. The proof uses deterministic threshold
-bits and exact count slices, so it requires no one-urn polynomial inequality. -/
-theorem interval_CNA_of_orientation_bounds (K : OrientationBoundInequality) :
-    MathlibProblems.CompetingUrns.IntervalReportsCNA.statement := by
-  apply MathlibSolutions.CompetingUrns.IntervalReportsFromTiltedCounts.proof
+/-- Exact count slices and grouped threshold pivots reduce negative association
+of the tilted count vector to the multigraph orientation inequality. -/
+theorem tilted_NA_of_orientation_bounds (K : OrientationBoundInequality) :
+    MathlibProblems.CompetingUrns.TiltedCountNA.statement := by
   intro m n p hp w nw hw
   let C := fun law => ∃ q : Fin n → ℕ → ℝ, (∀ j k, 0 ≤ q j k) ∧ (∀ j, Ordered (q j)) ∧ law = mass p q
   apply count_association C _ _ _ _ ⟨w,nw,hw,rfl⟩
@@ -242,5 +240,10 @@ theorem interval_CNA_of_orientation_bounds (K : OrientationBoundInequality) :
     exact pin_tilt p q hn hc i b
   · rintro _ ⟨q,hn,hc,rfl⟩
     exact pair_of_minors K p hp q hn hc
+
+theorem interval_CNA_of_orientation_bounds (K : OrientationBoundInequality) :
+    MathlibProblems.CompetingUrns.IntervalReportsCNA.statement :=
+  MathlibSolutions.CompetingUrns.IntervalReportsFromTiltedCounts.proof
+    (tilted_NA_of_orientation_bounds K)
 
 end IntervalUrns
