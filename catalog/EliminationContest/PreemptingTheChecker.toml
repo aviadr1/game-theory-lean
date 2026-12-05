@@ -1,0 +1,14 @@
+title = "Can a third player suppress a challenge to a certain bluff?"
+category = "imperfect-information"
+tier = 3
+status = "proposed"
+literature = "open"
+math_only = true
+references = ["https://github.com/aviadr1/game-theory-lean/issues/88", "https://doi.org/10.1016/j.ejpoleco.2007.12.002", "https://doi.org/10.1016/j.jmateco.2009.11.003"]
+needs = []
+solved_by = []
+ai_assisted = "OpenAI Codex assisted with the challenge statement."
+purpose = "The five-seat benchmark predicts silence even with conclusive evidence. The open extension asks whether it survives several volunteers and credible choices of targets. For chosen targets, specify mixing or cover alternative equilibrium selections."
+plain = "A rival can pay to eliminate someone about to use two attacks. Does that threat silence a checker who knows a claim is false?"
+math = "Five players divide one prize equally among final survivors. One checker may pass or challenge a claim. A correct check removes the claimant for free and an incorrect one eliminates the checker. After a pass or successful check, a designated surviving rival may first pay 1/10 to remove the checker. If left alive, the checker may remove up to two uniformly selected other survivors at 1/12 per removal. Costs are private utility costs. Removing the checker ends the contest. All budgets and the rules are public.\n\nVerify by backward induction that the rival intervenes only after a correct check. Generalize to s survivors, j planned uniform eliminations and an intervention fee d. Then give every eligible rival a clockwise opportunity to intervene, stopping at the first volunteer. Characterize fees for which every sequential equilibrium suppresses reporting, including indifference at the endpoints. Compare with giving the checker first move."
+description = "Elimination contest. A rival can pay to eliminate someone about to use two attacks. Does that threat silence a checker who knows a claim is false?"

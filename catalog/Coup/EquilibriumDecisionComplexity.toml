@@ -1,0 +1,14 @@
+title = "Where does computing the value become intractable?"
+category = "certified-solver"
+tier = 4
+status = "proposed"
+literature = "open"
+math_only = true
+references = ["https://github.com/aviadr1/game-theory-lean/issues/94", "https://arxiv.org/abs/2308.16017"]
+needs = []
+solved_by = []
+ai_assisted = "OpenAI Codex assisted with the challenge statement."
+purpose = "The result should identify which mechanic changes the cost of computation. A polynomial-time solution on an explicitly expanded tree can still be exponential in the compact game description."
+plain = "Which features of a generalized rule set make deciding who has an advantage computationally hard?"
+math = "Define a finite-horizon, two-player, constant-sum claim game with an explicit deck, two explicit initial hands or an explicitly enumerated prior over deals, and explicit role-to-action/block tables. Encode the horizon H and coin cap C in unary and pay a tie split at the cutoff. The decision problem asks whether the initial value is at least a supplied rational q. Establish a complexity upper bound relative to this encoding and seek a matching lower bound or a polynomial-time fragment. Compare fixed versus input role count, public versus private hands, and disabling Exchange. List any remaining cycles before making an acyclicity claim."
+description = "Generalized Coup. Which features of a generalized rule set make deciding who has an advantage computationally hard?"

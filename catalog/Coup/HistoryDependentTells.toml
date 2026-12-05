@@ -1,0 +1,14 @@
+title = "What does learning a profitable bluff cost against a table that remembers?"
+category = "imperfect-information"
+tier = 4
+status = "proposed"
+literature = "open"
+math_only = true
+references = ["https://github.com/aviadr1/game-theory-lean/issues/101", "https://poker.cs.ualberta.ca/publications/UAI05.pdf", "https://arxiv.org/abs/2212.06027", "https://arxiv.org/abs/2606.02363"]
+needs = []
+solved_by = []
+ai_assisted = "OpenAI Codex assisted with the challenge statement."
+purpose = "Distinguish bluff likelihood, the risk of being caught, and the optimal mixing rate. A truthful probe or someone else's challenge can supply evidence; observing only exposed bluffs can bias the estimated tell."
+plain = "A table learns from your past claims. How quickly can you learn to exploit a tell when testing it changes your own reputation?"
+math = "Repeat an explicitly bounded three-seat one-influence game for T deals. An opponent's fixed response rule may use their own cards, a public tell from a specified signal channel, seat, and the last M observations available to that player. The learner sees its own observations, including verdicts of actual challenges. Specify a finite candidate class of tables and an oracle knowing the tables' response rules, still unable to see their hands. Construct two tables indistinguishable under a baseline policy that require opposite bluff choices after the same learner history. Bound the policy regret of identifying which decision is better and give a policy attaining the bound, evaluating the oracle under the reputation its own actions would create."
+description = "Repeated Micro-Coup. A table learns from your past claims. How quickly can you learn to exploit a tell when testing it changes your own reputation?"

@@ -1,0 +1,14 @@
+title = "The full equilibrium set of a small bluffing game"
+category = "imperfect-information"
+tier = 3
+status = "proposed"
+literature = "open"
+math_only = true
+references = ["https://github.com/aviadr1/game-theory-lean/issues/89", "https://github.com/aviadr1/game-theory-lean/issues/90"]
+needs = []
+solved_by = []
+ai_assisted = "OpenAI Codex assisted with the challenge statement."
+purpose = "Describe which bluff recommendations are shared across equilibria and which require selecting one."
+plain = "Can two equally rational tables play opposite bluffing strategies even at the same starting position?"
+math = "Use two seats, one influence each, two copies each of Duke, Assassin and Contessa, two starting coins each, and a uniformly shuffled deck. Allow Income, Foreign Aid, Tax, Assassinate, Coup and their base-game claims, blocks, costs and challenges. A truthful challenged role is returned and redrawn after the challenger loses influence if play continues. After four completed turns split the prize if both survive. Parameterize all sequential-equilibrium strategies and beliefs on reached histories, giving the attainable opening false-Tax and challenge rates. Compare with six turns."
+description = "Finite perfect-recall model. Specify off-path belief consistency when verifying sequential equilibrium."

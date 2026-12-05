@@ -1,0 +1,14 @@
+title = "Certify who bluffs, checks and targets whom with three survivors"
+category = "certified-solver"
+tier = 3
+status = "proposed"
+literature = "open"
+math_only = true
+references = ["https://github.com/aviadr1/game-theory-lean/issues/90", "https://github.com/aviadr1/game-theory-lean/blob/main/Games/Coup/Rules.lean", "https://arxiv.org/abs/2606.25997"]
+needs = []
+solved_by = []
+ai_assisted = "OpenAI Codex assisted with the challenge statement."
+purpose = "A solver must use the same action distribution at indistinguishable histories. A certificate should specify which equilibrium it describes, who can profit by deviating, and how the best response was evaluated."
+plain = "Over six turns, give each seat a bluffing, targeting and checking policy, and certify how much any one seat could gain by changing its entire policy."
+math = "Use one card of each of the five base roles. Deal one secretly to each of three seats and leave two in the court. Start with two coins each, seat A to move, one influence each. Use base actions and redraws with clockwise opportunity to challenge, beginning after the speaker. Where several seats may block, use the same clockwise first-block priority; allow challenges to that block. After six completed turns split the prize among the remaining survivors, or award one to a sole survivor immediately. All public actions, reveals, targets and passes are observed, while hands and Exchange choices stay private.\n\nProduce a behavioral profile with independently verified unilateral deviation gain at most 1/100 per seat from the root. Give the hand-conditional bluff, check and target frequencies at positive-probability histories. Identify any recommendations shared by all certified exact equilibria only if separately proved. As a second milestone, find two reachable decisions with equal bluff evidence where seat order reverses the best response."
+description = "Micro-Coup. Over six turns, give each seat a bluffing, targeting and checking policy, and certify how much any one seat could gain by changing its entire policy."

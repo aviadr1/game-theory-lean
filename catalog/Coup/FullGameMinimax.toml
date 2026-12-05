@@ -1,0 +1,14 @@
+title = "Certified first-seat equity with two influences"
+category = "certified-solver"
+tier = 4
+status = "proposed"
+literature = "open"
+math_only = true
+references = ["https://github.com/aviadr1/game-theory-lean/issues/89"]
+needs = []
+solved_by = []
+ai_assisted = "OpenAI Codex assisted with the challenge statement."
+purpose = "Transfer a certified method from a single-influence house variant to a game where losing one influence changes future choices."
+plain = "What is the first player’s guaranteed win equity under a fully specified two-influence ruleset?"
+math = "Use a uniform base deck of fifteen cards, two influences each, clockwise response priority and all five base roles, all base actions and counteractions. Use the base cost, coin, challenge and replacement rules. Fix the two-seat opening deal as uniform with starting coins (1,2), and pay each seat one half on perpetual play. Compute the minimax value exactly or enclose it to width 1/100; compare (2,2) and certify a fair deterministic or randomized starting rule. Specify the full behavioral strategy spaces and continuation on infinite histories."
+description = "Two-influence benchmark using the declared two-seat setup. A specialized two-player drafting setup would define a separate game."

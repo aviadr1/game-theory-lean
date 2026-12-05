@@ -1,0 +1,14 @@
+title = "Which forcing rules actually guarantee that play ends?"
+category = "forced-lines"
+tier = 3
+status = "proposed"
+literature = "open"
+math_only = true
+references = ["https://github.com/aviadr1/game-theory-lean/issues/103", "https://github.com/aviadr1/game-theory-lean/blob/main/Games/Coup/Rules.lean", "https://www.mdpi.com/2073-4336/14/5/62"]
+needs = []
+solved_by = []
+ai_assisted = "OpenAI Codex assisted with the challenge statement."
+purpose = "A forced action after reaching ten coins is different from a guarantee of reaching ten. Likewise the existence of an infinite legal path is different from showing rational players would follow it."
+plain = "A rule can force a wealthy player to attack even when a group can keep everyone poor indefinitely. What rule bounds the length of play?"
+math = "For the base Coup action rules give a reachable infinite legal play below ten coins, using unsuccessful Foreign Aid and uncontested blocks, with no loss of influence. Specify a bounded resource-and-elimination variant and a progress rule that forces an influence loss after at most B consecutive quiet turns. Prove a finite bound on path length from the initial stock of influence. Separately, with perpetual play paying a fair survivor lottery and optional costly attacks, test whether an all-pass profile is Nash or subgame perfect; allow deviations involving more than one attack. Compare forcing, a voluntary bounty, and changed infinite-play payoffs under the same guarantee (all paths, almost surely, or in equilibrium)."
+description = "Elimination contest. A rule can force a wealthy player to attack even when a group can keep everyone poor indefinitely. What rule bounds the length of play?"

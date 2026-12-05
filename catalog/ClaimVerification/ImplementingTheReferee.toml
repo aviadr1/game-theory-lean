@@ -1,0 +1,14 @@
+title = "When can peer challenges implement a referee's action rules?"
+category = "imperfect-information"
+tier = 3
+status = "proposed"
+literature = "open"
+math_only = true
+references = ["https://github.com/aviadr1/game-theory-lean/issues/96", "https://cet.econ.northwestern.edu/dekel/pdf/evidence.pdf", "https://doi.org/10.1016/j.ejpoleco.2007.12.002"]
+needs = []
+solved_by = []
+ai_assisted = "OpenAI Codex assisted with the challenge statement."
+purpose = "Passing, truthful claiming and checking must all be incentive-compatible given what a peer observes. The last-life block and the bounty calculation give small test cases for a general implementation theorem."
+plain = "Can players checking one another reproduce the outcomes of a referee who always enforces the rules?"
+math = "Start with a finite two-stage game: private finite types, known joint prior, type-dependent feasible actions, finite public outcome and payoff tables. In the comparison game any action may be claimed. Peers may challenge; one is chosen by a fixed public priority. False claims are canceled with a bounded collectible sanction, while a mistaken challenger pays a fixed cost. Specify transfers, observability and continuation after either verdict. Find necessary or sufficient conditions for a sequential equilibrium to induce the referee game's type-conditioned outcome distribution. Separate existence from implementation in every equilibrium. Give the smallest explicit failure when a condition is removed."
+description = "Claim enforcement. Can players checking one another reproduce the outcomes of a referee who always enforces the rules?"

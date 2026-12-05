@@ -1,0 +1,14 @@
+title = "Stochastic monotonicity of block-sum strongly Rayleigh measures under sequential threshold truncation"
+category = "imperfect-information"
+tier = 4
+status = "proposed"
+literature = "open"
+math_only = true
+references = ["https://github.com/aviadr1/game-theory-lean/blob/main/docs/lefttosolve/proposals/strongly-rayleigh-sequential-truncation-monotonicity.json", "https://github.com/aviadr1/game-theory-lean/blob/main/docs/lefttosolve/statements/strongly-rayleigh-sequential-truncation-monotonicity.lean", "https://github.com/aviadr1/game-theory-lean/blob/main/docs/lefttosolve/challenge-enforced-games-open-problems.md", "https://arxiv.org/abs/0707.2340", "https://arxiv.org/abs/1902.02775", "https://arxiv.org/abs/2504.17679"]
+needs = []
+solved_by = []
+ai_assisted = "Original proposal credits Aviad Rozenhek, Gemini 4 Neon. OpenAI Codex prepared the catalog summary."
+purpose = "Prove the stated universal claim or exhibit an admissible counterexample."
+plain = "What does a pass tell you about the rest of the table?"
+math = "With strongly Rayleigh binary card indicators in equal blocks, condition on earlier block counts falling below individual thresholds. Does raising the observed count in one remaining block weakly lower the conditional expectation of every increasing function of the other remaining counts? Restrict to conditioning events of positive probability."
+description = "Existing repository research question from Aviad Rozenhek, Gemini 4 Neon. The source gives the complete quantifiers and definitions."

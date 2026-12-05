@@ -1,0 +1,14 @@
+title = "Which facts about the position can a player safely forget?"
+category = "imperfect-information"
+tier = 3
+status = "proposed"
+literature = "open"
+math_only = true
+references = ["https://github.com/aviadr1/game-theory-lean/issues/100", "https://github.com/aviadr1/game-theory-lean/blob/main/Games/Coup/OpeningHands.lean", "https://proceedings.neurips.cc/paper/2018/hash/aa942ab2bfa6ebda4840e7360ce6e7ef-Abstract.html", "https://arxiv.org/abs/2407.12318"]
+needs = []
+solved_by = []
+ai_assisted = "OpenAI Codex assisted with the challenge statement."
+purpose = "A ten-point action gap in both histories forces at least a five-point worst-history loss. Only an upper bound across the family can show that the extra statistic actually suffices. The exact private-peek target-selection count is a benchmark."
+plain = "Two positions can have the same odds of a bluff. Can a player who remembers turn order strictly outperform one who remembers only those odds?"
+math = "Fix a finite three-player one-influence endgame, a rule for ties and a common opponent policy class. Consider a player restricted to marginal role probabilities, coins and influence counts. Produce two positive-probability information histories collapsed by that summary, giving opposite unique optimal challenge decisions with gaps g,l>0. Prove the worst-history loss of at least g·l/(g+l) for any randomized binary choice. Then exhibit one extra observable statistic, such as next mover or eligibility to challenge, with a strictly smaller uniform loss bound over the same family. State whether guarantees are conditional or measured from the root."
+description = "Micro-Coup. Two positions can have the same odds of a bluff. Can a player who remembers turn order strictly outperform one who remembers only those odds?"

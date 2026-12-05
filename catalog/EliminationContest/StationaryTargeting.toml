@@ -1,0 +1,14 @@
+title = "When do stationary targeting equilibria exist?"
+category = "imperfect-information"
+tier = 4
+status = "proposed"
+literature = "open"
+math_only = true
+references = ["https://github.com/aviadr1/game-theory-lean/issues/95", "https://github.com/aviadr1/game-theory-lean/issues/99", "https://arxiv.org/abs/2409.01681"]
+needs = []
+solved_by = []
+ai_assisted = "OpenAI Codex assisted with the challenge statement."
+purpose = "Identify the state information required for a credible targeting equilibrium before comparing the value of coins or position."
+plain = "Can rational targeting be described just by the present position when players remember what earlier attacks revealed?"
+math = "For three players with one influence each, a finite coin cap, cyclic turns, private roles, hidden redraws and an explicitly specified infinite-play payoff, give a fully specified finite-state family and define stationary strategies on a stated observable statistic. Establish existence or construct a member with no stationary Nash equilibrium against arbitrary perfect-recall deviations. Test whether enlarging the statistic to include common beliefs suffices under an explicit condition."
+description = "Stationarity uses only information available to the actor. A strategy on the complete hidden state would give players additional information."

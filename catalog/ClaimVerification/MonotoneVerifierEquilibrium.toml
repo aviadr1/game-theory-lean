@@ -1,0 +1,14 @@
+title = "When does stronger private evidence induce a threshold strategy?"
+category = "imperfect-information"
+tier = 4
+status = "proposed"
+literature = "open"
+math_only = true
+references = ["https://github.com/aviadr1/game-theory-lean/issues/91", "https://arxiv.org/abs/0707.2340"]
+needs = []
+solved_by = []
+ai_assisted = "OpenAI Codex assisted with the challenge statement."
+purpose = "Distinguish a monotone posterior, a monotone best response and a unique equilibrium. Conditioning on another observer being selected can matter to the payoff even if the player is rarely pivotal."
+plain = "Holding more copies of a claimed card can make a bluff more likely while changing how likely another observer is to challenge. Do those effects combine into a threshold rule?"
+math = "Partition an exchangeable finite-pool deal into a claimant hand and m≥2 equal observer hands. A claim is genuine iff the claimant holds a marked card. Genuine types claim; a false type gets +1 if accepted, −1 if caught and 0 for silence. Observers simultaneously volunteer with uniform selection and equal survivor payoffs as in the finite-deck priority model. For any common monotone strategy of the other observers, determine whether the interim payoff difference between volunteering and passing has a single crossing in the observer’s marked count. Establish conditions for a symmetric threshold BNE, then prove uniqueness under an explicit nondegeneracy condition or give multiple symmetric equilibria. Extend or refute the criterion for exchangeable blocks of strongly Rayleigh binary indicators."
+description = "Finite-deck volunteer game with a single selected verifier. Specify how randomization at the cutoff and simultaneous volunteering enter the best-reply calculation."

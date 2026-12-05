@@ -1,0 +1,14 @@
+title = "When does a redraw give a certified finite-memory solver?"
+category = "certified-solver"
+tier = 4
+status = "proposed"
+literature = "open"
+math_only = true
+references = ["https://github.com/aviadr1/game-theory-lean/issues/93", "https://arxiv.org/abs/2010.07452", "https://arxiv.org/abs/2407.12318"]
+needs = []
+solved_by = []
+ai_assisted = "OpenAI Codex assisted with the challenge statement."
+purpose = "A hidden card can mix while a player's choice to redraw reveals information. A solver needs a bound on the strategic continuation error after truncation."
+plain = "How much of a player’s private and public history can a solver discard when cards can be exchanged?"
+math = "For two players with private cards drawn from a shared finite pool, take a finite public action set including pass and a publicly observed optional exchange. A chosen exchange resamples from a specified deck kernel. For discounted terminal rewards bounded by one, give a verifiable bound on the payoff lost by using only the latest L observations and actions. Specify whether the bound is uniform over opposing strategies and whether it applies to each player's private history. Give explicit dependence on the discount and a mixing parameter. Seek an example with two histories sharing their last L observations for which a redraw kernel alone fails to justify forgetting earlier observations. Treat undiscounted play as a separate extension with an explicit termination or tail hypothesis.\n\nFor a zero-sum subfamily, identify a sufficient contraction or tail condition on the strategic continuation operator, state its metric and modulus, and derive an explicit error certificate. Check separately whether stationary policies on the proposed belief statistic withstand full-history deviations."
+description = "Deck resampling. How much of a player’s private and public history can a solver discard when cards can be exchanged?"

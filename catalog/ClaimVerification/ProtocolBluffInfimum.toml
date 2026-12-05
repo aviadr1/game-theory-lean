@@ -1,0 +1,14 @@
+title = "Simultaneous versus sequential deterrence in n-player hypergeometric claim-challenge games"
+category = "imperfect-information"
+tier = 4
+status = "proposed"
+literature = "open"
+math_only = true
+references = ["https://github.com/aviadr1/game-theory-lean/blob/main/docs/lefttosolve/proposals/challenge-enforced-protocol-deterrence.json", "https://github.com/aviadr1/game-theory-lean/blob/main/docs/lefttosolve/statements/challenge-enforced-protocol-deterrence.lean", "https://github.com/aviadr1/game-theory-lean/blob/main/docs/lefttosolve/challenge-enforced-games-open-problems.md", "https://arxiv.org/abs/2308.16017", "https://arxiv.org/abs/2406.01794", "https://arxiv.org/abs/2504.05094"]
+needs = []
+solved_by = []
+ai_assisted = "Original proposal credits Aviad Rozenhek, Gemini 4 Neon. OpenAI Codex prepared the catalog summary."
+purpose = "Prove the stated universal claim or exhibit an admissible counterexample."
+plain = "Can clockwise priority achieve as low a bluff rate as simultaneous volunteering?"
+math = "Use the finite binary-evidence deal and the balanced transfers in the linked statement. Compare the infimum of false-type claim rates over sequential PBEs with its infimum over symmetric simultaneous BNEs. Prove the proposed ordering for all admissible parameters or give an explicit counterexample."
+description = "Existing repository research question from Aviad Rozenhek, Gemini 4 Neon. The source gives the complete quantifiers and definitions."

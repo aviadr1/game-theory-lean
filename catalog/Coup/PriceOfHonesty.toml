@@ -1,0 +1,14 @@
+title = "How much of bluffing's value comes from concealing your hand?"
+category = "imperfect-information"
+tier = 3
+status = "proposed"
+literature = "open"
+math_only = true
+references = ["https://github.com/aviadr1/game-theory-lean/issues/97", "https://github.com/aviadr1/game-theory-lean/blob/main/catalog/Coup/HonestPlayIsExploitable.toml", "https://arxiv.org/abs/2501.05501"]
+needs = []
+solved_by = []
+ai_assisted = "OpenAI Codex assisted with the challenge statement."
+purpose = "Separates access to extra moves from the informational consequences of a claim under an explicit disclosure experiment. The existing honest-play challenge asks whether one policy is exploitable; these comparisons optimize separately in each game."
+plain = "How much of the value of a lie comes from the move it unlocks, and how much depends on who can see your role?"
+math = "Fix a finite two-player zero-sum Coup variant with an explicit deal and tie payoff. Compute the minimax value in four games crossing two switches: the focal player's permitted claims (truthful only or unrestricted), and disclosure (opponent sees the focal player's current role before that player acts or only sees the usual public history). Keep opponent action rights, payoffs, prior and move order fixed. Bound all four values, quantify the lift from unrestricted claims at each disclosure setting, and compute the difference between those lifts. Give a position with a provably nonzero interaction or prove it vanishes in a defined fragment.\n\nFor the same deal and payoff also restrict both seats to truthful claims. Report how this further restriction changes first-seat equity; distinguish the disadvantage of one known honest player from the effect of a common rule."
+description = "Micro-Coup. How much of the value of a lie comes from the move it unlocks, and how much depends on who can see your role?"
