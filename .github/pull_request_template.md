@@ -22,8 +22,8 @@ Mention kernel time and anything surprising. -->
 
 - [ ] `python3 scripts/catalog.py check` passes. For proof work, `python3 scripts/verify-proofs.py` also passes.
 - [ ] No edits to existing files in `Problems/` (unless this is an approved `statement-change`)
-- [ ] A new challenge has `play`, `plain` and `math` (see CONTRIBUTING.md, "Explain and link the challenge"), and its `play` game exists
-- [ ] A new challenge includes its card art, `catalog/<Game>/<Name>.svg` (see CONTRIBUTING.md, "Card art")
+- [ ] A new challenge has `plain` and `math`, plus an existing `play` game or `math_only = true`
+- [ ] A new playable challenge includes its card art, `catalog/<Game>/<Name>.svg` (see CONTRIBUTING.md, "Card art")
 - [ ] Credit fields (`proposed_by`, `formalized_by`, `solved_by`, `videos.by`) list every human author's GitHub handle
 
 ## AI assistance

@@ -10,7 +10,7 @@ import { roomGroups } from "../site/rooms/index.mjs";
 
 const read = (path) => readFileSync(new URL("../" + path, import.meta.url), "utf8");
 
-test("every challenge links to a playable game", () => {
+test("every playable challenge links to an existing game", () => {
   const ids = new Set(
     [...standardBoards, ...gridGames, ...pileGames, ...classicBoards, ...handGames, poker,
       ...roomGroups.flatMap(([, list]) => list)].map((g) => g.id),
@@ -23,6 +23,12 @@ test("every challenge links to a playable game", () => {
     assert.ok(ids.has(setup.game), `challenge-setups.json: ${id} uses unknown game "${setup.game}"`);
   assert.ok(problems.length > 0);
   for (const p of problems) {
+    if (p.math_only) {
+      assert.equal(p.play, null);
+      assert.ok(p.math.trim());
+      assert.ok(!setups[p.id]);
+      continue;
+    }
     assert.ok(p.play, `${p.id} has no play link`);
     // games.html?game=<id>, or games.html?game=<id>&challenge=<this challenge> when the room
     // opens the challenge's own starting position: [setup] in its catalog entry, built into site/challenge-setups.json.

@@ -167,8 +167,12 @@ What makes a good problem:
 
 ## Explain and link the challenge
 
-Every challenge is something you can play and understand, not only prove. Each catalog
-entry carries three guide fields, and `catalog.py check` requires all three:
+For a research challenge, set `math_only = true`. Define the model, state a
+checkable mathematical question in `math`, and explain its significance in
+`plain` and `purpose`. Omit `play` and `[setup]`. Card art is optional.
+The catalog publishes the challenge page and agent brief from the same entry.
+
+A playable challenge carries three guide fields:
 
 ```toml
 play = "hex-7"          # the game that plays it: games.html?game=hex-7 (or "index.html#lab")
@@ -194,7 +198,7 @@ anything else.
 
 ## Card art
 
-Every challenge has a card illustration, `catalog/<Game>/<Name>.svg`, shown beside it
+Each playable challenge has a card illustration, `catalog/<Game>/<Name>.svg`, shown beside it
 in [PROBLEMS.md](PROBLEMS.md) and on the homepage. Draw what makes *this* challenge
 interesting (the position, the flipped edge, the bluff), not just the game's logo.
 

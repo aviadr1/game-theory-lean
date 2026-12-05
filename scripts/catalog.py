@@ -59,7 +59,7 @@ REQUIRED = {
     "references": list, "needs": list, "solved_by": list, "ai_assisted": str, "description": str,
 }
 OPTIONAL = {"purpose": str, "proposed_by": list, "formalized_by": list, "videos": list,
-            "play": str, "plain": str, "math": str, "setup": dict}
+            "play": str, "plain": str, "math": str, "setup": dict, "math_only": bool}
 # Guide fields: `play` names the game that plays the challenge (a game-room id, opened at
 # games.html?game=<id>, or a homepage anchor such as index.html#lab); `plain` explains it
 # for a newcomer; `math` states it precisely. (`purpose`, what a player learns, is checked
@@ -211,7 +211,12 @@ def validate(entries: list[dict]) -> list[str]:
         for key, typ in OPTIONAL.items():
             if key in e and not isinstance(e[key], typ):
                 errors.append(f"{where}: field `{key}` must be {typ.__name__}")
+        math_only = e.get("math_only") is True
+        if math_only and ("play" in e or "setup" in e):
+            errors.append(f"{where}: math_only entries omit play and setup")
         for key in GUIDE:
+            if math_only and key == "play":
+                continue
             if GUIDE_REQUIRED and not str(e.get(key, "")).strip():
                 errors.append(f"{where}: add `{key}` (see CONTRIBUTING.md, \"Explain and link the challenge\")")
         if isinstance(e.get("play"), str) and not PLAY_RE.fullmatch(e["play"]):
@@ -285,7 +290,7 @@ def validate(entries: list[dict]) -> list[str]:
 
         if art_file(pid).exists():
             errors += validate_art(art_file(pid))
-        elif ART_REQUIRED:
+        elif ART_REQUIRED and not math_only:
             errors.append(f"catalog/{pid}.svg: every challenge needs card art (see CONTRIBUTING.md); "
                           f"`python3 scripts/challenge_art.py {pid}` draws a starting point")
 
@@ -605,6 +610,7 @@ def gen_site_json(entries: list[dict]) -> str:
         "ai_assisted": e["ai_assisted"], "videos": [{**v, "youtube_id": youtube_id(v["url"])} for v in e.get("videos", [])],
         "points": POINTS_SOLVE[e["tier"]],
         "art": f"catalog/{e['id']}.svg" if art_file(e["id"]).exists() else None,
+        **({"math_only": True} if e.get("math_only") else {}),
         "play": play_url(e),
         "plain": e.get("plain", "").strip(),
         "math": e.get("math", "").strip(),
