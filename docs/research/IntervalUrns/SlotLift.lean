@@ -21,7 +21,7 @@ def occupied {m n} (x : SlotSample m n) (i : Slots m n) : Bool :=
 
 /-- The permutations independently assign a uniform subset of the required size
 to the labeled slots of each urn. Every assignment has the same number of lifts. -/
-private theorem sum_block {m n} (x : SlotSample m n) (j : Fin n) :
+theorem sum_block {m n} (x : SlotSample m n) (j : Fin n) :
     (∑ t : Fin m, bit occupied (j,t) x) = (occupancy x.1 j : ℝ) := by
   let c := occupancy x.1 j
   have hc : c ≤ m := by
@@ -46,12 +46,12 @@ def pinnedMass {m n} (μ : (Fin m → Fin n) → ℝ) (S : Finset (Slots m n))
     (v : Slots m n → Bool) (x : SlotSample m n) : ℝ :=
   if ∀ i ∉ S, occupied x i = v i then μ x.1 else 0
 
-private theorem fixed_of_pos {m n} {μ : (Fin m → Fin n) → ℝ} {S v x}
+theorem fixed_of_pos {m n} {μ : (Fin m → Fin n) → ℝ} {S v x}
     (h : 0 < pinnedMass μ S v x) : ∀ i ∉ S, occupied x i = v i := by
   by_contra hn
   simp only [pinnedMass, hn, ite_false, lt_self_iff_false] at h
 
-private theorem add_pin {m n} (μ : (Fin m → Fin n) → ℝ) (S : Finset (Slots m n)) (v i t)
+theorem add_pin {m n} (μ : (Fin m → Fin n) → ℝ) (S : Finset (Slots m n)) (v i t)
     (hi : i ∈ S) :
     pin occupied (pinnedMass μ S v) i t = pinnedMass μ (S.erase i) (Function.update v i t) := by
   funext x
