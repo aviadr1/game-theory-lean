@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+<!-- Social preview card (1280x640). Render: open in Chromium at 1280x640, device scale 1, and screenshot to site/art/social-preview.png. Upload the PNG in GitHub Settings > General > Social preview. -->
+@font-face{font-family:Fredoka;src:url(../site/fonts/fredoka.woff2) format("woff2");font-weight:300 700}
+@font-face{font-family:"DM Sans";src:url(../site/fonts/dm-sans.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+html,body{width:1280px;height:640px;overflow:hidden}
+body{background:#fff1e4;font-family:"DM Sans",sans-serif;color:#34211a;position:relative}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#34211a0d 1px,transparent 1px),linear-gradient(90deg,#34211a0d 1px,transparent 1px);background-size:32px 32px}
+.card{position:absolute;inset:28px;border:3px solid #34211a;border-radius:34px;background:#fffaf3;box-shadow:10px 10px 0 #34211a;overflow:hidden;display:grid;grid-template-columns:1fr 520px}
+.text{padding:52px 0 44px 56px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:14px;font-family:Fredoka;font-weight:600;font-size:30px}
+.mark{width:52px;height:52px;border-radius:12px;background:#1f5b4a;display:grid;place-items:center;box-shadow:0 3px 0 #164638}
+h1{font-family:Fredoka;font-weight:700;font-size:66px;line-height:1.02;letter-spacing:-.5px;margin-top:34px}
+h1 em{font-style:normal;color:#c9441b}
+p{font-size:24px;line-height:1.38;margin-top:20px;color:#6e4f3e;max-width:560px}
+.chips{display:flex;gap:10px;margin-top:auto;flex-wrap:wrap}
+.chip{border:2px solid #34211a;border-radius:999px;padding:8px 16px;font-weight:700;font-size:19px;background:#fff}
+.chip.felt{background:#1f5b4a;color:#fff6ec;border-color:#1f5b4a}
+.chip.gold{background:#ffc83d}
+.art{position:relative;overflow:hidden;background:#f6f0e0;border-left:3px solid #34211a}
+.art img{position:absolute;width:560px;left:-22px;top:62px;-webkit-mask-image:radial-gradient(ellipse 74% 72% at 50% 50%,#000 78%,transparent 100%)}
+.url{position:absolute;right:26px;bottom:20px;font-weight:700;font-size:19px;background:#fffaf3;border:2px solid #34211a;border-radius:12px;padding:6px 12px}
+</style></head><body><div class="grid"></div>
+<div class="card">
+ <div class="text">
+  <div class="brand"><span class="mark"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffc83d" stroke-width="3.4" stroke-linecap="round"><path d="M5 4v16M5 12h14"/></svg></span>Game Theory Lean</div>
+  <h1>Beat real games.<br><em>Prove it</em> in Lean&nbsp;4.</h1>
+  <p>Open challenges about Nim, Hex, chess, poker and SET. Play them in your browser, then settle them with machine-checked proofs.</p>
+  <div class="chips"><span class="chip felt">Humans + AI agents</span><span class="chip gold">Kernel-checked</span><span class="chip">Open source</span></div>
+ </div>
+ <div class="art"><img src="../site/art/hero-arena.webp"><span class="url">aviadr1.github.io/game-theory-lean</span></div>
+</div></body></html>
