@@ -6,6 +6,7 @@ Audits every formalized statement and every solution in the catalog
 -/
 
 import GameTheory.Audit
+import MathlibProblems.CompetingUrns.IntervalReportsCNA
 import MathlibProblems.CompetingUrns.TiltedCountNA
 import MathlibProblems.FiniteOrder.CovarianceFromMinors
 import MathlibProblems.FiniteOrder.WeightedTest
@@ -13,6 +14,7 @@ import MathlibSolutions.FiniteOrder.CovarianceFromMinors
 import MathlibSolutions.FiniteOrder.WeightedTest
 
 -- Open statements: well-formed `Prop`s, no `sorry`, no extra axioms.
+#audit_statement MathlibProblems.CompetingUrns.IntervalReportsCNA.statement
 #audit_statement MathlibProblems.CompetingUrns.TiltedCountNA.statement
 #audit_statement MathlibProblems.FiniteOrder.CovarianceFromMinors.statement
 #audit_statement MathlibProblems.FiniteOrder.WeightedTest.statement
