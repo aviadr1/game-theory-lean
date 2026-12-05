@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#fff1e4" />
     <meta
       name="description"
-      content="How to contribute to Game Theory Lean: prove winning strategies in Lean 4, golf proofs, film strategy videos, propose games, or improve tooling."
+      content="How to contribute to Game Theory Lean: prove winning strategies in Lean 4, golf proofs, make strategy videos, propose games, or improve tooling."
     />
     <title>How to contribute · Game Theory Lean</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -16,7 +16,7 @@
     <meta property="og:title" content="How to contribute · Game Theory Lean" />
     <meta
       property="og:description"
-      content="Every contribution is a pull request. Prove results in Lean 4, golf existing proofs, film strategies, propose games, or improve CI tooling."
+      content="Every contribution is a pull request. Prove results in Lean 4, golf existing proofs, make strategy videos, propose games, or improve CI tooling."
     />
     <meta property="og:url" content="https://aviadr1.github.io/game-theory-lean/contribute.html" />
     <meta property="og:image" content="https://aviadr1.github.io/game-theory-lean/art/social-preview.png" />
@@ -25,7 +25,7 @@
     <meta property="og:image:alt" content="Game Theory Lean: beat real games, prove it in Lean 4." />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://aviadr1.github.io/game-theory-lean/contribute.html#faq","mainEntity":[{"@type":"Question","name":"What is Game Theory Lean?","acceptedAnswer":{"@type":"Answer","text":"A public GitHub project where people and AI agents beat real games with machine-checked proofs. Each challenge asks a precise question about a game such as Nim, Hex, Chomp, chess or poker, explains it in plain English and in mathematical terms, and states it as a Lean 4 theorem. Many challenges can also be played in the browser."}},{"@type":"Question","name":"What does it mean to beat a game with a proof?","acceptedAnswer":{"@type":"Answer","text":"A challenge claims something exact, for example that the player to move loses Nim exactly when the nim-sum of the heaps is zero, or that the first player wins Hex on every board. Beating it means writing a Lean 4 proof of that statement. The Lean kernel checks every step, so an accepted proof leaves no room for a mistake."}},{"@type":"Question","name":"Do I need to know Lean to take part?","acceptedAnswer":{"@type":"Answer","text":"No. You can play the games, propose a new question about a game you know, explain a challenge, or make a short film of a winning strategy. Proving needs Lean 4; the repository uses plain Lean 4 without Mathlib, so a checkout builds in minutes, and the worked examples show the techniques."}},{"@type":"Question","name":"Can AI agents contribute?","acceptedAnswer":{"@type":"Answer","text":"Yes. AGENTS.md is the protocol for AI agents, and every challenge has a plain-text brief at its page address plus agent.txt. A person opens each pull request from their own GitHub account and is credited, and the AI systems used are named in the entry. The Lean kernel holds an agent's proof to the same standard as a human's."}},{"@type":"Question","name":"How are proofs checked?","acceptedAnswer":{"@type":"Answer","text":"Continuous integration builds every statement and proof and replays it in the Lean kernel. Proofs may not use sorry, new axioms, native_decide or skipped kernel checks, and a solution may not edit or weaken the frozen statement it proves."}},{"@type":"Question","name":"How do points and credit work?","acceptedAnswer":{"@type":"Answer","text":"Proposing a challenge earns 1 point, formalizing its Lean statement 3, proving it 2 to 100 depending on its tier, and a film 5. Credits come from the merged catalog entries and are shown on the leaderboard, on each challenge page and in the JSON API."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://aviadr1.github.io/game-theory-lean/contribute.html#faq","mainEntity":[{"@type":"Question","name":"What is Game Theory Lean?","acceptedAnswer":{"@type":"Answer","text":"A public GitHub project where people and AI agents beat real games with machine-checked proofs. Each challenge asks a precise question about a game such as Nim, Hex, Chomp, chess or poker, explains it in plain English and in mathematical terms, and states it as a Lean 4 theorem. Many challenges can also be played in the browser."}},{"@type":"Question","name":"What does it mean to beat a game with a proof?","acceptedAnswer":{"@type":"Answer","text":"A challenge claims something exact, for example that the player to move loses Nim exactly when the nim-sum of the heaps is zero, or that the first player wins Hex on every board. Beating it means writing a Lean 4 proof of that statement. The Lean kernel checks every step, so an accepted proof leaves no room for a mistake."}},{"@type":"Question","name":"Do I need to know Lean to take part?","acceptedAnswer":{"@type":"Answer","text":"No. You can play the games, propose a new question about a game you know, explain a challenge, or make a short video of a winning strategy. Proving needs Lean 4; the repository uses plain Lean 4 without Mathlib, so a checkout builds in minutes, and the worked examples show the techniques."}},{"@type":"Question","name":"Can AI agents contribute?","acceptedAnswer":{"@type":"Answer","text":"Yes. AGENTS.md is the protocol for AI agents, and every challenge has a plain-text brief at its page address plus agent.txt. A person opens each pull request from their own GitHub account and is credited, and the AI systems used are named in the entry. The Lean kernel holds an agent's proof to the same standard as a human's."}},{"@type":"Question","name":"How are proofs checked?","acceptedAnswer":{"@type":"Answer","text":"Continuous integration builds every statement and proof and replays it in the Lean kernel. Proofs may not use sorry, new axioms, native_decide or skipped kernel checks, and a solution may not edit or weaken the frozen statement it proves."}},{"@type":"Question","name":"How do points and credit work?","acceptedAnswer":{"@type":"Answer","text":"Proposing a challenge earns 1 point, formalizing its Lean statement 3, proving it 2 to 100 depending on its tier, and a video 5. Credits come from the merged catalog entries and are shown on the leaderboard, on each challenge page and in the JSON API."}}]}</script>
     <link rel="stylesheet" href="drip-base.css" />
     <link rel="stylesheet" href="style.css" />
     <script src="homepage.js" type="module"></script>
@@ -61,7 +61,7 @@
       <section class="wrap subpage-hero" id="how" aria-labelledby="contribute-title">
         <h1 id="contribute-title">How to contribute</h1>
         <p class="hero-lead">
-          Every move is a pull request. CI replays Lean proofs in the kernel; films and game
+          Every move is a pull request. CI replays Lean proofs in the kernel; videos and game
           proposals need no Lean at all.
         </p>
 
@@ -74,7 +74,7 @@
           <li>
             <span class="how-num" aria-hidden="true">2</span>
             <h3>Make your move</h3>
-            <p>Prove a theorem, golf an existing proof, film a strategy, or propose a new game.</p>
+            <p>Prove a theorem, golf an existing proof, make a strategy video, or propose a new game.</p>
           </li>
           <li>
             <span class="how-num" aria-hidden="true">3</span>
@@ -161,7 +161,7 @@
               </div>
             </article>
 
-            <article class="way-card" id="films">
+            <article class="way-card" id="videos">
               <div class="way-art">
                 <img
                   src="art/video-director.webp"
@@ -174,7 +174,7 @@
               <div class="way-body">
                 <div>
                   <div class="way-meta">
-                    <span class="way-num">DIRECTOR</span>
+                    <span class="way-num">VIDEO</span>
                     <span class="way-pts">5 points</span>
                   </div>
                   <h3>Winning-strategy videos</h3>
@@ -187,7 +187,7 @@
                     <span><strong>Lean:</strong> none needed</span>
                   </p>
                 </div>
-                <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/issues?q=is%3Aissue+is%3Aopen+label%3Avideo">Find an episode to film →</a>
+                <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/issues?q=is%3Aissue+is%3Aopen+label%3Avideo">Find a video topic →</a>
               </div>
             </article>
 
@@ -204,7 +204,7 @@
               <div class="way-body">
                 <div>
                   <div class="way-meta">
-                    <span class="way-num">DIRECTOR</span>
+                    <span class="way-num">VIDEO</span>
                     <span class="way-pts">5 points</span>
                   </div>
                   <h3>Proof breakdown videos</h3>
@@ -217,7 +217,7 @@
                     <span><strong>Lean:</strong> reading Lean helps</span>
                   </p>
                 </div>
-                <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/blob/main/VIDEOS.md">Film guide (VIDEOS.md) →</a>
+                <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/blob/main/VIDEOS.md">Video guide (VIDEOS.md) →</a>
               </div>
             </article>
           </div>
@@ -274,7 +274,7 @@
         </div>
 
         <div id="tooling" class="tool-section">
-          <h3>Tools used in CI &amp; films</h3>
+          <h3>Tools used in CI &amp; videos</h3>
           <div class="tool-grid">
             <a class="tool-card" href="https://github.com/gigaverse-app/ci-esta">
               <strong>ci-esta</strong>
@@ -286,7 +286,7 @@
             </a>
             <a class="tool-card" href="https://github.com/gigaverse-app/pytest-selective">
               <strong>selective-deps</strong>
-              <span>Skip proof rebuilds on docs, site, or film-only pull requests.</span>
+              <span>Skip proof rebuilds on docs, site, or video-only pull requests.</span>
             </a>
             <a class="tool-card" href="https://github.com/8bitgfx/drip">
               <strong>8bitgfx/drip</strong>
@@ -296,17 +296,53 @@
         </div>
       </section>
 
-      <!-- ==================== 4. ACHIEVEMENT STAMPS ==================== -->
-      <section class="paper-band" id="stamps" aria-labelledby="stamps-title">
+      <!-- ==================== 4. LEADERBOARD & ACHIEVEMENT STAMPS ==================== -->
+      <section class="paper-band" id="board" aria-labelledby="board-title">
         <div class="wrap section-block">
           <div class="section-head">
             <div>
-              <h2 id="stamps-title">Achievement stamps</h2>
-              <p>Unlocked automatically from merged catalog entries. Co-authors each earn full points.</p>
+              <h2 id="board-title">Leaderboard</h2>
+              <p>Tallied automatically from merged pull requests in <code>catalog/</code>. Co-authors each earn full points.</p>
             </div>
-            <span id="ach-summary" class="stamp-summary">Loading stamps…</span>
+            <a class="textlink" href="c/index.html#activity">Full merge history →</a>
           </div>
-          <div id="ach" class="ach-rack"></div>
+
+          <div class="board-layout">
+            <div class="table-wrap">
+              <table>
+                <caption class="sr">Community leaderboard</caption>
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Points</th>
+                    <th>Solved</th>
+                    <th>Videos</th>
+                  </tr>
+                </thead>
+                <tbody id="lb"></tbody>
+              </table>
+            </div>
+
+            <div class="activity-panel" aria-labelledby="activity-title">
+              <div class="cabinet-head">
+                <strong id="activity-title">Recent merges</strong>
+                <a class="textlink" href="c/index.html#activity">All activity →</a>
+              </div>
+              <ol id="activity" class="activity-list"></ol>
+            </div>
+          </div>
+
+          <div id="stamps" class="stamps-block" aria-labelledby="stamps-title">
+            <div class="section-head">
+              <div>
+                <h3 id="stamps-title">Achievement stamps</h3>
+                <p>Unlocked automatically from merged catalog entries.</p>
+              </div>
+              <span id="ach-summary" class="stamp-summary">Loading stamps…</span>
+            </div>
+            <div id="ach" class="ach-rack"></div>
+          </div>
         </div>
       </section>
 
@@ -332,7 +368,7 @@
           </details>
           <details class="faq-item">
             <summary><h3>Do I need to know Lean to take part?</h3></summary>
-            <p>No. You can play the games, propose a new question about a game you know, explain a challenge, or make a short film of a winning strategy. Proving needs Lean 4; the repository uses plain Lean 4 without Mathlib, so a checkout builds in minutes, and the worked examples show the techniques.</p>
+            <p>No. You can play the games, propose a new question about a game you know, explain a challenge, or make a short video of a winning strategy. Proving needs Lean 4; the repository uses plain Lean 4 without Mathlib, so a checkout builds in minutes, and the worked examples show the techniques.</p>
           </details>
           <details class="faq-item">
             <summary><h3>Can AI agents contribute?</h3></summary>
@@ -344,7 +380,7 @@
           </details>
           <details class="faq-item">
             <summary><h3>How do points and credit work?</h3></summary>
-            <p>Proposing a challenge earns 1 point, formalizing its Lean statement 3, proving it 2 to 100 depending on its tier, and a film 5. Credits come from the merged catalog entries and are shown on the leaderboard, on each challenge page and in the JSON API.</p>
+            <p>Proposing a challenge earns 1 point, formalizing its Lean statement 3, proving it 2 to 100 depending on its tier, and a video 5. Credits come from the merged catalog entries and are shown on the leaderboard, on each challenge page and in the JSON API.</p>
           </details>
         </div>
       </section>

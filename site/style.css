@@ -973,7 +973,7 @@ pre {
   max-width: 72ch;
 }
 
-/* ================= PLAY & WATCH (#arena, #film) ================= */
+/* ================= PLAY IN THE BROWSER (#arena) & VIDEOS (#film) ================= */
 .play-feature {
   display: grid;
   grid-template-columns: minmax(150px, 0.55fr) minmax(0, 1.8fr);
@@ -982,7 +982,6 @@ pre {
   border-radius: 16px;
   overflow: hidden;
   background: var(--paper-card);
-  margin-bottom: 24px;
 }
 .opening-diagram {
   display: grid;
@@ -1017,64 +1016,117 @@ pre {
   max-width: 54ch;
 }
 
-/* Film links shared between homepage and game room */
+/* Video groups shared between homepage and game room */
 .film-group {
-  padding: clamp(16px, 2.5vw, 24px);
-  margin-block: 16px 0;
+  padding: clamp(18px, 2.5vw, 26px);
+  margin-block: 20px 0;
   border: 1px solid var(--line-soft);
   border-radius: 16px;
   background: var(--paper-card);
   scroll-margin-top: 5.5rem;
 }
+.film-group:first-child {
+  margin-top: 0;
+}
 .film-group h3 {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   font: 600 var(--sz-item) / 1.25 var(--font-display);
 }
 .film-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.5rem), 1fr));
+  gap: 20px;
 }
 .film-card {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   overflow-wrap: anywhere;
 }
 .film-watch {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   font-weight: 700;
-  color: var(--band-deep);
+  color: var(--ink);
+  text-decoration: none;
+}
+.film-title {
+  line-height: 1.35;
+  font-size: var(--sz-body);
+  color: var(--ink);
+}
+.film-watch:hover .film-title,
+.film-watch:focus-visible .film-title {
+  color: var(--band);
+  text-decoration: underline;
   text-underline-offset: 0.16em;
 }
 .film-poster {
   display: block;
   position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--line-soft);
+  background: #141c19;
+  aspect-ratio: 16 / 9;
+  box-shadow: 0 2px 8px rgb(22 33 28 / 7%);
+}
+.film-poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 58%, rgb(13 24 20 / 52%) 100%);
+  pointer-events: none;
 }
 .film-play {
   position: absolute;
-  bottom: 8px;
-  left: 8px;
-  padding: 3px 10px;
-  border-radius: 20px;
+  bottom: 10px;
+  left: 10px;
+  z-index: 1;
+  padding: 5px 12px;
+  border-radius: 999px;
   font-size: var(--sz-small);
-  background: var(--band-deep);
-  color: white;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background: rgb(13 48 39 / 90%);
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 22%);
+  backdrop-filter: blur(4px);
+  transition: background-color 160ms, transform 160ms;
+}
+.film-watch:hover .film-play {
+  background: var(--accent);
+  border-color: transparent;
+  transform: translateY(-1px);
 }
 .film-watch img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: 100%;
   object-fit: cover;
-  background: var(--paper-tint);
-  border-radius: 8px;
-  margin-bottom: 8px;
+  transition: transform 240ms ease;
+}
+.film-watch:hover img {
+  transform: scale(1.03);
 }
 .film-card small {
   display: block;
   color: var(--ink-soft);
   font-size: var(--sz-small);
 }
+.film-card small a {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.film-card small a:hover {
+  color: var(--band);
+}
 .film-group .q-actions {
-  margin-top: 16px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
   align-items: center;
 }
 .room-films {
@@ -1115,7 +1167,16 @@ pre {
   margin-bottom: 8px;
 }
 
-/* ================= LEADERBOARD (#board) ================= */
+/* ================= LEADERBOARD & STAMPS (#board, #stamps) ================= */
+.stamps-block {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line-soft);
+  scroll-margin-top: 5.5rem;
+}
+.stamps-block h3 {
+  font-size: var(--sz-h2);
+}
 .board-section {
   border-top: var(--border-w) solid var(--line-soft);
 }

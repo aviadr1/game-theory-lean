@@ -33,6 +33,10 @@ const legacyRedirects = {
   "#how": "contribute.html#how",
   "#play": "contribute.html#ways",
   "#tooling": "contribute.html#tooling",
+  "#board": "contribute.html#board",
+  "#stamps": "contribute.html#stamps",
+  "#films": "contribute.html#videos",
+  "#videos": "contribute.html#videos",
   "#faq": "contribute.html#faq",
 };
 if (byId("ladder") && legacyRedirects[location.hash]) {
@@ -166,7 +170,7 @@ function problemRow(p, { golf = false } = {}) {
         ? "formalize"
         : p.status === "formalized"
           ? "prove"
-          : "golf or film";
+          : "golf or make a video for";
     const agentBtn = element("button", "Copy AI prompt", "btn btn-sm");
     agentBtn.type = "button";
     agentBtn.dataset.copyText =
@@ -440,7 +444,7 @@ function initCatalog(catalog) {
   if (vids) {
     renderScreenings(vids, problems);
     if (!vids.childElementCount) {
-      vids.append(element("p", "The first screening is open for submissions."));
+      vids.append(element("p", "The first video is open for submissions."));
     }
     if (location.hash.startsWith("#film/")) byId(location.hash.slice(1))?.scrollIntoView();
   }
@@ -484,7 +488,7 @@ if (byId("ladder") || byId("golf-list") || byId("ach") || byId("vids") || byId("
     .then(initCatalog)
     .catch(() => {
       const vids = byId("vids");
-      if (vids) vids.replaceChildren(link("Browse films on GitHub", repository + "PROBLEMS.md"));
+      if (vids) vids.replaceChildren(link("Browse videos on GitHub", repository + "PROBLEMS.md"));
       for (const id of ["questions", "golf-list"]) {
         const el = byId(id);
         if (el) {
