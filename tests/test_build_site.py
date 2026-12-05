@@ -1,4 +1,5 @@
 """The generated site: one page and agent brief per challenge, a JSON API and a sitemap."""
+from html import unescape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -70,6 +71,43 @@ class BuildSiteTests(unittest.TestCase):
         index = json.loads((self.out / "api" / "index.json").read_text(encoding="utf-8"))
         for url in index["endpoints"].values():
             self.assertTrue((self.out / url.removeprefix(catalog.SITE)).exists(), url)
+
+    def test_llms_txt_indexes_every_challenge(self):
+        llms = (self.out / "llms.txt").read_text(encoding="utf-8")
+        self.assertTrue(llms.startswith("# Game Theory Lean\n\n> "), "llms.txt: H1, then a blockquote summary")
+        for e in self.entries:
+            self.assertIn(f"]({catalog.SITE}c/{e['id']}/)", llms)
+        full = (self.out / "llms-full.txt").read_text(encoding="utf-8")
+        for e in self.entries:
+            self.assertIn(f"challenge: {e['id']}\n", full)
+
+    def test_pages_carry_valid_structured_data_and_raster_previews(self):
+        import re
+        pages = [self.out / "c" / "index.html"] + [self.out / "c" / e["id"] / "index.html" for e in self.entries]
+        for page in pages:
+            html = page.read_text(encoding="utf-8")
+            blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+            self.assertEqual(len(blocks), 1, page)
+            data = json.loads(blocks[0])
+            self.assertEqual(data["@context"], "https://schema.org")
+            image = re.search(r'<meta property="og:image" content="([^"]+)"', html)[1]
+            self.assertFalse(image.endswith(".svg"), f"{page}: social previews need a raster image")
+            description = unescape(re.search(r'<meta name="description" content="([^"]*)"', html)[1])
+            self.assertLessEqual(len(description), 160, page)
+        for e in self.entries:
+            html = (self.out / "c" / e["id"] / "index.html").read_text(encoding="utf-8")
+            graph = json.loads(re.search(r'application/ld\+json">(.*?)</script>', html, re.S)[1])["@graph"]
+            answered = "acceptedAnswer" in graph[0]["mainEntity"]
+            self.assertEqual(answered, e["status"] in ("solved", "disproved"), e["id"])
+
+    def test_homepage_lists_every_challenge_without_javascript(self):
+        import stage_pages
+        staged = self.tmp / "staged"
+        stage_pages.stage(self.out, staged, "test")
+        stage_pages.publish_challenge_index(staged)
+        home = (staged / "index.html").read_text(encoding="utf-8")
+        for e in self.entries:
+            self.assertIn(f'href="c/{e["id"]}/"', home)
 
     def test_sitemap_lists_every_page(self):
         sitemap = (self.out / "sitemap.xml").read_text(encoding="utf-8")

@@ -18,6 +18,11 @@ Bring a question from your table, turn an argument into code, or build a faster 
   <a href="CONTRIBUTING.md">Contribute</a></strong>
 </p>
 
+<p align="center">Every challenge has a page, a playable game where one fits, and a brief for AI agents:
+<a href="https://aviadr1.github.io/game-theory-lean/c/">browse every challenge</a> ·
+<a href="https://aviadr1.github.io/game-theory-lean/llms.txt">llms.txt</a> ·
+<a href="https://aviadr1.github.io/game-theory-lean/api/index.json">JSON API</a></p>
+
 <p align="center">
   <a href="https://github.com/aviadr1/game-theory-lean/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/aviadr1/game-theory-lean/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI on main"></a>
   <a href="lean-toolchain"><img src="https://img.shields.io/badge/Lean-v4.36.0-0b3d91" alt="Lean v4.36.0"></a>
