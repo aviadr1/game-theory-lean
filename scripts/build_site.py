@@ -61,7 +61,7 @@ def read(path: Path) -> str | None:
 
 SITE_NAME = "Game Theory Lean"
 # Social previews need a raster image; the card art is SVG, which most platforms do not render.
-SHARE_IMAGE = SITE_URL + "art/hero-arena.webp"
+SHARE_IMAGE = SITE_URL + "art/social-preview.png"  # 1280x640; source: assets/social-preview.html
 WEBSITE_ID = SITE_URL + "#website"
 LICENSE_URL = "https://www.apache.org/licenses/LICENSE-2.0"  # see LICENSE and NOTICE in the repository
 
