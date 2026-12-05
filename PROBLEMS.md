@@ -2,7 +2,7 @@
 
 # Problem catalog
 
-**90 problems** — 💡 proposed: 26 · 📜 open: 58 · ✅ solved: 6 · ❌ disproved: 0
+**91 problems** — 💡 proposed: 26 · 📜 open: 59 · ✅ solved: 6 · ❌ disproved: 0
 
 Statuses: 💡 *proposed* (informal; formalizing it is a contribution), 📜 *open* (frozen Lean statement, waiting for a proof), ✅ *solved*, ❌ *disproved*. Literature: 📖 the answer is known (but may never have been machine-checked), ❓ the answer is not known.
 
@@ -14,9 +14,9 @@ Settle every formalized problem of a game to earn 🏁 *Board Cleared*.
 
 | Game | Progress | ✅ settled | 📜 open | 💡 proposed |
 |---|---|---:|---:|---:|
-| GobbletGobblers | `█████░░░░░` | 1 | 0 | 1 |
 | SubtractionGame | `█████░░░░░` | 1 | 1 | 0 |
 | CockroachPoker | `███░░░░░░░` | 1 | 1 | 1 |
+| GobbletGobblers | `███░░░░░░░` | 1 | 1 | 1 |
 | MatrixClassics | `███░░░░░░░` | 1 | 2 | 0 |
 | UnstableUnicorns | `███░░░░░░░` | 1 | 1 | 1 |
 | MNK | `██░░░░░░░░` | 1 | 5 | 0 |
@@ -60,6 +60,7 @@ Settle every formalized problem of a game to earn 🏁 *Board Cleared*.
 |---|---|---|---|---|
 | **Exploding Kittens: odds of exploding in the draw-only 2-player game**<br>Two players take turns drawing from a shuffled deck of n cards, one of which is an Exploding Kitten, and whoever draws it loses. The first player is slightly more likely to explode when n is odd, and exactly as likely as the other player when n is even. The goal is to prove the exact odds, as a first step to handling chance in game proofs.<details><summary>The math</summary>Proposed: two players alternately draw from a uniformly shuffled deck of n cards containing exactly one Exploding Kitten and no Defuse; the first player draws the kitten with probability ⌈n/2⌉/n.</details><br><img src="catalog/ExplodingKittens/DrawOnlyOdds.svg" width="56" height="56" alt="" align="left"> [`ExplodingKittens/DrawOnlyOdds`](catalog/ExplodingKittens/DrawOnlyOdds.toml) · [Play this position](https://aviadr1.github.io/game-theory-lean/games.html?game=bomb-draw&challenge=ExplodingKittens/DrawOnlyOdds) | 💡 proposed | `imperfect-information` | 📖 |  |
 | **2D Cap Set (9-card SET): maximum cap set in F_3^2 has size exactly 4**<br>Take a mini SET deck with only 2 features, so 9 cards. What is the largest hand with no SET in it? The answer is 4: four 'corner' cards avoid every SET, but any 5 cards are forced to contain one. It is the warm-up rung of a ladder that quickly becomes very hard.<details><summary>The math</summary>r₃(2) = 4: there is a 4-element cap set in F₃² (no three distinct points with x + y + z = 0), and every cap set in F₃² has fewer than 5 elements.</details><br><img src="catalog/CapSet/Dim2Exact.svg" width="56" height="56" alt="" align="left"> [`CapSet/Dim2Exact`](catalog/CapSet/Dim2Exact.toml) · [statement](Problems/CapSet/Dim2Exact.lean) · [Play this position](https://aviadr1.github.io/game-theory-lean/games.html?game=cap&challenge=CapSet/Dim2Exact) | 📜 open | `combinatorics` | 📖 |  |
+| **Gobblers geometry: how many different openings are there?**<br>On an empty board, pick one of three sizes and any of nine squares. Can you sort the 27 moves without counting a rotated or reflected copy twice?<details><summary>The math</summary>Under the eight symmetries of a square, the legal openings have exactly nine distinct representatives, one per piece size and square type.</details><br><img src="catalog/GobbletGobblers/OpeningSymmetry.svg" width="56" height="56" alt="" align="left"> [`GobbletGobblers/OpeningSymmetry`](catalog/GobbletGobblers/OpeningSymmetry.toml) · [statement](Problems/GobbletGobblers/OpeningSymmetry.lean) · [Play this position](https://aviadr1.github.io/game-theory-lean/games.html?game=gobblers&challenge=GobbletGobblers/OpeningSymmetry) | 📜 open | `combinatorics` | 📖 |  (with OpenAI Codex) |
 | **2×2 Tic-Tac-Toe (2-in-a-row): first player wins**<br>Tic-tac-toe on a tiny 2 by 2 board where two in a row wins. The first player always wins: whatever the opponent does, the second mark makes a line. A warm-up for writing a first game proof.<details><summary>The math</summary>The (2,2,2)-game (2 in a row, horizontally, vertically or diagonally, on a 2×2 board) is a forced first-player win.</details><br><img src="catalog/MNK/Board2x2Win.svg" width="56" height="56" alt="" align="left"> [`MNK/Board2x2Win`](catalog/MNK/Board2x2Win.toml) · [statement](Problems/MNK/Board2x2Win.lean) · [Play this position](https://aviadr1.github.io/game-theory-lean/games.html?game=mini&challenge=MNK/Board2x2Win) | 📜 open | `certified-solver` | 📖 |  |
 | **Tic-tac-toe: turn two threats into a forced win**<br>A tic-tac-toe puzzle: X takes a corner, O takes the edge next to it, X takes the center, O blocks the opposite corner. Now X can make a fork, two threats at once, and win whatever O does. The challenge is to prove it.<details><summary>The math</summary>In 3×3 tic-tac-toe, after the legal opening X:s0, O:s1, X:s4, O:s8 (squares numbered 0–8 row-major), the first player (X, to move) can force a win.</details><br><img src="catalog/MNK/CornerFork.svg" width="56" height="56" alt="" align="left"> [`MNK/CornerFork`](catalog/MNK/CornerFork.toml) · [statement](Problems/MNK/CornerFork.lean) · [Play this position](https://aviadr1.github.io/game-theory-lean/games.html?game=corner-fork&challenge=MNK/CornerFork) | 📜 open | `forced-lines` | 📖 |  |
 | **Matching Pennies: uniform mixing is a Nash equilibrium**<br>Two players each secretly show a coin as heads or tails; one wins if they match, the other if they differ. No fixed choice is safe. Flipping a fair coin (half heads, half tails) is the stable choice for both: neither can gain by switching.<details><summary>The math</summary>In Matching Pennies (2×2, row payoff +1 on match and −1 otherwise), the uniform pair ((1/2, 1/2), (1/2, 1/2)) is a Nash equilibrium: no pure deviation improves either player's expected payoff.</details><br><img src="catalog/MatrixClassics/MatchingPenniesEquilibrium.svg" width="56" height="56" alt="" align="left"> [`MatrixClassics/MatchingPenniesEquilibrium`](catalog/MatrixClassics/MatchingPenniesEquilibrium.toml) · [statement](Problems/MatrixClassics/MatchingPenniesEquilibrium.lean) · [Play this position](https://aviadr1.github.io/game-theory-lean/games.html?game=pennies&challenge=MatrixClassics/MatchingPenniesEquilibrium) | 📜 open | `imperfect-information` | 📖 |  |
@@ -196,4 +197,4 @@ Points and achievements are explained in [RULES.md](RULES.md).
 
 | # | Player | Rank | Points | Solved | Videos | Formalized | Proposed | Achievements |
 |---:|---|---|---:|---:|---:|---:|---:|---|
-| 1 | @aviadr1 | ♜ Rook | 126 | 6 | 3 | 23 | 14 | 🩸 🪜 📐 🎬 🧭 🎲 🔭 |
+| 1 | @aviadr1 | ♜ Rook | 129 | 6 | 3 | 24 | 14 | 🩸 🪜 📐 🎬 🧭 🎲 🔭 |
