@@ -414,7 +414,7 @@ function initCatalog(catalog) {
     const el = byId(id);
     if (el) el.textContent = String(val);
   };
-  setTxt("t-games", games.length);
+  setTxt("t-games", catalog.games.length);
   setTxt("t-open", totals("formalized"));
   setTxt("t-prop", totals("proposed"));
   setTxt("t-solved", totals("solved") + totals("disproved"));
@@ -429,7 +429,15 @@ function initCatalog(catalog) {
   const guideGames = Array.from(document.querySelectorAll("[data-guide-game]"), (el) => el.dataset.guideGame);
   const filterGames = [...new Set([...games, ...guideGames.filter(Boolean)])];
   filterGames.sort((a, b) => gameName(a).localeCompare(gameName(b)));
-  filterGames.forEach((id) => game.add(new Option(gameName(id), id)));
+  const theoryIds = new Set((catalog.theories || []).map((item) => item.topic));
+  const theoryOptions = document.createElement("optgroup");
+  theoryOptions.label = "Theory topics";
+  filterGames.forEach((id) => {
+    const option = new Option(gameName(id), id);
+    if (theoryIds.has(id)) theoryOptions.append(option);
+    else game.add(option);
+  });
+  if (theoryOptions.childElementCount) game.append(theoryOptions);
   const featuredGame = new URLSearchParams(location.search).get("game");
   if (filterGames.includes(featuredGame)) game.value = featuredGame;
 

@@ -265,6 +265,11 @@ def challenge_page(p: dict, entry: dict, siblings: list[dict], data: dict) -> st
         {"".join(notes)}
       </section>""")
 
+    if p.get("programs"):
+        links = "".join(f'<li><a href="{up}programs/#{esc(slug)}">{esc(data["programs"][slug]["title"])}</a></li>'
+                        for slug in p["programs"])
+        parts.append(f'<section class="cp-card"><h2>Research programs</h2><ul class="cp-list">{links}</ul></section>')
+
     for key, label in (("uses", "Uses"), ("used_by", "Used by")):
         if related := p.get(key):
             links = "".join(f'<li><a href="{up}c/{esc(pid)}/">{esc(pid)}</a></li>' for pid in related)
@@ -365,6 +370,8 @@ def agent_brief(p: dict, entry: dict) -> str:
     lines += ["## Notes", entry["description"].strip(), ""]
     if entry["references"]:
         lines += ["## References", *("- " + r for r in entry["references"]), ""]
+    if p.get("programs"):
+        lines += ["## Research programs", *(f"- {SITE_URL}programs/#{slug}" for slug in p["programs"]), ""]
     for key, label in (("uses", "Uses"), ("used_by", "Used by")):
         if related := p.get(key):
             lines += [f"## {label}", *(f"- {pid}: {SITE_URL}c/{pid}/" for pid in related), ""]
@@ -420,18 +427,35 @@ def challenge_links_html(data: dict, prefix: str = "c/") -> str:
     return f'<nav class="challenge-index-static" aria-label="Every challenge"><h3>Every challenge</h3>{groups}</nav>'
 
 
+def program_index(data: dict) -> str:
+    challenges = {p["id"]: p for p in data["problems"]}
+    sections = []
+    for slug, program in data["programs"].items():
+        items = "".join(f'<li><a href="../c/{esc(pid)}/">{esc(challenges[pid]["title"])}</a> '
+                        f'<span class="status {esc(challenges[pid]["status"])}">{STATUS_LABEL[challenges[pid]["status"]]}</span></li>'
+                        for pid in program["results"])
+        guide = program.get("guide")
+        link = f'<p><a href="{REPO}/blob/main/{esc(guide)}">Read the research guide</a></p>' if guide else ""
+        sections.append(f'<section id="{esc(slug)}" class="cp-card"><h2>{esc(program["title"])}</h2>'
+                        f'<p>{esc(program["description"])}</p>{link}<ol>{items}</ol></section>')
+    title = "Research programs"
+    body = f'<h1>{title}</h1>' + "".join(sections)
+    return page(title, "Research questions and their cataloged results in reading order.", 1, "programs/", body)
+
+
 def index_page(data: dict) -> str:
     by_game: dict[str, list[dict]] = {}
     for p in data["problems"]:
         by_game.setdefault(p["game"], []).append(p)
     counts = {s: sum(1 for p in data["problems"] if p["status"] == s) for s in STATUS_LABEL}
     sections = []
-    for game in sorted(by_game, key=lambda g: game_name(g).lower()):
+    for game in sorted(by_game, key=lambda g: (by_game[g][0]["topic_kind"] == "theory", game_name(g).lower())):
         rows = "".join(
             f'<li><a href="{esc(p["id"])}/index.html">{esc(p["title"])}</a> '
             f'<span class="status {esc(p["status"])}">{STATUS_LABEL[p["status"]]}</span></li>'
             for p in sorted(by_game[game], key=lambda p: (p["tier"], p["title"])))
-        sections.append(f'<section class="cp-card" id="{esc(game)}"><h2>{esc(game_name(game))}</h2>'
+        kind = "Theory topic · " if by_game[game][0]["topic_kind"] == "theory" else ""
+        sections.append(f'<section class="cp-card" id="{esc(game)}"><h2>{kind}{esc(game_name(game))}</h2>'
                         f'<ul class="cp-list">{rows}</ul></section>')
     feed = "".join(
         f'<li><strong>{a["stage"].capitalize()}</strong> <a href="{esc(a["id"])}/index.html">{esc(a["title"])}</a>'
@@ -441,17 +465,17 @@ def index_page(data: dict) -> str:
     body = f"""      <section class="cp-hero cp-hero-index">
         <div class="cp-hero-text">
           <h1>Every challenge</h1>
-          <p class="cp-lead">{len(data["problems"])} questions about {len(by_game)} games: {counts["solved"] + counts["disproved"]} settled,
+          <p class="cp-lead">{len(data["problems"])} questions about {len(data["games"])} games and {len(data["theories"])} theory topics: {counts["solved"] + counts["disproved"]} settled,
           {counts["formalized"]} open with a frozen Lean statement, {counts["proposed"]} waiting to be formalized.
           Each page includes the mathematical challenge and a brief for AI agents. Playable challenges also link to a game.</p>
           <div class="cp-actions"><a class="btn btn-primary" href="../games.html">▶ Game room</a>
-          <a class="btn" href="../api/index.json">JSON API</a></div>
+          <a class="btn" href="../programs/">Research programs</a><a class="btn" href="../api/index.json">JSON API</a></div>
         </div>
       </section>
       {activity}
       <div class="cp-grid">{"".join(sections)}</div>"""
-    description = (f"{len(data['problems'])} game-theory challenges about {len(by_game)} games, from Nim and Hex "
-                   "to chess and poker, each stated in Lean 4 with a playable game and plain-English explanation.")
+    description = (f"{len(data['problems'])} game-theory challenges across games and theory topics, from Nim and Hex "
+                   "to chess and poker, each linked to its statement when formalized.")
     modified = max((p.get("history") or {}).get("updated", {}).get("date", "") for p in data["problems"]) or None
     collection = {
         "@type": "CollectionPage", "@id": SITE_URL + "c/", "url": SITE_URL + "c/", "name": "Every challenge",
@@ -492,7 +516,7 @@ def llms_txt(data: dict) -> str:
     lines = [
         "# Game Theory Lean", "",
         "> " + LLMS_SUMMARY, "",
-        f"There are {len(problems)} challenges about {len(by_game)} games: {counts['solved']} proved, "
+        f"There are {len(problems)} challenges about {len(data['games'])} games and {len(data['theories'])} theory topics: {counts['solved']} proved, "
         f"{counts['disproved']} disproved, {counts['formalized']} open with a frozen Lean statement, and "
         f"{counts['proposed']} proposed but not yet formalized. Contributions arrive as GitHub pull requests "
         "opened by a person, who is credited; AI assistance is welcome and declared. Points: propose 1, "
@@ -518,7 +542,7 @@ def llms_txt(data: dict) -> str:
         "## Challenges", "",
         "Each challenge page has a plain-text brief for agents at the same address plus `agent.txt`.", "",
     ]
-    for game in sorted(by_game, key=lambda g: game_name(g).lower()):
+    for game in sorted(by_game, key=lambda g: (by_game[g][0]["topic_kind"] == "theory", game_name(g).lower())):
         lines.append(f"### {game_name(game)}")
         lines.append("")
         for p in sorted(by_game[game], key=lambda p: (p["tier"], p["title"])):
@@ -529,6 +553,7 @@ def llms_txt(data: dict) -> str:
     lines += [
         "## Optional", "",
         f"- [Full text for language models]({SITE_URL}llms-full.txt): every challenge brief in one file",
+        f"- [Research programs]({SITE_URL}programs/)",
         f"- [Sitemap]({SITE_URL}sitemap.xml)",
         f"- [Source repository]({REPO})",
         f"- [License and ownership]({REPO}/blob/main/NOTICE): Apache-2.0; each author keeps the copyright in their work",
@@ -572,6 +597,9 @@ def build(out: Path, *, with_dependencies: bool = False) -> int:
         (folder / "agent.txt").write_text(agent_brief(p, by_id[p["id"]]), encoding="utf-8")
     (out / "c" / "index.html").write_text(index_page(data), encoding="utf-8")
 
+    programs = out / "programs"
+    programs.mkdir(exist_ok=True)
+    (programs / "index.html").write_text(program_index(data), encoding="utf-8")
     api = out / "api"
     api.mkdir(exist_ok=True)
     def dump(name: str, value: object):
@@ -581,24 +609,26 @@ def build(out: Path, *, with_dependencies: bool = False) -> int:
                   for p in problems]
     dump("challenges.json", {"repository": REPO, "challenges": challenges})
     dump("solved.json", {"repository": REPO, "solved": [
-        {k: c[k] for k in ("id", "title", "status", "solved_by", "ai_assisted", "page")} |
+        {k: c[k] for k in ("id", "title", "status", "solved_by", "ai_assisted", "page", "topic_kind", "programs")} |
         {k: c[k] for k in ("uses", "used_by") if k in c} |
         {"solution": f"{REPO}/blob/main/{catalog.source_path('Solutions', c)}", "when": (c.get("history") or {}).get("solved")}
         for c in challenges if c["status"] in ("solved", "disproved")]})
     dump("activity.json", {"repository": REPO, "activity": data.get("activity", [])})
     dump("games.json", {"games": data["games"]})
+    dump("theories.json", {"theories": data["theories"]})
+    dump("programs.json", {"programs": data["programs"]})
     dump("index.json", {
         "about": "Read-only JSON built from the catalog on every merge to main. The repository is the source of truth.",
         "license": {"name": "Apache-2.0", "url": LICENSE_URL, "ownership": f"{REPO}/blob/main/NOTICE"},
         "repository": REPO,
         "endpoints": {name: SITE_URL + "api/" + name for name in
-                      ("challenges.json", "solved.json", "activity.json", "games.json")},
+                      ("challenges.json", "solved.json", "activity.json", "games.json", "theories.json", "programs.json")},
         "per_challenge": {"page": SITE_URL + "c/<Game>/<Name>/", "agent_brief": SITE_URL + "c/<Game>/<Name>/agent.txt"},
     })
 
     changed = {p["id"]: (p.get("history") or {}).get("updated", {}).get("date") for p in problems}
     latest = max((d for d in changed.values() if d), default=None)
-    urls = [("", latest), ("games.html", None), ("c/", latest), ("guides/", None)]
+    urls = [("", latest), ("games.html", None), ("c/", latest), ("programs/", None), ("guides/", None)]
     urls += [(f"c/{p['id']}/", changed[p["id"]]) for p in problems]
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

@@ -43,7 +43,9 @@ Published theorem pages and agent briefs link to the catalog results a proof **U
 
 Run `python3 scripts/build_site.py site --with-dependencies` to reproduce the published index. Pages builds the proof modules at the same revision as the site. Core-only catalogs use the standard project. A lightweight site preview without the flag omits dependency metadata. CI also rebuilds optional consumers on core proof changes.
 
-The current site calls each ID prefix a game and uses those prefixes to award game-specific achievements. When adding theory topics, distinguish a theory from a playable game in the shelf and those achievements. The existing `math_only` flag controls the presentation of a challenge; mathematical challenges about actual games also use it. A program index can group result IDs across several topics without changing their identity, status, or credit.
+Register theory prefixes and program reading orders in [the program directory](research/programs.toml). The site gives games and theory topics separate shelf counts. Each result keeps its original ID, status and credit. Theory contributions earn the usual points and general achievements. Game Hopper, Hat Trick and Board Cleared count game prefixes.
+
+Each program has a stable lowercase slug, title, description and ordered list of existing catalog IDs. Its optional `guide` is a Markdown path under `docs/`. A result may appear in several programs. The [program index](https://aviadr1.github.io/game-theory-lean/programs/) shows the current catalog status alongside each linked result. Challenge pages and agent briefs link back to their programs. The JSON endpoints are `api/programs.json` and `api/theories.json`.
 
 ## Pilot and review
 

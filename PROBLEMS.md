@@ -22,15 +22,12 @@ Settle every formalized problem of a game to earn 🏁 *Board Cleared*.
 | UnstableUnicorns | `███░░░░░░░` | 1 | 1 | 1 |
 | MNK | `██░░░░░░░░` | 1 | 5 | 0 |
 | Coup | `░░░░░░░░░░` | 0 | 2 | 12 |
-| EliminationContest | `░░░░░░░░░░` | 0 | 8 | 6 |
 | CapSet | `░░░░░░░░░░` | 0 | 7 | 0 |
-| ClaimVerification | `░░░░░░░░░░` | 0 | 0 | 7 |
 | RubiksCube | `░░░░░░░░░░` | 0 | 7 | 0 |
 | KInARow | `░░░░░░░░░░` | 0 | 4 | 0 |
 | Chess | `░░░░░░░░░░` | 0 | 0 | 3 |
 | Chomp | `░░░░░░░░░░` | 0 | 3 | 0 |
 | ConnectFour | `░░░░░░░░░░` | 0 | 3 | 0 |
-| DeckResampling | `░░░░░░░░░░` | 0 | 0 | 3 |
 | Hex | `░░░░░░░░░░` | 0 | 3 | 0 |
 | Othello | `░░░░░░░░░░` | 0 | 3 | 0 |
 | SylverCoinage | `░░░░░░░░░░` | 0 | 3 | 0 |
@@ -56,6 +53,16 @@ Settle every formalized problem of a game to earn 🏁 *Board Cleared*.
 | Taki | `░░░░░░░░░░` | 0 | 0 | 1 |
 | TicketToRide | `░░░░░░░░░░` | 0 | 0 | 1 |
 | Werewolf | `░░░░░░░░░░` | 0 | 0 | 1 |
+
+## Theory topics
+
+| Topic | Settled | Open | Proposed |
+| --- | ---: | ---: | ---: |
+| EliminationContest | 0 | 8 | 6 |
+| ClaimVerification | 0 | 0 | 7 |
+| DeckResampling | 0 | 0 | 3 |
+
+[Research programs](https://aviadr1.github.io/game-theory-lean/programs/)
 
 ## Tier 0 — 🟢 Warm-up · 2 points per solve
 
