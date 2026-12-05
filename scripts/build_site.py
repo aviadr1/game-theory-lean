@@ -63,6 +63,7 @@ SITE_NAME = "Game Theory Lean"
 # Social previews need a raster image; the card art is SVG, which most platforms do not render.
 SHARE_IMAGE = SITE_URL + "art/hero-arena.webp"
 WEBSITE_ID = SITE_URL + "#website"
+LICENSE_URL = "https://www.apache.org/licenses/LICENSE-2.0"  # see LICENSE and NOTICE in the repository
 
 
 def tier_name(data: dict, tier: int) -> str:
@@ -135,7 +136,9 @@ def page(title: str, description: str, depth: int, canonical: str, body: str, im
 {body}
     </main>
     <footer class="wrap cp-footer">
-      <p>Built from the repository on every merge to <code>main</code>. The catalog entry, statement and
+      <p>Apache-2.0. Challenges belong to whoever issued them, proofs to their provers
+      (<a href="{REPO}/blob/main/NOTICE">NOTICE</a>).
+      Built from the repository on every merge to <code>main</code>. The catalog entry, statement and
       proof on GitHub are the source of truth.</p>
     </footer>
     <script>
@@ -308,6 +311,7 @@ def challenge_structured(p: dict, entry: dict, data: dict) -> dict:
         "keywords": ", ".join([game, "game theory", "Lean 4", "formal proof", p["category"].replace("-", " ")]),
         "creativeWorkStatus": STATUS_LABEL[p["status"]],
         "isBasedOn": f"{REPO}/blob/main/catalog/{pid}.toml",
+        "license": LICENSE_URL,
         "mainEntity": question,
     }
     if entry.get("purpose"):
@@ -445,7 +449,7 @@ def index_page(data: dict) -> str:
     dataset = {
         "@type": "Dataset", "@id": SITE_URL + "api/challenges.json#dataset", "name": "Game Theory Lean challenges",
         "description": description + " Includes status, explanations, Lean statement links and contributor credits.",
-        "url": SITE_URL + "c/", "isAccessibleForFree": True, "creator": {"@type": "Organization", "name": SITE_NAME, "url": REPO},
+        "url": SITE_URL + "c/", "isAccessibleForFree": True, "license": LICENSE_URL, "creator": {"@type": "Organization", "name": SITE_NAME, "url": REPO},
         "keywords": ["game theory", "combinatorial games", "Lean 4", "formal verification", "open problems"],
         **({"dateModified": modified} if modified else {}),
         "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json",
@@ -478,7 +482,8 @@ def llms_txt(data: dict) -> str:
         f"{counts['disproved']} disproved, {counts['formalized']} open with a frozen Lean statement, and "
         f"{counts['proposed']} proposed but not yet formalized. Contributions arrive as GitHub pull requests "
         "opened by a person, who is credited; AI assistance is welcome and declared. Points: propose 1, "
-        "formalize 3, prove 2–100 by tier, film 5. Everything below is generated from the repository on "
+        "formalize 3, prove 2–100 by tier, film 5. The project is licensed Apache-2.0: challenges belong to "
+        "whoever issued them and proofs to their provers, who publish them under that licence. Everything below is generated from the repository on "
         "every merge to main, which is the source of truth.", "",
         "## Start here", "",
         f"- [Homepage]({SITE_URL}): what the project is, the challenge ladder, films and the leaderboard",
@@ -512,6 +517,7 @@ def llms_txt(data: dict) -> str:
         f"- [Full text for language models]({SITE_URL}llms-full.txt): every challenge brief in one file",
         f"- [Sitemap]({SITE_URL}sitemap.xml)",
         f"- [Source repository]({REPO})",
+        f"- [License and ownership]({REPO}/blob/main/NOTICE): Apache-2.0; each author keeps the copyright in their work",
         "",
     ]
     return "\n".join(lines)
@@ -565,6 +571,7 @@ def build(out: Path) -> int:
     dump("games.json", {"games": data["games"]})
     dump("index.json", {
         "about": "Read-only JSON built from the catalog on every merge to main. The repository is the source of truth.",
+        "license": {"name": "Apache-2.0", "url": LICENSE_URL, "ownership": f"{REPO}/blob/main/NOTICE"},
         "repository": REPO,
         "endpoints": {name: SITE_URL + "api/" + name for name in
                       ("challenges.json", "solved.json", "activity.json", "games.json")},
