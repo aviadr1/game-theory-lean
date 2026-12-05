@@ -24,7 +24,6 @@ class GuidePublishingTest(unittest.TestCase):
             for module in ("catalog.py", "build_site.py"):
                 shutil.copy(scripts / module, root / "scripts")
             shutil.copy(scripts.parent / "site/homepage.js", site)
-            (root / "scripts/challenge_purposes.json").write_text("{}")
             catalog = root / "catalog" / "Example"
             catalog.mkdir(parents=True)
             (site / "index.html").write_text("<!-- published guide questions -->")

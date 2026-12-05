@@ -23,6 +23,7 @@ import Problems.ConnectFour.Board6x4SecondWins
 import Problems.ConnectFour.FirstPlayerWins
 import Problems.Coup.ChallengeEquilibrium
 import Problems.Coup.ThreePlayerCorrelatedEq
+import Problems.GobbletGobblers.OpeningSymmetry
 import Problems.GobbletGobblers.OptimalWinPly
 import Problems.Hanabi.TwoPlayerOptimalScore
 import Problems.Hex.Board3x3Win
@@ -71,8 +72,10 @@ import Problems.UnstableUnicorns.SuperNeighWar
 import Problems.Wythoff.BeattyCharacterization
 import Problems.Wythoff.Cold12
 import Solutions.CockroachPoker.SinglePass
+import Solutions.GobbletGobblers.OpeningSymmetry
 import Solutions.GobbletGobblers.OptimalWinPly
 import Solutions.MNK.TicTacToeDraw
+import Solutions.MatrixClassics.PenaltyKickEquilibrium
 import Solutions.SubtractionGame.Mod4
 import Solutions.UnstableUnicorns.NeighWar
 import Solutions.Wythoff.BeattyCharacterization
@@ -95,6 +98,7 @@ import Solutions.Wythoff.BeattyCharacterization
 #audit_statement Problems.ConnectFour.FirstPlayerWins.statement
 #audit_statement Problems.Coup.ChallengeEquilibrium.statement
 #audit_statement Problems.Coup.ThreePlayerCorrelatedEq.statement
+#audit_statement Problems.GobbletGobblers.OpeningSymmetry.statement
 #audit_statement Problems.GobbletGobblers.OptimalWinPly.statement
 #audit_statement Problems.Hanabi.TwoPlayerOptimalScore.statement
 #audit_statement Problems.Hex.Board3x3Win.statement
@@ -145,8 +149,10 @@ import Solutions.Wythoff.BeattyCharacterization
 
 -- Solutions: exactly the frozen statement, standard axioms only.
 #audit_solution Solutions.CockroachPoker.SinglePass.proof proves Problems.CockroachPoker.SinglePass.statement
+#audit_solution Solutions.GobbletGobblers.OpeningSymmetry.proof proves Problems.GobbletGobblers.OpeningSymmetry.statement
 #audit_solution Solutions.GobbletGobblers.OptimalWinPly.proof proves Problems.GobbletGobblers.OptimalWinPly.statement
 #audit_solution Solutions.MNK.TicTacToeDraw.proof proves Problems.MNK.TicTacToeDraw.statement
+#audit_solution Solutions.MatrixClassics.PenaltyKickEquilibrium.proof proves Problems.MatrixClassics.PenaltyKickEquilibrium.statement
 #audit_solution Solutions.SubtractionGame.Mod4.proof proves Problems.SubtractionGame.Mod4.statement
 #audit_solution Solutions.UnstableUnicorns.NeighWar.proof proves Problems.UnstableUnicorns.NeighWar.statement
 #audit_solution Solutions.Wythoff.BeattyCharacterization.proof proves Problems.Wythoff.BeattyCharacterization.statement

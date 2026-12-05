@@ -62,7 +62,8 @@ OPTIONAL = {"purpose": str, "proposed_by": list, "formalized_by": list, "videos"
             "play": str, "plain": str, "math": str, "setup": dict}
 # Guide fields: `play` names the game that plays the challenge (a game-room id, opened at
 # games.html?game=<id>, or a homepage anchor such as index.html#lab); `plain` explains it
-# for a newcomer; `math` states it precisely.
+# for a newcomer; `math` states it precisely. (`purpose`, what a player learns, is checked
+# separately in validate().)
 GUIDE = ("play", "plain", "math")
 # `[setup]` (optional) opens the challenge's own position in the Game room `play` names:
 # `prompt` is the decision the player faces; the other keys are read by that game's setup
@@ -140,14 +141,11 @@ HANDLE_RE = re.compile(r"^[A-Za-z0-9-]+$")
 
 
 def load() -> list[dict]:
-    # Backfill the existing ladder without rewriting accepted contribution records.
-    legacy_purposes = json.loads((ROOT / "scripts/challenge_purposes.json").read_text())
     entries = []
     for path in sorted(CATALOG.rglob("*.toml"), key=lambda p: p.relative_to(CATALOG).as_posix()):
         pid = path.relative_to(CATALOG).with_suffix("").as_posix()
         with path.open("rb") as f:
             data = tomllib.load(f)
-        data.setdefault("purpose", legacy_purposes.get(pid, ""))
         data["id"] = pid
         entries.append(data)
     return entries

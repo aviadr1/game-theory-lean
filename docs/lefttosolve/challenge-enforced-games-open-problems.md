@@ -1,0 +1,152 @@
+# Challenge-Enforced Lifts of Games: Four Open Problems in Decentralized Verification, Negative Dependence, and Elimination Dynamics
+
+*Authors: Aviad Rozenhek (in collaboration with Gemini 4 Neon)*
+
+## 1. Unified Framework: Challenge-Enforced Lifts
+
+Many strategic settings—spanning card games (*Coup*, *Cheat / Bullshit*, *Liar's Dice*), decentralized blockchain verification (optimistic rollup dispute games), and self-regulatory auditing—share a single underlying construction that we call the **Challenge-Enforced Lift** of a game.
+
+Let $\Gamma$ be a dynamic $n$-player game in which each player $i \in \{1, \dots, n\}$ holds a private type $\theta_i$ drawn from a joint prior $\mu$ (often from a finite shared pool without replacement) that restricts player $i$'s legally feasible actions to a subset $A(\theta_i)$. In the **Challenge-Enforced Lift** $\widehat{\Gamma}(\lambda, b, \Pi)$:
+
+1. **Unrestricted claims:** Any player may claim any action $a \in \bigcup_\theta A(\theta)$, regardless of whether $a \in A(\theta_i)$.
+2. **Decentralized peer verification:** Rather than relying on a trusted referee, legality is enforced endogenously by bystanders under a challenge protocol $\Pi$ (simultaneous tie-breaking, clockwise sequential priority, or mediated correlation).
+3. **Bilateral penalties and bounties:** If a challenged claim is illegal ($a \notin A(\theta_i)$), the claimant suffers penalty $\lambda$ and the challenger receives bounty $b \ge 0$ (which is $b = 0$ in *Coup* and *Cheat*, and $b > 0$ in optimistic rollup fraud proofs). If the claim is legal, the challenger suffers penalty $\lambda$ and the claimant's private type may be **endogenously resampled** from the remaining hidden pool.
+
+In particular, the tabletop card game **Coup** ($n \in \{2, \dots, 6\}$) is the Challenge-Enforced Lift of a five-role resource-and-elimination game with zero challenger bounty ($b = 0$), finite-deck without-replacement private types (hand size $h \in \{1, 2\}$), a mandatory elimination cap ($C_{\max} = 10$ vs. attack cost $\kappa = 7$), and endogenous deck resampling (*Ambassador* exchanges and successful-challenge redraws).
+
+Removing the referee exposes four sharp mathematical boundaries in probability, Bayesian game theory, combinatorial elimination games, and stochastic games. Below we formulate four self-contained open problems that isolate each boundary cleanly.
+
+---
+
+## 2. Open Problem 1: Sequential Threshold Truncation of Block-Sum Strongly Rayleigh Measures
+
+**ID:** `strongly-rayleigh-sequential-truncation-monotonicity`
+
+### Background and Motivation
+
+Classical monotone Bayesian Nash equilibrium (BNE) theory—Milgrom–Weber (1982), Athey (2001), McAdams (2003), Van Zandt–Vives (2007), and Reny (2011)—pairs **strategic complements** with **positive affiliation** ($MTP_2$). In decentralized claim–challenge games (*Coup*, *Cheat*, sampling-without-replacement audits), challenging is a **strategic substitute** (if another bystander challenges, you prefer to abstain) while private evidence drawn from a finite pool exhibits **negative dependence**.
+
+In $n \ge 3$ dimensions, Borcea, Brändén, and Liggett (2009) established that **Strongly Rayleigh (SR)** measures satisfy Conditional Negative Association ($\text{CNA}+$) and stochastic covering under coordinate conditioning and total-sum conditioning. However, as noted by Pemantle (2022) and subsequent literature, SR measures are **not** in general closed under conditioning on multi-level subset threshold events $\{X_j \le \tau_j\}$ where $X_j = \sum_{r=1}^h Y_{j,r}$ is a block sum ($h \ge 2$). In a sequential challenge protocol where earlier bystanders pass whenever their card count satisfies $X_j \le \tau_j$, existence of monotone threshold Perfect Bayesian Equilibria hinges on whether downward block-sum threshold truncation preserves stochastic monotonicity of the remaining blocks.
+
+### Formal Statement
+
+Let $m \ge 2$ and $h \ge 2$ be integers, and let $\Omega = \operatorname{Fin}(m+1) \times \operatorname{Fin} h \to \operatorname{Bool}$. Let $\mu : \Omega \to [0, 1]$ be a probability distribution ($\sum_{\omega \in \Omega} \mu(\omega) = 1$) that is **Strongly Rayleigh**: its multivariate generating polynomial
+
+$$P_\mu(z) = \sum_{\omega \in \Omega} \mu(\omega) \prod_{j=0}^{m} \prod_{r=0}^{h-1} z_{j,r}^{\mathbf{1}[\omega(j,r)=\mathrm{true}]}$$
+
+has no zeros in the open upper half-plane $\{z : \operatorname{Fin}(m+1) \times \operatorname{Fin} h \to \mathbb{C} \mid \forall j\,r,\ \operatorname{Im}(z_{j,r}) > 0\}$.
+
+For each $j \in \operatorname{Fin}(m+1)$, define the block sum $X_j(\omega) = |\{r \in \operatorname{Fin} h : \omega(j,r) = \mathrm{true}\}| \in \{0, \dots, h\}$. Let $1 \le r \le m - 1$, let $\tau_1, \dots, \tau_r \in \{0, \dots, h\}$, and set
+
+$$E = \{\omega \in \Omega : \forall j \in \{1, \dots, r\},\ X_j(\omega) \le \tau_j\}.$$
+
+Fix a remaining block $i \in \{r+1, \dots, m\}$, let $S = \{0, r+1, \dots, m\} \setminus \{i\}$, and let $f : (S \to \{0, \dots, h\}) \to \mathbb{R}$ be coordinatewise non-decreasing.
+
+**Open Question 1.** Must it hold for every such $\mu$, $E$, $i$, $f$, and every $0 \le c_1 < c_2 \le h$ with $\mu(E \cap \{X_i = c_1\}) > 0$ and $\mu(E \cap \{X_i = c_2\}) > 0$ that
+
+$$\mathbb{E}_\mu\!\left[f(X_S) \mid E \cap \{X_i = c_2\}\right] \le \mathbb{E}_\mu\!\left[f(X_S) \mid E \cap \{X_i = c_1\}\right]?$$
+
+An affirmative proof establishes monotone threshold equilibria across all sequential finite-pool strategic-substitutes games; a counterexample shows that sequential challenge truncation can break negative dependence and induce non-monotone equilibria.
+
+---
+
+## 3. Open Problem 2: Simultaneous vs. Sequential Deterrence in $n$-Player Hypergeometric Claim–Challenge Games
+
+**ID:** `challenge-enforced-protocol-deterrence`
+
+### Background and Motivation
+
+In $n$-player ($n \ge 3$) constant-sum claim–challenge games such as *Coup* (where the rulebook leaves challenge priority unspecified) and optimistic verification games, challenging a non-targeted claim creates a **Volunteer's Dilemma with negatively correlated private evidence** and an $(n - 1):1$ personal risk-reward dilution (losing a life costs $1/n$ while eliminating a rival yields $1/(n(n-1))$).
+
+Comparing **simultaneous** challenging ($\Pi_{\text{sim}}$) against **sequential clockwise** challenging ($\Pi_{\text{seq}}$) pits two opposing forces against each other:
+1. **Strategic buck-passing:** In sequential play, early bystanders pass hoping a later bystander absorbs the risk, forcing the final bystander to challenge more aggressively (Weesie, 1994).
+2. **Bayesian chilling:** Each pass signals weak private evidence, lowering later bystanders' posterior probability that the claimant is bluffing.
+
+### Formal Statement
+
+Let $n \ge 3$, $D \ge n$, $2 \le k \le D - 1$, $\delta \in (0, \frac{1}{n(n-1)})$, and $b \ge 0$. Consider the $n$-player binary-evidence ($h = 1$) hypergeometric claim–challenge game $\mathcal{G}(n, D, k, \delta, b)$:
+
+* Nature deals a subset of $k$ target cards uniformly without replacement from a deck of $D$ cards; claimant $P_0$ and bystanders $P_1, \dots, P_{n-1}$ each observe one card $X_j \in \{0, 1\}$.
+* If $X_0 = 1$, $P_0$ claims truthfully (probability $1$). If $X_0 = 0$, $P_0$ bluffs (claims) with probability $\beta \in [0, 1]$ and passes with probability $1 - \beta$. Passing yields payoff $0$ to every player.
+* When $P_0$ claims:
+  * If no bystander challenges, $P_0$ receives $\delta$ and each bystander receives $-\frac{\delta}{n-1}$.
+  * If a nonempty subset $C \subseteq \{1, \dots, n-1\}$ challenges, a single challenger $j$ is chosen—uniformly from $C$ under $\Pi_{\text{sim}}$, or as $\min C$ under $\Pi_{\text{seq}}$:
+    * If $X_0 = 0$: $P_0$ receives $-\frac{1}{n}$, $j$ receives $\frac{1}{n(n-1)} + b$, and each bystander $i \notin \{0, j\}$ receives $\frac{1}{n(n-1)} - \frac{b}{n-2}$.
+    * If $X_0 = 1$: $j$ receives $-\frac{1}{n}$, $P_0$ receives $\frac{1}{n(n-1)} + \delta$, and each bystander $i \notin \{0, j\}$ receives $\frac{1}{n(n-1)} - \frac{\delta}{n-2}$.
+
+Let $\beta_{\text{sim}}^*$ be the infimum of bluffing probabilities $\beta \in [0, 1]$ over all symmetric Bayesian Nash equilibria of $\Pi_{\text{sim}}$ (where all bystanders share a common strategy $q : \{0, 1\} \to [0, 1]$), and let $\beta_{\text{seq}}^*$ be the infimum of $\beta \in [0, 1]$ over all Perfect Bayesian Equilibria of $\Pi_{\text{seq}}$ (where bystander $j$ chooses $q_j : \{0, 1\} \to [0, 1]$ given that bystanders $1, \dots, j-1$ passed).
+
+**Open Question 2.** Does sequential priority always weakly improve deterrence over symmetric simultaneous challenging—that is, does $\beta_{\text{seq}}^* \le \beta_{\text{sim}}^*$ hold for all valid parameters $(n, D, k, \delta, b)$?
+
+---
+
+## 4. Open Problem 3: Voluntary Early-Attack Avoidance in Finite-Cap $n$-Player Coin-and-Coup Games
+
+**ID:** `n-player-coin-coup-early-attack-avoidance`
+
+### Background and Motivation
+
+Classical $n$-player elimination games (truels and static $n$-uels; see e.g. `arXiv:2409.01681`) assume players have no resource accumulation and must fire on their turn. In dynamic resource-and-elimination games such as *Coup* ($\kappa = 7$, $C_{\max} = 10$), launching a costly unrewarded attack creates a positive externality for all $n - 2$ bystanders while depleting the attacker's coins. The mandatory attack cap $C_{\max}$ prevents infinite hoarding, but raises a fundamental structural question: is waiting until forced at $C_{\max}$ always sustainable in equilibrium while $n \ge 3$ players remain?
+
+### Formal Statement
+
+Let $n \ge 3$, $\kappa \ge 1$, and $C_{\max} > \kappa$ be integers. Define the finite deterministic turn-based $n$-player game $\mathcal{E}(n, \kappa, C_{\max})$:
+
+* A state $(A, c, i)$ consists of a nonempty set of alive players $A \subseteq \operatorname{Fin} n$, a coin vector $c : \operatorname{Fin} n \to \operatorname{Fin}(C_{\max} + 1)$, and an active player $i \in A$.
+* States with $|A| = 1$ are terminal: the unique survivor receives payoff $1$ and all eliminated players receive $0$.
+* At any non-terminal state $(A, c, i)$ ($|A| \ge 2$), the legal moves for player $i$ are:
+  1. `income`, legal iff $c(i) < C_{\max}$: replaces $c(i)$ with $c(i) + 1$ and advances turn to the next element of $A$ in cyclic order modulo $n$.
+  2. `coup j` for $j \in A \setminus \{i\}$, legal iff $c(i) \ge \kappa$: replaces $c(i)$ with $c(i) - \kappa$, removes $j$ from $A$, and advances turn to the next element of $A \setminus \{j\}$ after $i$ in cyclic order modulo $n$.
+
+Because every `coup` strictly reduces $|A|$ and at most $n C_{\max}$ consecutive `income` moves can occur between `coup` moves, $\mathcal{E}(n, \kappa, C_{\max})$ is a finite acyclic game. A **Markov strategy profile** $\sigma$ assigns to each non-terminal state $(A, c, i)$ a probability distribution over legal moves; $\sigma$ is a **Markov Perfect Equilibrium (MPE)** if at every non-terminal state, every move in the support of $\sigma(A, c, i)$ maximizes player $i$'s expected terminal payoff given $\sigma$ at successor states.
+
+Call an MPE $\sigma$ **hoard-until-forced** if at every state $(A, c, i)$ reachable with positive probability under $\sigma$ from the initial state $(\operatorname{Fin} n, \mathbf{0}, 0)$ satisfying $|A| \ge 3$ and $c(i) < C_{\max}$, player $i$ plays `income` with probability $1$.
+
+**Open Question 3.** For every $n \ge 3$, $\kappa \ge 1$, and $C_{\max} > \kappa$, does $\mathcal{E}(n, \kappa, C_{\max})$ admit a hoard-until-forced Markov Perfect Equilibrium?
+
+---
+
+## 5. Open Problem 4: Existence of the Limit Value under Dobrushin-Contracting Endogenous Type Resampling
+
+**ID:** `endogenous-resampling-uniform-value`
+
+### Background and Motivation
+
+In zero-sum repeated games with incomplete information on both sides and *exogenous, independent* Markovian private types, Gensbittel and Renault (2015, `arXiv:1210.7221`) proved that the discounted value $v_\gamma$ converges as $\gamma \to 1^-$. By contrast, in general zero-sum stochastic games with incomplete information and action-controlled transitions, the limit value $\lim_{\gamma \to 1^-} v_\gamma$ need not exist (Ziliotto, 2016; Vigeral, 2013).
+
+In **Deck-Resampling Stochastic Games**—modeling card swaps with a hidden court deck in *Coup* (*Ambassador* exchanges, challenge redraws) as well as cybersecurity moving-target defense—players endogenously trigger correlated resampling of private types. When every action induces a strict Dobrushin contraction on the hidden-type kernel, old private information decays exponentially fast. Does this contraction suffice to guarantee existence of the limit value?
+
+### Formal Statement
+
+Let $S, \Theta_1, \Theta_2, A_1, A_2$ be finite nonempty sets, and set $\Theta = \Theta_1 \times \Theta_2$. A finite two-player zero-sum stochastic game with endogenous type resampling consists of:
+* a stage payoff function $r : S \times \Theta \times A_1 \times A_2 \to [-1, 1]$,
+* a public-state transition kernel $T : S \times A_1 \times A_2 \to \Delta(S)$,
+* an action-controlled hidden-type resampling kernel $K : S \times A_1 \times A_2 \times \Theta \to \Delta(\Theta)$.
+
+At each stage $t \in \mathbb{N}$, players observe the public history $(s_0, a_0, \dots, s_{t-1}, a_{t-1}, s_t)$ together with their own private-type history $(\theta_{i,0}, \dots, \theta_{i,t})$, and simultaneously choose actions $a_{1,t} \in A_1$, $a_{2,t} \in A_2$. For each discount factor $\gamma \in (0, 1)$, initial public state $s \in S$, and initial prior $\beta \in \Delta(\Theta)$, let
+
+$$v_\gamma(s, \beta) = \sup_{\sigma_1} \inf_{\sigma_2} (1 - \gamma)\, \mathbb{E}_{s,\beta,\sigma_1,\sigma_2}\!\left[\sum_{t=0}^\infty \gamma^t r(s_t, \theta_t, a_{1,t}, a_{2,t})\right]$$
+
+be the $\gamma$-discounted minimax value over behavioral strategies $(\sigma_1, \sigma_2)$.
+
+Assume the **uniform Dobrushin contraction condition**: there exists $\rho \in [0, 1)$ such that for all $s \in S$, $(a_1, a_2) \in A_1 \times A_2$, and all $\theta, \theta' \in \Theta$,
+
+$$\frac{1}{2} \sum_{\tilde\theta \in \Theta} \bigl|K(s, a_1, a_2, \theta)(\tilde\theta) - K(s, a_1, a_2, \theta')(\tilde\theta)\bigr| \le \rho.$$
+
+**Open Question 4.** Under this uniform Dobrushin contraction condition, must the limit $\lim_{\gamma \to 1^-} v_\gamma(s, \beta)$ exist for every finite game $(S, \Theta_1, \Theta_2, A_1, A_2, r, T, K)$ and every $(s, \beta) \in S \times \Delta(\Theta)$?
+
+---
+
+## References
+
+1. J. Borcea, P. Brändén, and T. M. Liggett, *Negative dependence and the geometry of polynomials*, J. Amer. Math. Soc. 22 (2009), 521–567. `https://arxiv.org/abs/0707.2340`
+2. J. Hermon and J. Salez, *Modified log-Sobolev inequalities for strong-Rayleigh measures*, 2019. `https://arxiv.org/abs/1902.02775`
+3. *Extremal negative dependence and the strongly Rayleigh property*, 2025. `https://arxiv.org/abs/2504.17679`
+4. L. Carminati, B. H. Zhang, G. Farina, N. Gatti, and T. Sandholm, *Hidden-Role Games: Equilibrium Concepts and Computation*, 2023/2026. `https://arxiv.org/abs/2308.16017`
+5. *It Takes Two: A Peer-Prediction Solution for Blockchain Verifier's Dilemma*, 2024. `https://arxiv.org/abs/2406.01794`
+6. *Hollow Victory: How Malicious Proposers Exploit Validator Incentives in Optimistic Rollup Dispute Games*, 2025. `https://arxiv.org/abs/2504.05094`
+7. *Static Nuel Games with Terminal Payoff*, 2024. `https://arxiv.org/abs/2409.01681`
+8. F. Gensbittel and J. Renault, *The value of Markov chain games with lack of information on both sides*, Math. Oper. Res. 40 (2015), 820–841. `https://arxiv.org/abs/1210.7221`
+9. Y. Ouyang, H. Tavafoghi, and D. Teneketzis, *Dynamic Games with Asymmetric Information: Common Information Based Perfect Bayesian Equilibria and Sequential Decomposition*, 2015. `https://arxiv.org/abs/1510.07001`
+10. C. Huynh, *CoupVisor: Strategy Optimization by Round and Challenge Decision Support*, 2026. `https://arxiv.org/abs/2608.15868`
+11. J. Keane, S. Keyser, and J. Kedziora, *Strategy Masking: A Method for Guardrails in Value-based Reinforcement Learning Agents*, 2025. `https://arxiv.org/abs/2501.05501`

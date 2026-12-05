@@ -29,8 +29,8 @@ CATALOG_INPUT_PREFIXES = ("catalog/", "Problems/", "Solutions/", "tests/")
 CATALOG_INPUT_FILES = frozenset({
     "PROBLEMS.md",
     "Verify.lean",
-    "site/catalog.json",
     "scripts/catalog.py",
+    "scripts/build_site.py",  # tests/test_build_site.py runs in the catalog lane
     ".github/workflows/ci.yml",
 })
 CI_TEST_INPUT_PREFIXES = ("scripts/",)
