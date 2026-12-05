@@ -1,0 +1,15 @@
+title = "Reduce conditioned interval reports to tilted counts"
+category = "combinatorics"
+tier = 2
+status = "formalized"
+literature = "known"
+math_only = true
+statement_track = "mathlib"
+references = ["https://arxiv.org/abs/1001.0610", "https://arxiv.org/abs/2509.06273"]
+needs = []
+solved_by = []
+ai_assisted = "Formalized with OpenAI Codex."
+purpose = "Reuse one count theorem for every choice of interval partition and conditioning event."
+plain = "Why is it enough to prove the count inequality before any urn reports its bin?"
+math = "Show that negative association under every admissible product tilt implies conditional negative association of all monotone interval reports."
+description = "Fixing a reported bin multiplies the corresponding weight by an interval indicator. Composing a test with the bin map preserves monotonicity and its coordinate support."
