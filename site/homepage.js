@@ -23,15 +23,20 @@ function link(text, href, className) {
   return node;
 }
 
-// Keep published bookmarks pointing to the same activity after the room move.
-const previousTables = {
-  "#lab": "gobblers",
-  "#gob-lesson": "gobblers",
-  "#station-ttt": "corner-fork",
-  "#station-stones": "takeaway",
+// Keep published bookmarks pointing to the same destination after page splits.
+const legacyRedirects = {
+  "#lab": "games.html?game=gobblers",
+  "#gob-lesson": "games.html?game=gobblers",
+  "#station-ttt": "games.html?game=corner-fork",
+  "#station-stones": "games.html?game=takeaway",
+  "#golf-films": "golf.html",
+  "#how": "contribute.html#how",
+  "#play": "contribute.html#ways",
+  "#tooling": "contribute.html#tooling",
+  "#faq": "contribute.html#faq",
 };
-if (previousTables[location.hash]) {
-  location.replace("games.html?game=" + previousTables[location.hash]);
+if (byId("ladder") && legacyRedirects[location.hash]) {
+  location.replace(legacyRedirects[location.hash]);
 }
 
 function gameName(id) {
@@ -88,7 +93,7 @@ function setRowOpen(row, open) {
   if (body) body.hidden = !open;
 }
 
-function problemRow(p) {
+function problemRow(p, { golf = false } = {}) {
   const row = element("article", undefined, "question");
   const trigger = element("button", undefined, "question-trigger");
   trigger.type = "button";
@@ -133,42 +138,60 @@ function problemRow(p) {
   }
 
   const actions = element("div", undefined, "q-actions");
-  if (p.play) {
-    const position = new URL(p.play, location.href).searchParams.has("challenge");
-    actions.append(
-      link(position ? "Play this position" : "Explore related game", p.play, "btn btn-sm btn-primary"),
-    );
+  if (golf) {
+    const golfBtn = element("button", "Copy AI golf prompt", "btn btn-sm btn-primary");
+    golfBtn.type = "button";
+    golfBtn.dataset.copyText =
+      "Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/JOIN.md and AGENTS.md, then help me golf Solutions/" +
+      p.id +
+      ".lean (" +
+      p.title +
+      ") while keeping Problems/" +
+      p.id +
+      ".lean byte-identical.";
+    actions.append(golfBtn);
+    actions.append(link("Read proof", repository + "Solutions/" + p.id + ".lean", "btn btn-sm"));
   } else {
-    actions.append(link("Open challenge →", "c/" + p.id + "/index.html", "btn btn-sm btn-primary"));
+    if (p.play) {
+      const position = new URL(p.play, location.href).searchParams.has("challenge");
+      actions.append(
+        link(position ? "Play this position" : "Explore related game", p.play, "btn btn-sm btn-primary"),
+      );
+    } else {
+      actions.append(link("Open challenge →", "c/" + p.id + "/index.html", "btn btn-sm btn-primary"));
+    }
+
+    const verb =
+      p.status === "proposed"
+        ? "formalize"
+        : p.status === "formalized"
+          ? "prove"
+          : "golf or film";
+    const agentBtn = element("button", "Copy AI prompt", "btn btn-sm");
+    agentBtn.type = "button";
+    agentBtn.dataset.copyText =
+      "Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/JOIN.md and AGENTS.md, then help me " +
+      verb +
+      " " +
+      p.id +
+      " (" +
+      p.title +
+      ").";
+    actions.append(agentBtn);
   }
 
-  const verb =
-    p.status === "proposed"
-      ? "formalize"
-      : p.status === "formalized"
-        ? "prove"
-        : "golf or film";
-  const agentBtn = element("button", "Copy AI prompt", "btn btn-sm");
-  agentBtn.type = "button";
-  agentBtn.dataset.copyText =
-    "Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/JOIN.md and AGENTS.md, then help me " +
-    verb +
-    " " +
-    p.id +
-    " (" +
-    p.title +
-    ").";
-  actions.append(agentBtn);
-
   const links = element("span", undefined, "q-inline-links");
-  if (p.play) {
+  if (golf || p.play) {
     links.append(link("Full page →", "c/" + p.id + "/index.html", "textlink"));
   }
   if (p.status !== "proposed") {
     links.append(link("Lean statement", repository + "Problems/" + p.id + ".lean", "textlink"));
   }
-  if (isProved(p)) {
+  if (!golf && isProved(p)) {
     links.append(link("Read proof", repository + "Solutions/" + p.id + ".lean", "textlink"));
+  }
+  if (golf && p.play) {
+    links.append(link("Play position", p.play, "textlink"));
   }
   if (links.childElementCount) actions.append(links);
 
@@ -183,7 +206,28 @@ function problemRow(p) {
   return row;
 }
 
-function initCatalog(catalog) {
+const badgeIcons = {
+  first_blood: '<path d="M5 4v16M5 12h14"/><circle cx="17" cy="12" r="2.5" fill="currentColor"/>',
+  ladder_climber: '<path d="M8 3v18M16 3v18M8 7h8M8 12h8M8 17h8"/>',
+  myth_buster: '<circle cx="12" cy="12" r="8"/><path d="M9 9l6 6M15 9l-6 6"/>',
+  frontier: '<polygon points="12 3 15 9 21 10 16.5 14.5 17.8 21 12 17.8 6.2 21 7.5 14.5 3 10 9 9 12 3"/>',
+  moonshot: '<path d="M12 2c3.5 2 6 6 6 11l-3 3H9l-3-3c0-5 2.5-9 6-11z"/><path d="M9 16l-2 5 5-2 5 2-2-5"/>',
+  rule_maker: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  director: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 11h18M7 7l3-4M13 7l3-4"/>',
+  full_stack: '<polygon points="12 3 21 8 12 13 3 8 12 3"/><path d="M3 13l9 5 9-5M3 17l9 5 9-5"/>',
+  polymath: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>',
+};
+
+function badgeSvg(id) {
+  const wrap = document.createElement("span");
+  wrap.className = "stamp-icon";
+  wrap.setAttribute("aria-hidden", "true");
+  const paths = badgeIcons[id] || '<polyline points="20 6 9 17 4 12"/>';
+  wrap.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+  return wrap;
+}
+
+function initLadder(catalog) {
   const problems = catalog.problems;
   const games = [...new Set(problems.map((p) => p.game))];
   const provedCount = problems.filter(isProved).length;
@@ -288,11 +332,7 @@ function initCatalog(catalog) {
     questionsEl.replaceChildren(...items.map((p) => problemRow(p)));
     if (!items.length) {
       questionsEl.append(
-        element(
-          "p",
-          "No challenges match this filter. Try All open or switch games.",
-          "empty-note",
-        ),
+        element("p", "No challenges match this filter. Try All open or switch games.", "empty-note"),
       );
     }
     for (const button of tiersEl.children) {
@@ -313,8 +353,20 @@ function initCatalog(catalog) {
   }
 
   filter();
+}
 
-  // Leaderboard
+function initCatalog(catalog) {
+  const problems = catalog.problems;
+
+  if (byId("ladder")) initLadder(catalog);
+
+  const golfList = byId("golf-list");
+  if (golfList) {
+    const proved = problems.filter(isProved).sort((a, b) => b.tier - a.tier || a.title.localeCompare(b.title));
+    golfList.replaceChildren(...proved.map((p) => problemRow(p, { golf: true })));
+    if (!proved.length) golfList.append(element("p", "The first proof opens the course.", "empty-note"));
+  }
+
   const lb = byId("lb");
   if (lb) {
     lb.replaceChildren();
@@ -342,7 +394,6 @@ function initCatalog(catalog) {
     }
   }
 
-  // Recent activity (compact: newest 5)
   const activity = byId("activity");
   if (activity) {
     const verbs = { proposed: "Proposed", formalized: "Formalized", solved: "Proved" };
@@ -366,7 +417,25 @@ function initCatalog(catalog) {
     activity.closest(".activity-panel").hidden = !items.length;
   }
 
-  // Strategy films
+  const ach = byId("ach");
+  if (ach) {
+    const earnedIds = new Set(catalog.leaderboard.flatMap((p) => p.achievements || []));
+    const entries = Object.entries(catalog.rules.achievements || {});
+    let earnedCount = 0;
+    ach.replaceChildren();
+    for (const [id, a] of entries) {
+      const earned = earnedIds.has(id);
+      if (earned) earnedCount += 1;
+      const card = element("div", undefined, "ach-sticker" + (earned ? " is-earned" : ""));
+      const top = element("div", undefined, "ach-top");
+      top.append(badgeSvg(id), element("span", earned ? "Earned" : "Open", "ach-pill"));
+      card.append(top, element("strong", withoutEmoji(a.name)), element("span", a.how));
+      ach.append(card);
+    }
+    const achSummary = byId("ach-summary");
+    if (achSummary) achSummary.textContent = `${earnedCount} of ${entries.length} unlocked`;
+  }
+
   const vids = byId("vids");
   if (vids) {
     renderScreenings(vids, problems);
@@ -410,15 +479,19 @@ document.addEventListener("click", (event) => {
   if (textBtn) copyText(textBtn, textBtn.dataset.copyText);
 });
 
-loadFilmCatalog()
-  .then(initCatalog)
-  .catch(() => {
-    const vids = byId("vids");
-    if (vids) vids.replaceChildren(link("Browse films on GitHub", repository + "PROBLEMS.md"));
-    const q = byId("questions");
-    if (q) {
-      q.replaceChildren(
-        link("Browse the challenge catalog on GitHub", repository + "PROBLEMS.md", "textlink"),
-      );
-    }
-  });
+if (byId("ladder") || byId("golf-list") || byId("ach") || byId("vids") || byId("lb")) {
+  loadFilmCatalog()
+    .then(initCatalog)
+    .catch(() => {
+      const vids = byId("vids");
+      if (vids) vids.replaceChildren(link("Browse films on GitHub", repository + "PROBLEMS.md"));
+      for (const id of ["questions", "golf-list"]) {
+        const el = byId(id);
+        if (el) {
+          el.replaceChildren(
+            link("Browse the challenge catalog on GitHub", repository + "PROBLEMS.md", "textlink"),
+          );
+        }
+      }
+    });
+}

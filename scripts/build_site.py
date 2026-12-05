@@ -125,11 +125,12 @@ def page(title: str, description: str, depth: int, canonical: str, body: str, im
       <nav class="wrap mast-inner" aria-label="Main navigation">
         <a class="brand" href="{up}index.html"><span class="brand-mark" aria-hidden="true"></span><span>Game Theory Lean</span></a>
         <div class="navlinks">
-          <a href="{up}c/index.html">All challenges</a>
+          <a href="{up}c/index.html">Challenges</a>
           <a href="{up}games.html">Game room</a>
-          <a href="{up}index.html#board">Leaderboard</a>
+          <a href="{up}golf.html">Proof golf</a>
+          <a href="{up}contribute.html">Contribute</a>
         </div>
-        <div class="mast-actions"><a class="btn btn-sm" href="{REPO}">GitHub</a></div>
+        <div class="mast-actions"><a class="nav-repo" href="{REPO}">GitHub</a></div>
       </nav>
     </header>
     <main id="main" class="wrap cp-main">
@@ -489,6 +490,8 @@ def llms_txt(data: dict) -> str:
         f"- [Homepage]({SITE_URL}): what the project is, the challenge ladder, films and the leaderboard",
         f"- [Every challenge]({SITE_URL}c/): all challenges by game, with status and recent activity",
         f"- [Game room]({SITE_URL}games.html): play the games in the browser, with hints tied to the math",
+        f"- [Proof golf]({SITE_URL}golf.html): proved challenges and baselines ready to shorten in Lean 4",
+        f"- [How to contribute]({SITE_URL}contribute.html): ways to participate, AI agent setup, tooling, stamps and FAQ",
         f"- [Guides and questions]({SITE_URL}guides/): strategy guides and worked questions by game",
         f"- [Agent protocol]({REPO}/blob/main/AGENTS.md): how an AI agent picks a challenge, writes a proof and verifies it",
         f"- [Contributing guide]({REPO}/blob/main/CONTRIBUTING.md): rules for statements, proofs, films and PRs",
@@ -580,7 +583,7 @@ def build(out: Path) -> int:
 
     changed = {p["id"]: (p.get("history") or {}).get("updated", {}).get("date") for p in problems}
     latest = max((d for d in changed.values() if d), default=None)
-    urls = [("", latest), ("games.html", None), ("c/", latest), ("guides/", None)]
+    urls = [("", latest), ("games.html", None), ("golf.html", None), ("contribute.html", None), ("c/", latest), ("guides/", None)]
     urls += [(f"c/{p['id']}/", changed[p["id"]]) for p in problems]
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#fff1e4" />
     <meta
       name="description"
-      content="Beat real games with Lean 4 proofs. Play open game-theory challenges in the browser and prove winning strategies in pure Lean 4."
+      content="Beat real games with Lean 4 proofs. Play open game-theory challenges in the browser, prove winning strategies, or golf existing proofs."
     />
     <title>Game Theory Lean · Beat games with Lean 4 proofs</title>
     <meta name="google-site-verification" content="x4uXonz8qvOSZ5bo8p-eLVOwUy4S8hlIyxKZXB9ERMg" />
@@ -54,7 +54,8 @@
         <div class="navlinks">
           <a href="#ladder">Challenges</a>
           <a href="games.html">Game room</a>
-          <a href="#board">Leaderboard</a>
+          <a href="golf.html">Proof golf</a>
+          <a href="contribute.html">Contribute</a>
         </div>
         <div class="mast-actions">
           <a class="nav-repo" href="https://github.com/aviadr1/game-theory-lean">
@@ -159,51 +160,27 @@
         </noscript>
       </section>
 
-      <!-- ==================== 3. HOW TO SUBMIT ==================== -->
+      <!-- ==================== 3. START WITH AN AGENT ==================== -->
       <section class="paper-band" id="start" aria-labelledby="start-title">
         <div class="wrap section-block">
-          <div class="section-head">
+          <div class="start-box">
             <div>
-              <h2 id="start-title">Submit a proof</h2>
-              <p>Pure Lean 4 with zero Mathlib download. CI replays every proof in the Lean kernel.</p>
+              <h2 id="start-title">Start with a coding agent</h2>
+              <p>
+                Paste into Claude Code, Codex, Cursor, or Antigravity. The agent handles Lean setup
+                and kernel checks; you review and open the pull request.
+              </p>
             </div>
-          </div>
-
-          <div class="split-2">
-            <article class="feature-panel">
-              <div>
-                <h3>With an AI coding agent</h3>
-                <p>Paste into Claude Code, Codex, Cursor, or Antigravity. A human reviews and opens the PR.</p>
-              </div>
-              <div class="terminal">
-                <pre id="agent-prompt">Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/JOIN.md and AGENTS.md, then run `python3 scripts/catalog.py list --status formalized` and help me solve an open problem.</pre>
-                <button class="btn btn-sm copy-btn" data-copy-id="agent-prompt" type="button">Copy</button>
-              </div>
+            <div class="terminal">
+              <pre id="agent-prompt">Read https://raw.githubusercontent.com/aviadr1/game-theory-lean/main/JOIN.md and AGENTS.md, then run `python3 scripts/catalog.py list --status formalized` and help me solve an open problem.</pre>
+              <button class="btn btn-sm copy-btn" data-copy-id="agent-prompt" type="button">Copy</button>
+            </div>
+            <nav class="start-links" aria-label="Ways to participate">
+              <a class="textlink" href="contribute.html">How to contribute →</a>
+              <a class="textlink" href="golf.html">Proof golf &amp; record book →</a>
               <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/blob/main/AGENTS.md">Agent protocol (AGENTS.md) →</a>
-            </article>
-
-            <article class="feature-panel">
-              <div>
-                <h3>Locally with Lean 4</h3>
-                <p>Install <a href="https://lean-lang.org/install/">Lean with elan</a>, clone, and run the exact kernel verifier CI uses.</p>
-              </div>
-              <div class="terminal">
-                <pre id="commands">git clone https://github.com/aviadr1/game-theory-lean
-cd game-theory-lean
-python3 scripts/verify-proofs.py</pre>
-                <button class="btn btn-sm copy-btn" data-copy-id="commands" type="button">Copy</button>
-              </div>
-              <a class="textlink" href="https://github.com/aviadr1/game-theory-lean/blob/main/CONTRIBUTING.md">Contributor guide →</a>
-            </article>
+            </nav>
           </div>
-
-          <p class="start-foot">
-            No Lean needed to
-            <a href="https://github.com/aviadr1/game-theory-lean/issues/new?template=propose-problem.yml">propose a game question</a>
-            or
-            <a href="https://github.com/aviadr1/game-theory-lean/blob/main/VIDEOS.md">film a strategy</a>.
-            See <a href="https://github.com/aviadr1/game-theory-lean/blob/main/RULES.md">RULES.md</a> for scoring and proof golf.
-          </p>
         </div>
       </section>
 
@@ -241,6 +218,7 @@ python3 scripts/verify-proofs.py</pre>
             <h2 id="board-title">Leaderboard</h2>
             <p>Tallied automatically from merged pull requests in <code>catalog/</code>.</p>
           </div>
+          <a class="textlink" href="contribute.html#stamps">Achievement stamps →</a>
         </div>
 
         <div class="board-layout">
@@ -282,6 +260,8 @@ python3 scripts/verify-proofs.py</pre>
         <div class="footer-links">
           <a href="c/index.html">Challenges</a>
           <a href="games.html">Game room</a>
+          <a href="golf.html">Proof golf</a>
+          <a href="contribute.html">Contribute</a>
           <a href="guides/">Guides</a>
           <a href="https://github.com/aviadr1/game-theory-lean/blob/main/RULES.md">Rules</a>
           <a href="https://github.com/aviadr1/game-theory-lean">GitHub</a>
