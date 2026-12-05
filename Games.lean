@@ -32,4 +32,3 @@ import Games.LeducPoker.Rules
 import Games.Hanabi.Rules
 import Games.EliminationContest.Rules
 import Games.Coup.CoinCoup
-import Games.Coup.ProtocolReversal
