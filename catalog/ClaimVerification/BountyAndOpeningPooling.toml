@@ -1,0 +1,14 @@
+title = "Which bounties sustain checking and when do all types claim?"
+category = "imperfect-information"
+tier = 3
+status = "proposed"
+literature = "open"
+math_only = true
+references = ["https://github.com/aviadr1/game-theory-lean/issues/92", "https://github.com/aviadr1/game-theory-lean/blob/main/Games/Coup/Endgame.lean", "https://doi.org/10.1177/0022002794038003008"]
+needs = []
+solved_by = []
+ai_assisted = "OpenAI Codex assisted with the challenge statement."
+purpose = "The local risk-to-reward ratio is n−1. It is an input to an equilibrium calculation. A pooling claim rate counts the behavior of non-holders, and the probability of detection must include every eligible observer."
+plain = "How large a reward does a checker need, and when will every player who lacks the claimed card still make the claim?"
+math = "In a single-claim survivor lottery, n≥2 live players each get 1/n if nobody calls. A pivotal mistaken checker loses their share and a correct checker receives 1/(n−1) plus an external bounty b in prize units. Derive the exact bounty for indifference at posterior p, including p=0 and the zero-bounty boundary. Then deal one card to each seat from D cards containing k marked cards, with a genuine type always claiming and a false type choosing between silence (0) and a claim (+1 accepted, −1 caught). With clockwise checks, characterize pooling equilibria of the false type as a function of (n,D,k,b), with a specified priority and information history. For asymptotics, give the deck sequence D(n),k(n)."
+description = "Finite-deck verification. How large a reward does a checker need, and when will every player who lacks the claimed card still make the claim?"

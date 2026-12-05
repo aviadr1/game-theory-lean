@@ -1,0 +1,14 @@
+title = "Can a designated challenger improve detection in equilibrium?"
+category = "imperfect-information"
+tier = 3
+status = "proposed"
+literature = "open"
+math_only = true
+references = ["https://github.com/aviadr1/game-theory-lean/issues/99", "https://github.com/aviadr1/game-theory-lean/blob/main/Problems/Coup/ThreePlayerCorrelatedEq.lean", "https://arxiv.org/abs/2308.16017"]
+needs = []
+solved_by = []
+ai_assisted = "OpenAI Codex assisted with the challenge statement."
+purpose = "Use detection or individual win shares as the comparison because aggregate prize is fixed. The existing simultaneous three-player standoff asks for one non-product distribution; it does not determine the range of detection."
+plain = "Can a privately recommended checker help a table catch more bluffs? Would several players benefit by ignoring the recommendation together?"
+math = "Construct a finite n≥3 verification or targeting game with public claim and verdict, an explicit priority rule and finite hands. Compare the maximum and minimum bluff-detection probabilities over independent Nash profiles and correlated recommendations using the same rules and prior. Model a private designated-challenger recommendation with the unconditional and recommendation-conditioned deviation constraints spelled out. For sequential recommendations distinguish EFCE from ex ante coarse commitment. Provide a strict gap or prove equivalence in a defined fragment. For the coalition milestone specify coalitional deviations, information sharing and transfers; decide existence of strong or coalition-proof equilibrium in the witness game."
+description = "Elimination contest. Can a privately recommended checker help a table catch more bluffs? Would several players benefit by ignoring the recommendation together?"

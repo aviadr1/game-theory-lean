@@ -1,0 +1,14 @@
+title = "Existence of the limit value in zero-sum cyclic stochastic games with Dobrushin-contracting endogenous type resampling"
+category = "imperfect-information"
+tier = 4
+status = "proposed"
+literature = "open"
+math_only = true
+references = ["https://github.com/aviadr1/game-theory-lean/blob/main/docs/lefttosolve/proposals/endogenous-resampling-uniform-value.json", "https://github.com/aviadr1/game-theory-lean/blob/main/docs/lefttosolve/statements/endogenous-resampling-uniform-value.lean", "https://github.com/aviadr1/game-theory-lean/blob/main/docs/lefttosolve/challenge-enforced-games-open-problems.md", "https://arxiv.org/abs/1210.7221", "https://arxiv.org/abs/1510.07001", "https://arxiv.org/abs/2608.15868"]
+needs = []
+solved_by = []
+ai_assisted = "Original proposal credits Aviad Rozenhek, Gemini 4 Neon. OpenAI Codex prepared the catalog summary."
+purpose = "Prove the stated universal claim or exhibit an admissible counterexample."
+plain = "Do more patient players converge to a stable game value when their hidden cards keep changing?"
+math = "In the finite two-player zero-sum game of the linked definition, players remember private types and public actions. For each fixed state and action pair the hidden-type kernel contracts total variation by a uniform factor below one. Does the normalized discounted minimax value converge as the discount tends to one for every initial state and prior?"
+description = "Existing repository research question from Aviad Rozenhek, Gemini 4 Neon. The source gives the complete quantifiers and definitions."

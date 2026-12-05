@@ -1,0 +1,14 @@
+title = "Can concealment alone pay for an Exchange?"
+category = "imperfect-information"
+tier = 3
+status = "proposed"
+literature = "open"
+math_only = true
+references = ["https://github.com/aviadr1/game-theory-lean/issues/98", "https://github.com/aviadr1/game-theory-lean/blob/main/Games/Coup/README.md", "https://www.64ouncegames.com/pages/coup"]
+needs = []
+solved_by = []
+ai_assisted = "OpenAI Codex assisted with the challenge statement."
+purpose = "A change in entropy or a lucky realized draw does not establish a strategic gain. Comparing public and private versions makes the value of concealing the replacement decision measurable."
+plain = "Can concealing the decision to keep a card pay for a turn spent on Exchange? How does this compare with inspecting a rival?"
+math = "In a finite one-influence model compare secret and public replacement using the same deck, turn cost, distribution of draws, and available keep/return choices. Give an equilibrium example where a type strictly prefers to spend the turn on a secret Exchange even when its realized choice is to keep its card; verify the incentive at the information set where Exchange is chosen. Compare against an identity-only sham action that every type can take, and explain what the equilibrium policy itself reveals. As comparative statics, replace the exchange action with the Inquisitor rule of the selected edition (include its self-exchange and inspection/forced-replacement options) and certify a change in bluff rates or first-seat equity."
+description = "Micro-Coup. Can concealing the decision to keep a card pay for a turn spent on Exchange? How does this compare with inspecting a rival?"

@@ -1,0 +1,16 @@
+title = "A five-seat decision at seventy percent confidence"
+category = "imperfect-information"
+tier = 1
+status = "formalized"
+literature = "open"
+math_only = true
+references = []
+needs = []
+solved_by = []
+ai_assisted = "OpenAI Codex assisted with the challenge statement."
+purpose = "Derive the decision rule under the specified continuation and check its boundary cases."
+plain = "Should you challenge at a seventy percent chance of catching a bluff when two follow-up attacks are available?"
+math = "At n=5,k=2,c=1/12 and p=7/10, verify that p/4<1/5, V(5)=1/5 and V(4)=1/3, hence pV(4)>V(5)."
+description = "A rational-payoff survivor contest with a unit prize. Attack costs are paid in utility units. Opponents pass throughout the attack continuation. The claimant and checker incentives for the signaling variant are defined in the shared rules."
+
+# Local derivation in the model guide. The catalog literature field tracks published answers.

@@ -1,0 +1,14 @@
+title = "Can another coin or a public display of strength lower win equity?"
+category = "imperfect-information"
+tier = 3
+status = "proposed"
+literature = "open"
+math_only = true
+references = ["https://github.com/aviadr1/game-theory-lean/issues/95", "https://github.com/aviadr1/game-theory-lean/blob/main/Games/Coup/README.md", "https://arxiv.org/abs/2409.01681"]
+needs = []
+solved_by = []
+ai_assisted = "OpenAI Codex assisted with the challenge statement."
+purpose = "Distinguish a rival rationally targeting the leader from a comparison that silently changes seats, information or the horizon. Winning a challenge publicly reveals the old card before it is replaced."
+plain = "A rival with enough coins to attack may become everyone’s preferred target. Find positions where that changes the value of one extra coin."
+math = "Seek two reachable three-player one-influence positions in one specified Coup variant with the same hands, mover, and evidence, differing in the focal player's coins. Supply a legal history and posterior for each. Certify lower equity at greater wealth under a stated equilibrium selection; distinguish this from separation of the entire equilibrium payoff sets. An alternative witness holds wealth fixed and varies public evidence of strength. Compare Income versus Tax or spending on a blocked Assassination using the full continuation, including target selection. A bounded-horizon model must declare its terminal payoffs."
+description = "Elimination contest. A rival with enough coins to attack may become everyone’s preferred target. Find positions where that changes the value of one extra coin."

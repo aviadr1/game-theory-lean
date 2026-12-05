@@ -1,0 +1,14 @@
+title = "Certify the value and first-player advantage of a cyclic duel"
+category = "certified-solver"
+tier = 4
+status = "proposed"
+literature = "open"
+math_only = true
+references = ["https://github.com/aviadr1/game-theory-lean/issues/89", "https://github.com/aviadr1/game-theory-lean/blob/main/Games/Coup/Rules.lean", "https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=ucin169530846280987&disposition=inline"]
+needs = []
+solved_by = []
+ai_assisted = "OpenAI Codex assisted with the challenge statement."
+purpose = "A finite truncation needs a bound on the payoff still undecided at its cutoff against admissible deviations. Publish both policies and a verifier for the bound that uses only each player's observations."
+plain = "How much is moving first worth when either player can exchange cards and the game can continue indefinitely?"
+math = "Use a two-seat house variant of the base game with the usual 15-card deck, one private influence each dealt without replacement, all five roles and normal action, block, challenge, redraw and mandatory-coup rules. Seat one moves first. Give perpetual play a half point each and a sole survivor one point. Start with coin pairs (1,2) and (2,2). Construct lower and upper bounds on first-seat minimax win equity less than 1/100 apart for each start. For the fairness milestone determine whether swapping a starting coin eliminates or reverses the advantage, with tighter bounds if necessary."
+description = "Coup. How much is moving first worth when either player can exchange cards and the game can continue indefinitely?"

@@ -1,0 +1,16 @@
+title = "Three limits for the sharp challenge threshold"
+category = "imperfect-information"
+tier = 2
+status = "proposed"
+literature = "open"
+math_only = true
+references = []
+needs = []
+solved_by = []
+ai_assisted = "OpenAI Codex assisted with the challenge statement."
+purpose = "Locate the transition as attack capacity k_n=n−r_n changes. A fixed attack budget belongs to the last regime."
+plain = "As the table grows, how many rivals must be within reach for a checker to benefit from the threat of later attacks?"
+math = "Take integer sequences 2≤r_n≤n with n→∞. Let T_n=r_n(r_n−1)/(n+r_n(r_n−1)). Prove T_n→0 if r_n/√n→0, T_n→a²/(1+a²) if r_n/√n→a∈(0,∞), and T_n→1 if r_n/√n→∞."
+description = "Asymptotic corollary of the finite attainable threshold, optimized over nonnegative costs."
+
+# Local derivation in the model guide. The catalog literature field tracks published answers.

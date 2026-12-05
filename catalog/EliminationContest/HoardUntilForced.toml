@@ -1,0 +1,14 @@
+title = "Voluntary early-attack avoidance in finite-cap n-player coin-and-coup elimination games"
+category = "imperfect-information"
+tier = 4
+status = "proposed"
+literature = "open"
+math_only = true
+references = ["https://github.com/aviadr1/game-theory-lean/blob/main/docs/lefttosolve/proposals/n-player-coin-coup-early-attack-avoidance.json", "https://github.com/aviadr1/game-theory-lean/blob/main/docs/lefttosolve/statements/n-player-coin-coup-early-attack-avoidance.lean", "https://github.com/aviadr1/game-theory-lean/blob/main/docs/lefttosolve/challenge-enforced-games-open-problems.md", "https://arxiv.org/abs/2409.01681", "https://arxiv.org/abs/2608.15868"]
+needs = []
+solved_by = []
+ai_assisted = "Original proposal credits Aviad Rozenhek, Gemini 4 Neon. OpenAI Codex prepared the catalog summary."
+purpose = "Prove the stated universal claim or exhibit an admissible counterexample."
+plain = "In a coin-only game, can every player rationally wait until forced to attack?"
+math = "For n≥3, attack cost κ≥1 and cap C>κ, start everyone at zero. In clockwise order a player may gain one below C or pay κ to eliminate one rival. A sole survivor wins. Does every parameter choice admit a Markov perfect equilibrium that always accumulates on its path when at least three survive and the mover is below C?"
+description = "Existing repository research question from Aviad Rozenhek, Gemini 4 Neon. The source gives the complete quantifiers and definitions."

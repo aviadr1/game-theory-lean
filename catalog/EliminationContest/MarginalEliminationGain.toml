@@ -1,0 +1,16 @@
+title = "How much continuation value can a free elimination add?"
+category = "imperfect-information"
+tier = 2
+status = "formalized"
+literature = "open"
+math_only = true
+references = []
+needs = []
+solved_by = []
+ai_assisted = "OpenAI Codex assisted with the challenge statement."
+purpose = "Derive the decision rule under the specified continuation and check its boundary cases."
+plain = "A successful check removes one rival without using an attack. Bound the largest increase in the checker’s future payoff."
+math = "Put r=n−k≥2 and V(n)=max{1/n,1/(n−k)−kc}. Show V(n−1)−V(n)≤1/[r(r−1)] and that at c=1/(nr) both V(n)=1/n and the bound hold with equality."
+description = "A rational-payoff survivor contest with a unit prize. Attack costs are paid in utility units. Opponents pass throughout the attack continuation. The claimant and checker incentives for the signaling variant are defined in the shared rules."
+
+# Local derivation in the model guide. The catalog literature field tracks published answers.

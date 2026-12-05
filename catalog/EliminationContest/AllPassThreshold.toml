@@ -1,0 +1,16 @@
+title = "The exact cost that sustains perpetual passing"
+category = "forced-lines"
+tier = 2
+status = "formalized"
+literature = "open"
+math_only = true
+references = []
+needs = []
+solved_by = []
+ai_assisted = "OpenAI Codex assisted with the challenge statement."
+purpose = "Derive the decision rule under the specified continuation and check its boundary cases."
+plain = "Could a player profit by eliminating several opponents even if attacking once looks unprofitable?"
+math = "Against rivals who pass forever, j attacks yield 1/(n−j)−jc. For 0<k<n, all counts j≤k yield at most 1/n iff c≥1/[n(n−k)]."
+description = "A rational-payoff survivor contest with a unit prize. Attack costs are paid in utility units. Opponents pass throughout the attack continuation. The claimant and checker incentives for the signaling variant are defined in the shared rules."
+
+# Local derivation in the model guide. The catalog literature field tracks published answers.

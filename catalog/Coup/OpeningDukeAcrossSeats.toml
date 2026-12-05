@@ -1,0 +1,14 @@
+title = "Can every surviving seat open with Tax?"
+category = "imperfect-information"
+tier = 3
+status = "proposed"
+literature = "open"
+math_only = true
+references = ["https://github.com/aviadr1/game-theory-lean/issues/91", "https://github.com/aviadr1/game-theory-lean/issues/92"]
+needs = []
+solved_by = []
+ai_assisted = "OpenAI Codex assisted with the challenge statement."
+purpose = "Separate a coordinated opening policy across an entire round from the simpler single-claim volunteer game."
+plain = "The first player’s Duke claim changes the evidence and coins seen by later players. Can all seats still open the same way?"
+math = "For 3≤n≤6 deal two influences per seat from a deck with k copies of each of the five roles, 5k≥2n+2, and two coins per seat. Play n completed turns with base rules, clockwise challenge and block opportunities after the speaker, and a survivor lottery at the horizon. Define opening pooling as every type choosing Tax with probability one on its first turn at every reached information set where Tax is legal. Characterize parameter pairs admitting such a sequential equilibrium. If pooling fails, bound the false-Tax probability conditional on seat, survival and the player having no Duke."
+description = "Generalizing the deck or the horizon changes both the information and the incentives. The three-copy case is directly comparable to the base deck."

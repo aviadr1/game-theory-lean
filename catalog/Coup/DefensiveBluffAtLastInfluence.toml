@@ -1,0 +1,14 @@
+title = "When does the last influence make a defensive bluff free?"
+category = "imperfect-information"
+tier = 1
+status = "proposed"
+literature = "open"
+math_only = true
+references = ["https://github.com/aviadr1/game-theory-lean/issues/87", "https://github.com/aviadr1/game-theory-lean/blob/main/Games/Coup/Endgame.lean", "https://laweconcenter.law.harvard.edu/wp-content/uploads/2024/11/Shavell_12.pdf"]
+needs = []
+solved_by = []
+ai_assisted = "OpenAI Codex assisted with the challenge statement."
+purpose = "At q=0 a defender can concede optimally. This edge case matters when interpreting a best reply as a prediction about equilibrium bluff rates."
+plain = "A defender facing assassination can lose their last card by conceding or by making a false block that gets caught. Can they ever lose more by trying the block?"
+math = "At the block decision of a genuine assassination, the defender lacks Contessa. With one influence, conceding or being caught leaves zero lives. Let q be the probability all opponents accept a block and v>0 the continuation value on acceptance, with elimination worth zero. Prove the exact weak and strict dominance conditions for any additional penalty payable only from remaining lives. Then give two explicit two-influence continuations with opposite best replies. State whose challenge policy is fixed in each comparison."
+description = "Coup. A defender facing assassination can lose their last card by conceding or by making a false block that gets caught. Can they ever lose more by trying the block?"
