@@ -2,6 +2,8 @@
 
 You hold Duke and Captain. A second imagined hand might let you claim Assassin, block with Contessa or explain a change of story after Exchange. It can also make your original performance less convincing. Which stories are worth maintaining when a rival can watch you and challenge?
 
+The [research program](ResearchProgram.md) gives the eighteen-turn opening benchmark, the unequal-prior endgame formula, a comparison of rehearsal loads and testable hypotheses about player-specific tells.
+
 ## The game
 
 Play base Coup with hidden hands and the usual win condition. Each player receives two real cards. A coup costs seven and is compulsory when the actor starts a turn with ten or more coins. For the two-player benchmark the first player starts with one coin, the second with two, and perpetual play earns half a point each. [Base rulebook](https://artofthegame.github.io/coup/rulebook.pdf)
