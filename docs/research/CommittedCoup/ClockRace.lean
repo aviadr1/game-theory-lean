@@ -1,0 +1,160 @@
+module
+
+import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
+
+/-! # Pillar 3: the clock of Coup is a tempo race
+
+Two players alternate. Each has coins and influence (cards). A player's economic move gains
+`1` (Income) or `a + 1` (their best action: Tax, Foreign Aid, or Income itself), a Coup costs
+`7` and removes one of the other player's cards, and a player holding `10` or more coins cannot
+take an economic move (the forced Coup). The player who removes the other's last card wins.
+
+When every card is public (so every claim is correctly challenged), the winner is decided
+by a count of turns. A player who needs `j` more Coups from `c` coins at income `r` needs
+`turns r c j = ⌈(7 j - c) / r⌉ + j` turns, `⌈·⌉` truncated at `0`: the coins needed for
+`j` Coups, divided by income, plus the `j` turns spent on the Coups. The mover wins exactly
+when this does not exceed the other player's count. No search is involved: the clock is
+the only thing that matters.
+
+`win_iff` holds for every income pair `r, s ∈ {1, 2, 3}` and every coin count that can arise.
+Its consequence for the staircase: for a fixed `c` the set of winning `o` is an initial
+segment whose steps have the width of the other player's income. -/
+
+namespace CommittedCoup.ClockRace
+
+/-- Turns needed to remove `j` cards from `c` coins at income `r`. -/
+def turns (r c j : ℕ) : ℕ := if j = 0 then 0 else (7 * j - c + r - 1) / r + j
+
+/-- The mover (`c` coins, `i` cards, best action gaining `a + 1`) wins against the other
+(`o` coins, `j` cards, best action gaining `b + 1`) in the public-card game. -/
+def win : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool
+  | a, b, c, o, i, j =>
+    if j = 0 then true
+    else if i = 0 then false
+    else
+      (if c < 10 then !(win b a o (c + (a + 1)) j i) || !(win b a o (c + 1) j i) else false) ||
+      (if 7 ≤ c then !(win b a o (c - 7) (j - 1) i) else false)
+termination_by a b c o i j => 100 * (i + j) + (30 - c) + (30 - o)
+decreasing_by all_goals omega
+
+theorem turns_zero (r c : ℕ) : turns r c 0 = 0 := by simp [turns]
+
+theorem turns_pos {r c j : ℕ} (hj : j ≠ 0) : 1 ≤ turns r c j := by
+  unfold turns
+  simp only [hj, ite_false]
+  exact Nat.le_trans (Nat.pos_of_ne_zero hj) (Nat.le_add_left _ _)
+
+/-- Income or the best action lowers the count by at most `1`. -/
+theorem turns_gain_ge (a c j g : ℕ) (ha : a ≤ 2) (hg : g = 1 ∨ g = a + 1) (hj : j ≠ 0) :
+    turns (a + 1) c j ≤ turns (a + 1) (c + g) j + 1 := by
+  unfold turns
+  simp only [hj, ite_false]
+  interval_cases a <;> rcases hg with rfl | rfl <;> omega
+
+/-- The best action lowers the count by exactly `1` while Coups are still needed. -/
+theorem turns_best (a c j : ℕ) (ha : a ≤ 2) (hj : j ≠ 0) (hc : c < 7 * j) :
+    turns (a + 1) (c + (a + 1)) j + 1 = turns (a + 1) c j := by
+  unfold turns
+  simp only [hj, ite_false]
+  interval_cases a <;> omega
+
+/-- A Coup lowers the count by exactly `1`. -/
+theorem turns_coup (a c j : ℕ) (ha : a ≤ 2) (hj : j ≠ 0) (hc : 7 ≤ c) :
+    turns (a + 1) (c - 7) (j - 1) + 1 = turns (a + 1) c j := by
+  unfold turns
+  by_cases h1 : j - 1 = 0
+  · simp only [hj, h1, ite_true, ite_false]
+    interval_cases a <;> omega
+  · simp only [hj, h1, ite_false]
+    interval_cases a <;> omega
+
+/-- The mover wins exactly when their turn count does not exceed the other player's. -/
+theorem win_iff : ∀ n a b c o i j : ℕ, 100 * (i + j) + (30 - c) + (30 - o) = n →
+    a ≤ 2 → b ≤ 2 → c ≤ 12 → o ≤ 12 →
+    (win a b c o i j = true ↔ turns (a + 1) c j ≤ turns (b + 1) o i) := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    intro a b c o i j hn ha hb hc ho
+    rw [win]
+    by_cases hj : j = 0
+    · simp [hj, turns_zero]
+    by_cases hi : i = 0
+    · have := turns_pos (r := a + 1) (c := c) hj
+      simp [hj, hi, turns_zero]; omega
+    simp only [hj, hi, ite_false]
+    have hT := turns_pos (r := a + 1) (c := c) hj
+    -- the three moves, each available only under its guard
+    have g1 : c < 10 → (win b a o (c + (a + 1)) j i = true ↔
+        turns (b + 1) o i ≤ turns (a + 1) (c + (a + 1)) j) := fun h =>
+      ih _ (by omega) b a o (c + (a + 1)) j i rfl hb ha ho (by omega)
+    have g2 : c < 10 → (win b a o (c + 1) j i = true ↔
+        turns (b + 1) o i ≤ turns (a + 1) (c + 1) j) := fun h =>
+      ih _ (by omega) b a o (c + 1) j i rfl hb ha ho (by omega)
+    have g3 : 7 ≤ c → (win b a o (c - 7) (j - 1) i = true ↔
+        turns (b + 1) o i ≤ turns (a + 1) (c - 7) (j - 1)) := fun h =>
+      ih _ (by omega) b a o (c - 7) (j - 1) i rfl hb ha ho (by omega)
+    have l1 := turns_gain_ge a c j (a + 1) ha (Or.inr rfl) hj
+    have l2 := turns_gain_ge a c j 1 ha (Or.inl rfl) hj
+    have l3 : 7 ≤ c → turns (a + 1) (c - 7) (j - 1) + 1 = turns (a + 1) c j := fun h =>
+      turns_coup a c j ha hj h
+    have l4 : c < 7 * j → turns (a + 1) (c + (a + 1)) j + 1 = turns (a + 1) c j := fun h =>
+      turns_best a c j ha hj h
+    by_cases h10 : c < 10
+    · have e1 := g1 h10
+      have e2 := g2 h10
+      by_cases h7 : 7 ≤ c
+      · have e3 := g3 h7
+        have f3 := l3 h7
+        simp only [h10, h7, ite_true, Bool.or_eq_true, Bool.not_eq_true', ← Bool.not_eq_true,
+          e1, e2, e3]
+        by_cases hcj : c < 7 * j
+        · have f4 := l4 hcj; omega
+        · omega
+      · have hcj : c < 7 * j := by omega
+        have f4 := l4 hcj
+        simp only [h10, h7, ite_true, ite_false, Bool.or_false, Bool.or_eq_true,
+          Bool.not_eq_true', ← Bool.not_eq_true, e1, e2]
+        omega
+    · have h7 : 7 ≤ c := by omega
+      have e3 := g3 h7
+      have f3 := l3 h7
+      simp only [h10, h7, ite_true, ite_false, Bool.false_or, Bool.not_eq_true',
+        ← Bool.not_eq_true, e3]
+      omega
+
+/-! ## The staircase
+
+With both players holding two cards and the same income `r`, the mover wins from `(c, o)`
+exactly when `⌈(14 - c) / r⌉ ≤ ⌈(14 - o) / r⌉`, which is a staircase in `(c, o)`: the boundary
+`o ≤ f(c)` rises by `r` every `r` coins. For `r = 3` (both players hold a Duke) it is
+`o ≤ 3 ⌊(c + 1) / 3⌋ + 1`, a floor function of the coin count, with a jump of 3 every 3 coins. -/
+
+/-- The symmetric two-card Duke race: the winning set is the staircase `o ≤ 3 ⌊(c+1)/3⌋ + 1`
+(for `c, o ≤ 10`, where the cap does not bind). -/
+theorem duke_staircase (c o : ℕ) (hc : c ≤ 10) (ho : o ≤ 10) :
+    win 2 2 c o 2 2 = true ↔ o ≤ min 10 (3 * ((c + 1) / 3) + 1) := by
+  rw [win_iff _ 2 2 c o 2 2 rfl (by omega) (by omega) (by omega) (by omega)]
+  unfold turns
+  simp only [show (2 : ℕ) ≠ 0 by omega, ite_false]
+  omega
+
+/-- One card each: the first to reach 7 coins and Coup wins: `⌈(7 - c)/3⌉ ≤ ⌈(7 - o)/3⌉`. -/
+theorem duke_one_card (c o : ℕ) (hc : c ≤ 10) (ho : o ≤ 10) :
+    win 2 2 c o 1 1 = true ↔ (7 - o + 2) / 3 ≥ (7 - c + 2) / 3 := by
+  rw [win_iff _ 2 2 c o 1 1 rfl (by omega) (by omega) (by omega) (by omega)]
+  unfold turns
+  simp only [show (1 : ℕ) ≠ 0 by omega, ite_false]
+  omega
+
+/-- A card is worth tempo: with two cards against one and equal coins the mover always wins. -/
+theorem two_cards_beat_one_when_equal (c : ℕ) (hc : c ≤ 10) :
+    win 2 2 c c 2 1 = true := by
+  rw [win_iff _ 2 2 c c 2 1 rfl (by omega) (by omega) (by omega) (by omega)]
+  unfold turns
+  simp only [show (2 : ℕ) ≠ 0 by omega, show (1 : ℕ) ≠ 0 by omega, ite_false]
+  omega
+
+end CommittedCoup.ClockRace
