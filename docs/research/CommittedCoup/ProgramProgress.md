@@ -1,0 +1,60 @@
+# Progress on the bounded-rationality program
+
+Status of the five pillars in [BoundedRationalityProgram.md](BoundedRationalityProgram.md). **Proved** means a Lean theorem that passes `python3 tools/mathlib/verify.py` (kernel replay, no `sorry`/axioms). **Evidence** means an exact-rational computation that suggests but does not prove a statement. Every model here is a deliberately small instance of the corresponding conjecture, and each section says what it does not cover.
+
+| Pillar | Result | Status | Where |
+| --- | --- | --- | --- |
+| 1 | Exact two-signal law of a persistent load, any finite prior | Proved | [PersistenceVariance.lean](PersistenceVariance.lean) |
+| 1 | Persistence raises both streak probabilities for any streak length $t$ (Jensen) | Proved | [PersistenceMoments.lean](PersistenceMoments.lean) |
+| 1 | Mean-preserving spread raises streaks, strictly for $t\ge2$; tolerance/strict dichotomy for every $t$ | Proved (single-atom spreads) | same |
+| 2 | One-shot controlled-channel dominance: a kernel with $G f_2=f_1$ and $G\mathcal T_2\subseteq\mathcal T_1$ lets technology 1 secure whatever technology 2 secures, for every finite decision problem | Proved (the "if" direction of 2A, one shot) | [ControlledChannel.lean](ControlledChannel.lean) |
+| 3 | A bluff survives two disjoint blocks of observers with probability at most the product of the marginals; strict example $42/143<(15/26)^2$ | Proved (3A.1) | [ScarcityAudit.lean](ScarcityAudit.lean) |
+| 3 | Sequential public auditing never lowered fraud survival below simultaneous auditing | Evidence: 0 reversals in 5343 settings, strict in 795 | [sweep_sequential_audit.py](sweep_sequential_audit.py) |
+| 4 | Equilibrium price of correlation neglect exceeds the fixed-policy loss and the seller raises dispersion | Evidence in a two-tell model | [price_of_correlation_neglect.py](price_of_correlation_neglect.py) |
+| 5 | Within one opponent-response region, repertoire size is single-crossing in the slip rate, so non-monotonicity needs a region change | Proved | [RepertoireSingleCrossing.lean](RepertoireSingleCrossing.lean) |
+
+The [three-seat Coup model](ThreeSeatHistory.md) gives the within-deal benchmark. The [rival-history theorem](RivalHistory.md) changes the unit of observation to successive encounters with the same rival. The [market research plan](MarketRelationships.md) asks which records survive a transaction and who can verify them. Comparing these settings requires specifying who observes the tell, whether the hidden type persists, and who chooses which observations enter the record.
+
+## Pillar 1: persistence is a convexity effect
+
+For $t$ transactions from one persistent rate, $\mathbb{P}(1^t)=\mathbb{E}[B^t]$ and $\mathbb{P}(0^t)=\mathbb{E}[(1-B)^t]$. Both are expectations of convex functions on $[0,1]$.
+
+- `ones_ge_fresh`, `zeros_ge_fresh`: persistence is at least the fresh-draw value $m^t$ and $(1-m)^t$ for every $t$.
+- `split_ones`, `split_zeros`, `split_ones_strict`: replacing an atom $c$ by $c\pm\delta$ raises both streak probabilities, strictly for $t\ge2$ and $\delta\ne0$.
+- `dichotomy_split`: the same spread lowers a tolerance receiver's pass probability $1-\mathbb{P}(1^t)$ and raises a strict receiver's $\mathbb{P}(0^t)$.
+
+This extends the two-transaction dichotomy of the previous note to every streak length. It settles the streak-threshold receivers of Conjecture 1A. A repeated application of the split lemma gives monotonicity along any chain of single-atom spreads. It does not characterize the full convex order, receivers with other decision rules, or Conjecture 1B.
+
+## Pillar 2: the "if" direction of the controlled-channel theorem
+
+A technology is $(\Sigma,\mathcal T,f)$. `dominance` proves: if a Markov kernel $G$ satisfies $G f_2=f_1$ and $G\tau\in\mathcal T_1$ for all $\tau\in\mathcal T_2$, then for every truthful law the sender could use in technology 2 there is one in technology 1 such that every receiver rule in technology 1 earns the sender exactly what some rule in technology 2 earns. `secures` turns this into the statement about guaranteed payoffs, for any finite action set, payoff and prior. `binary_result_two` recovers Result 2 of [ResearchProgram.md](ResearchProgram.md) for all such one-shot problems.
+
+The proof is the same coupling idea as the dynamic simulation in Result 2, specialized to one decision. Open: the converse ("only if"), the extension to dynamic zero-sum games with public signals, and Conjecture 2B.
+
+## Pillar 3: scarcity
+
+`surv_submul` shows that for $N$ cards with $m$ claim cards, the probability that two disjoint blocks of $k_1,k_2$ cards both avoid them is at most the product of the marginal probabilities, whenever $m+k_1+k_2\le N$. This is Conjecture 3A.1 in the urn model of [ThreeSeatHistory.md](ThreeSeatHistory.md). `coup_survival` and `coup_submul` recover $42/143<(15/26)^2$. The statement is about drawing without replacement. It is not the general negative-association theorem for arbitrary monotone threshold rules, which [IntervalUrns](../IntervalUrns/EXTENSIONS_AND_CONJECTURES.md) is the natural route to.
+
+For 3A.2, [sweep_sequential_audit.py](sweep_sequential_audit.py) computes exactly, with `Fraction`, the probability that every observer passes a false claim. Observers hold $r$ cards each, see one public tell and challenge when their posterior bluff probability exceeds one half. In the simultaneous protocol they ignore each other. In the sequential protocol each conditions on the earlier passes. Over $N\le18$, $1\le m<N-3$, $r\in\{1,2\}$, two or three observers and 12 tell-law pairs (5343 settings) the sequential fraud-survival probability was never below the simultaneous one, and was strictly larger in 795. The committed script runs a 40-setting sample, with 10 strict increases and 30 ties. One example is $N=13$, $m=3$, $r=2$, two observers, false and true nervous rates $3/5$ and $3/8$, where survival rises from $14/165$ to $14/75$. This supports a monotone form of the conjecture, namely that public passes can only help a fraudster here. It does not prove it, and the sweep does not yet locate a pass cascade threshold $k^*$.
+
+## Pillar 4: price of correlation neglect, numerically
+
+[price_of_correlation_neglect.py](price_of_correlation_neglect.py) uses two tells per claim. A false claim draws a persistent rate $m\pm d$ once. A true claim shows i.i.d. tells at rate $a$. The seller chooses $d$ to minimize the buyer's correct-call probability. A Bayesian buyer best-responds to the true $d$. A naive buyer best-responds to $d=0$ and keeps that rule. In 18 parameter settings with prior false-claim probability in $\{2/5,1/2,3/5\}$, truthful rate in $\{3/10,1/2\}$ and mean in $\{1/2,3/5,7/10\}$:
+
+- In 11 settings the seller gains nothing from dispersion and the price is 0.
+- In the other 7 the seller against the naive buyer chooses strictly larger dispersion than against the Bayesian buyer, and the equilibrium price is between 0.012 and 0.105. The loss from the naive rule at the Bayesian seller's own dispersion is at most about 0.002 in the same settings.
+
+So in this model the endogenous exploitation is far larger than the fixed-policy loss, as Conjecture 4B predicts. This is a Stackelberg computation on a grid with a pure naive rule. It is not a proof, and it says nothing about finite-state memory (Conjecture 4A).
+
+## Pillar 5: single crossing inside a response region
+
+Under the independent-slip load law the claimant's equity from $k$ hands at a fixed opponent response is proportional to $c_k(1-\lambda)^{k-1}$, where $c_k$ is coverage. `single_crossing` proves that if the larger repertoire is weakly better at $\lambda'<1$ it is weakly better at every smaller $\lambda$. So the set of slip rates favouring a larger repertoire is a lower interval. `brand_collapse` gives the sufficient condition $c_k(1-\lambda)^{k-1}\le c_1$ for all $k\ge2$ under which a single hand is optimal.
+
+The consequence for Conjecture 5A is structural. In this model no non-monotone $k^*(\lambda)$ arises while the opponent's best-response region stays fixed. A counterexample must come from the rival switching response region as $\lambda$ varies. That is the object Result 3 of [ResearchProgram.md](ResearchProgram.md) says can be searched exactly. The model above does not include that switching.
+
+## What to attack next
+
+1. Prove the full 1A order for all receivers, by combining `split_ones` with a convex-order decomposition of finite priors.
+2. Prove or refute that sequential auditing weakly helps the fraudster (3A.2). A proof would likely track how a pass tilts the later observer's posterior. A refutation needs a model outside the sweep, for instance larger hands or asymmetric stakes.
+3. Extend `dominance` to a two-period game with public signals (2A) and look for a necessary condition.
+4. Build the response-switching model for 5A and test it with the exact method of Result 3.

@@ -73,6 +73,8 @@ Against a truthful baseline $a < m$, increasing load variance $\sigma^2$ raises 
 - **Tolerance / relational-trade regime ("stick unless twice burned"):** Load dispersion $\sigma^2 > 0$ hurts the seller by triggering rejection on $(1,1)$, pushing equilibrium toward **pure, narrow specialization** (brand/repertoire purity).
 - **Zero-tolerance / strict-qualification regime ("approve only if twice clean", e.g., import customs, credit underwriting):** Load dispersion $\sigma^2 > 0$ helps the seller by boosting $(0,0)$ passage, rewarding **barbell / heterogeneous capacity mixing**.
 
+Proved so far (Lean-checked): the exact two-signal law, the persistence shifts and the tolerance/strict sign flip for any finite prior, and the extension to every streak length with strict spread monotonicity. See [PersistenceVariance.md](PersistenceVariance.md) and [ProgramProgress.md](ProgramProgress.md), which also records the status of Pillars 2 to 5. The full conjectures below remain open.
+
 > **Conjecture 1A (Exact Convex-Order Characterization of Persistent-Load Dominance).**
 > For $t \ge 2$ conditionally i.i.d. binary signals from a persistent hidden load $B \sim \mu$ against a constant baseline $a$, characterize the exact partial order $\mu \preceq_t \mu'$ for sender preference across (i) tolerance-threshold receivers, (ii) zero-tolerance receivers, and (iii) all zero-sum receivers. In particular, at fixed mean $m \ne a$, mean-preserving spreads ($\mu \le_{\text{cx}} \mu'$) are *never* uniformly Blackwell-ordered for $t \ge 2$, whereas at $a = m$ larger convex order is strictly more Blackwell-informative.
 
