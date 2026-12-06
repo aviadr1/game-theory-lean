@@ -115,6 +115,8 @@ Result 2 of [ResearchProgram.md](ResearchProgram.md) and [TellComparison.lean](T
 
 > **Conjecture 3B (Correlated Outside-Option Inertia).**
 > Generalizing `deciding_worlds` ($w_{SS} > w_{DD}$) to an $n$-supplier market with negatively associated quality/inventory: prove that stronger negative dependence across suppliers strictly raises the buyer's optimal switching threshold $\theta^*$ (posterior defect probability needed to abandon an incumbent) above the independent-supplier benchmark — generating rational **brand/supplier inertia** even when the incumbent is believed more likely defective than not.
+>
+> *Status.* In the smallest two-supplier instance the threshold exceeds the independent benchmark only when the incumbent's prior defect probability exceeds the threshold, and is below it otherwise ([ProgramProgress.md](ProgramProgress.md), `threshold_shift`). The unconditional "strictly raises" needs a hypothesis on the prior, or a different benchmark.
 
 ---
 

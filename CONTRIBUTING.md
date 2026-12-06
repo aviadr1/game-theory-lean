@@ -28,7 +28,7 @@ own. For golf, compare the argument or certificate as well as line counts. A rep
 maintainer (maintain or admin role) confirms this review by commenting
 `/scope-ok <full PR head SHA>` on its own line as the entire comment. The failing
 `one-contribution` status supplies the exact command. Each new commit needs a new
-sign-off. The sole maintainer can sign off their own PR. The check independently
+sign-off. A PR opened by a maintainer needs no comment: the check signs it off once the scope rules pass, so the sole maintainer's own PRs (and an agent working through their account) are not held up. Anyone else's PR still waits for the comment. The check independently
 rejects mixed targets and categories even when someone signs off.
 
 You can start with a drawing or a question in plain English. [Propose a game](https://github.com/aviadr1/game-theory-lean/issues/new?template=propose-problem.yml) · [Claim a film](https://github.com/aviadr1/game-theory-lean/issues/new?template=film.yml) · [Propose a tooling upgrade](https://github.com/aviadr1/game-theory-lean/issues/new?labels=tooling) · [Report a statement bug](https://github.com/aviadr1/game-theory-lean/issues/new?template=statement-bug.yml) · [1-line agent onboarding (`JOIN.md`)](JOIN.md)

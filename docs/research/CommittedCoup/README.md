@@ -12,7 +12,7 @@ The [joint roadmap](BoundedRationalityProgram.md#6-joint-roadmap-from-a-coup-dea
 
 The [persistence–variance note](PersistenceVariance.md) proves the two-transaction identities behind Pillar 1 for any finite prior, with a [Lean companion](PersistenceVariance.lean).
 
-[Program progress](ProgramProgress.md) lists which pillar results are now Lean theorems and which are exact computations.
+[Program progress](ProgramProgress.md) lists which pillar results are now Lean theorems and which are exact computations. What earlier work says about the open pillars is in [Literature.md](Literature.md).
 
 ## The game
 
