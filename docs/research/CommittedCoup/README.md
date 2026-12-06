@@ -12,6 +12,8 @@ The [joint roadmap](BoundedRationalityProgram.md#6-joint-roadmap-from-a-coup-dea
 
 The [persistence–variance note](PersistenceVariance.md) proves the two-transaction identities behind Pillar 1 for any finite prior, with a [Lean companion](PersistenceVariance.lean).
 
+[Program progress](ProgramProgress.md) lists which pillar results are now Lean theorems and which are exact computations.
+
 ## The game
 
 Play base Coup with hidden hands and the usual win condition. Each player receives two real cards. A coup costs seven and is compulsory when the actor starts a turn with ten or more coins. For the two-player benchmark the first player starts with one coin, the second with two, and perpetual play earns half a point each. [Base rulebook](https://artofthegame.github.io/coup/rulebook.pdf)
