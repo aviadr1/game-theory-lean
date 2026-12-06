@@ -162,7 +162,7 @@ def solve(N, m, r, tell, K, L, gain, s=F(1)):
         if x is None or not 0 <= x <= 1:
             return {**out, "case": "one decision flips but no mix makes the claimant indifferent"}
         prof = profile_with({(who, i): x})
-        return {**out, "case": "one rival's decision flips; equilibrium at the cutoff", "mix": {(who, i): x},
+        return {**out, "case": "one rival's decision flips; equilibrium at the cutoff", "mix": {(who, i): x}, "profile": prof,
                 "regret": max_regret(Wf, tell, cutoff, K, L, prof, s), "payoff": claimant_payoff(Wf, tell, prof, gain)}
     counts = {i for _, i in changed}
     if len(changed) == 2 and len(counts) == 1 and {w for w, _ in changed} == {"B", "C"}:
@@ -207,7 +207,7 @@ def solve(N, m, r, tell, K, L, gain, s=F(1)):
         val, x, y = pay_at(a)
         prof = profile_with({("B", i): x, ("C", i): y})
         return {**out, "case": "two rivals volunteer and mix; the bluff frequency is a little above the cutoff",
-                "beta": a, "mix": {("B", i): x, ("C", i): y},
+                "beta": a, "mix": {("B", i): x, ("C", i): y}, "profile": prof,
                 "regret": max_regret(Wf, tell, F(a).limit_denominator(10**9), K, L, prof, s), "payoff": val}
     return {**out, "case": "a flip pattern this script does not solve: only the cutoff is reported"}
 
