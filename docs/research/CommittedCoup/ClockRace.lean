@@ -27,16 +27,22 @@ namespace CommittedCoup.ClockRace
 /-- Turns needed to remove `j` cards from `c` coins at income `r`. -/
 def turns (r c j : ℕ) : ℕ := if j = 0 then 0 else (7 * j - c + r - 1) / r + j
 
-/-- The mover (`c` coins, `i` cards, best action gaining `a + 1`) wins against the other
-(`o` coins, `j` cards, best action gaining `b + 1`) in the public-card game. -/
-def win : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool
-  | a, b, c, o, i, j =>
+/-- The mover (`c` coins, `i` cards, best action gaining `a + 1`, `na` wasted moves left) wins
+against the other (`o` coins, `j` cards, best action gaining `b + 1`, `nb` wasted moves left)
+in the public-card game. A wasted move changes nothing (an Exchange, a blocked action); each
+player has `N` (at most 20) of them between card losses, which is the anti-repetition rule R1 of
+`CoupTermination.lean`. -/
+def win (N : ℕ) : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool
+  | a, b, c, o, i, j, na, nb =>
     if j = 0 then true
     else if i = 0 then false
     else
-      (if c < 10 then !(win b a o (c + (a + 1)) j i) || !(win b a o (c + 1) j i) else false) ||
-      (if 7 ≤ c then !(win b a o (c - 7) (j - 1) i) else false)
-termination_by a b c o i j => 100 * (i + j) + (30 - c) + (30 - o)
+      (if c < 10 then
+        !(win N b a o (c + (a + 1)) j i nb na) || !(win N b a o (c + 1) j i nb na) ||
+          (if 0 < na then !(win N b a o c j i nb (na - 1)) else false)
+       else false) ||
+      (if 7 ≤ c then !(win N b a o (c - 7) (j - 1) i (min N 20) (min N 20)) else false)
+termination_by a b c o i j na nb => 10000 * (i + j) + 100 * (na + nb) + (30 - c) + (30 - o)
 decreasing_by all_goals omega
 
 theorem turns_zero (r c : ℕ) : turns r c 0 = 0 := by simp [turns]
@@ -70,14 +76,16 @@ theorem turns_coup (a c j : ℕ) (ha : a ≤ 2) (hj : j ≠ 0) (hc : 7 ≤ c) :
   · simp only [hj, h1, ite_false]
     interval_cases a <;> omega
 
-/-- The mover wins exactly when their turn count does not exceed the other player's. -/
-theorem win_iff : ∀ n a b c o i j : ℕ, 100 * (i + j) + (30 - c) + (30 - o) = n →
+/-- The mover wins exactly when their turn count does not exceed the other player's, whatever
+the waste budgets: a wasted move never helps, since it gives the other player a free turn. -/
+theorem win_iff (N : ℕ) (hN : N ≤ 20) : ∀ n a b c o i j na nb : ℕ,
+    10000 * (i + j) + 100 * (na + nb) + (30 - c) + (30 - o) = n →
     a ≤ 2 → b ≤ 2 → c ≤ 12 → o ≤ 12 →
-    (win a b c o i j = true ↔ turns (a + 1) c j ≤ turns (b + 1) o i) := by
+    (win N a b c o i j na nb = true ↔ turns (a + 1) c j ≤ turns (b + 1) o i) := by
   intro n
   induction n using Nat.strong_induction_on with
   | _ n ih =>
-    intro a b c o i j hn ha hb hc ho
+    intro a b c o i j na nb hn ha hb hc ho
     rw [win]
     by_cases hj : j = 0
     · simp [hj, turns_zero]
@@ -86,16 +94,18 @@ theorem win_iff : ∀ n a b c o i j : ℕ, 100 * (i + j) + (30 - c) + (30 - o) =
       simp [hj, hi, turns_zero]; omega
     simp only [hj, hi, ite_false]
     have hT := turns_pos (r := a + 1) (c := c) hj
-    -- the three moves, each available only under its guard
-    have g1 : c < 10 → (win b a o (c + (a + 1)) j i = true ↔
+    have g1 : c < 10 → (win N b a o (c + (a + 1)) j i nb na = true ↔
         turns (b + 1) o i ≤ turns (a + 1) (c + (a + 1)) j) := fun h =>
-      ih _ (by omega) b a o (c + (a + 1)) j i rfl hb ha ho (by omega)
-    have g2 : c < 10 → (win b a o (c + 1) j i = true ↔
+      ih _ (by omega) b a o (c + (a + 1)) j i nb na rfl hb ha ho (by omega)
+    have g2 : c < 10 → (win N b a o (c + 1) j i nb na = true ↔
         turns (b + 1) o i ≤ turns (a + 1) (c + 1) j) := fun h =>
-      ih _ (by omega) b a o (c + 1) j i rfl hb ha ho (by omega)
-    have g3 : 7 ≤ c → (win b a o (c - 7) (j - 1) i = true ↔
+      ih _ (by omega) b a o (c + 1) j i nb na rfl hb ha ho (by omega)
+    have g3 : 7 ≤ c → (win N b a o (c - 7) (j - 1) i (min N 20) (min N 20) = true ↔
         turns (b + 1) o i ≤ turns (a + 1) (c - 7) (j - 1)) := fun h =>
-      ih _ (by omega) b a o (c - 7) (j - 1) i rfl hb ha ho (by omega)
+      ih _ (by omega) b a o (c - 7) (j - 1) i (min N 20) (min N 20) rfl hb ha ho (by omega)
+    have g4 : 0 < na → (win N b a o c j i nb (na - 1) = true ↔
+        turns (b + 1) o i ≤ turns (a + 1) c j) := fun h =>
+      ih _ (by omega) b a o c j i nb (na - 1) rfl hb ha ho hc
     have l1 := turns_gain_ge a c j (a + 1) ha (Or.inr rfl) hj
     have l2 := turns_gain_ge a c j 1 ha (Or.inl rfl) hj
     have l3 : 7 ≤ c → turns (a + 1) (c - 7) (j - 1) + 1 = turns (a + 1) c j := fun h =>
@@ -105,19 +115,34 @@ theorem win_iff : ∀ n a b c o i j : ℕ, 100 * (i + j) + (30 - c) + (30 - o) =
     by_cases h10 : c < 10
     · have e1 := g1 h10
       have e2 := g2 h10
-      by_cases h7 : 7 ≤ c
-      · have e3 := g3 h7
-        have f3 := l3 h7
-        simp only [h10, h7, ite_true, Bool.or_eq_true, Bool.not_eq_true', ← Bool.not_eq_true,
-          e1, e2, e3]
-        by_cases hcj : c < 7 * j
-        · have f4 := l4 hcj; omega
-        · omega
-      · have hcj : c < 7 * j := by omega
-        have f4 := l4 hcj
-        simp only [h10, h7, ite_true, ite_false, Bool.or_false, Bool.or_eq_true,
-          Bool.not_eq_true', ← Bool.not_eq_true, e1, e2]
-        omega
+      by_cases hna : 0 < na
+      · have e4 := g4 hna
+        by_cases h7 : 7 ≤ c
+        · have e3 := g3 h7
+          have f3 := l3 h7
+          simp only [h10, h7, hna, ite_true, Bool.or_eq_true, Bool.not_eq_true',
+            ← Bool.not_eq_true, e1, e2, e3, e4]
+          by_cases hcj : c < 7 * j
+          · have f4 := l4 hcj; omega
+          · omega
+        · have hcj : c < 7 * j := by omega
+          have f4 := l4 hcj
+          simp only [h10, h7, hna, ite_true, ite_false, Bool.or_false, Bool.or_eq_true,
+            Bool.not_eq_true', ← Bool.not_eq_true, e1, e2, e4]
+          omega
+      · by_cases h7 : 7 ≤ c
+        · have e3 := g3 h7
+          have f3 := l3 h7
+          simp only [h10, h7, hna, ite_true, ite_false, Bool.or_false, Bool.or_eq_true,
+            Bool.not_eq_true', ← Bool.not_eq_true, e1, e2, e3]
+          by_cases hcj : c < 7 * j
+          · have f4 := l4 hcj; omega
+          · omega
+        · have hcj : c < 7 * j := by omega
+          have f4 := l4 hcj
+          simp only [h10, h7, hna, ite_true, ite_false, Bool.or_false, Bool.or_eq_true,
+            Bool.not_eq_true', ← Bool.not_eq_true, e1, e2]
+          omega
     · have h7 : 7 ≤ c := by omega
       have e3 := g3 h7
       have f3 := l3 h7
@@ -134,25 +159,25 @@ exactly when `⌈(14 - c) / r⌉ ≤ ⌈(14 - o) / r⌉`, which is a staircase i
 
 /-- The symmetric two-card Duke race: the winning set is the staircase `o ≤ 3 ⌊(c+1)/3⌋ + 1`
 (for `c, o ≤ 10`, where the cap does not bind). -/
-theorem duke_staircase (c o : ℕ) (hc : c ≤ 10) (ho : o ≤ 10) :
-    win 2 2 c o 2 2 = true ↔ o ≤ min 10 (3 * ((c + 1) / 3) + 1) := by
-  rw [win_iff _ 2 2 c o 2 2 rfl (by omega) (by omega) (by omega) (by omega)]
+theorem duke_staircase (N na nb c o : ℕ) (hN : N ≤ 20) (hc : c ≤ 10) (ho : o ≤ 10) :
+    win N 2 2 c o 2 2 na nb = true ↔ o ≤ min 10 (3 * ((c + 1) / 3) + 1) := by
+  rw [win_iff N hN _ 2 2 c o 2 2 na nb rfl (by omega) (by omega) (by omega) (by omega)]
   unfold turns
   simp only [show (2 : ℕ) ≠ 0 by omega, ite_false]
   omega
 
 /-- One card each: the first to reach 7 coins and Coup wins: `⌈(7 - c)/3⌉ ≤ ⌈(7 - o)/3⌉`. -/
-theorem duke_one_card (c o : ℕ) (hc : c ≤ 10) (ho : o ≤ 10) :
-    win 2 2 c o 1 1 = true ↔ (7 - o + 2) / 3 ≥ (7 - c + 2) / 3 := by
-  rw [win_iff _ 2 2 c o 1 1 rfl (by omega) (by omega) (by omega) (by omega)]
+theorem duke_one_card (N na nb c o : ℕ) (hN : N ≤ 20) (hc : c ≤ 10) (ho : o ≤ 10) :
+    win N 2 2 c o 1 1 na nb = true ↔ (7 - o + 2) / 3 ≥ (7 - c + 2) / 3 := by
+  rw [win_iff N hN _ 2 2 c o 1 1 na nb rfl (by omega) (by omega) (by omega) (by omega)]
   unfold turns
   simp only [show (1 : ℕ) ≠ 0 by omega, ite_false]
   omega
 
 /-- A card is worth tempo: with two cards against one and equal coins the mover always wins. -/
-theorem two_cards_beat_one_when_equal (c : ℕ) (hc : c ≤ 10) :
-    win 2 2 c c 2 1 = true := by
-  rw [win_iff _ 2 2 c c 2 1 rfl (by omega) (by omega) (by omega) (by omega)]
+theorem two_cards_beat_one_when_equal (N na nb c : ℕ) (hN : N ≤ 20) (hc : c ≤ 10) :
+    win N 2 2 c c 2 1 na nb = true := by
+  rw [win_iff N hN _ 2 2 c c 2 1 na nb rfl (by omega) (by omega) (by omega) (by omega)]
   unfold turns
   simp only [show (2 : ℕ) ≠ 0 by omega, show (1 : ℕ) ≠ 0 by omega, ite_false]
   omega
