@@ -50,8 +50,11 @@ def main():
         if not approved:
             raise ValueError(f"{scope}: review for one purpose, then a maintainer comments {command}")
     except (ValueError, subprocess.CalledProcessError) as error:
+        # The commit status is the gate. Failing the job as well leaves a red `scope` check that
+        # a later /scope-ok comment (a separate run) can never clear, so report and finish.
         status("failure", str(error))
-        sys.exit(str(error))
+        print(error, file=sys.stderr)
+        return
     status("success", f"One contribution confirmed: {scope}")
 
 
