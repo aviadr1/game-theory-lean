@@ -7,6 +7,7 @@ Status of the five pillars in [BoundedRationalityProgram.md](BoundedRationalityP
 | 1 | Exact two-signal law of a persistent load, any finite prior | Proved | [PersistenceVariance.lean](PersistenceVariance.lean) |
 | 1 | Persistence raises both streak probabilities for any streak length $t$ (Jensen) | Proved | [PersistenceMoments.lean](PersistenceMoments.lean) |
 | 1 | Mean-preserving spread raises streaks, strictly for $t\ge2$; tolerance/strict dichotomy for every $t$ | Proved (single-atom spreads) | same |
+| 1 | An $r$-of-$t$ threshold receiver's pass probability is concave below $(r-1)/(t-1)$ and convex above it; for a two-of-three receiver the optimal persistent load is pure up to mean $1/4$ and a barbell of rates $1/4$ and $1$ beyond | Proved | [ThresholdReceivers.lean](ThresholdReceivers.lean) |
 | 2 | One-shot controlled-channel dominance: a kernel with $G f_2=f_1$ and $G\mathcal T_2\subseteq\mathcal T_1$ lets technology 1 secure whatever technology 2 secures, for every finite decision problem | Proved (the "if" direction of 2A, one shot) | [ControlledChannel.lean](ControlledChannel.lean) |
 | 3 | A bluff survives two disjoint blocks of observers with probability at most the product of the marginals; strict example $42/143<(15/26)^2$ | Proved (3A.1) | [ScarcityAudit.lean](ScarcityAudit.lean) |
 | 3 | Sequential public auditing never lowered fraud survival below simultaneous auditing | Evidence: 0 reversals in 5343 settings, strict in 795 | [sweep_sequential_audit.py](sweep_sequential_audit.py) |
@@ -24,6 +25,14 @@ For $t$ transactions from one persistent rate, $\mathbb{P}(1^t)=\mathbb{E}[B^t]$
 - `dichotomy_split`: the same spread lowers a tolerance receiver's pass probability $1-\mathbb{P}(1^t)$ and raises a strict receiver's $\mathbb{P}(0^t)$.
 
 This extends the two-transaction dichotomy of the previous note to every streak length. It settles the streak-threshold receivers of Conjecture 1A. A repeated application of the split lemma gives monotonicity along any chain of single-atom spreads. It does not characterize the full convex order, receivers with other decision rules, or Conjecture 1B.
+
+### Pillar 1, deeper: threshold receivers and the shape of the optimal load
+
+A receiver who sees $t$ tells and rejects at $r$ or more nervous ones passes the sender with probability $\varphi_{t,r}(x)=\mathbb{P}(\mathrm{Bin}(t,x)<r)$ against a rate $x$. `hasDerivAt_cdf` proves $\varphi_{t,r}'(x)=-t\binom{t-1}{r-1}x^{r-1}(1-x)^{t-r}$. The right side has a single peak at $x^*=(r-1)/(t-1)$, so `concaveOn_cdf` and `convexOn_cdf` show that $\varphi_{t,r}$ is concave on $[0,x^*]$ and convex on $[x^*,1]$, for every $1\le r\le t$, $t\ge2$. The earlier streak results are the endpoint cases $r=t$ ($x^*=1$, always concave) and $r=1$ ($x^*=0$, always convex).
+
+Consequences for a persistent hidden rate: `persistence_helps_above` says that when every possible rate exceeds $x^*$, any dispersion weakly raises the sender's pass probability over a fresh draw at the mean. `persistence_hurts_below` says the reverse when every rate is below $x^*$. This is the exact form of the specialization versus barbell split for threshold receivers. It also shows that 1A has no single answer for $r$-of-$t$ receivers: the sign of the spread effect depends on where the support sits relative to $x^*$.
+
+For the two-of-three receiver, $\varphi(x)=1-3x^2+2x^3$ with $x^*=1/2$ and exact second difference $6\delta^2(2c-1)$ (`two_of_three_spread`). Maximizing over all priors on $[0,1]$ with mean $m$: `pass_le_pure` shows that for $m\le1/4$ no prior beats the pure load, and `pass_le_chord` with `barbell_attains` shows that for $m\ge1/4$ the best prior puts mass $4(1-m)/3$ on rate $1/4$ and the rest on rate $1$, for pass probability $\tfrac98(1-m)$. So the optimal load is pure below the tangency point and a barbell with an always-nervous atom above it. This is a worked case of Conjecture 1B's purity-versus-mixing question for a fixed receiver. It restricts the sender to the full interval $[0,1]$ and does not treat a receiver who chooses $r$ in response, which is the equilibrium question.
 
 ## Pillar 2: the "if" direction of the controlled-channel theorem
 
