@@ -88,6 +88,37 @@ def part_counter():
     print("exchangeable counterexample: weights on 0..3 claim cards", w, "tell rates", lf, lt,
           "-> sequential survival", s, "simultaneous survival", m)
 
+def part_random(K=3, trials=40000, seed=21):
+    """Random exchangeable laws of three players' counts in range(K); floating point."""
+    import random
+    random.seed(seed)
+    def surv(J, lf, lt, th, mode):
+        p1 = {}
+        for c1 in range(K):
+            bl = sum(J[(0, c1, c2)] for c2 in range(K)) * lf
+            tr = sum(J[(x0, c1, c2)] for x0 in range(1, K) for c2 in range(K)) * lt
+            p1[c1] = True if bl + tr == 0 else bl * (1 - th) <= tr * th
+        p2 = {}
+        for c2 in range(K):
+            bl = tr = 0
+            for c1 in range(K):
+                if mode == "seq" and not p1[c1]: continue
+                bl += J[(0, c1, c2)] * lf
+                tr += sum(J[(x0, c1, c2)] for x0 in range(1, K)) * lt
+            p2[c2] = True if bl + tr == 0 else bl * (1 - th) <= tr * th
+        num = sum(J[(0, c1, c2)] for c1 in range(K) for c2 in range(K) if p1[c1] and p2[c2])
+        return num / sum(J[(0, c1, c2)] for c1 in range(K) for c2 in range(K))
+    bad = 0
+    for _ in range(trials):
+        base = {k: random.random() ** 2 for k in itertools.product(range(K), repeat=3)}
+        J = {k: sum(base[q] for q in itertools.permutations(k)) / 6 for k in base}
+        s = sum(J.values()); J = {k: v / s for k, v in J.items()}
+        lf, lt, th = random.uniform(.05, .95), random.uniform(.05, .95), random.uniform(.1, .9)
+        if surv(J, lf, lt, th, "seq") < surv(J, lf, lt, th, "sim") - 1e-12: bad += 1
+    print("random exchangeable laws, counts in range(%d):" % K, trials, "draws, sequential < simultaneous in", bad)
+
+
 if __name__ == "__main__":
     part_counter()
+    part_random()
     part_polya()
