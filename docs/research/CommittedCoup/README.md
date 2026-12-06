@@ -4,6 +4,8 @@ You hold Duke and Captain. A second imagined hand might let you claim Assassin, 
 
 The [research program](ResearchProgram.md) gives the eighteen-turn opening benchmark, the unequal-prior endgame formula, a comparison of rehearsal loads and testable hypotheses about player-specific tells.
 
+The [clock of Coup](ClockPhases.md) (coins, the 7-coin Coup, the forced Coup at 10) is a tempo race: with public cards the mover wins exactly when `⌈(7j−c)/r⌉+j ≤ ⌈(7i−o)/s⌉+i`, proved in Lean for all incomes; the phases come from the number of kill prices, not the coin count.
+
 The [three-seat, single-deal extension](ThreeSeatHistory.md) gives exact beliefs with all six cards hidden and a later position where the same current tell calls for opposite challenges depending on the first Tax.
 
 The [bounded-rationality economic research program](BoundedRationalityProgram.md) connects these mechanisms to the literature on bounded memory, correlation neglect, relational loyalty, controlled-channel Blackwell orders, and scarcity-driven observational learning, and states five pillars of open conjectures. See [Methodology.md](Methodology.md) for the five-stage game-to-conjecture method used to derive the models and generate open problems.
