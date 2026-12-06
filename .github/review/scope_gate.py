@@ -35,20 +35,27 @@ def main():
         subprocess.run(["git", "fetch", "--quiet", "--no-tags", "origin", "main",
                         f"refs/pull/{number}/head"], check=True)
         scope = check(pr["title"], pr["base"]["sha"], head)
-        approved = False
+        def maintainer(login):
+            permission = api(f"repos/{repo}/collaborators/{quote(login, safe='')}/permission")
+            return permission["permission"] == "admin" or permission.get("role_name") == "maintain"
+
+        # A maintainer's own PR needs no comment: the sole maintainer may sign off their own work,
+        # and the mechanical scope check above still rejects mixed targets and categories.
+        approved = pr["user"]["type"] == "User" and maintainer(pr["user"]["login"])
         for page in count(1):
+            if approved:
+                break
             comments = api(f"repos/{repo}/issues/{number}/comments?per_page=100&page={page}")
             for comment in comments:
                 user = comment["user"]
                 if comment["body"].rstrip() == command and user["type"] == "User":
-                    permission = api(f"repos/{repo}/collaborators/{quote(user['login'], safe='')}/permission")
-                    if permission["permission"] == "admin" or permission.get("role_name") == "maintain":
+                    if maintainer(user["login"]):
                         approved = True
                         break
             if approved or len(comments) < 100:
                 break
         if not approved:
-            raise ValueError(f"{scope}: review for one purpose, then a maintainer comments {command}")
+            raise ValueError(f"{scope}: review for one purpose, then a maintainer comments {command} (a maintainer's own PR needs no comment)")
     except (ValueError, subprocess.CalledProcessError) as error:
         # The commit status is the gate. Failing the job as well leaves a red `scope` check that
         # a later /scope-ok comment (a separate run) can never clear, so report and finish.

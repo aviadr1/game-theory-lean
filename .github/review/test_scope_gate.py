@@ -17,7 +17,7 @@ HEAD = "a" * 40
 
 
 class StatusTests(unittest.TestCase):
-    def run_gate(self, body, role="admin", user_type="User", mixed=False):
+    def run_gate(self, body, role="admin", user_type="User", mixed=False, author="owner"):
         states = []
 
         def github(endpoint, *args):
@@ -27,9 +27,12 @@ class StatusTests(unittest.TestCase):
             if "/comments?" in endpoint:
                 return [{"user": {"login": "owner", "type": user_type}, "body": body}]
             if endpoint.endswith("/permission"):
-                return {"permission": role, "role_name": role}
+                who = endpoint.split("/collaborators/")[1].split("/")[0]
+                return {"permission": role if who == "owner" else "read",
+                        "role_name": role if who == "owner" else "read"}
             return {"state": "open", "base": {"ref": "main", "sha": "base"},
-                    "head": {"sha": HEAD}, "title": "[tooling] one change"}
+                    "head": {"sha": HEAD}, "title": "[tooling] one change",
+                    "user": {"login": author, "type": "User"}}
 
         env = {"PR_NUMBER": "7", "GITHUB_REPOSITORY": "example/game", "GITHUB_RUN_ID": "1"}
         with patch.dict(os.environ, env), patch.object(scope_gate, "api", github), \
@@ -50,4 +53,12 @@ class StatusTests(unittest.TestCase):
             ("/scope-ok " + "b" * 40, "admin", "User", False, "failure"),
         ]:
             with self.subTest(role=role, user_type=user_type, mixed=mixed, expected=expected):
-                self.assertEqual(self.run_gate(body, role, user_type, mixed), ["state=pending", "state=" + expected])
+                self.assertEqual(self.run_gate(body, role, user_type, mixed, author="author"), ["state=pending", "state=" + expected])
+
+    def test_maintainer_own_pr_needs_no_comment(self):
+        self.assertEqual(self.run_gate("hello", author="owner"), ["state=pending", "state=success"])
+        self.assertEqual(self.run_gate("hello", author="owner", mixed=True), ["state=pending", "state=failure"])
+
+    def test_other_authors_still_need_a_maintainer_comment(self):
+        self.assertEqual(self.run_gate("hello", author="stranger"), ["state=pending", "state=failure"])
+        self.assertEqual(self.run_gate("/scope-ok " + HEAD, author="stranger"), ["state=pending", "state=success"])
