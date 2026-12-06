@@ -177,4 +177,22 @@ theorem tax_quantum_count (c j : ℕ) (hj : j ≠ 0) (hc : c + 2 < 7 * j) :
       (if (7 * j - (c + 2)) % 3 = 1 then 0 else 1)) = 2 := by
   split_ifs <;> omega
 
+/-- The turns a Tax saves over an Income. -/
+def tempoGain (c j : ℕ) : ℕ := turns 3 (c + 1) j - turns 3 (c + 3) j
+
+/-- The tempo gain is `0` or `1`, by the coin residue (`tax_quantum`). -/
+theorem tempoGain_eq (c j : ℕ) (hj : j ≠ 0) (hc : c < 7 * j) :
+    tempoGain c j = if (7 * j - c) % 3 = 1 then 0 else 1 := by
+  have := tax_quantum c j hj hc
+  unfold tempoGain
+  split_ifs at this ⊢ <;> omega
+
+/-- The turns a card is worth to the player who needs to remove it: the second of two cards
+costs three turns, four when the owner's coin count is `1 (mod 3)`. Rate 3, for `o ≤ 9`. -/
+theorem card_quantum (o : ℕ) (ho : o ≤ 9) :
+    turns 3 o 2 = turns 3 o 1 + 3 + (if o % 3 = 1 then 1 else 0) := by
+  unfold turns
+  simp only [show (2 : ℕ) ≠ 0 by omega, show (1 : ℕ) ≠ 0 by omega, ite_false]
+  split_ifs <;> omega
+
 end CommittedCoup.ClockRace

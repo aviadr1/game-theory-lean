@@ -95,6 +95,16 @@ theorem claimant_indifferent_iff (P S : ι → ℚ) (g : ℚ) (hg : 0 < 1 + g) :
   rw [e, eq_div_iff hg.ne']
   constructor <;> intro h <;> linarith
 
+/-- With no gain when the bluff stands, bluffing never pays. -/
+theorem bluff_no_gain (P S : ι → ℚ) (hP : ∀ k ∈ s, 0 ≤ P k) (hS : ∀ k ∈ s, S k ≤ 1) :
+    claimantPayoff s P S 0 ≤ 0 := by
+  unfold claimantPayoff
+  apply Finset.sum_nonpos
+  intro k hk
+  have := hP k hk
+  have := hS k hk
+  nlinarith
+
 /-- With the history probabilities summing to one, the average chance the bluff is caught is
 `g / (1 + g)`. -/
 theorem caught_average (P S : ι → ℚ) (g : ℚ) (hg : 0 < 1 + g) (hP : ∑ k ∈ s, P k = 1)
