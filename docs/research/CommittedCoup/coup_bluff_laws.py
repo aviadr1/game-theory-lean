@@ -42,5 +42,34 @@ def main():
         print(f"  g={g}: caught {caught:.4f}  g/(1+g) {float(g / (1 + g)):.4f}")
 
 
+def mixing_closed_form(cards=15, duke=3, hand=2, claims=2, true_rate=F(3, 8),
+                       scripts=((F(1, 2), F(3, 10)), (F(1, 2), F(9, 10)))):
+    """Third law: at a volunteer's-dilemma equilibrium the two mixes have the closed form of
+    mix_first / mix_second in BluffScaling.lean (rival with one Duke after the flipping history)."""
+    tell = cc.TellModel(list(scripts), true_rate, claims)
+    W = list(cc.hands(cards, duke, hand, 2))
+    Wf = [(c, float(p)) for c, p in W]
+    S = lambda f: sum(p for (c0, b, c), p in Wf if f(c0, b, c))
+    print("mixing closed form: calculator vs mix_first / mix_second")
+    for K, L, g in [(F(1, 10), F(1), F(1, 10)), (F(1, 10), F(1), F(1, 5)), (F(1, 10), F(2), F(1, 10))]:
+        r = cc.solve(cards, duke, hand, tell, K, L, g)
+        if "mix" not in r or len(r["mix"]) != 2:
+            continue
+        ks = r["flips"][0]
+        z = (1 + float(K)) * r["beta"] * float(tell.like(ks, True) / tell.like(ks, False)) / float(L - K)
+        a = S(lambda c0, b, c: c0 == 0 and b == 1 and c == 0)
+        m = S(lambda c0, b, c: c0 == 0 and b == 1 and c == 1)
+        t = S(lambda c0, b, c: c0 > 0 and b == 1)
+        a2 = S(lambda c0, b, c: c0 == 0 and c == 1 and b == 0)
+        m2 = S(lambda c0, b, c: c0 == 0 and c == 1 and b == 1)
+        t2 = S(lambda c0, b, c: c0 > 0 and c == 1 and b == 0)
+        u2 = S(lambda c0, b, c: c0 > 0 and c == 1 and b == 1)
+        y = 1 + (z * a - t) / (z * m)
+        x = 1 + (z * a2 - t2) / (z * m2 - u2)
+        print(f"  K={K} L={L} g={g}: calculator B {r['mix'][('B', 1)]:.4f} C {r['mix'][('C', 1)]:.4f}; "
+              f"closed form B {x:.4f} C {y:.4f}")
+
+
 if __name__ == "__main__":
     main()
+    mixing_closed_form()

@@ -3,6 +3,7 @@ module
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Data.Rat.Defs
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
@@ -107,5 +108,60 @@ theorem caught_average (P S : ι → ℚ) (g : ℚ) (hg : 0 < 1 + g) (hP : ∑ k
   ring
 
 end claimant
+
+/-! ## Switch points and the mixed solution
+
+A rival's decision at a history of likelihood ratio `λ = lf / lt` and a count with pass-side
+weights `F` (false claims) and `T` (true claims) switches at the bluff frequency
+`(L - K) T / ((1 + K) λ F)`. Two decisions flip at the same bluff frequency only when their
+cross-ratios `T / (λ F)` coincide, so at a generic input exactly one decision flips. At that
+decision the solved mixing probabilities are explicit. -/
+
+/-- Bluff frequency at which a rival's decision switches. -/
+noncomputable def switchPoint (K L lam F T : ℚ) : ℚ := (L - K) * T / ((1 + K) * lam * F)
+
+/-- Challenging beats passing exactly above the switch point. -/
+theorem challenge_iff_switch (β lam K L F T : ℚ) (hL : K < L) (hK : 0 < 1 + K) (hlam : 0 < lam)
+    (hF : 0 < F) : T < (1 + K) * β * lam / (L - K) * F ↔ switchPoint K L lam F T < β := by
+  have hd : 0 < (1 + K) * lam * F := by positivity
+  have hLK : 0 < L - K := by linarith
+  unfold switchPoint
+  rw [div_lt_iff₀ hd, div_mul_eq_mul_div, lt_div_iff₀ hLK]
+  constructor <;> intro h <;> nlinarith
+
+/-- Two decisions flip at the same bluff frequency exactly when their cross-ratios coincide. -/
+theorem switchPoint_eq_iff (K L lam F T lam' F' T' : ℚ) (hL : K < L) (hK : 0 < 1 + K)
+    (hlam : 0 < lam) (hF : 0 < F) (hlam' : 0 < lam') (hF' : 0 < F') :
+    switchPoint K L lam F T = switchPoint K L lam' F' T' ↔ T * (lam' * F') = T' * (lam * F) := by
+  have h1 : (1 + K) * lam * F ≠ 0 := by positivity
+  have h2 : (1 + K) * lam' * F' ≠ 0 := by positivity
+  have h3 : L - K ≠ 0 := by linarith
+  unfold switchPoint
+  rw [div_eq_div_iff h1 h2]
+  constructor
+  · intro h
+    have : (L - K) * (1 + K) * (T * (lam' * F') - T' * (lam * F)) = 0 := by linarith
+    rcases mul_eq_zero.1 this with h | h
+    · rcases mul_eq_zero.1 h with h | h
+      · exact absurd h h3
+      · linarith
+    · linarith
+  · intro h
+    have : (L - K) * T * ((1 + K) * lam' * F') = (L - K) * (1 + K) * (T * (lam' * F')) := by ring
+    have h' : (L - K) * T' * ((1 + K) * lam * F) = (L - K) * (1 + K) * (T' * (lam * F)) := by ring
+    rw [this, h', h]
+
+/-- First rival: with pass-side weights `a` (other rival passes) and `m` (other rival mixes)
+and a true-claim weight `t`, indifference `z (a + (1 - y) m) = t` solves to `y`. -/
+theorem mix_first (z a m t y : ℚ) (hm : z * m ≠ 0) (h : z * (a + (1 - y) * m) = t) :
+    y = 1 + (z * a - t) / (z * m) := by
+  have e : z * a - t = z * m * (y - 1) := by linear_combination h
+  rw [e, mul_div_cancel_left₀ _ hm]; ring
+
+/-- Second rival, whose true-claim weight is also cut by the first rival's mixing `x`. -/
+theorem mix_second (z a m t u x : ℚ) (hm : z * m - u ≠ 0)
+    (h : z * (a + (1 - x) * m) = t + (1 - x) * u) : x = 1 + (z * a - t) / (z * m - u) := by
+  have e : z * a - t = (z * m - u) * (x - 1) := by linear_combination h
+  rw [e, mul_div_cancel_left₀ _ hm]; ring
 
 end CommittedCoup.BluffScaling
