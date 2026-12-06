@@ -1,0 +1,63 @@
+name: Optional PaperLib proofs
+on:
+  pull_request:
+    paths: &inputs
+      - 'tools/paperlib/**'
+      - '.github/workflows/paperlib.yml'
+      - 'GameTheory/**'
+      - 'GameTheory.lean'
+      - 'scripts/audit-proofs.lean'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  push:
+    branches: [main]
+    paths: *inputs
+  schedule:
+    - cron: '45 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Select optional PaperLib checks
+        id: consumers
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HAS_CONSUMERS: ${{ hashFiles('tools/paperlib/PaperLibResearch/**/*.lean') }}
+        run: |
+          if [[ -z "$HAS_CONSUMERS" && -n "$BASE" ]] && git diff --quiet "$BASE" HEAD -- tools/paperlib/ .github/workflows/paperlib.yml scripts/audit-proofs.lean lean-toolchain lakefile.toml lake-manifest.json; then
+            exit 0
+          fi
+          echo 'verify=true' >> "$GITHUB_OUTPUT"
+      - name: Free runner disk space for PaperLib cache
+        if: steps.consumers.outputs.verify == 'true'
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+      - name: Raise vm.max_map_count for large .olean environments
+        if: steps.consumers.outputs.verify == 'true'
+        run: |
+          target=1048576
+          if [ "$(cat /proc/sys/vm/max_map_count)" -lt "$target" ]; then
+            sudo -n sysctl -w vm.max_map_count="$target" >/dev/null 2>&1 \
+              || sysctl -w vm.max_map_count="$target" >/dev/null 2>&1 || true
+          fi
+      - name: Install Lean
+        if: steps.consumers.outputs.verify == 'true'
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled imports and audit optional PaperLib modules
+        if: steps.consumers.outputs.verify == 'true'
+        working-directory: tools/paperlib
+        env:
+          LAKE_CACHE_DIR: ${{ runner.temp }}/lake-cache-store
+        run: |
+          lake exe PaperLib/cache get --cache-dir "$LAKE_CACHE_DIR"
+          python3 verify.py
