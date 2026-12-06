@@ -1,5 +1,7 @@
 # Challenge-Enforced Lifts of Games: Six Open Problems in Decentralized Verification, Negative Dependence, and Elimination Dynamics
 
+[Companion program on hand value, bluffing history and the identity of the challenger](possession-bluffing-and-verification.md)
+
 *Authors: Aviad Rozenhek (in collaboration with Gemini 4 Neon)*
 
 ## 1. Unified Framework: Challenge-Enforced Lifts
