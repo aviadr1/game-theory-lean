@@ -1,0 +1,15 @@
+title = "Which hand wins at face-up Coup?"
+category = "certified-solver"
+tier = 3
+status = "proposed"
+literature = "open"
+math_only = true
+references = ["https://artofthegame.github.io/coup/rulebook.pdf", "https://github.com/aviadr1/game-theory-lean/blob/e93d507682f440d2e67fbf80ebafa9099a3ba47d/docs/research/FaceUpCoup/README.md"]
+needs = ["Lean model of public actions, blocks, influence loss and random Exchange"]
+proposed_by = ["aviadr1"]
+solved_by = []
+ai_assisted = "OpenAI Codex assisted with the question and computational answer."
+purpose = "Separate first-move tempo, the opening coin handicap and the hand matchup by swapping the same two revealed hands between seats."
+plain = "Both hands are on the table. Which cards would you want if you move first or second? If you swap seats with the same opponent, how often does the favorite change?"
+math = "Proposed: verify in Lean the opening equity bounds for two-player face-up Coup. Use three copies of each base role, uniformly deal and reveal two influences per seat, permit only truthful actions and optional truthful blocks, and omit challenges. At ten or more coins at the start of a turn only Coup is legal. The player losing influence chooses the discard. Exchange samples two cards uniformly from the court and the actor chooses which live cards to retain. Score a sole survivor one and perpetual play one half per seat. For initial coins (1,2) and (2,2), enclose the minimax equity of every legal ordered hand pair to width at most 1/100000, weight by physical deal multiplicities and certify which hands can force a win. For each coin rule, count deals where swapping the hands between seats changes the favored player."
+description = "The linked reproducible computation answers the numerical question. At (1,2) the best first-seat hand is Duke + Captain (78.11%) and the best second-seat hand is Assassin + Captain (89.43%). The same hand remains favored in both seats on 6,210 of 8,190 physical deals. With two coins each, Duke + Captain and Assassin + Captain each force a win moving first. The open part is a kernel-checked proof of the bounds and classifications."
