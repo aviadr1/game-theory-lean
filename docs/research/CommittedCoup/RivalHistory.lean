@@ -127,4 +127,19 @@ theorem budget_bound {a b c d x y : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 �
     simp only [budget, mul_add, pow_succ]
     linarith only [ih, step]
 
+/-- Applied with x = √(j-1), y = √j to sum the empirical-rate error bound. -/
+theorem root_increment (x y : ℝ) (h : y^2 - x^2 = 1) :
+    1 ≤ (2*y)*(y-x) := by
+  nlinarith [sq_nonneg (y-x)]
+
+/-- Bernoulli bound on loss of squared affinity after n independent samples. -/
+theorem product_affinity_loss (u : ℝ) (hu : u ≤ 1) (n : ℕ) :
+    1 - (1-u)^n ≤ n*u := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have step := mul_le_mul_of_nonneg_right ih (sub_nonneg.mpr hu)
+    rw [pow_succ, Nat.cast_succ]
+    nlinarith only [step, mul_nonneg (Nat.cast_nonneg (α := ℝ) n) (sq_nonneg u)]
+
 end CommittedCoup.RivalHistory

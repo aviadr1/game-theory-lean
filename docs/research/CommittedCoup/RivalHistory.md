@@ -1,6 +1,6 @@
 # What does a second match tell you about a Coup rival?
 
-Suppose a rival claims Captain, looks nervous, and you let the Steal stand. If the rest of the hand exposes a Contessa, you have learned something about **how this rival delivers a bluff**. Can a strategic rival protect that information by passing up profitable bluffs? In the endgame below the first such observation changes optimal play in the very next match. Over a long series, the rival can earn only a bounded total advantage from keeping their rehearsal ability private.
+Suppose a rival claims Captain, looks nervous, and you let the Steal stand. If the rest of the hand exposes a Contessa, you have learned something about **how this rival delivers a bluff**. Can a strategic rival protect that information by passing up profitable bluffs? In the endgame below the first such observation changes optimal play in the very next match. For two fixed skills on opposite sides of the challenge threshold, the rival earns only a bounded total advantage from keeping their skill private. Across arbitrarily close skill levels, the worst-case total advantage grows as the square root of the number of matches.
 
 ## The repeated position
 
@@ -74,8 +74,39 @@ $$
 $$
 The inequality uses $\min(x,y)\le\sqrt{xy}$ and factors the sum over independent binary coordinates. Sum over $j=0,\ldots,T-1$ and divide by $T$. This comparison uses likelihoods on the pre-generated sequences; conditioning them on the claimant having supplied $j$ samples could bias the calculation.
 
+## Without a known separation between bluff rates
+
+What if the defender only knows that a rival has some persistent rate, with plausible rates arbitrarily close to the challenge threshold? The rate of learning changes. The following upper bound uses a single policy even when the list of rates and their prior are unavailable to the defender.
+
+**Theorem 3.** Fix $0<r=ph/F<1$. Allow any finite prior on rates $b$ satisfying $p(1-h)\ge F(1-b)$ throughout its support, and put $\bar v=\mathbb E[v(b)]$. For every $T\ge1$,
+$$
+0\le V_T-\bar v\le\frac{1+\sqrt{T-1}}{T}.
+$$
+For the *fixed physical endgame* with $p=3/5$ and $h=1/3$, for each $T$ there is an equally weighted two-rate prior such that
+$$
+V_T-\bar v\ge\frac{F}{16\sqrt T}.
+$$
+Consequently the worst-case gap over priors has order $1/\sqrt T$. The prior in the lower bound is allowed to vary with the horizon. Each fixed pair strictly straddling the threshold still satisfies Theorem 2.
+
+**Upper bound.** Challenge nervous Steals when the sample mean on verified bluffs exceeds $r$, otherwise pass. Pass with an empty sample. With true rate $b$ write $d=|b-r|$. On the pre-generated string of length $j\ge1$, a wrong decision implies $d\le|\widehat b_j-b|$. Dropping the occurrence condition as in Theorem 2, the expected charge on attempt $j+1$ is at most
+$$
+d\,\Pr_b(\text{wrong at }j)\le\mathbb E_b|\widehat b_j-b|
+\le\sqrt{b(1-b)/j}\le 1/(2\sqrt j).
+$$
+The empty string costs at most one. Since $1/(2\sqrt j)\le\sqrt j-\sqrt{j-1}$, the sum is at most $1+\sqrt{T-1}$. The usual always-Steal claimant guarantees the oracle benchmark. The estimator can take many attempts to identify the side of the threshold. When it does so slowly the cost per error is proportionally small.
+
+**Lower bound.** Here $r=1/2$. Take $b_\pm=1/2\pm\varepsilon$ with $\varepsilon=1/(4\sqrt T)$ and use the same always-Steal claimant. Give the defender one independent sample from the skill's Bernoulli law **after every match**, even a match with a real Captain. This augmented observation can simulate the original histories: draw the card independently, use that sample as the Steal tell on a bluff, and generate all other tells and actions as under the fixed claimant. Include the card in the augmented feedback. Independent cards and randomization add no ability to distinguish the skills.
+
+Before match $j+1$, the defender's intended response *if the next tell is nervous* is a randomized test on at most $j$ independent samples. Passing on a nervous tell at $b_+$, or challenging one at $b_-$, concedes exactly $F\varepsilon$ more **unconditional match equity** than the oracle’s response on that tell. Any departure from passing on steady can only add to this excess. The mean error probability of any binary test with equal priors is at least $(1-\mathrm{TV})/2$, by summing the smaller likelihood at each possible history.
+
+For probability masses $P,Q$, writing $A=\sum_w\sqrt{P(w)Q(w)}$, Cauchy–Schwarz on $|\sqrt P-\sqrt Q|(\sqrt P+\sqrt Q)$ gives $\mathrm{TV}(P,Q)\le\sqrt{1-A^2}$. The affinity of the two $j$-sample laws is $(\sqrt{1-4\varepsilon^2})^j$ by independence. Therefore
+$$
+\mathrm{TV}\le\sqrt{1-(1-4\varepsilon^2)^j}\le2\varepsilon\sqrt j\le1/2\qquad(0\le j<T),
+$$
+using Bernoulli's inequality. Even this better-informed defender guesses the wrong nervous response with probability at least $1/4$ at every index, costing at least $F\varepsilon/4$ in mean win equity. This proves the claimed lower bound against all defenses.
+
 ## Scope and verification
 
 The repeated-game framework and the square-root likelihood bound have classical precedents. The game-specific step is the charge per attempted bluff. It is what permits payoff learning from strategically censored tells. If the defender cannot verify the card after passing, or if the claimant can draw a tell *before* deciding to claim, that step and the sample-string argument require a new proof. Variable rehearsal loads across matches and skill-dependent choice of an opening repertoire remain open. [Aumann & Maschler, *Repeated Games with Incomplete Information*](https://mitpress.mit.edu/9780262011471/repeated-games-with-incomplete-information/) · [Kailath, *The Divergence and Bhattacharyya Distance Measures in Signal Selection*](https://doi.org/10.1109/TCOM.1967.1089532)
 
-The [Lean companion](RivalHistory.lean) checks both rational certificates for the two-match calculation, the two real-valued charging inequalities, the likelihood-overlap induction and its finite geometric sum. The reduction from physical Coup play, the strategy coupling at selective attempt times, and the game-value conclusions from those ingredients are proved in this note. Run `python3 tools/mathlib/verify.py` from the repository root to replay the companion.
+The [Lean companion](RivalHistory.lean) checks both rational certificates for the two-match calculation, the two real-valued charging inequalities, the likelihood-overlap induction, its finite geometric sum, the telescoping inequality and the product-affinity loss bound. The sampling and testing arguments of Theorem 3 are given above. The reduction from physical Coup play, the strategy coupling at selective attempt times, and the game-value conclusions from those ingredients are proved in this note. Run `python3 tools/mathlib/verify.py` from the repository root to replay the companion.
