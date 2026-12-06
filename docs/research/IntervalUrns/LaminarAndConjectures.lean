@@ -98,7 +98,7 @@ lemma binomConv_nonneg {u v : ℕ → ℝ} (hu0 : ∀ k, 0 ≤ u k) (hv0 : ∀ k
 /-- Centered layer decomposition for a nonnegative `Ordered` sequence `w`:
 `w r * w (N - r)` is symmetric and unimodal on `0 ≤ r ≤ N`, hence a nonnegative combination
 of symmetric box indicators `1_{L ≤ r ∧ r ≤ N - L}` (`0 ≤ L ≤ N / 2`). -/
-private lemma centered_layer_decomp {w : ℕ → ℝ} (hw0 : ∀ k, 0 ≤ w k) (hw : Ordered w) (N : ℕ) :
+lemma centered_layer_decomp {w : ℕ → ℝ} (hw0 : ∀ k, 0 ≤ w k) (hw : Ordered w) (N : ℕ) :
     ∃ Δ : Fin (N / 2 + 1) → ℝ, (∀ L, 0 ≤ Δ L) ∧
       ∀ r ≤ N, w r * w (N - r) =
         ∑ L : Fin (N / 2 + 1), if (L : ℕ) ≤ r ∧ r ≤ N - (L : ℕ) then Δ L else 0 := by
@@ -1390,7 +1390,7 @@ lemma treeAssignSum_nonneg {n : ℕ} {p : Fin n → ℝ} (hp : ∀ j, 0 ≤ p j)
 /-- Master splitting lemma for a binary laminar node `node h l r`:
 summing any predicate `P : Counts n → Prop` (depending on counts inside `l.leaves` and `r.leaves`
 independently via `P₁` and `P₂`) splits as a binomial convolution! -/
-private lemma node_split_sum {n : ℕ} (p : Fin n → ℝ) (h : ℕ → ℝ) (l r : LaminarTree n)
+lemma node_split_sum {n : ℕ} (p : Fin n → ℝ) (h : ℕ → ℝ) (l r : LaminarTree n)
     (hdisj : Disjoint l.leaves r.leaves) (k : ℕ)
     (P₁ P₂ : Counts n → Prop) [DecidablePred P₁] [DecidablePred P₂]
     (hP₁ : ∀ x y, (∀ j ∈ l.leaves, x j = y j) → (P₁ x ↔ P₁ y))
@@ -1599,7 +1599,7 @@ lemma treeAssignSum_ordered {n : ℕ} {p : Fin n → ℝ} (hp : ∀ j, 0 ≤ p j
         (ihl hT.2.2.2.1) (ihr hT.2.2.2.2))
 
 /-- Helper: `C(k, s) / k! = 1 / (s! * (k - s)!)` for `s ≤ k`. -/
-private lemma choose_div_fact (k s : ℕ) (hs : s ≤ k) :
+lemma choose_div_fact (k s : ℕ) (hs : s ≤ k) :
     (Nat.choose k s : ℝ) / (k.factorial : ℝ) =
       (1 / (s.factorial : ℝ)) * (1 / ((k - s).factorial : ℝ)) := by
   have hk : (0 : ℝ) < (k.factorial : ℝ) := Nat.cast_pos.mpr (Nat.factorial_pos k)
