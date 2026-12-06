@@ -4,6 +4,12 @@ You hold Duke and Captain. A second imagined hand might let you claim Assassin, 
 
 The [research program](ResearchProgram.md) gives the eighteen-turn opening benchmark, the unequal-prior endgame formula, a comparison of rehearsal loads and testable hypotheses about player-specific tells.
 
+The [three-seat, single-deal extension](ThreeSeatHistory.md) gives exact beliefs with all six cards hidden and a later position where the same current tell calls for opposite challenges depending on the first Tax.
+
+The [bounded-rationality economic research program](BoundedRationalityProgram.md) connects these mechanisms to the literature on bounded memory, correlation neglect, relational loyalty, controlled-channel Blackwell orders, and scarcity-driven observational learning, and states five pillars of open conjectures. See [Methodology.md](Methodology.md) for the five-stage game-to-conjecture method used to derive the models and generate open problems.
+
+The [joint roadmap](BoundedRationalityProgram.md#6-joint-roadmap-from-a-coup-deal-to-a-market-relationship) maps the five pillars to the [market benchmarks and experiments](MarketRelationships.md). Its first comparison asks when two observers can assemble a record that neither could verify alone.
+
 ## The game
 
 Play base Coup with hidden hands and the usual win condition. Each player receives two real cards. A coup costs seven and is compulsory when the actor starts a turn with ten or more coins. For the two-player benchmark the first player starts with one coin, the second with two, and perpetual play earns half a point each. [Base rulebook](https://artofthegame.github.io/coup/rulebook.pdf)
