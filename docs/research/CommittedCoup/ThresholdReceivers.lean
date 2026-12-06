@@ -248,4 +248,76 @@ theorem two_of_three_spread (c δ : ℝ) :
   have h3 : ∀ x, cdf 3 2 x = 1 - 3 * x ^ 2 + 2 * x ^ 3 := h
   simp only [h3]; ring
 
+/-! ### The optimal persistent load against a two-of-three receiver
+
+The sender may choose any prior on rates in `[0,1]` with a given mean `m`.  The
+pass probability `φ(x) = 1 - 3x² + 2x³` is concave on `[0,1/2]` and convex on
+`[1/2,1]`, so its concave envelope is `φ` up to the tangency point `1/4` and the
+chord to `(1, 0)` afterwards.  Hence a pure load is optimal for `m ≤ 1/4` and a
+barbell of the rates `1/4` and `1` is optimal for `m ≥ 1/4`. -/
+
+/-- Tangent-line remainder: `φ(x) - φ(m) - φ'(m)(x-m) = (x-m)²(2x+4m-3)`. -/
+theorem tangent_remainder (x m : ℝ) :
+    (1 - 3 * x ^ 2 + 2 * x ^ 3) - ((1 - 3 * m ^ 2 + 2 * m ^ 3) + (-6 * m + 6 * m ^ 2) * (x - m))
+      = (x - m) ^ 2 * (2 * x + 4 * m - 3) := by ring
+
+/-- Chord remainder: `φ(x) - (9/8)(1-x) = -2 (1-x)(x - 1/4)²`. -/
+theorem chord_remainder (x : ℝ) :
+    (1 - 3 * x ^ 2 + 2 * x ^ 3) - 9 / 8 * (1 - x) = -2 * (1 - x) * (x - 1 / 4) ^ 2 := by ring
+
+private theorem sum_affine (A B : ℝ) (hw : ∑ i ∈ s, w i = 1) :
+    ∑ i ∈ s, w i * (A + B * q i) = A + B * ∑ i ∈ s, w i * q i := by
+  have : ∀ i, w i * (A + B * q i) = A * w i + B * (w i * q i) := fun i => by ring
+  rw [Finset.sum_congr rfl fun i _ => this i, Finset.sum_add_distrib, ← Finset.mul_sum,
+    ← Finset.mul_sum, hw]
+  ring
+
+/-- **Barbell upper bound.**  Every prior on `[0,1]` with mean `m` passes a
+two-of-three receiver with probability at most `(9/8)(1-m)`. -/
+theorem pass_le_chord (hw0 : ∀ i ∈ s, 0 ≤ w i) (hw : ∑ i ∈ s, w i = 1)
+    (hq : ∀ i ∈ s, q i ∈ Set.Icc (0:ℝ) 1) :
+    ∑ i ∈ s, w i * (1 - 3 * q i ^ 2 + 2 * q i ^ 3) ≤ 9 / 8 * (1 - ∑ i ∈ s, w i * q i) := by
+  have h := sum_affine (s := s) (w := w) (q := q) (9 / 8) (-(9 / 8)) hw
+  have : ∑ i ∈ s, w i * (1 - 3 * q i ^ 2 + 2 * q i ^ 3) ≤
+      ∑ i ∈ s, w i * (9 / 8 + -(9 / 8) * q i) :=
+    Finset.sum_le_sum fun i hi => by
+      have hqi := hq i hi
+      have := chord_remainder (q i)
+      have h1 : -2 * (1 - q i) * (q i - 1 / 4) ^ 2 ≤ 0 := by
+        have : 0 ≤ 1 - q i := by linarith [hqi.2]
+        nlinarith [sq_nonneg (q i - 1 / 4), mul_nonneg this (sq_nonneg (q i - 1 / 4))]
+      exact mul_le_mul_of_nonneg_left (by linarith) (hw0 i hi)
+  rw [h] at this
+  linarith
+
+/-- **Pure upper bound for small means.**  If `m ≤ 1/4` every prior on `[0,1]` with
+mean `m` passes with probability at most `φ(m)`. -/
+theorem pass_le_pure (hw0 : ∀ i ∈ s, 0 ≤ w i) (hw : ∑ i ∈ s, w i = 1)
+    (hq : ∀ i ∈ s, q i ∈ Set.Icc (0:ℝ) 1) (hm : ∑ i ∈ s, w i * q i ≤ 1 / 4) :
+    ∑ i ∈ s, w i * (1 - 3 * q i ^ 2 + 2 * q i ^ 3) ≤
+      1 - 3 * (∑ i ∈ s, w i * q i) ^ 2 + 2 * (∑ i ∈ s, w i * q i) ^ 3 := by
+  set m := ∑ i ∈ s, w i * q i with hmdef
+  have h := sum_affine (s := s) (w := w) (q := q)
+    ((1 - 3 * m ^ 2 + 2 * m ^ 3) - (-6 * m + 6 * m ^ 2) * m) (-6 * m + 6 * m ^ 2) hw
+  have : ∑ i ∈ s, w i * (1 - 3 * q i ^ 2 + 2 * q i ^ 3) ≤
+      ∑ i ∈ s, w i * (((1 - 3 * m ^ 2 + 2 * m ^ 3) - (-6 * m + 6 * m ^ 2) * m) +
+        (-6 * m + 6 * m ^ 2) * q i) :=
+    Finset.sum_le_sum fun i hi => by
+      have hqi := hq i hi
+      have hm0 : 0 ≤ m := Finset.sum_nonneg fun j hj => mul_nonneg (hw0 j hj) (hq j hj).1
+      have := tangent_remainder (q i) m
+      have h1 : (q i - m) ^ 2 * (2 * q i + 4 * m - 3) ≤ 0 :=
+        mul_nonpos_of_nonneg_of_nonpos (sq_nonneg _) (by linarith [hqi.2])
+      exact mul_le_mul_of_nonneg_left (by nlinarith) (hw0 i hi)
+  rw [h] at this
+  nlinarith [this]
+
+/-- The bound is attained: weights `4(1-m)/3` on rate `1/4` and the rest on rate `1`
+give mean `m` and pass probability exactly `(9/8)(1-m)`, for `1/4 ≤ m ≤ 1`. -/
+theorem barbell_attains (m : ℝ) :
+    (4 * (1 - m) / 3) * (1 - 3 * (1 / 4 : ℝ) ^ 2 + 2 * (1 / 4 : ℝ) ^ 3) +
+      (1 - 4 * (1 - m) / 3) * (1 - 3 * (1 : ℝ) ^ 2 + 2 * (1 : ℝ) ^ 3) = 9 / 8 * (1 - m) ∧
+    (4 * (1 - m) / 3) * (1 / 4) + (1 - 4 * (1 - m) / 3) * 1 = m := by
+  constructor <;> ring
+
 end CommittedCoup.ThresholdReceivers
