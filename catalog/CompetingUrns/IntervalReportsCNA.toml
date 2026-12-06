@@ -1,0 +1,15 @@
+title = "Conditional negative association of interval reports"
+category = "combinatorics"
+tier = 4
+status = "solved"
+literature = "open"
+math_only = true
+statement_track = "mathlib"
+references = ["https://arxiv.org/abs/1001.0610", "https://arxiv.org/abs/2509.06273"]
+needs = []
+solved_by = ["aviadr1"]
+ai_assisted = "Formalization and proof assisted by OpenAI Codex."
+purpose = "Formalize the published interval-urn question and its extension to occupancy weights."
+plain = "Suppose several urns reveal only a range for their counts. Can that make two increasing observations on disjoint sets of urns positively correlated?"
+math = "For coordinatewise monotone bin maps and every fixing of reported bins, prove negative association of the reports under product log-concave occupancy weights. Unit weights recover the generalized competing-urn question."
+description = "The unnormalized inequality includes zero-mass conditioning events. On a positive-mass event it is exactly conditional negative covariance."

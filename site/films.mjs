@@ -13,7 +13,7 @@ function showPlayer(film, id) {
   dialog.setAttribute("aria-label", film.title);
   const close = document.createElement("button");
   close.className = "btn btn-sm";
-  close.textContent = "Close film";
+  close.textContent = "Close video";
   close.onclick = () => dialog.close();
   const bar = document.createElement("div");
   bar.className = "film-controls";
@@ -39,17 +39,49 @@ export function enableFilmPlayer(watch, film) {
   });
 }
 
+function attachPosterImage(image, id, art) {
+  const candidates = id
+    ? [
+        "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg",
+        "https://i.ytimg.com/vi/" + id + "/sddefault.jpg",
+        "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg",
+        ...(art ? [art] : []),
+      ]
+    : art
+      ? [art]
+      : [];
+  let index = 0;
+  const tryNext = () => {
+    index += 1;
+    if (index < candidates.length) {
+      image.src = candidates[index];
+    } else {
+      image.onload = null;
+      image.onerror = null;
+      image.remove();
+    }
+  };
+  image.onerror = tryNext;
+  image.onload = () => {
+    // YouTube returns a 120x90 grey placeholder when maxresdefault.jpg is unavailable.
+    if (id && index === 0 && image.naturalWidth <= 120) tryNext();
+  };
+  if (candidates.length) image.src = candidates[0];
+}
+
 function filmCard(film, art, compact) {
   const card = document.createElement("div");
   card.className = "film-card";
-  const watch = anchor(film.title, film.url, "film-watch");
+  const watch = document.createElement("a");
+  watch.href = film.url;
+  watch.className = "film-watch";
   const id = film.youtube_id;
   if (!compact && (art || id)) {
     const image = new Image();
     image.loading = "lazy";
+    image.decoding = "async";
     image.alt = "";
-    image.src = id ? "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg" : art;
-    image.onerror = () => { image.onerror = null; if (art && id) image.src = art; else image.remove(); };
+    attachPosterImage(image, id, art);
     const poster = document.createElement("span");
     poster.className = "film-poster";
     const cue = document.createElement("span");
@@ -57,13 +89,17 @@ function filmCard(film, art, compact) {
     cue.textContent = "▶ Watch";
     cue.setAttribute("aria-hidden", "true");
     poster.append(image, cue);
-    watch.prepend(poster);
+    watch.append(poster);
   }
+  const title = document.createElement("span");
+  title.className = "film-title";
+  title.textContent = film.title;
+  watch.append(title);
   watch.target = "_blank";
   watch.rel = "noopener";
   enableFilmPlayer(watch, film);
   const credits = document.createElement("small");
-  credits.append("Film by ");
+  credits.append("Video by ");
   film.by.forEach((handle, i) => {
     if (i) credits.append(", ");
     credits.append(anchor("@" + handle, "https://github.com/" + handle));
@@ -98,7 +134,7 @@ export function renderScreenings(container, problems, compact = false) {
       if (["solved", "disproved"].includes(p.status)) {
         actions.append(anchor("Read the proof", "https://github.com/aviadr1/game-theory-lean/blob/main/Solutions/" + p.id + ".lean", "btn btn-sm"));
       }
-      actions.append(anchor("Link to this screening", "#" + fragment));
+      actions.append(anchor("Link to this video", "#" + fragment, "textlink"));
       group.append(actions);
     }
     container.append(group);

@@ -1,0 +1,15 @@
+title = "Ordered weights compare every increasing test"
+category = "combinatorics"
+tier = 2
+status = "solved"
+literature = "known"
+math_only = true
+statement_track = "mathlib"
+references = []
+needs = []
+solved_by = ["aviadr1"]
+ai_assisted = "Formalization and proof assisted by OpenAI Codex."
+purpose = "Compare the average of an increasing score under two systems of weights on a finite chain."
+plain = "If the second system puts relatively more mass on low ranks, how does that change the score?"
+math = "For i ≤ j assume pᵢqⱼ ≤ pⱼqᵢ. Then (Σ gᵢqᵢ)(Σ pⱼ) ≤ (Σ gᵢpᵢ)(Σ qⱼ) for every increasing g."
+description = "The cross-multiplied form also applies to signed weights satisfying the minors and to empty rows."

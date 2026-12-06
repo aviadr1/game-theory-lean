@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\E}{\mathbb E}
+\title{Interval reports in generalized competing urns}
+\author{Aviad Rozenhek}
+\date{Research draft, revised December 5, 2026}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let independent balls choose urns with ball-specific probabilities. We give
+an argument that consecutive-interval reports of their occupancies are
+conditionally negatively associated. The argument allows a product of
+log-concave weights on the occupancies. A uniform slot representation turns the
+question into two pair comparisons. Across urns the comparison follows from
+an orientation inequality of Kahn and Neiman. Within one urn it follows from
+a Lorentzian multiplier and log-concavity under deletion of a slot.
+A second proof uses deterministic thresholds and a grouped Feder--Mihail
+argument. Both proofs are formalized in Lean~4.
+\end{abstract}
+
+\section{Statement}
+Ball $u\in[m]$ chooses destination $j\in[n]$ with probability $p_{uj}$,
+independently over $u$. Put $B_j=\#\{u:\sigma(u)=j\}$. A weight sequence on
+$\{0,\ldots,m\}$ is admissible if it is nonnegative, has interval support,
+and satisfies $w(k)^2\ge w(k-1)w(k+1)$ at interior indices. A random vector
+is negatively associated (NA) if increasing real functions of disjoint
+coordinate sets have nonpositive covariance. It is conditionally negatively
+associated (CNA) if this holds after fixing arbitrary coordinates to values of
+positive joint probability.
+
+\begin{theorem}\label{main}
+Give each assignment $\sigma$ weight
+\[
+  \prod_{u=1}^{m} p_{u,\sigma(u)}\prod_{j=1}^{n} w_j(B_j).
+\]
+Assume the $w_j$ are admissible and the total mass is positive.
+Then $B$ is NA. For any nondecreasing maps $b_j$ from counts to
+finite ordered sets, the vector of reports $(b_j(B_j))_{j\le n}$ is CNA.
+\end{theorem}
+Taking all $w_j=1$ gives the interval question in Chan
+\cite[Question 7.1]{chan} and Kahn--Neiman \cite[Section 5]{kn}, including
+nonidentical balls and thresholds. Fixing a report multiplies $w_j$ by the
+indicator of an interval, preserving admissibility. Increasing functions of
+reports lift to increasing functions of the same count coordinates. It thus
+suffices to prove NA for every admissible tilt. We allow
+zero destination probabilities throughout.
+
+\section{Two count comparisons}
+\begin{lemma}\label{cross}
+Let $P_{ij}$ denote the unnormalized joint count masses in two different urns.
+For $i<i'$ and $j<j'$,
+$P_{ij}P_{i'j'}\le P_{ij'}P_{i'j}$. In particular the counts have nonpositive
+covariance.
+\end{lemma}
+\begin{proof}
+The four weight factors at the two tested urns give the same multiplier on
+both sides. Omit these factors before the comparison (no division is needed).
+Expand both products into pairs of assignments and group by the unordered
+pair of destinations of each labeled ball. The product of its two assignment
+probabilities is fixed within the group. A common destination contributes
+one ball to each copy there. Remove such balls and write $h_v$ for their
+number at urn $v$. Each remaining ball is a labeled undirected edge between
+its destinations. Orient it away from its destination in the first copy.
+At $v$, of degree $d$, the counts are $h_v+k,h_v+d-k$ for outdegree $k$.
+
+At each untested vertex the remaining weight is
+$g(k)=w_v(h_v+k)w_v(h_v+d-k)$. This is symmetric and increasing up to the
+middle: inside the positive support this follows by comparing consecutive
+ratios of $w_v$, and the positive support of $g$ is a centered interval.
+Consequently
+\[
+ g(k)=\sum_{\ell=0}^{\lfloor d/2\rfloor}
+       (g(\ell)-g(\ell-1))\,\mathbf1_{\{\ell\le k\le d-\ell\}},
+ \qquad g(-1)=0 .
+\]
+Expanding over these vertices reduces the claim to an unweighted orientation
+comparison, with identical lower bounds on both in- and outdegree there.
+
+Write $N(a,b)$ for the number of orientations with outdegree at least $a$ and
+indegree at least $b$. Kahn--Neiman \cite[Lemma 8]{kn} give
+$N(a,b)\le N(r,s)$ when $a\ge r,s$ and $a+b\ge r+s$, coordinatewise.
+Take the larger tested counts $i',j'$ as the first-copy counts on the left,
+and subtract $h_v$ from the bounds in each copy. Their sums exhaust the
+degrees and hence impose exact counts. Exchange the two bounds only at the
+second tested vertex on the right. The former outdegree bound dominates both
+new bounds, and the sums agree at every vertex. Incompatible pooled totals
+or a tested count below $h_v$ give zero on both sides. This proves the
+comparison in every group, including parallel edges. An equal-destination
+ball has one paired assignment. Lemma 8 counts a graph loop in two
+orientations, so we apply it to the loopless graph after recording the offsets.
+
+For total weight $Z$, $Z^2\Cov(B_1,B_2)$ equals the sum over $i<i',j<j'$ of
+$(i'-i)(j'-j)(P_{ij}P_{i'j'}-P_{ij'}P_{i'j})$, by expanding the covariance
+using two independent copies.
+\end{proof}
+
+\begin{lemma}\label{single}
+If $p_k$ is the tilted marginal mass of $B_v=k$, then
+$q_k=p_k/\binom{m}{k}$ is log-concave with interval support.
+\end{lemma}
+\begin{proof}
+The unweighted count polynomial is the product of the linear forms
+$\sum_j p_{uj}z_j$, so it is Lorentzian. On the box of individual degrees
+at most $m$, multiply each monomial $z^\alpha$ by $\prod_j w_j(\alpha_j)$.
+This degree-preserving linear operator has symbol
+\[
+ \prod_{j=1}^n\left(\sum_{k=0}^m\binom{m}{k}w_j(k)z_j^k y_j^{m-k}\right).
+\]
+Each factor is Lorentzian by the bivariate characterization, including weights
+supported on a single point. Products are Lorentzian, so the symbol theorem
+shows the operator preserves the Lorentzian property
+\cite[Example 2.26, Corollary 2.32, Theorem 3.2]{bh}.
+Identify the other urn variables with one variable. This nonnegative linear
+substitution preserves the property \cite[Theorem 2.10]{bh}; the resulting
+bivariate polynomial has coefficients $p_k$ up to common scaling. Apply the
+same bivariate characterization once more. For a single urn the marginal is
+deterministic.
+\end{proof}
+
+\section{Shuffled slots and conditioning}
+Replace each urn by $m$ labeled binary slots. Given $B$, fill a uniform
+$B_j$-subset of its slots independently in each urn. Exactly $m$ slots are
+filled in all. A pinning in urn $j$ that prescribes $a$ ones and $d$ zeros
+at specified slots has likelihood
+\[
+ L(s)=\frac{(s)_a(m-s)_d}{(m)_{a+d}},\qquad s=B_j ,
+\]
+where $(x)_a=x(x-1)\cdots(x-a+1)$, with value zero for $0\le x<a$.
+Each numerator factor is log-concave on its support (compare consecutive
+ratios), with the empty product equal to one. Hence all feasible pinnings
+give another admissible tilt. Given the counts and pins, the free subsets
+are uniform and independent between urns.
+
+For free slots in distinct urns the conditional means given the counts are
+$(B_j-a_j)/(m-a_j-d_j)$. Conditional independence and Lemma~\ref{cross}
+give nonpositive covariance after every feasible pinning.
+
+For two free slots in one urn, first apply the pins in all other urns.
+By Lemma~\ref{single}, the mass of each individual configuration of size
+$k$ in this urn is proportional to a log-concave sequence $q_k$ with
+interval support. Pinning one slot to zero leaves the sequence unchanged;
+pinning it to one shifts its argument by one. Summing out any further
+slot replaces $q_k$ by $q_k+q_{k+1}$. This operation preserves log-concavity:
+for $i<j$, expand the two sides of the ordered inequality
+$r_i r_{j+1}\le r_{i+1}r_j$ for $r_i=q_i+q_{i+1}$ and apply
+$q_aq_{b+1}\le q_{a+1}q_b$ to the four pairs
+$(i,j),(i+1,j),(i,j+1),(i+1,j+1)$. The ordered inequalities for $q$
+follow by multiplying its adjacent ratio inequalities inside the interval
+support; at zero endpoints the assertion follows directly. Extend by zero
+outside its range. Once only the tested pair remains, its four masses are
+proportional to $r_0,r_1,r_1,r_2$ for the final sequence $r$. Their covariance
+has the sign of $r_0r_2-r_1^2$, which is nonpositive.
+
+The family of all feasible slot conditionings is closed under fixing a
+coordinate, homogeneous on the remaining slots, and pairwise negatively
+correlated by the two preceding comparisons. Borcea--Br\"and\'en--Liggett
+\cite[Theorem 4.8]{bbl} imply that each member is CNA. A count is the sum
+of slots in its own block, so disjoint increasing count tests lift to
+disjoint increasing slot tests. This proves Theorem~\ref{main}.
+
+\begin{corollary}
+After any positive-probability interval reports, the conditional mean of an
+increasing test of the other urns decreases weakly as an exact query count
+increases through its supported levels.
+\end{corollary}
+\begin{proof}
+Exchangeability within the query block identifies the exterior law at a
+count with its law at any specified configuration of that size. Choose nested
+sets at the two supported sizes and pin their common bits. On the remaining
+difference the larger pattern requires all ones (an increasing event), and
+the smaller requires all zeros (a decreasing event). Slot NA bounds the
+larger conditional mean above by the common conditional mean, and the
+smaller one below by it.
+\end{proof}
+
+\paragraph{Alternative proof using deterministic thresholds.}
+For each urn $j$ encode $B_j$ by the truth values of $B_j>t$ for $0\leq t<m$. Fixing one of these bits restricts the tilt
+to an interval. On an exact slice $B_i=k$, the threshold bits outside urn
+$i$ sum to $m-k$. For two such slices, Lemma~\ref{cross} orders every exterior
+one-bit mean, including after any further exterior threshold pins.
+The homogeneous Feder--Mihail pivot argument lifts the comparison to every
+increasing exterior test. Mixing exact slices above and below a threshold
+then orders the same test across the threshold. A second pivot induction
+applied to tests on disjoint groups of urns proves Theorem~\ref{main}.
+When a pivot belongs to one test's group, the exterior comparison gives
+its nonpositive influence on the other test.
+
+\paragraph{Formal statements and verification.}
+The Lean proofs share a formalization of Kahn--Neiman's Lemma~8 by edge
+splicing and induction. The
+\href{https://github.com/aviadr1/game-theory-lean/blob/01bf575/docs/research/IntervalUrns/SlotProof.lean\#L1038-L1067}{shuffled-slot proof}
+and the
+\href{https://github.com/aviadr1/game-theory-lean/blob/01bf575/docs/research/IntervalUrns/IntervalTheorem.lean\#L55-L62}{deterministic-threshold proof}
+establish the same interval-report theorem. In the
+\href{https://github.com/aviadr1/game-theory-lean/blob/01bf575/docs/research/IntervalUrns/IntervalTheorem.lean\#L64-L73}{unit-weight specialization},
+choose each report map to be the interval index for that urn.
+Dividing the formal inequality by the square of the observed event's
+positive probability gives the conditional covariance bound in Question~7.1.
+Both proofs use independence of the balls when grouping assignment pairs.
+The manuscript and formalization used AI assistance.
+
+\begin{thebibliography}{9}
+\bibitem{bbl} J. Borcea, P. Br\"and\'en and T. M. Liggett,
+\href{https://arxiv.org/abs/0707.2340}{Negative dependence and the geometry of polynomials},
+J. Amer. Math. Soc. 22 (2009), 521--567.
+\bibitem{bh} P. Br\"and\'en and J. Huh,
+\href{https://arxiv.org/abs/1902.03719}{Lorentzian polynomials},
+Ann. of Math. 192 (2020), 821--891.
+\bibitem{chan} S. H. Chan,
+\href{https://arxiv.org/abs/2509.06273}{Normalized matching property for competing urn models}, arXiv:2509.06273.
+\bibitem{kn} J. Kahn and M. Neiman,
+\href{https://arxiv.org/abs/1001.0610}{Conditional negative association for competing urns},
+Random Structures Algorithms 41 (2012), 262--281.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,27 @@
+theory_topics = ["ClaimVerification", "CompetingUrns", "DeckResampling", "EliminationContest", "FiniteOrder"]
+
+[programs.challenge-enforced-games]
+title = "Challenge-enforced games"
+description = "How do private evidence, challenge order, and elimination risk change the incentive to bluff? Follow the questions from finite decks to dynamic play."
+guide = "docs/lefttosolve/challenge-enforced-games-open-problems.md"
+results = [
+  "ClaimVerification/BlockCountMonotonicity",
+  "ClaimVerification/FiniteDeckChallengePriority",
+  "ClaimVerification/ProtocolBluffInfimum",
+  "EliminationContest/HoardUntilForced",
+  "DeckResampling/PatientLimitValue",
+  "Coup/HistoryDependentTells",
+]
+
+[programs.interval-urns]
+title = "Conditional negative association in competing urns"
+description = "When each ball chooses its urn independently, what can a report about some urns tell us about the others? Trace the interval question through count inequalities and their Lean proofs."
+guide = "docs/research/IntervalUrns/README.md"
+results = [
+  "CompetingUrns/IntervalReportsCNA",
+  "CompetingUrns/TiltedCountNA",
+  "CompetingUrns/IntervalReportsFromTiltedCounts",
+  "CompetingUrns/OrientationComparison",
+  "FiniteOrder/CovarianceFromMinors",
+  "FiniteOrder/WeightedTest",
+]

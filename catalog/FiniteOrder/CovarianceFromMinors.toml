@@ -1,0 +1,15 @@
+title = "Reverse minors imply negative covariance"
+category = "combinatorics"
+tier = 2
+status = "solved"
+literature = "known"
+math_only = true
+statement_track = "mathlib"
+references = []
+needs = []
+solved_by = ["aviadr1"]
+ai_assisted = "Formalization and proof assisted by OpenAI Codex."
+purpose = "Turn comparisons of four cells into a covariance bound for a whole table."
+plain = "When larger row indices favor smaller column indices, can increasing row and column scores be positively correlated?"
+math = "Assume wᵢₐwⱼᵦ ≤ wᵢᵦwⱼₐ whenever i ≤ j and a ≤ b. Prove the unnormalized covariance of f(i) and g(a) is nonpositive for all increasing f and g."
+description = "First compare two rows using the column score. Apply the same weighted-test inequality a second time to the row totals."
