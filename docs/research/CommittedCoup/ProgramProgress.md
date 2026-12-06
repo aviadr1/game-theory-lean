@@ -39,8 +39,8 @@ For 3A.2, [sweep_sequential_audit.py](sweep_sequential_audit.py) computes exactl
 
 [price_of_correlation_neglect.py](price_of_correlation_neglect.py) uses two tells per claim. A false claim draws a persistent rate $m\pm d$ once. A true claim shows i.i.d. tells at rate $a$. The seller chooses $d$ to minimize the buyer's correct-call probability. A Bayesian buyer best-responds to the true $d$. A naive buyer best-responds to $d=0$ and keeps that rule. In 18 parameter settings with prior false-claim probability in $\{2/5,1/2,3/5\}$, truthful rate in $\{3/10,1/2\}$ and mean in $\{1/2,3/5,7/10\}$:
 
-- In 9 settings the seller gains nothing from dispersion and the price is 0.
-- In the other 9 the seller against the naive buyer chooses strictly larger dispersion than against the Bayesian buyer, and the equilibrium price is between 0.012 and 0.105. The loss from the naive rule at the Bayesian seller's own dispersion is at most about 0.002 in the same settings.
+- In 11 settings the seller gains nothing from dispersion and the price is 0.
+- In the other 7 the seller against the naive buyer chooses strictly larger dispersion than against the Bayesian buyer, and the equilibrium price is between 0.012 and 0.105. The loss from the naive rule at the Bayesian seller's own dispersion is at most about 0.002 in the same settings.
 
 So in this model the endogenous exploitation is far larger than the fixed-policy loss, as Conjecture 4B predicts. This is a Stackelberg computation on a grid with a pure naive rule. It is not a proof, and it says nothing about finite-state memory (Conjecture 4A).
 
