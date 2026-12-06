@@ -117,6 +117,20 @@ theorem secures (G : S₂ → S₁ → ℝ) (hG0 : ∀ s₂ s₁, 0 ≤ G s₂ s
     obtain ⟨d', hd', e⟩ := hd d hd0
     rw [e]; exact hv d' hd'⟩
 
+/-- **Pointwise version.**  The kernel may depend on the truthful law that
+technology 2 uses; the receiver never needs to know it, because the kernel appears
+only in the proof, as the pullback of a fixed technology-1 rule. -/
+theorem secures_pointwise
+    (T₁ : Set (S₁ → ℝ)) (T₂ : Set (S₂ → ℝ)) (f₁ : S₁ → ℝ) (f₂ : S₂ → ℝ)
+    (hK : ∀ τ ∈ T₂, ∃ G : S₂ → S₁ → ℝ, (∀ s₂ s₁, 0 ≤ G s₂ s₁) ∧ (∀ s₂, ∑ s₁, G s₂ s₁ = 1) ∧
+      push G f₂ = f₁ ∧ push G τ ∈ T₁)
+    (u : Bool → A → ℝ) (π : Bool → ℝ) (v : ℝ)
+    (h2 : ∃ τ₂ ∈ T₂, ∀ d', IsRule d' → v ≤ payoff u π τ₂ f₂ d') :
+    ∃ τ₁ ∈ T₁, ∀ d, IsRule d → v ≤ payoff u π τ₁ f₁ d := by
+  obtain ⟨τ₂, h₂, hv⟩ := h2
+  obtain ⟨G, hG0, hG1, hf, hτ⟩ := hK τ₂ h₂
+  exact secures G hG0 hG1 T₁ {τ₂} f₁ f₂ hf (by rintro τ rfl; exact hτ) u π v ⟨τ₂, rfl, hv⟩
+
 /-! ### The binary case of Result 2 -/
 
 /-- Binary laws with nervous probability `p` (signal `true` is nervous). -/
@@ -164,5 +178,61 @@ theorem binary_result_two {l h b₁ b₂ : ℝ} (hl : 0 ≤ l) (hlh : l ≤ h) (
   · rw [push_thin, hsb]
   · rintro τ ⟨a, ha1, ha2, rfl⟩
     refine ⟨s * a + (1 - s) * h, ?_, ?_, push_thin s h a⟩ <;> nlinarith
+
+/-! ### A binary counterexample to the single-kernel "only if"
+
+Truthful rates `[111/200, 237/250]` with bluff rate `53/500` (technology 2) against
+truthful rates `[14/25, 367/500]` with bluff rate `277/1000` (technology 1).  For
+each truthful rate of technology 2 some binary kernel works, but no one kernel does
+for the whole interval. -/
+
+/-- The general binary Markov kernel with `P(nervous | nervous) = v`,
+`P(nervous | steady) = u`. -/
+def bk (u v : ℝ) : Bool → Bool → ℝ := fun x y =>
+  if x then (if y then v else 1 - v) else (if y then u else 1 - u)
+
+theorem push_bk (u v a : ℝ) : push (bk u v) (bin a) = bin (u + (v - u) * a) := by
+  funext y; cases y <;> simp [push, bk, bin] <;> ring
+
+theorem bk_row (u v : ℝ) (x : Bool) : ∑ y, bk u v x y = 1 := by
+  cases x <;> simp [bk]
+
+theorem bin_injective {p q : ℝ} (h : bin p = bin q) : p = q := by
+  have := congrFun h true; simpa [bin] using this
+
+/-- No single binary kernel maps the bluff law to `277/1000` and the whole truthful
+interval of technology 2 into the truthful interval of technology 1. -/
+theorem no_single_kernel :
+    ¬ ∃ u v : ℝ, 0 ≤ u ∧ u ≤ 1 ∧ 0 ≤ v ∧ v ≤ 1 ∧
+      u + (v - u) * (53 / 500) = 277 / 1000 ∧
+      ∀ a : ℝ, 111 / 200 ≤ a → a ≤ 237 / 250 →
+        14 / 25 ≤ u + (v - u) * a ∧ u + (v - u) * a ≤ 367 / 500 := by
+  rintro ⟨u, v, hu0, hu1, hv0, hv1, hf, h⟩
+  have h1 := h (111 / 200) (by norm_num) (by norm_num)
+  have h2 := h (237 / 250) (by norm_num) (by norm_num)
+  nlinarith [h1.1, h2.2]
+
+/-- For every truthful rate of technology 2 a binary kernel works. -/
+theorem pointwise_kernel (a : ℝ) (h1 : 111 / 200 ≤ a) (_h2 : a ≤ 237 / 250) :
+    ∃ u v : ℝ, 0 ≤ u ∧ u ≤ 1 ∧ 0 ≤ v ∧ v ≤ 1 ∧
+      u + (v - u) * (53 / 500) = 277 / 1000 ∧
+      14 / 25 ≤ u + (v - u) * a ∧ u + (v - u) * a ≤ 367 / 500 := by
+  -- slope s = v - u, u = 277/1000 - s * 53/500
+  have hpos : 0 < a - 53 / 500 := by linarith
+  refine ⟨277 / 1000 - min (4 / 5) (37 / 100 / (a - 53 / 500)) * (53 / 500),
+    277 / 1000 + min (4 / 5) (37 / 100 / (a - 53 / 500)) * (447 / 500), ?_⟩
+  set s := min (4 / 5) (37 / 100 / (a - 53 / 500)) with hs
+  have hs1 : s ≤ 4 / 5 := min_le_left _ _
+  have hs2 : s ≤ 37 / 100 / (a - 53 / 500) := min_le_right _ _
+  have hs2' : s * (a - 53 / 500) ≤ 37 / 100 := by
+    rwa [le_div_iff₀ hpos] at hs2
+  have hs0 : 0 < s := lt_min (by norm_num) (div_pos (by norm_num) hpos)
+  have hlow : 283 / 1000 ≤ s * (a - 53 / 500) := by
+    rcases le_total (4 / 5) (37 / 100 / (a - 53 / 500)) with hc | hc
+    · have : s = 4 / 5 := min_eq_left hc
+      rw [this]; nlinarith
+    · have : s = 37 / 100 / (a - 53 / 500) := min_eq_right hc
+      rw [this, div_mul_cancel₀ _ hpos.ne']; norm_num
+  refine ⟨by nlinarith, by nlinarith, by nlinarith, by nlinarith, by ring, by nlinarith, by nlinarith⟩
 
 end CommittedCoup.ControlledChannel
