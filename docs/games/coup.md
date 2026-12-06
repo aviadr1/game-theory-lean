@@ -1,5 +1,7 @@
 # Coup!: bluffing equilibria and endgames
 
+For the public-hand variant with compulsory Coup at ten, see [which hand wins at face-up Coup](../research/FaceUpCoup/README.md). It gives both seat rankings, opening moves and a three-player targeting example.
+
 Explore the [deck model](../../Games/Coup/Rules.lean) and the [endgame proofs](../../Games/Coup/Endgame.lean).
 
 ## Rules, Symmetries & Exact Court Deck Combinatorics (`Games/Coup/Rules.lean`)
