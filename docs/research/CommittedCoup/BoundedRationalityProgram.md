@@ -88,10 +88,12 @@ Proved so far (Lean-checked): the exact two-signal law, the persistence shifts a
 Result 2 of [ResearchProgram.md](ResearchProgram.md) and [TellComparison.lean](TellComparison.lean) show that for binary tells with sender-controlled truthful rates $a \in [\ell, h]$, no delivery-preserving garbling maps technology 2 to technology 1, yet an affine garbling coupled with truthful re-targeting ($a \mapsto G(a)$) guarantees weak value dominance whenever $h \le b_1 \le b_2$.
 
 > **Conjecture 2A (Exact Iff Controlled-Channel Blackwell Theorem).**
-> Let a controlled monitoring technology $(\Sigma, \mathcal{T}, f)$ consist of a finite signal alphabet $\Sigma$, a nonempty compact convex set of attainable truthful distributions $\mathcal{T} \subseteq \Delta(\Sigma)$, and a defective/bluffing distribution $f \in \Delta(\Sigma)$. Then $(\Sigma_1, \mathcal{T}_1, f_1)$ weakly dominates $(\Sigma_2, \mathcal{T}_2, f_2)$ for the sender across **every** finite dynamic zero-sum game with perfect recall and public signals **if and only if** there exists a Markov kernel (garbling) $G : \Sigma_2 \to \Delta(\Sigma_1)$ such that
+> Let a controlled monitoring technology $(\Sigma, \mathcal{T}, f)$ consist of a finite signal alphabet $\Sigma$, a nonempty compact convex set of attainable truthful distributions $\mathcal{T} \subseteq \Delta(\Sigma)$, and a defective/bluffing distribution $f \in \Delta(\Sigma)$. Then $(\Sigma_1, \mathcal{T}_1, f_1)$ weakly dominates $(\Sigma_2, \mathcal{T}_2, f_2)$ for the sender across **every** finite dynamic zero-sum game with perfect recall and public signals **if and only if** for every $\tau \in \mathcal{T}_2$ there exists a Markov kernel (garbling) $G_\tau : \Sigma_2 \to \Delta(\Sigma_1)$ such that
 > $$
-> G(f_2) = f_1 \qquad \text{and} \qquad G(\mathcal{T}_2) \subseteq \mathcal{T}_1.
+> G_\tau(f_2) = f_1 \qquad \text{and} \qquad G_\tau(\tau) \in \mathcal{T}_1.
 > $$
+>
+> *Correction.* An earlier version asked for one kernel $G$ with $G(\mathcal{T}_2) \subseteq \mathcal{T}_1$. That version is false: [ProgramProgress.md](ProgramProgress.md) gives an exact binary counterexample, checked in `ControlledChannel.lean`. The "if" direction of the per-law version is proved for one-shot decisions (`secures_pointwise`). The "only if" is supported numerically for binary one-shot signals and open in general and in dynamic games.
 
 > **Conjecture 2B (Non-Zero-Sum Reversal — Strategic Opacity Hurts Joint Trade Surplus).**
 > In non-zero-sum bilateral trade / relational contracting with positive gains from trade, expanding the reliable seller's strategic opacity set $\mathcal{T}$ can strictly *lower* equilibrium surplus for both parties (a commitment failure), whereas committing to a narrower transparent delivery set strictly expands trade volume.
