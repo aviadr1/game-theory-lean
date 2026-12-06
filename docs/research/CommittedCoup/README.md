@@ -4,6 +4,8 @@ You hold Duke and Captain. A second imagined hand might let you claim Assassin, 
 
 The [research program](ResearchProgram.md) gives the eighteen-turn opening benchmark, the unequal-prior endgame formula, a comparison of rehearsal loads and testable hypotheses about player-specific tells.
 
+The [three-seat, single-deal extension](ThreeSeatHistory.md) gives exact beliefs with all six cards hidden and a later position where the same current tell calls for opposite challenges depending on the first Tax.
+
 ## The game
 
 Play base Coup with hidden hands and the usual win condition. Each player receives two real cards. A coup costs seven and is compulsory when the actor starts a turn with ten or more coins. For the two-player benchmark the first player starts with one coin, the second with two, and perpetual play earns half a point each. [Base rulebook](https://artofthegame.github.io/coup/rulebook.pdf)
