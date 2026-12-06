@@ -6,7 +6,7 @@ The [research program](ResearchProgram.md) gives the eighteen-turn opening bench
 
 The [three-seat, single-deal extension](ThreeSeatHistory.md) gives exact beliefs with all six cards hidden and a later position where the same current tell calls for opposite challenges depending on the first Tax.
 
-The [bounded-rationality economic research program](BoundedRationalityProgram.md) documents the five-stage game-to-conjecture methodology, connects these mechanisms to the literature on bounded memory, correlation neglect, relational loyalty, controlled-channel Blackwell orders, and scarcity-driven observational learning, and states five pillars of open conjectures.
+The [bounded-rationality economic research program](BoundedRationalityProgram.md) connects these mechanisms to the literature on bounded memory, correlation neglect, relational loyalty, controlled-channel Blackwell orders, and scarcity-driven observational learning, and states five pillars of open conjectures. See [Methodology.md](Methodology.md) for the five-stage game-to-conjecture method used to derive the models and generate open problems.
 
 ## The game
 

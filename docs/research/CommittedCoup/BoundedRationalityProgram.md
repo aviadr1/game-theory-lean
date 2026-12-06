@@ -6,6 +6,8 @@ This note extracts the general economic and mathematical research program behind
 
 ## 1. Method: Generating Frontier Open Problems from Concrete Games
 
+*(For the standalone methodological note, see [Methodology.md](Methodology.md).)*
+
 The research workflow behind this directory (and the companion [IntervalUrns](../IntervalUrns/EXTENSIONS_AND_CONJECTURES.md) program) follows a five-stage loop designed to turn concrete human intuition into machine-checked mathematics and frontier economic conjectures:
 
 1. **Start from a concrete, human-scale game.** Pick a familiar hidden-information game (here, *Coup*) whose rules are compact enough to analyze exactly, yet rich enough to mirror real-world economic and trust conundrums: deciding whether to trust a supplier's claim, whether to switch away from a familiar brand, how many parallel counterparties to maintain, and how to read a competitor's pass or hesitation.
