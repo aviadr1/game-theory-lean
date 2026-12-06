@@ -121,6 +121,29 @@ The equilibrium sits where the claimant is indifferent between bluffing and an I
 Duke-less hand is worth the Income value. All numbers use the placeholder tell rates, so the table
 shows the *structure*: five phases, the zeros at one coin count in three, the pooled values.
 
+## Rules against endless play
+
+Real players do not play forever, but the rules as written allow it: an Exchange changes no coin, a
+blocked Foreign Aid or steal changes nothing, a failed assassination only loses coins, and two
+Captains can steal the same coins back and forth. [coup_endless_play.py](coup_endless_play.py) finds the
+cycles exactly (a state that returns to itself), and two rules remove them all:
+
+- **R1, a waste budget.** Between card losses each player may make at most `N` wasted moves (any move
+  that changes no card and adds no coins: an Exchange, a blocked action, a failed assassination). A card
+  loss restores the budget.
+- **R2, no steal-back.** A player cannot Steal on the turn right after being stolen from.
+
+[CoupTermination.lean](CoupTermination.lean) proves they are enough (`play_bound`): every play from `s`
+has at most `2 M(s) + 1` plies, with `M(s) = 10000 (cards) + 100 (waste still allowed) + (coins still
+to gain)`. The measure falls in every move except a Steal, which leaves it alone, and R2 forbids two
+Steals in a row. The bound is loose; the exact longest game from the start (two cards and two coins each)
+is 62, 105, 152 and 195 plies at a waste budget of 0, 1, 2 and 3, found by exhaustive search.
+
+**The rules do not change who wins.** With a waste budget added to the race game, `win_iff` still holds
+for every budget: the mover wins exactly when their turn count is no larger than the other's. A wasted
+move gives the opponent a free turn, so it is never better than the best economic move. So R1 removes
+stalling without changing the clock, the phases, or the stakes of the bluff map.
+
 ## Connections
 
 - **Race and subtraction games.** `turns` is the usual race-to-a-target count with step sets
