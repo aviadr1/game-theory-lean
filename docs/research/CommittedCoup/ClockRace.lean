@@ -157,4 +157,24 @@ theorem two_cards_beat_one_when_equal (c : ℕ) (hc : c ≤ 10) :
   simp only [show (2 : ℕ) ≠ 0 by omega, show (1 : ℕ) ≠ 0 by omega, ite_false]
   omega
 
+/-! ## The phases: a period-3 tempo quantum
+
+A Tax gains 2 coins more than an Income, but coins matter only in whole turns. With
+`x = 7j - c` coins still needed, the extra two coins save exactly one turn unless
+`x ≡ 1 (mod 3)`, when they save none. So the value of the Duke's Tax over Income alternates
+with the coin count with period 3, instead of changing at a few thresholds. -/
+
+/-- Tax (rate 3) against Income: the turns saved are `1` unless `7 j - c ≡ 1 (mod 3)`. -/
+theorem tax_quantum (c j : ℕ) (hj : j ≠ 0) (hc : c < 7 * j) :
+    turns 3 (c + 1) j = turns 3 (c + 3) j + (if (7 * j - c) % 3 = 1 then 0 else 1) := by
+  unfold turns
+  simp only [hj, ite_false]
+  split_ifs with h <;> omega
+
+/-- Over a full period of three coin counts, the Tax's advantage appears in exactly two. -/
+theorem tax_quantum_count (c j : ℕ) (hj : j ≠ 0) (hc : c + 2 < 7 * j) :
+    ((if (7 * j - c) % 3 = 1 then 0 else 1) + (if (7 * j - (c + 1)) % 3 = 1 then 0 else 1) +
+      (if (7 * j - (c + 2)) % 3 = 1 then 0 else 1)) = 2 := by
+  split_ifs <;> omega
+
 end CommittedCoup.ClockRace

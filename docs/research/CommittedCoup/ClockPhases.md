@@ -44,6 +44,51 @@ all 3025 states over every pair of non-Assassin hands.
 - **A Duke is worth a tempo rate, and it is also a denial card.** A holder gains 3, and it
   lowers a Duke-less opponent's income from 2 to 1. The race formula prices both.
 
+## All five cards
+
+[coup_public_full.py](coup_public_full.py) solves the public-card game with all five roles
+(Duke, Assassin, Contessa, Captain, Ambassador; steals blocked by a Captain or Ambassador;
+assassinations blocked by a Contessa; a player cannot steal on the turn right after being stolen
+from). Results, exact over every pair of one- and two-card hands and coins up to 10:
+
+- **The Contessa and the Ambassador have no race value of their own.** When neither player has an
+  Assassin or Captain, the exact winner equals the proved race law on all 9801 states. They matter
+  only as counters to the two cards that attack.
+- **The Assassin and the Captain change the clock.** The race law is wrong on 20.6% of states when
+  an Assassin is present and 18.6% when a Captain is.
+- **A static kill price explains most of the Assassin.** Pricing a kill at 3 coins for a player
+  holding an Assassin against a Contessa-less hand, and 7 otherwise, leaves 403 of 13915
+  disagreements (2.9%); the rest is dynamic: a kill can remove the victim's Duke (their income) or
+  Contessa (their price) in the middle of the race. There is no closed form yet.
+
+## Where the phases actually are: a period-3 tempo quantum
+
+Coins matter only in whole turns. With `x = 7j − c` coins still needed, a Tax saves exactly one
+turn over an Income unless `x ≡ 1 (mod 3)`, when it saves none (`tax_quantum`, and
+`tax_quantum_count`: two of every three coin counts). So the value of the Duke does not move at a
+few thresholds; it **alternates with period 3** in the coin count. For two cards each that is
+`c = 1, 4, 7`: at those counts a Tax over an Income gains nothing, and a Tax claim is not worth
+bluffing.
+
+## Stakes from the clock, and cognitive load
+
+[coup_clock_bluff.py](coup_clock_bluff.py) turns the clock into the stakes of the bluff calculator.
+A caught bluff costs the claimant a card, which saves the other player `κ = turns(s,o,i) −
+turns(s,o,i−1)` turns (3 turns for two cards each); a Tax over an Income saves the claimant
+`Δ ∈ {0,1}` turns. So `K = Δ/κ` in cards: `K = 1/3` at two of every three coin counts and `K = 0`
+at the third. With `K = 1/3` and the same placeholder tell rates as before, the break-even bluff
+frequency is about 0.10; at `K = 0` it is 0.
+
+Cognitive load on the observers is a lower readability `ρ`: they see the true tell with
+probability `ρ` and a fair coin otherwise, so both rates move toward 1/2 and the likelihood ratio
+toward 1 (`seenRatio_mono`). Each rival's switch point is decreasing in that ratio
+(`switchPoint_antitone`), so load raises the bluff frequency a rival tolerates
+(`load_raises_switch`, all in `BluffScaling.lean`). The calculator's break-even bluff frequency
+rises from 0.10 at `ρ = 1` to 0.14, 0.19 and 0.23 at `ρ = 0.75, 0.5, 0.25`. At `ρ = 0` the structure
+changes and only the cutoff is solved (0.21), slightly below the value at `ρ = 0.25`: the theorem
+is about each rival's switch point, not the claimant's whole payoff, and the two need not move together
+at the extreme. Load on the *bluffer* (more tells, not fewer) is not modelled here.
+
 ## Connections
 
 - **Race and subtraction games.** `turns` is the usual race-to-a-target count with step sets
@@ -60,9 +105,13 @@ all 3025 states over every pair of non-Assassin hands.
 
 ## What is not done
 
-- Hands with an Assassin: the exact winning sets are computed by the solver but there is no
-  closed form yet. Prove which states agree with the race formula, and find the second formula.
+- A closed form with an Assassin or Captain: the exact winning sets are computed, the static kill price
+  explains 97% of the Assassin states, and the dynamic part (a kill that removes the victim's Duke or
+  Contessa) is not yet a theorem. The Captain is not priced at all.
 - Hidden cards and bluffing. The public game is one pole; the other is "claims are free". The
   value of a real card is the difference between the two, and the equilibrium sits between them
   as a function of the challenge probability. The Tax-bluff calculator is the first step there.
-- Steals (Captain) are excluded, since without a rule against repetition they allow stalling.
+- The hidden-card game with the clock inside it: the stakes here are derived from the public game, and
+  a bluff in the full game also changes the other player's beliefs and later play.
+- Cognitive load on the bluffer, and tells that depend on the clock (people are more nervous when a
+  card is at stake).
