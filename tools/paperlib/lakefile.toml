@@ -1,0 +1,20 @@
+name = "game-theory-paperlib"
+version = "0.1.0"
+defaultTargets = ["PaperLibVerify"]
+enableArtifactCache = true
+restoreAllArtifacts = true
+
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers.git"
+rev = "v4.36.0"
+
+[[require]]
+name = "game-theory-lean"
+path = "../.."
+
+[[lean_lib]]
+name = "PaperLibResearch"
+
+[[lean_lib]]
+name = "PaperLibVerify"
