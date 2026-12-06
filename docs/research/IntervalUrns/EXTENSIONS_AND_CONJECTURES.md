@@ -74,3 +74,5 @@ The exponential field acts on each **underlying ball count** before the reports 
 
 4. **Conjecture 5 (Spectral Independence & Rapid Mixing of Ball-Swap / Kawasaki Dynamics).**
    Under arbitrary product `Ordered` tilts (including tight interval reports where single-ball Glauber moves disconnect), does ball-swap (Kawasaki) dynamics satisfy $O(1)$-spectral / entropic independence and mix in $\mathrm{poly}(m, n)$ steps?
+
+See also [COUP_CONJECTURES.md](COUP_CONJECTURES.md) for a companion set of Coup-driven conjectures on multi-role contingency tables, dynamic card-replacement operators (Challenge–Reveal–Replace vs. Ambassador), the exact slow-play log-concavity threshold, and sharpness of laminarity.
