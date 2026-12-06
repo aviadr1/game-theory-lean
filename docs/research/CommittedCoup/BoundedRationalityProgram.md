@@ -93,7 +93,7 @@ Result 2 of [ResearchProgram.md](ResearchProgram.md) and [TellComparison.lean](T
 > G_\tau(f_2) = f_1 \qquad \text{and} \qquad G_\tau(\tau) \in \mathcal{T}_1.
 > $$
 >
-> *Correction.* An earlier version asked for one kernel $G$ with $G(\mathcal{T}_2) \subseteq \mathcal{T}_1$. That version is false: [ProgramProgress.md](ProgramProgress.md) gives an exact binary counterexample, checked in `ControlledChannel.lean`. The "if" direction of the per-law version is proved for one-shot decisions (`secures_pointwise`). The "only if" is supported numerically for binary one-shot signals and open in general and in dynamic games.
+> *Correction.* An earlier version asked for one kernel $G$ with $G(\mathcal{T}_2) \subseteq \mathcal{T}_1$. That version is false: [ProgramProgress.md](ProgramProgress.md) gives an exact binary counterexample, checked in `ControlledChannel.lean`. The "if" direction of the per-law version is proved for one-shot decisions (`secures_pointwise`). The "only if" is also proved for one-shot decisions when $\mathcal{T}_1$ is compact and convex (`one_shot_iff` in `ControlledChannelConverse.lean`), so one-shot 2A is an exact iff in this form. The dynamic extension remains open.
 
 > **Conjecture 2B (Non-Zero-Sum Reversal — Strategic Opacity Hurts Joint Trade Surplus).**
 > In non-zero-sum bilateral trade / relational contracting with positive gains from trade, expanding the reliable seller's strategic opacity set $\mathcal{T}$ can strictly *lower* equilibrium surplus for both parties (a commitment failure), whereas committing to a narrower transparent delivery set strictly expands trade volume.
