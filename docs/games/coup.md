@@ -1,5 +1,7 @@
 # Coup!: bluffing equilibria and endgames
 
+For hidden cards and a fixed imaginary hand, see [the optimal concealment rule and the win-equilibrium question](../research/CommittedCoup/README.md).
+
 For the public-hand variant with compulsory Coup at ten, see [which hand wins at face-up Coup](../research/FaceUpCoup/README.md). It gives both seat rankings, opening moves and a three-player targeting example.
 
 Explore the [deck model](../../Games/Coup/Rules.lean) and the [endgame proofs](../../Games/Coup/Endgame.lean).
