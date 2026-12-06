@@ -164,4 +164,57 @@ theorem mix_second (z a m t u x : ℚ) (hm : z * m - u ≠ 0)
   have e : z * a - t = (z * m - u) * (x - 1) := by linear_combination h
   rw [e, mul_div_cancel_left₀ _ hm]; ring
 
+/-! ## Cognitive load on the observers
+
+Under load an observer reads the tell with readability `ρ ∈ [0,1]`: with probability `ρ` they
+see the true tell and otherwise a coin of bias `q`. A bluffer who is nervous at rate `b` and a
+true claimant at rate `a` then look nervous at rates `ρ b + (1 - ρ) q` and `ρ a + (1 - ρ) q`.
+Less readable tells carry less odds, and less odds raise the bluff frequency the observers
+tolerate. -/
+
+/-- The likelihood ratio an observer with readability `ρ` acts on. -/
+noncomputable def seenRatio (ρ b a q : ℚ) : ℚ := (ρ * b + (1 - ρ) * q) / (ρ * a + (1 - ρ) * q)
+
+/-- Noise alone carries no odds. -/
+theorem seenRatio_zero (b a q : ℚ) (hq : 0 < q) : seenRatio 0 b a q = 1 := by
+  unfold seenRatio; simp [hq.ne']
+
+/-- Full readability is the true ratio. -/
+theorem seenRatio_one (b a q : ℚ) : seenRatio 1 b a q = b / a := by
+  unfold seenRatio; simp
+
+/-- When bluffers look nervous at least as often as true claimants, readability raises the ratio. -/
+theorem seenRatio_mono {ρ ρ' b a q : ℚ} (hρ : 0 ≤ ρ) (hρρ : ρ ≤ ρ') (hρ' : ρ' ≤ 1)
+    (hab : a ≤ b) (ha : 0 < a) (hq : 0 < q) : seenRatio ρ b a q ≤ seenRatio ρ' b a q := by
+  have h1 : 0 < ρ * a + (1 - ρ) * q := by
+    have : 0 ≤ ρ * a := mul_nonneg hρ ha.le
+    rcases hρ.lt_or_eq with h | h
+    · nlinarith [mul_pos h ha, mul_nonneg (sub_nonneg.2 (hρρ.trans hρ')) hq.le]
+    · subst h; nlinarith
+  have h2 : 0 < ρ' * a + (1 - ρ') * q := by
+    rcases (hρ.trans hρρ).lt_or_eq with h | h
+    · nlinarith [mul_pos h ha, mul_nonneg (sub_nonneg.2 hρ') hq.le]
+    · rw [← h]; nlinarith
+  unfold seenRatio
+  rw [div_le_div_iff₀ h1 h2]
+  nlinarith [mul_nonneg (sub_nonneg.2 hρρ) (mul_nonneg hq.le (sub_nonneg.2 hab))]
+
+/-- A larger likelihood ratio lowers the bluff frequency at which a rival switches to
+challenging. -/
+theorem switchPoint_antitone {K L lam lam' F T : ℚ} (hK : 0 < 1 + K) (hKL : K ≤ L)
+    (hlam : 0 < lam) (hle : lam ≤ lam') (hF : 0 < F) (hT : 0 ≤ T) :
+    switchPoint K L lam' F T ≤ switchPoint K L lam F T := by
+  unfold switchPoint
+  have hnum : 0 ≤ (L - K) * T := mul_nonneg (by linarith) hT
+  apply div_le_div_of_nonneg_left hnum (by positivity)
+  exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hle hK.le) hF.le
+
+/-- Cognitive load on the observers (lower readability) raises the bluff frequency they
+tolerate before challenging. -/
+theorem load_raises_switch {ρ ρ' b a q K L F T : ℚ} (hρ : 0 ≤ ρ) (hρρ : ρ ≤ ρ') (hρ' : ρ' ≤ 1)
+    (hab : a ≤ b) (ha : 0 < a) (hq : 0 < q) (hK : 0 < 1 + K) (hKL : K ≤ L) (hF : 0 < F)
+    (hT : 0 ≤ T) (hpos : 0 < seenRatio ρ b a q) :
+    switchPoint K L (seenRatio ρ' b a q) F T ≤ switchPoint K L (seenRatio ρ b a q) F T :=
+  switchPoint_antitone hK hKL hpos (seenRatio_mono hρ hρρ hρ' hab ha hq) hF hT
+
 end CommittedCoup.BluffScaling
