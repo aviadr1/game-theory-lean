@@ -89,6 +89,38 @@ changes and only the cutoff is solved (0.21), slightly below the value at `ρ = 
 is about each rival's switch point, not the claimant's whole payoff, and the two need not move together
 at the extreme. Load on the *bluffer* (more tells, not fewer) is not modelled here.
 
+## The bluff map
+
+[coup_clock_map.py](coup_clock_map.py) gives every public state its own equilibrium of the Duke claim:
+the clock supplies the stakes `K = Δ/κ`, and the calculator supplies the rivals, the tells and the
+bluff frequency. Both factors are period-3 staircases, one in each player's coin count:
+
+- `Δ` (turns a Tax saves) is `0` when the claimant's coins still needed are `≡ 1 (mod 3)`, else `1`
+  (`tempoGain_eq`).
+- `κ` (turns a card is worth) is `3` or `4` for two cards, `4` when the card's owner has `o ≡ 1 (mod 3)`
+  coins (`card_quantum`); for a last card it falls with the owner's coins: `4, 3, 2, 1` at `o = 0`,
+  `1–3`, `4–6`, `7–9`.
+
+Over the 340 public states with at most 9 coins, **there are 5 distinct stakes, so 5 phases**:
+
+| `K` | meaning | states | bluff frequency (placeholder tell rates) | chance a true claim is challenged | value of a true Duke claim, in cards |
+|---|---|---|---|---|---|
+| 0 | Tax gains no turn | 120 | 0 | | 0 |
+| 1/4 | Tax gains a turn, the card is worth 4 | 44 | 0.091 | 0.042 | 0.292 |
+| 1/3 | the card is worth 3 | 110 | 0.100 | 0.054 | 0.388 |
+| 1/2 | a last card, the owner has 4–6 coins | 33 | 0.076 (cutoff only) | | |
+| 1 | a last card, the owner has 7–9 coins | 33 | 0 | | |
+
+At `K = 0` bluffing never pays (`bluff_no_gain`). At `K = 1` a Tax and a card are worth the same, so
+a wrong challenge costs nothing relative to a Tax that stands, and the rivals challenge every claim.
+The values in the last column are the stake `K` plus the chance of a wrong challenge times one card
+(the challenger loses it): a real Duke is worth more than its tempo, because a bluffer's existence
+makes rivals challenge true claims too.
+
+The equilibrium sits where the claimant is indifferent between bluffing and an Income, so a
+Duke-less hand is worth the Income value. All numbers use the placeholder tell rates, so the table
+shows the *structure*: five phases, the zeros at one coin count in three, the pooled values.
+
 ## Connections
 
 - **Race and subtraction games.** `turns` is the usual race-to-a-target count with step sets
