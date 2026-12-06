@@ -68,6 +68,23 @@ theorem optimize (T F L U y : Int) (h : L ≤ U) :
   · intro x' hx hx'
     simp only [prior_penalty, loss]; omega
 
+/-- The upper truthful delivery is optimal in the challenge-on-nervous region.
+F can omit the prior mass of Contessas unable to claim Captain: those lose before
+any tell. F-y is the mass of covered false claims that sound steady. -/
+theorem coverage_value (T F U y : Int) (nervous : U ≤ y) (steady : F-y ≤ T-U) :
+    binary T F U y = U + (F-y) ∧
+    ∀ x, x ≤ U → binary T F x y ≤ U + (F-y) := by
+  constructor
+  · unfold binary; omega
+  · intro x hx; unfold binary; omega
+
+/-- Two portfolios facing the same truthful technology. -/
+theorem coverage_switch (T U F₁ F₂ y₁ y₂ : Int)
+    (n₁ : U ≤ y₁) (s₁ : F₁-y₁ ≤ T-U) (n₂ : U ≤ y₂) (s₂ : F₂-y₂ ≤ T-U) :
+    binary T F₁ U y₁ < binary T F₂ U y₂ ↔ F₁-y₁ < F₂-y₂ := by
+  rw [(coverage_value T F₁ U y₁ n₁ s₁).1, (coverage_value T F₂ U y₂ n₂ s₂).1]
+  omega
+
 /-- Prior 3/5, truthful nervous rate in [1/10,2/5], total mass 100.
 Equity first falls when the false nervous mass exceeds 24 out of 40. -/
 theorem worked_threshold (y : Int) (hy : 0 ≤ y) :

@@ -35,6 +35,18 @@ $$
 
 **Worked threshold.** Suppose Captain has prior $3/5$, truthful nervousness is in $[1/10,2/5]$, and a second script gives $b_2=3/10+(7/10)\lambda$. At the most nervous truthful performance, nervous Captain mass is $0.24$. Nervous Contessa mass first exceeds this at $b_2>0.60$. Through $\lambda=3/7$, the claimant can secure $0.40$, the value available when the rival ignores the tell. At $\lambda=1/2$ the false rate is $0.65$ and the rival challenges precisely nervous claims, reducing the value to $0.24+0.4(0.35)=0.38$. At equal prior odds the corresponding performance threshold was $0.40$. A change in *history* can therefore move the rehearsal threshold even when the actor's delivery and cards stay the same. The calculation conditions on a fixed pair of continuation types. It does not infer a player's opening repertoire from a publicly observed load.
 
+### When does broader private coverage pay for worse delivery?
+
+Consider the same position *before* the declaration. Write $p$ for the prior probability of Captain at this earlier history. Only a fraction $c$ of real Contessas have privately rehearsed Captain. Among those who can bluff it, let $b$ be the mean false nervous rate, averaging over their unobserved loads at this history. A Contessa without the claim loses to the rival’s seven coins, and any false assassination can be challenged with certainty since neither possible live card is Assassin. Both eligible types can Steal. Quiet alternatives lose against best replies. Thus including all eligible claimants weakly improves the claimant’s secured payoff: adding nonnegative joint masses increases or leaves unchanged each per-tell minimum.
+
+Apply the same formula with $T=p$, $F=(1-p)c$, $y=Fb$, $U=ph$, without normalizing away the players who could not bluff. This values the *whole pre-claim position*. Suppose $U\le y$ and $F-y\le T-U$. At truthful nervous rate $h$, the rival can optimally challenge on nervous and pass on steady. That response caps the value at $U+F-y$ for *every* truthful performance, and $a=h$ attains it. Therefore, for two private portfolio policies in this region at the same pre-claim prior and with the same truthful range, the second is strictly better exactly when
+
+$$
+c_2(1-b_2)>c_1(1-b_1).
+$$
+
+For example, take $p=h=0.4$. A policy that covers Captain for half the Contessas with $b_1=0.6$ yields 28% pre-claim win equity. If the second policy raises false nervousness to $0.7$, it must cover **more than two thirds** of Contessas to improve equity within this regime. At 80% coverage it earns 30.4%, and at 60% coverage it earns 26.8%. All three examples meet the response inequalities. These are policy comparisons at a common history. Computing which policies reach that history with what probabilities is part of the opening problem. [Lean proof of the break-even rule](WeightedTell.lean)
+
 ## Result 2. Comparing two loads across an entire game
 
 Consider two public monitoring technologies applied to the focal player’s claims in a finite duel. Fix the same available roles, other rules and state transitions in both. Opponent and focal strategies may remember public tells. Other chance laws depend on physical states and chosen actions, with no mechanical dependence on earlier tell symbols. The focal player knows whether their own claim is true. Let the truthful delivery range in both technologies be $[\ell,h]$, and their false nervous rates satisfy $h\le b_1\le b_2$.
