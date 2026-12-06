@@ -1,4 +1,7 @@
-"""Approval belongs to an authorized human, this commit, and a passing scope check."""
+"""Approval belongs to an authorized human, this commit, and a passing scope check.
+
+A refusal posts a failure status and the job still succeeds, so the red check does not outlive a
+later approval comment."""
 from contextlib import redirect_stderr
 from io import StringIO
 import os
@@ -33,10 +36,7 @@ class StatusTests(unittest.TestCase):
                 patch.object(scope_gate.subprocess, "run"), \
                 patch.object(scope_gate, "check", return_value="tooling", side_effect=ValueError("mixed") if mixed else None), \
                 redirect_stderr(StringIO()):
-            try:
-                scope_gate.main()
-            except SystemExit as exc:
-                self.assertTrue(exc.code)
+            scope_gate.main()  # a refusal is a failure status, never a failed job
         return states
 
     def test_decisions(self):
