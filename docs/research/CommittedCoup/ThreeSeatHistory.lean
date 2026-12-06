@@ -40,6 +40,12 @@ theorem private_hand_disagreement :
     (48/103 : ℚ) < 1/2 ∧ (1/2 : ℚ) < 176/291 := by
   norm_num [openingBluff, pairs, truePair, falsePair, pairAt, likelihood]
 
+theorem opening_two_nervous :
+    openingBluff 0 .nervous .nervous = 48/59 ∧
+    (1/2 : ℚ) < 48/59 ∧ 1/2 < openingBluff 1 .nervous .nervous ∧
+    1/2 < openingBluff 2 .nervous .nervous := by
+  norm_num [openingBluff, pairs, truePair, falsePair, pairAt, likelihood]
+
 /-- Strict posterior majority for a bluff when B has passed, hence holds
 no Duke, and C knows their own two cards. -/
 def majorityAfterPass (ownDukes : ℕ) : Prop :=

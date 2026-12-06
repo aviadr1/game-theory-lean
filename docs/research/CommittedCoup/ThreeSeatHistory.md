@@ -38,6 +38,8 @@ $$
 \Pr(\text{Tax succeeds}\mid\text{false, steady then nervous})
 =\frac{\binom{10}{4}}{\binom{13}{4}}=\frac{42}{143}\approx29.4\%.
 $$
+Change just the first tell to nervous. Even B with **zero** Dukes now assigns bluff probability $48/59$; holding one or two raises it further. Under the same policy the first observer always challenges, so an actual second bluff succeeds **0%** of the time. This is a within-deal reversal in bluff success while all six influence cards remain hidden.
+
 Multiplying the two marginal no-Duke probabilities would give $(15/26)^2\approx33.3\%$. The four cards come from one deck. For another challenge policy, the success rate changes: one must average the probability B passes times C's probability of passing *given B's pass* over their joint private hands and the public tell. Tax has no block, so surviving both challenge opportunities suffices.
 
 ## A history that reverses a challenge
