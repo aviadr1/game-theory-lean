@@ -6,16 +6,17 @@ Each ball independently chooses an urn according to its own distribution. Each u
 
 ## The paper
 
-The paper is a draft by Swee Hong Chan and Aviad Rozenhek. It writes out every step of both proofs below, so that the argument can be checked without the Lean code. Its last section maps each numbered statement to its Lean declaration. The draft has not yet been approved by both authors for posting. [PDF](paper.pdf) · [LaTeX source](paper.tex)
+The paper is a draft prepared by Aviad Rozenhek and proposed as a joint paper with Swee Hong Chan, who has not yet reviewed or approved it. It writes out every step of both proofs below, so that the argument can be checked without the Lean code. Its last section maps each numbered statement to its Lean declaration. It is not approved for posting. [PDF](paper.pdf) · [LaTeX source](paper.tex)
 
 | Paper section | Content |
 | --- | --- |
 | 2–3 | Unnormalized measures, log-concave weights, and the reduction from conditioning on intervals to reweighting the counts. |
 | 4 | The comparison of opposite corners of the joint count table of two urns, from Kahn–Neiman’s orientation inequality. |
 | 5 | The Feder–Mihail pivot argument, in a form that compares two measures and a form for blocks of bits. |
-| 6 | First proof, with threshold indicators. It also shows that the other urns are stochastically decreasing in one urn’s exact count. |
+| 6 | First proof, with threshold indicators. It works for any class of measures that is closed under interval restrictions and satisfies the two-urn comparison. It also shows that the other urns are stochastically decreasing in one urn’s exact count. |
 | 7 | Second proof, with shuffled slots, and ultra-log-concavity of each urn’s marginal. |
-| 8–9 | Two examples showing which hypotheses are needed, and the formalization. |
+| 8 | Two examples, a proof that the log-concavity condition on the weights cannot be weakened, the relation to strongly Rayleigh and Lorentzian measures, and open questions. |
+| 9 | The formalization. |
 
 ## Reading the Lean statement
 
@@ -42,6 +43,6 @@ Both routes use independence of the balls. Extending the result to general stron
 
 ## Reproducing the proof
 
-From the repository root, run `python3 tools/mathlib/verify.py` to build the optional Mathlib project, replay its declarations in the Lean kernel, and audit their axioms. From this directory, run `tectonic paper.tex` to rebuild the PDF. Run `python3 check_paper.py` to test every numbered statement of the paper on small random models in exact arithmetic, including Kahn–Neiman’s inequality on random multigraphs and the two examples in Section 8. It takes a few seconds. Run `python3 check_intervals.py` to reproduce the conditional-event counts below. The manuscript and formalization used AI assistance. [LaTeX source](paper.tex) · [Statement checks](check_paper.py)
+From the repository root, run `python3 tools/mathlib/verify.py` to build the optional Mathlib project, replay its declarations in the Lean kernel, and audit their axioms. From this directory, run `tectonic paper.tex` to rebuild the PDF. Run `python3 check_paper.py` to test every numbered statement of the paper on small random models in exact arithmetic, including Kahn–Neiman’s inequality on random multigraphs and the examples and counterexamples in Section 8. It takes a few seconds. Run `python3 check_intervals.py` to reproduce the conditional-event counts below. The manuscript and formalization used AI assistance. [LaTeX source](paper.tex) · [Statement checks](check_paper.py)
 
 The original proof notebook and exact enumeration include 35,589 same-urn and 61,491 cross-urn pair comparisons in two nonidentical examples. An additional seeded check exercised sparse rows, deterministic destinations and bins of width at least three. In 5,547 conditional event comparisons, 488 had both events nonconstant. All comparisons used integer arithmetic. [Original notebook and slot enumerator](https://github.com/aviadr1/open-math-agents/blob/2f0fe07e805215cea3c68dc234e79455337fbe61/research/strongly-rayleigh-sequential-truncation-monotonicity/CompetingUrnIntervals.md) · [Conditional-event check](check_intervals.py)

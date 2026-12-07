@@ -235,6 +235,46 @@ def check_slots(rng, stats):
                 stats["slot CNA tests"] += 1
 
 
+def check_necessity(rng, stats):
+    """Proposition (admissibility is necessary) and the corollary on external fields."""
+    def cov(p, w1, m):
+        ones = [1] * (m + 1) + [0]
+        law = count_law(p, [w1, ones, ones])
+        return C(law, lambda k: int(k[1] >= 1), lambda k: int(k[2] >= 1)), sum(law.values())
+
+    for _ in range(200):
+        m = rng.randint(2, 6)
+        w = [Fr(rng.randint(0, 4)) for _ in range(m + 1)] + [Fr(0)]
+        bad = [k for k in range(1, m) if w[k] ** 2 < w[k - 1] * w[k + 1]]
+        if bad:                                   # Case 1: log-concavity fails at k
+            k = bad[0]
+            p = [[1, 0, 0]] * (k - 1) + [[1, 1, 0], [1, 0, 1]]
+            c, tot = cov(p, w, k + 1)
+            assert tot > 0 and c == w[k - 1] * w[k + 1] - w[k] ** 2 > 0
+            stats["necessity cases"] += 1
+            continue
+        supp = [k for k in range(m + 1) if w[k] > 0]
+        gaps = [(i, k) for i, k in zip(supp, supp[1:]) if k - i >= 2]
+        if gaps:                                  # Case 2: an internal zero
+            i, k = gaps[0]
+            d, s = k - i, 1
+            while (2 ** d - 2) * s ** d * w[k] <= w[i]:
+                s += 1
+            p = [[1, 0, 0]] * i + [[s, 1, 1]] * d
+            c, tot = cov(p, w, k)
+            assert tot > 0 and c == w[i] * ((2 ** d - 2) * s ** d * w[k] - w[i]) > 0
+            stats["necessity cases"] += 1
+        else:
+            assert is_ordered(w)
+    for num in range(1, 8):                       # fields W in (0, 1) on occupation indicators
+        W = Fr(num, 8)
+        c, tot = cov([[1, 1, 0], [1, 0, 1]], [Fr(1), W, W, Fr(0)], 2)
+        assert c == W - W * W > 0
+    for W in (Fr(0), Fr(1), Fr(3, 2), Fr(5)):
+        assert is_ordered([Fr(1)] + [W] * 6)
+    stats["necessity cases"] += 7
+
+
 def check_examples(stats):
     """Section 8: the two examples showing what cannot be dropped."""
     w1 = [1, 0, 0, 1, 0]
@@ -256,11 +296,12 @@ def main(seed=20261207):
     stats = dict.fromkeys(
         ["sequence lemmas", "orientation comparisons", "ULC marginals", "two-urn minors",
          "slice comparisons", "NA tests", "CNA tests", "pinning identities",
-         "pinned slot pairs", "slot CNA tests", "examples"], 0)
+         "pinned slot pairs", "slot CNA tests", "necessity cases", "examples"], 0)
     check_sequences(rng, stats)
     check_orientations(rng, stats)
     check_counts(rng, stats)
     check_slots(rng, stats)
+    check_necessity(rng, stats)
     check_examples(stats)
     for name, value in stats.items():
         print(f"{value:>9}  {name}")
