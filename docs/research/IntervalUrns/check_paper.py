@@ -237,12 +237,13 @@ def check_slots(rng, stats):
 
 def check_examples(stats):
     """Section 8: the two examples showing what cannot be dropped."""
-    law = {k: x for k, x in count_law([[1, 1, 1]] * 2, [[1, 1, 1, 0]] * 3).items()
-           if k[0] in (0, 2)}
+    w1 = [1, 0, 0, 1, 0]
+    assert all(w1[k] ** 2 >= w1[k - 1] * w1[k + 1] for k in range(1, 4)) and not is_ordered(w1)
+    law = count_law([[1, 1, 1]] * 3, [w1, [1, 1, 1, 1, 0], [1, 1, 1, 1, 0]])
     tot = sum(law.values())
     both = sum(x for k, x in law.items() if k[1] >= 1 and k[2] >= 1)
     one = sum(x for k, x in law.items() if k[1] >= 1)
-    assert (tot, both, one) == (5, 2, 3) and Fr(both, tot) > Fr(one, tot) ** 2
+    assert (tot, both, one) == (9, 6, 7) and Fr(both, tot) > Fr(one, tot) ** 2
     law = {k: x for k, x in count_law([[1, 0, 1, 0], [0, 1, 0, 1]], [[1, 1, 1, 0]] * 4).items()
            if k[0] + k[1] == 1}
     cov = Fr(C(law, lambda k: k[0], lambda k: k[3]), sum(law.values()) ** 2)
