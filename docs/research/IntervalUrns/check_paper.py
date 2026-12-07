@@ -275,6 +275,65 @@ def check_necessity(rng, stats):
     stats["necessity cases"] += 7
 
 
+def tables(m, h):
+    """All nonnegative integer matrices with row sums m and column sums h."""
+    def rows(total, caps):
+        if len(caps) == 1:
+            if total <= caps[0]:
+                yield (total,)
+            return
+        for x in range(min(total, caps[0]) + 1):
+            for rest in rows(total - x, caps[1:]):
+                yield (x,) + rest
+
+    def rec(r, caps):
+        if r == len(m):
+            if not any(caps):
+                yield ()
+            return
+        for row in rows(m[r], caps):
+            for rest in rec(r + 1, tuple(c - x for c, x in zip(caps, row))):
+                yield (row,) + rest
+    return rec(0, tuple(h))
+
+
+def check_tables(rng, stats):
+    """Corollary (contingency tables): the first row is h - B for a tilted urn model."""
+    fact = lambda x: prod(range(1, x + 1))
+    done = 0
+    while done < 80:
+        R, n = rng.randint(2, 3), rng.randint(2, 3)
+        m = [rng.randint(1, 3) for _ in range(R)]
+        h = [rng.randint(0, 4) for _ in range(n)]
+        if sum(m) != sum(h):
+            continue
+        c = [[Fr(rng.choice([0, 1, 1, 2, 3])) for _ in range(n)] for _ in range(R)]
+        row = {}
+        for X in tables(m, h):
+            x = prod(c[r][j] ** X[r][j] / fact(X[r][j]) for r in range(R) for j in range(n))
+            if x:
+                row[X[0]] = row.get(X[0], 0) + x
+        if not row:
+            continue
+        done += 1
+        p = [c[r] for r in range(1, R) for _ in range(m[r])]
+        w = [[c[0][j] ** (h[j] - k) / fact(h[j] - k) if k <= h[j] else Fr(0)
+              for k in range(len(p) + 2)] for j in range(n)]
+        assert all(is_ordered(seq) for seq in w)
+        scale = prod(fact(m[r]) for r in range(1, R))
+        urn = {tuple(h[j] - k[j] for j in range(n)): x for k, x in count_law(p, w).items()}
+        assert urn == {x: v * scale for x, v in row.items()}, (m, h, c)
+        for _ in range(6):
+            order = rng.sample(range(n), n)
+            cut = rng.randrange(1, n)
+            f, g = increasing(rng, order[:cut], 3), increasing(rng, order[cut:], 3)
+            j0, lo = rng.randrange(n), rng.randint(0, 2)
+            hi = rng.randint(lo, 4)
+            cell = {x: v for x, v in row.items() if lo <= x[j0] <= hi}
+            assert C(row, f, g) <= 0 and C(cell, f, g) <= 0, (m, h, c)
+            stats["contingency table tests"] += 2
+
+
 def check_examples(stats):
     """Section 8: the two examples showing what cannot be dropped."""
     w1 = [1, 0, 0, 1, 0]
@@ -296,12 +355,14 @@ def main(seed=20261207):
     stats = dict.fromkeys(
         ["sequence lemmas", "orientation comparisons", "ULC marginals", "two-urn minors",
          "slice comparisons", "NA tests", "CNA tests", "pinning identities",
-         "pinned slot pairs", "slot CNA tests", "necessity cases", "examples"], 0)
+         "pinned slot pairs", "slot CNA tests", "necessity cases",
+         "contingency table tests", "examples"], 0)
     check_sequences(rng, stats)
     check_orientations(rng, stats)
     check_counts(rng, stats)
     check_slots(rng, stats)
     check_necessity(rng, stats)
+    check_tables(rng, stats)
     check_examples(stats)
     for name, value in stats.items():
         print(f"{value:>9}  {name}")

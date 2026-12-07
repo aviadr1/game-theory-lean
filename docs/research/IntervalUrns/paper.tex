@@ -26,6 +26,7 @@
 \newcommand{\cC}{\mathcal{C}}
 \newcommand{\cD}{\mathcal{D}}
 \newcommand{\cW}{\mathcal{W}}
+\newcommand{\cT}{\mathcal{T}}
 \newcommand{\cY}{\mathcal{Y}}
 \newcommand{\lean}[1]{\nolinkurl{#1}}
 \newcommand{\ff}[2]{(#1)_{#2}}
@@ -405,11 +406,12 @@ their proofs, including the orientation inequality of Kahn and Neiman and
 the instance of the Br\"and\'en--Huh theory needed for Theorem~\ref{thm:ulc}, have
 been formalized in the Lean~4 proof assistant \cite{Lean4} on top of the
 Mathlib library \cite{Mathlib}, and checked by the Lean kernel. So have both
-proofs of Theorem~\ref{thm:tilted}. Theorem~\ref{thm:criterion} is formalized
-for the weights $\mu_w$ only, and for Theorem~\ref{thm:slots} the formalization
+proofs of Theorem~\ref{thm:tilted}, and part~(a) of
+Theorem~\ref{thm:criterion}. For Theorem~\ref{thm:slots} the formalization
 contains the ingredients and the consequence for the occupancies, but not the
 statement itself. Proposition~\ref{prop:necessary} and
-Corollary~\ref{cor:fields} are not formalized. Section~\ref{sec:formal} describes the formalization and gives
+Corollaries~\ref{cor:fields} and~\ref{cor:tables} are not formalized as stated
+here. Section~\ref{sec:formal} describes the formalization and gives
 a dictionary between this paper and the formal development. The proofs below are
 complete and do not depend on the formalization.
 
@@ -423,7 +425,8 @@ Feder--Mihail-type arguments, and Section~\ref{sec:thresholds} applies them to
 prove Theorems~\ref{thm:criterion}, \ref{thm:tilted}(a) and~\ref{thm:monotone}.
 Section~\ref{sec:slots} proves Theorems~\ref{thm:ulc} and~\ref{thm:slots}.
 Section~\ref{sec:remarks} contains examples, the necessity of admissibility,
-remarks on related classes of measures, and open questions, and
+an application to contingency tables, remarks on related classes of measures,
+and open questions, and
 Section~\ref{sec:formal} discusses the formalization.
 
 \section{Preliminaries}\label{sec:prelim}
@@ -1643,6 +1646,70 @@ $x_3$ are positively correlated.
 The fields $W\in(\{0\}\cup[1,\infty))^n$ are those which appear in the property
 $\mathrm{R}^+$ of \cite[Conjecture~15]{KN12}.
 
+Theorem~\ref{thm:tilted} also applies to a classical model in which no urns are
+visible at first sight. Let $m\in\N^R$ and $h\in\N^n$ have the same sum, let
+$c=(c_{rj})$ be a nonnegative $R\times n$ matrix, and let $\cT$ be the set of
+$R\times n$ matrices $X$ with entries in $\N$, row sums $m$ and column sums $h$.
+The \emph{weighted Fisher--Yates weight} on $\cT$ is
+\[
+  \lambda_c(X)=\prod_{r,j}\frac{c_{rj}^{X_{rj}}}{X_{rj}!},
+\]
+with $0^0=1$. For $c\equiv1$ it is proportional to the law of the contingency
+table of two independent uniformly random partitions with block sizes $m$ and
+$h$, and each row then has a multivariate hypergeometric law.
+
+\begin{corollary}[Rows and columns of contingency tables]\label{cor:tables}
+Let $r$ be a row. Then the vector $(X_{r1},\dots,X_{rn})$ is NA under
+$\lambda_c$. More generally, for any nondecreasing maps
+$\varphi_j\colon\N\to\Z$, the vector
+\[
+  \bigl(\varphi_1(X_{r1}),\dots,\varphi_n(X_{rn})\bigr)
+\]
+is CNA under $\lambda_c$. The same holds for every column.
+\end{corollary}
+
+\begin{proof}
+Transposing, it suffices to treat rows, and we take $r=1$. We show more: for
+admissible sequences $u_1,\dots,u_n$, the first row is NA under the weight
+$\lambda_c(X)\prod_ju_j(X_{1j})$. The statement on CNA follows from this as in
+Section~\ref{sec:reduction}, since fixing $\varphi_j(X_{1j})$ multiplies $u_j$
+by the indicator of an interval.
+
+Consider the urn model with $M=\sum_{r\ge2}m_r$ balls, of which $m_r$ have
+$p_{ej}=c_{rj}$, for each $r\ge2$, and the sequences
+\[
+  w_j(k)=\frac{c_{1j}^{\,h_j-k}}{(h_j-k)!}\,u_j(h_j-k)\quad(0\le k\le h_j),\qquad
+  w_j(k)=0\quad(k>h_j).
+\]
+Each $w_j$ is admissible: $k\mapsto c_{1j}^{h_j-k}/(h_j-k)!$ has nonincreasing
+successive ratios $(h_j-k)/c_{1j}$ on $\{0,\dots,h_j\}$ (and is the indicator of
+$\{h_j\}$ if $c_{1j}=0$), the reflection $k\mapsto u_j(h_j-k)$ of an admissible
+sequence is admissible on $\{0,\dots,h_j\}$ by Definition~\ref{def:admissible-intro},
+and Lemma~\ref{lem:closure}(a),(c) applies. Expanding
+$\prod_{r\ge2}\bigl(\sum_jc_{rj}z_j\bigr)^{m_r}$ in two ways gives, for
+$k\in\N^n$,
+\[
+  \sum_{\sigma:\,B(\sigma)=k}\pi(\sigma)=\prod_{r\ge2}m_r!\;\cdot
+  \sum_{X'}\ \prod_{r\ge2}\prod_j\frac{c_{rj}^{X'_{rj}}}{X'_{rj}!},
+\]
+where $X'$ runs over the $(R-1)\times n$ matrices with row sums
+$m_2,\dots,m_R$ and column sums $k$. A table $X\in\cT$ with first row $x$ is
+such an $X'$ with $k=h-x$. Hence, for every $x\in\N^n$,
+\[
+  \sum_{X\in\cT:\,X_{1\cdot}=x}\lambda_c(X)\prod_ju_j(x_j)
+  \;=\;\Bigl(\prod_{r\ge2}m_r!\Bigr)^{-1}\mu_w(B=h-x).
+\]
+So the first row, under the weight above, has the law of $h-B$ under $\mu_w$, up
+to a constant factor. If $f$ and $g$ are nondecreasing and depend on disjoint sets
+of coordinates, then $f(h-B)$ and $g(h-B)$ are nonincreasing in $B$, and
+$C_{\mu_w}\bigl(f(h-B),g(h-B)\bigr)=C_{\mu_w}\bigl(-f(h-B),-g(h-B)\bigr)\le0$ by
+Theorem~\ref{thm:tilted}(a).
+\end{proof}
+
+The entries of the whole table are not NA: for $c\equiv1$ and all row and column
+sums equal to one, $X$ is a uniformly random permutation matrix, and two
+entries in different rows and columns are positively correlated.
+
 \begin{remark}[Strongly Rayleigh and Lorentzian measures]\label{rem:SR}
 For $w\equiv1$ the generating polynomial
 $\sum_\sigma\pi(\sigma)z^{B(\sigma)}=\prod_e\sum_jp_{ej}z_j$ is stable, and so is
@@ -1762,6 +1829,7 @@ Proposition~\ref{prop:compare} & \lean{FederMihail.compare_family}\\
 Proposition~\ref{prop:grouped} & \lean{FederMihail.grouped_association}\\
 Corollary~\ref{cor:FM} & \lean{FederMihail.homogeneous_CNA}\\
 Proposition~\ref{prop:slices} & \lean{exact_compare}\\
+Theorem~\ref{thm:criterion}(a) & \lean{CoupConjectures.count_law_NA_of_rr2}\\
 Theorem~\ref{thm:monotone} & \lean{Extensions.exact_count_regression_antitone}\\
 Theorem~\ref{thm:tilted}(a), first proof & \lean{tilted_NA_of_orientation_bounds}\\
 Theorem~\ref{thm:ulc} & \lean{tilted_marginal_ulc}\\
