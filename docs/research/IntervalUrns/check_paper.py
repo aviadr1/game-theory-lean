@@ -129,7 +129,7 @@ def check_orientations(rng, stats):
 
 
 def check_counts(rng, stats):
-    """Theorems 1.2-1.7 for the count vector, by enumeration of all assignments."""
+    """The theorems of the introduction for the count vector, by enumeration."""
     for case in range(140):
         m, n = rng.randint(1, 4), rng.randint(2, 3)
         if case % 7 == 0:
@@ -334,6 +334,62 @@ def check_tables(rng, stats):
             stats["contingency table tests"] += 2
 
 
+def two_urn_ok(law, m, n):
+    """(W2) for every restriction of the other urns to intervals."""
+    ivs = [(lo, hi) for lo in range(m + 1) for hi in range(lo, m + 1)]
+    for u in range(n):
+        for v in range(u + 1, n):
+            rest = [z for z in range(n) if z not in (u, v)]
+            for box in product(ivs, repeat=len(rest)):
+                M = {}
+                for k, x in law.items():
+                    if all(lo <= k[z] <= hi for z, (lo, hi) in zip(rest, box)):
+                        M[k[u], k[v]] = M.get((k[u], k[v]), 0) + x
+                for (i, j), x in M.items():
+                    for (k, l), y in M.items():
+                        if k < i and l < j and x * y > M.get((i, l), 0) * M.get((k, j), 0):
+                            return False
+    return True
+
+
+def check_criterion(rng, stats):
+    """Theorem (criterion) for weights on count vectors which are not urn weights.
+
+    The class is the set of all restrictions of one weight to boxes of intervals.
+    Restricting urns u and v does not affect (W2) for the pair (u, v)."""
+    accepted = 0
+    while accepted < 40:
+        m, n = rng.choice([(2, 3), (3, 3), (2, 4)])
+        p, w = model(rng, m, n)
+        law = count_law(p, w)
+        if len(law) < 3:
+            continue
+        for k in rng.sample(sorted(law), rng.randint(1, 2)):
+            law[k] *= rng.choice([Fr(1, 2), Fr(2, 3), Fr(3, 2), 2])
+        if not two_urn_ok(law, m, n):
+            continue
+        accepted += 1
+        for _ in range(12):
+            box = []
+            for _ in range(n):
+                lo = rng.randint(0, m)
+                box.append((lo, rng.randint(lo, m)) if rng.random() < 0.5 else (0, m))
+            cell = {k: x for k, x in law.items()
+                    if all(lo <= y <= hi for y, (lo, hi) in zip(k, box))}
+            order = rng.sample(range(n), n)
+            cut = rng.randrange(1, n)
+            f, g = increasing(rng, order[:cut], m), increasing(rng, order[cut:], m)
+            assert C(cell, f, g) <= 0, ("criterion (a)", law, box)
+            u = order[0]
+            h = increasing(rng, order[1:], m)
+            tot = [sum(x for k, x in cell.items() if k[u] == i) for i in range(m + 1)]
+            mean = [sum(x * h(k) for k, x in cell.items() if k[u] == i) for i in range(m + 1)]
+            for hi in range(m + 1):
+                for lo in range(hi):
+                    assert tot[lo] * mean[hi] <= tot[hi] * mean[lo], ("criterion (b)", law, box)
+            stats["general criterion tests"] += 2
+
+
 def check_examples(stats):
     """Section 8: the two examples showing what cannot be dropped."""
     w1 = [1, 0, 0, 1, 0]
@@ -356,13 +412,14 @@ def main(seed=20261207):
         ["sequence lemmas", "orientation comparisons", "ULC marginals", "two-urn minors",
          "slice comparisons", "NA tests", "CNA tests", "pinning identities",
          "pinned slot pairs", "slot CNA tests", "necessity cases",
-         "contingency table tests", "examples"], 0)
+         "contingency table tests", "general criterion tests", "examples"], 0)
     check_sequences(rng, stats)
     check_orientations(rng, stats)
     check_counts(rng, stats)
     check_slots(rng, stats)
     check_necessity(rng, stats)
     check_tables(rng, stats)
+    check_criterion(rng, stats)
     check_examples(stats)
     for name, value in stats.items():
         print(f"{value:>9}  {name}")

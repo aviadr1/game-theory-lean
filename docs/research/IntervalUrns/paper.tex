@@ -189,8 +189,8 @@ Conditioning on $x_j=t$ restricts $B_j$ to an interval, so
 Theorem~\ref{thm:interval} is a statement of \emph{unconditional} negative
 association for the occupancies in a class of measures which is closed under
 such restrictions. We prove it for the following class, which contains the
-interval-conditioned urn models and is the largest class of its kind for which
-it is true (Proposition~\ref{prop:necessary}).
+interval-conditioned urn models. No sequence outside this class can be added
+to it (Proposition~\ref{prop:necessary}).
 
 \begin{definition}\label{def:admissible-intro}
 A sequence $w\colon\N\to[0,\infty)$ is \emph{admissible} if it is log-concave,
@@ -249,9 +249,9 @@ allowed$)$, let $u\ne v$ be urns, and put $M(i,j)=\mu_w(B_u=i,\,B_v=j)$. Then
 \end{theorem}
 
 When the $w_j$ are indicators of intervals, the case $(k,l)=(i-1,j-1)$ of
-Theorem~\ref{thm:rr2} is \eqref{eq:KN10} for single urns, and the general case
-can then be deduced using the convexity of the support
-\cite[Proposition~6]{KN12}. Our
+Theorem~\ref{thm:rr2} is \eqref{eq:KN10} for single urns. We prove the
+inequality for all $k\le i$ and $l\le j$ directly, since this is the form used
+below, and since the adjacent case alone does not control the zeros of $M$. Our
 proof for admissible weights (Section~\ref{sec:two-urn}) follows \cite{KN12}:
 it rests on their inequality for orientations of multigraphs
 \cite[Lemma~8]{KN12}, and the only addition is a decomposition of the weights
@@ -259,8 +259,9 @@ it rests on their inequality for orientations of multigraphs
 
 The second part derives negative association from the two-urn inequality. This
 is where \cite{KN12} needs identically distributed balls, and it is the
-contribution of this paper. The statement does not involve independence, or
-urns, at all.
+contribution of this paper. The statement involves a weight only through the
+law of the vector $B$ under it and under its restrictions; the independence of
+the balls plays no role.
 
 \begin{theorem}[From two urns to all urns]\label{thm:criterion}
 Let $\cW$ be a set of weights on $\Omega=[n]^{[m]}$ such that:
@@ -285,12 +286,17 @@ $f\colon\Z^n\to\R$ which depends only on $[n]\setminus\{u\}$,
 \end{enumerate}
 \end{theorem}
 
-Here $a[g]=\sum_\sigma a(\sigma)g(\sigma)$. The weights $\mu_w$, $w$ a tuple of
+Here $a[g]=\sum_\sigma a(\sigma)g(\sigma)$; weights, their restrictions
+$a|_A$, and negative association under a weight are defined in
+Section~\ref{sec:prelim}. Since only the law of $B$ matters, the theorem applies
+to any nonnegative function on $\{k\in\N^n:k_1+\dots+k_n=m\}$, composed with $B$.
+The weights $\mu_w$, $w$ a tuple of
 admissible sequences, satisfy \ref{W1} because the product of an admissible
 sequence and the indicator of an interval is admissible, and \ref{W2} by
 Theorem~\ref{thm:rr2}; so Theorem~\ref{thm:tilted}(a) follows. The
 interval-conditioned urn models themselves (all $w_j$ indicators of intervals)
-also satisfy \ref{W1}, and \ref{W2} for them is the inequality of Kahn and
+also satisfy \ref{W1}, and \ref{W2} for them is Theorem~\ref{thm:rr2} for
+indicators of intervals, whose adjacent case is the inequality of Kahn and
 Neiman discussed above. In this sense Theorem~\ref{thm:interval} is
 Theorem~\ref{thm:criterion} applied to their inequality, and no other weights
 are needed for it. Part~(b) of Theorem~\ref{thm:criterion} gives:
@@ -307,8 +313,9 @@ for all $l\le k$ such that $\PP_w(B_u=k)>0$ and $\PP_w(B_u=l)>0$.
 In words: conditionally on $B_u=k$, the joint law of the occupancies of the other
 urns is stochastically decreasing in $k$. Since interval conditions on the other
 urns can be absorbed into $w$, the same holds after conditioning on any interval
-reports. For a single function $f(B)=\one\{B_v>t\}$ this is contained in
-\eqref{eq:KN10}; the passage to functions of several urns is the point.
+reports. For a single function $f(B)=\one\{B_v>t\}$ this is a direct
+consequence of the two-urn inequality (Corollary~\ref{cor:threshold-bit}); the
+passage to functions of several urns is the point.
 
 The remaining results concern a second proof, which does use more general
 weights than indicators of intervals.
@@ -382,11 +389,13 @@ restrictions. The resulting proof of Theorem~\ref{thm:tilted} is elementary and
 self-contained apart from \cite[Lemma~8]{KN12}. Its logical structure is
 \[
 \begin{array}{c}
-\text{Lemma~\ref{lem:KN}}\Rightarrow\text{Theorem~\ref{thm:rr2}}
-\Rightarrow\text{Corollary~\ref{cor:threshold-bit}}
+\text{Lemmas~\ref{lem:KN},~\ref{lem:layers}}\Rightarrow\text{Theorem~\ref{thm:rr2}};\\[3pt]
+\text{\ref{W2}}\Rightarrow\text{Corollary~\ref{cor:threshold-bit}}
 \xRightarrow{\ \text{Prop.~\ref{prop:compare}}\ }
-\text{Propositions~\ref{prop:slices},~\ref{prop:external}}\\[3pt]
+\text{Propositions~\ref{prop:slices},~\ref{prop:external}}
 \xRightarrow{\ \text{Prop.~\ref{prop:grouped}}\ }
+\text{Theorem~\ref{thm:criterion}};\\[3pt]
+\text{Theorems~\ref{thm:rr2},~\ref{thm:criterion}}\Rightarrow
 \text{Theorem~\ref{thm:tilted}(a)}\Rightarrow\text{Theorem~\ref{thm:tilted}(b)}
 \Rightarrow\text{Theorem~\ref{thm:interval}}.
 \end{array}
@@ -409,9 +418,9 @@ Mathlib library \cite{Mathlib}, and checked by the Lean kernel. So have both
 proofs of Theorem~\ref{thm:tilted}, and part~(a) of
 Theorem~\ref{thm:criterion}. For Theorem~\ref{thm:slots} the formalization
 contains the ingredients and the consequence for the occupancies, but not the
-statement itself. Proposition~\ref{prop:necessary} and
-Corollaries~\ref{cor:fields} and~\ref{cor:tables} are not formalized as stated
-here. Section~\ref{sec:formal} describes the formalization and gives
+statement itself. Proposition~\ref{prop:necessary} is formalized in the form
+of an equivalence, without the explicit example. Corollaries~\ref{cor:fields}
+and~\ref{cor:tables} are not formalized. Section~\ref{sec:formal} describes the formalization and gives
 a dictionary between this paper and the formal development. The proofs below are
 complete and do not depend on the formalization.
 
@@ -1188,11 +1197,12 @@ over the set
   O_u=\{(j,t)\in\iota:j\ne u\}
 \]
 equals $m-B_u$.
-\item\label{T2} If $a$ is a weight on $\Omega$, $i=(j,t)\in\iota$ and
-$s\in\{0,1\}$, then $a^{i,1}=a|_{\{B_j>t\}}$ and $a^{i,0}=a|_{\{B_j\le t\}}$. So a
-set $\cW$ of weights which satisfies \ref{W1} is closed under pinning bits. For tilts, $(\mu_w)^{i,s}=\mu_{w'}$ for a tilt $w'$, by
-\eqref{eq:interval-restriction}; so the set of all $\mu_w$, $w$ a tilt, satisfies
-\ref{W1}.
+\item\label{T2} If $a$ is a weight on $\Omega$ and $i=(j,t)\in\iota$, then
+$a^{i,1}=a|_{\{B_j>t\}}$ and $a^{i,0}=a|_{\{B_j\le t\}}$. So a
+set $\cW$ of weights which satisfies \ref{W1} is closed under pinning bits. For
+tilts, the two restrictions of $\mu_w$ in \ref{W1} are of the form $\mu_{w'}$
+for a tilt $w'$, for every $t\in\Z$, by \eqref{eq:interval-restriction}; so the
+set of all $\mu_w$, $w$ a tilt, satisfies \ref{W1}.
 \item\label{T3} Let $f\colon\Z^n\to\R$ be nondecreasing and depend only on
 $I\subseteq[n]$, and let $I'=I\times\{0,\dots,m-1\}$. If $\sigma,\tau\in\Omega$
 satisfy $X_i(\sigma)\le X_i(\tau)$ for all $i\in I'$, then
@@ -1360,7 +1370,8 @@ extended by zero.
 
 \subsection{The slot measure}
 The polynomial $T(f)$ of the preceding proof is the generating polynomial of the
-occupancy vector under $\mu_w$. The weight introduced next is its
+occupancy vector under $\mu_w$. The generating polynomial of the weight
+introduced next is its
 \emph{polarization} in the sense of \cite[Section~3.1]{BH20}: each variable
 $z_j$ is replaced by $m$ variables, one for each slot of urn~$j$, in the
 symmetric way.
@@ -1583,11 +1594,13 @@ in urn~$2$, and $B_4=1-B_2$. Conditionally on $\{B_1+B_2=1\}$ we therefore have
 $B_1=B_4$, and each of the two values is equally likely, so
 $\Cov(B_1,B_4)=1/4>0$. Thus the results of
 this paper do not extend to conditioning on the total occupancy of a set of
-urns.
+urns. Note that the two balls have different distributions.
 \end{example}
 
 The next proposition shows that the class of admissible sequences in
-Theorem~\ref{thm:tilted} cannot be enlarged.
+Theorem~\ref{thm:tilted} cannot be enlarged: if a set of sequences contains the
+constant sequence $1$ and Theorem~\ref{thm:tilted}(a) holds for all tuples of
+its members and all $p$, then all its members are admissible.
 
 \begin{proposition}[Admissibility is necessary]\label{prop:necessary}
 Let $w\colon\N\to[0,\infty)$ be a sequence which is not admissible. Then there
@@ -1600,9 +1613,10 @@ In particular $B$ is not NA under $\mu_w$.
 \end{proposition}
 
 \begin{proof}
-Write $X=\one\{B_2\ge1\}$ and $Y=\one\{B_3\ge1\}$, and
-$a_{st}=\mu_w(X=s,\,Y=t)$. A direct computation from \eqref{eq:C} gives
-$C_{\mu_w}(X,Y)=a_{00}\,a_{11}-a_{10}\,a_{01}$.
+Write $x_j=\one\{B_j\ge1\}$ for $j=2,3$, and
+$a_{\alpha\beta}=\mu_w(x_2=\alpha,\,x_3=\beta)$ for $\alpha,\beta\in\{0,1\}$. A
+direct computation from \eqref{eq:C} gives
+$C_{\mu_w}(x_2,x_3)=a_{00}\,a_{11}-a_{10}\,a_{01}$.
 
 \emph{Case 1: $w(k)^2<w(k-1)\,w(k+1)$ for some $k\ge1$.} Let $m=k+1$. The first
 $k-1$ balls go to urn~$1$ with probability one, ball $k$ is uniform on urns
@@ -1611,36 +1625,36 @@ $\tfrac14$, the four possible assignments have weights
 \[
   a_{00}=w(k+1),\qquad a_{10}=a_{01}=w(k),\qquad a_{11}=w(k-1),
 \]
-because $B_1=k+1-X-Y$. So $C_{\mu_w}(X,Y)$ is a positive multiple of
+because $B_1=k+1-x_2-x_3$. So $C_{\mu_w}(x_2,x_3)$ is a positive multiple of
 $w(k-1)\,w(k+1)-w(k)^2>0$.
 
 \emph{Case 2: $w$ is log-concave but has an internal zero.} Then there are
 $i<k$ with $w(i)>0$, $w(k)>0$ and $w(j)=0$ for $i<j<k$, and $d=k-i\ge2$. Let
-$m=k$ and fix $s>0$. The first $i$ balls go to urn~$1$, and each of the remaining
-$d$ balls has $p_{e1}=s$ and $p_{e2}=p_{e3}=1$. An assignment has positive weight
+$m=k$ and fix $c>0$. The first $i$ balls go to urn~$1$, and each of the remaining
+$d$ balls has $p_{e1}=c$ and $p_{e2}=p_{e3}=1$. An assignment has positive weight
 only if $B_1\in\{i,k\}$, that is, if the $d$ free balls are all in urn~$1$
-(weight $s^d\,w(k)$) or all in urns $2$ and $3$ (weight $w(i)$ each, for $2^d$
+(weight $c^d\,w(k)$) or all in urns $2$ and $3$ (weight $w(i)$ each, for $2^d$
 assignments). Hence
 \[
-  a_{00}=s^d\,w(k),\qquad a_{10}=a_{01}=w(i),\qquad a_{11}=(2^d-2)\,w(i),
+  a_{00}=c^d\,w(k),\qquad a_{10}=a_{01}=w(i),\qquad a_{11}=(2^d-2)\,w(i),
 \]
-and $C_{\mu_w}(X,Y)=w(i)\bigl((2^d-2)\,s^d\,w(k)-w(i)\bigr)$, which is positive
-when $s$ is large.
+and $C_{\mu_w}(x_2,x_3)=w(i)\bigl((2^d-2)\,c^d\,w(k)-w(i)\bigr)$, which is positive
+when $c$ is large.
 \end{proof}
 
 \begin{corollary}[External fields on occupation indicators]\label{cor:fields}
 Let $x_j=\one\{B_j\ge1\}$ and $W\in[0,\infty)^n$, and consider the weight
 $\sigma\mapsto\pi(\sigma)\prod_jW_j^{x_j(\sigma)}$ on $\Omega$, with $0^0=1$. If
 $W_j\in\{0\}\cup[1,\infty)$ for all $j$, then $(x_1,\dots,x_n)$ is CNA under this
-weight, for every $p$. If $0<W_1<1$, this can fail.
+weight, for every $p$. If $n\ge3$ and $0<W_1<1$, this can fail.
 \end{corollary}
 
 \begin{proof}
 The weight is $\mu_w$ for $w_j=(1,W_j,W_j,\dots)$. This sequence is admissible if
 $W_j=0$ or $W_j\ge1$, and then Theorem~\ref{thm:tilted}(b) applies. If
 $0<W_1<1$, then $w_1(1)^2<w_1(0)\,w_1(2)$, and Case~1 of the proof of
-Proposition~\ref{prop:necessary}, with $k=1$, gives an example in which $x_2$ and
-$x_3$ are positively correlated.
+Proposition~\ref{prop:necessary}, with $k=1$, gives an example with
+$W_2=W_3=1$ in which $x_2$ and $x_3$ are positively correlated.
 \end{proof}
 
 The fields $W\in(\{0\}\cup[1,\infty))^n$ are those which appear in the property
@@ -1724,8 +1738,8 @@ not stable. For general tilts the generating polynomial of $\nu_w$ is still
 Lorentzian, by the proof of Theorem~\ref{thm:ulc} and
 \cite[Proposition~3.1]{BH20}. But Lorentzian polynomials of degree $d$ satisfy
 negative correlation only up to the factor $2(1-1/d)$, and this factor is
-optimal \cite[Propositions~2.19 and~2.24]{BH20}. So Theorem~\ref{thm:slots} is
-not a consequence of the Lorentzian property; the correlation of slots in
+optimal \cite[Propositions~2.19 and~2.24]{BH20}. So for $m\ge3$
+Theorem~\ref{thm:slots} does not follow from the Lorentzian property alone; the correlation of slots in
 different urns comes from Lemma~\ref{lem:KN}. Lemma~\ref{lem:same}, for slots of
 one urn, is an instance of the relation between ultra-log-concavity and negative
 dependence for exchangeable measures studied by Pemantle \cite{Pem00}.
@@ -1747,16 +1761,29 @@ balls beyond its role in Theorems~\ref{thm:rr2} and~\ref{thm:ulc}.
 \item Does the normalized matching property hold for generalized urn models
 conditioned on intervals \cite[Question~17]{KN12}? The proofs above do not
 decide this.
-\item Are the interval reports, or the slot indicators, negatively associated
-after an arbitrary external field is applied to them? By
-Corollary~\ref{cor:fields} this fails for some fields on occupation indicators,
-so the question is which fields are allowed.
-\item Does Theorem~\ref{thm:tilted} hold when the product of linear forms
-$\prod_e\sum_jp_{ej}z_j$ is replaced by an arbitrary homogeneous stable
-polynomial with nonnegative coefficients, that is, for sums over disjoint blocks
-of a homogeneous strongly Rayleigh measure? By
-Theorem~\ref{thm:criterion}, it would suffice to prove the two-block inequality
-\ref{W2} for such measures under interval conditions on the other blocks.
+\item Which external fields on the slot indicators preserve negative
+association? For the reports the answer is known: a factor $W_j(x_j)$ on the
+report $x_j=\varphi_j(B_j)$ is the tilt $w_j=W_j\circ\varphi_j$, so
+Theorem~\ref{thm:tilted}(b) applies when every $W_j\circ\varphi_j$ is
+admissible, and by Proposition~\ref{prop:necessary} the conclusion can fail
+otherwise. For the slots, a field which is constant on the slots of each urn
+is the tilt $w_j(k)\,\theta_j^k$ and is covered by Theorem~\ref{thm:slots}, and
+for $w\equiv1$ every field is covered, by the strongly Rayleigh property of
+Remark~\ref{rem:SR}. We do not know what happens for fields which distinguish
+the slots of one urn when $w\not\equiv1$.
+\item Does Theorem~\ref{thm:interval} or Theorem~\ref{thm:tilted} hold when the
+product of linear forms $\prod_e\sum_jp_{ej}z_j$ is replaced by an arbitrary
+homogeneous stable polynomial with nonnegative coefficients, that is, for sums
+over disjoint blocks of a homogeneous strongly Rayleigh measure? By
+Theorem~\ref{thm:criterion}, the analogue of Theorem~\ref{thm:interval} would
+follow from the two-block inequality \ref{W2} for such measures under interval
+conditions on the other blocks, and the analogue of
+Theorem~\ref{thm:tilted} from \ref{W2} under admissible tilts of the other
+blocks. For three blocks there are no other blocks to sum over, and the
+analogue of Theorem~\ref{thm:tilted} has been formalized for polynomials with
+positive coefficients (\lean{BoldAdvances.realStable3_tilted_cna} in the
+repository of Section~\ref{sec:formal}, added after the commit cited there).
+The question is open for four or more blocks.
 \end{enumerate}
 
 \section{The formalization}\label{sec:formal}
@@ -1782,7 +1809,9 @@ The formal statement of Theorem~\ref{thm:tilted}(a) is
 \begin{center}
 \lean{MathlibProblems.CompetingUrns.TiltedCountNA.statement}.
 \end{center}
-It is built from five definitions:
+Apart from the abbreviation \lean{Counts} for $\N^n$ and the intermediate
+definition \lean{TiltNA}, which the statement unfolds, it is built from five
+definitions:
 \begin{itemize}
 \item \texttt{Ordered q}, for $q\colon\N\to\R$: $q(i)\,q(j+1)\le q(i+1)\,q(j)$
 for all $i\le j$; this is \eqref{eq:ordered}.
@@ -1831,6 +1860,8 @@ Corollary~\ref{cor:FM} & \lean{FederMihail.homogeneous_CNA}\\
 Proposition~\ref{prop:slices} & \lean{exact_compare}\\
 Theorem~\ref{thm:criterion}(a) & \lean{CoupConjectures.count_law_NA_of_rr2}\\
 Theorem~\ref{thm:monotone} & \lean{Extensions.exact_count_regression_antitone}\\
+Proposition~\ref{prop:necessary}, as an equivalence & \lean{CoupConjectures.ordered_iff_preserves_competing_urn_na}\\
+Second example of Section~\ref{sec:remarks} & \lean{Extensions.laminar_nonidentical_counterexample}\\
 Theorem~\ref{thm:tilted}(a), first proof & \lean{tilted_NA_of_orientation_bounds}\\
 Theorem~\ref{thm:ulc} & \lean{tilted_marginal_ulc}\\
 Lemma~\ref{lem:pin-tilt} & \lean{pinned_assignment_law}\\
@@ -1841,14 +1872,19 @@ Theorem~\ref{thm:tilted}(a), second proof & \lean{tilted_count_NA_via_slots}\\
 \end{tabular}
 \medskip
 \caption{Correspondence with the Lean development. The entries for
-Theorem~\ref{thm:rr2} and for the first proof of Theorem~\ref{thm:tilted}(a)
-take the orientation inequality as a hypothesis, which is supplied by
-\lean{orientation_bound}; the combined statements are
+Theorem~\ref{thm:rr2}, Corollary~\ref{cor:threshold-bit} and the first proof of
+Theorem~\ref{thm:tilted}(a) take the orientation inequality as a hypothesis,
+which is supplied by \lean{orientation_bound}, and the entry for
+Corollary~\ref{cor:threshold-bit} concerns the weights $\mu_w$ only. Some of the
+auxiliary declarations are private to their modules. The combined statements are
 \lean{TiltedCountNA.proof} and \lean{IntervalReportsCNA.proof} in
 \lean{tools/mathlib/MathlibSolutions}.}\label{tab:lean}
 \end{table}
 
-Five differences between the paper and the formalization should be mentioned.
+In the formal statements the test functions are defined on $\N^n$, where $B$
+takes its values, and not on $\Z^n$; a nondecreasing function on $\Z^n$
+restricts to one on $\N^n$, so nothing is lost.
+Five further differences between the paper and the formalization should be mentioned.
 First, the formalization does not cite \cite{KN12}: it contains a complete proof
 of Lemma~\ref{lem:KN}, by the splicing induction sketched after that lemma. Second, the
 theory of Lorentzian polynomials is not available in Mathlib. The formal proof of
@@ -1882,8 +1918,8 @@ assistance from large language models (OpenAI Codex), working under the
 direction of the second author. The text of this paper was drafted with
 assistance from a large language model (Anthropic's Claude) from the formal
 development, and checked against it; the numbered statements were also tested
-by exact computation on small cases (the script \lean{check_paper.py} in the
-repository). The formal statements listed in Section~\ref{sec:formal} were
+by exact computation on small cases (the script \lean{check_paper.py}, next to
+the source of this paper in the repository). The formal statements listed in Section~\ref{sec:formal} were
 checked by the Lean kernel. The exposition is written so that every step can be
 verified by a reader without reference to the formalization or to these tools.
 
