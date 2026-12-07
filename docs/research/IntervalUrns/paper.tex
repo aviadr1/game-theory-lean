@@ -36,7 +36,17 @@
 
 \author{Aviad Rozenhek}
 
-\date{Draft of December 7, 2026}
+% Set \proposalfalse once both authors have approved the manuscript.
+\newif\ifproposal
+\proposaltrue
+\ifdefined\finalversion\proposalfalse\fi
+\ifproposal
+  \date{Draft of December 7, 2026}
+  \thanks{This draft was prepared by the second author and is proposed as a
+  joint paper. It has not yet been reviewed or approved by the first author.}
+\else
+  \date{December 7, 2026}
+\fi
 
 \subjclass[2020]{Primary 60C05; Secondary 05A20, 05C30, 60E15}
 \keywords{Competing urns, negative association, conditional negative association,
@@ -527,11 +537,13 @@ for all $z\in V$. Then $N_G(a,b)\le N_G(r,s)$.
 \end{lemma}
 
 The lemma is stated in \cite{KN12} for multigraphs which may also have loops; we
-only need the loopless case. Its proof is by induction on the number of edges
-plus the total slack $\sum_z(d_G(z)-a_z-b_z)$. In the main case, a vertex $z$ with
-$a_z+b_z=d_G(z)$ is removed and its incident edges are spliced together in pairs,
-and $N_G(a,b)$ and $N_G(r,s)$ are expressed as averages, over the ways of
-splicing, of the corresponding quantities for the smaller graphs.
+only need the loopless case. We do not reproduce the proof. In the form in
+which it has been formalized (Section~\ref{sec:formal}), it is an induction on
+the number of edges, after a reduction to the case in which $a_z+b_z=d_G(z)$ for
+some vertex $z$ of positive degree. Such a vertex is removed and its incident
+edges are spliced together in pairs, and $N_G(a,b)$ and $N_G(r,s)$ are expressed
+as averages, over the ways of splicing, of the corresponding quantities for
+graphs with fewer edges.
 
 \subsection{Symmetric products of an admissible sequence}
 
@@ -1094,7 +1106,8 @@ Theorems~\ref{thm:interval} and~\ref{thm:tilted}.
 We use the theory of Lorentzian polynomials \cite{BH20}. Let
 $\mathrm{L}^d_n$ denote the set of Lorentzian polynomials of degree $d$ in $n$
 variables; these are homogeneous polynomials with nonnegative coefficients, and
-the zero polynomial is Lorentzian. We need the following facts.
+the zero polynomial is Lorentzian. We need the following facts; the numbering
+of the results of \cite{BH20} is that of the arXiv version \texttt{1902.03719v8}.
 \begin{enumerate}[label=\textup{(L\arabic*)}]
 \item\label{L1} A homogeneous stable polynomial with nonnegative coefficients is
 Lorentzian \cite[Proposition~2.2]{BH20}. In particular, products of linear forms
@@ -1439,7 +1452,7 @@ Theorem~\ref{thm:tilted}(a), second proof & \lean{tilted_count_NA_via_slots}\\
 
 Three differences between the paper and the formalization should be mentioned.
 First, the formalization does not cite \cite{KN12}: it contains a complete proof
-of Lemma~\ref{lem:KN}, following the argument of Kahn and Neiman. Second, the
+of Lemma~\ref{lem:KN}, by the splicing induction sketched after that lemma. Second, the
 theory of Lorentzian polynomials is not available in Mathlib. The formal proof of
 Theorem~\ref{thm:ulc} therefore establishes the required instance directly: it
 starts from the stability of a product of linear forms, uses the Gauss--Lucas
@@ -1466,7 +1479,8 @@ J.~Amer.\ Math.\ Soc.\ \textbf{22} (2009), 521--567.
 \bibitem[BH20]{BH20}
 P.~Br\"and\'en and J.~Huh,
 \emph{Lorentzian polynomials},
-Ann.\ of Math.\ (2) \textbf{192} (2020), 821--891.
+Ann.\ of Math.\ (2) \textbf{192} (2020), 821--891,
+\href{https://arxiv.org/abs/1902.03719}{arXiv:1902.03719}.
 
 \bibitem[Chan25]{Chan25}
 S.~H.~Chan,
