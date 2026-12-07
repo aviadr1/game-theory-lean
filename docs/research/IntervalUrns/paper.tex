@@ -1,220 +1,1516 @@
-\documentclass[11pt]{article}
-\usepackage{amsmath,amssymb,amsthm,hyperref}
-\newtheorem{theorem}{Theorem}
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,mathtools,enumitem,booktabs,microtype,xcolor}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\N}{\mathbb{Z}_{\ge 0}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
 \newcommand{\Cov}{\operatorname{Cov}}
-\newcommand{\E}{\mathbb E}
-\title{Interval reports in generalized competing urns}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\below}[1]{\preceq_{#1}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\ff}[2]{(#1)_{#2}}
+
+\title[CNA for generalized interval urn measures]{Conditional negative association for\\ generalized interval urn measures}
+
+\author{Swee Hong Chan}
+\address{Department of Mathematics, Rutgers University, Piscataway, NJ 08854, USA}
+
 \author{Aviad Rozenhek}
-\date{Research draft, revised December 5, 2026}
-\setlength{\emergencystretch}{1em}
+
+\date{Draft of December 7, 2026}
+
+\subjclass[2020]{Primary 60C05; Secondary 05A20, 05C30, 60E15}
+\keywords{Competing urns, negative association, conditional negative association,
+Feder--Mihail property, log-concavity, Lorentzian polynomials, formal verification}
+
 \begin{document}
-\maketitle
+
 \begin{abstract}
-Let independent balls choose urns with ball-specific probabilities. We give
-an argument that consecutive-interval reports of their occupancies are
-conditionally negatively associated. The argument allows a product of
-log-concave weights on the occupancies. A uniform slot representation turns the
-question into two pair comparisons. Across urns the comparison follows from
-an orientation inequality of Kahn and Neiman. Within one urn it follows from
-a Lorentzian multiplier and log-concavity under deletion of a slot.
-A second proof uses deterministic thresholds and a grouped Feder--Mihail
-argument. Both proofs are formalized in Lean~4.
+Drop $m$ balls independently into $n$ urns, each ball according to its own
+distribution, and let $B_j$ be the number of balls in urn~$j$. For each urn fix a
+partition of $\{0,\dots,m\}$ into intervals, and record which interval contains
+$B_j$. We prove that the resulting random vector is conditionally negatively
+associated. This answers a question of Kahn and Neiman on generalized threshold
+and interval urn measures. More generally, we prove negative association of
+$(B_1,\dots,B_n)$ after reweighting the model by any product of log-concave
+functions of the individual occupancies; this larger class of measures is closed
+under conditioning on intervals, which is what makes an induction possible. The
+proof combines an orientation-counting inequality of Kahn and Neiman with a
+version of the Feder--Mihail argument for blocks of threshold indicators. We also
+give a second proof, in which each urn is represented by exchangeable slots; it
+relies on ultra-log-concavity of the occupancy marginals, which we derive from the
+theory of Lorentzian polynomials. The main results have been formalized in Lean~4.
 \end{abstract}
 
-\section{Statement}
-Ball $u\in[m]$ chooses destination $j\in[n]$ with probability $p_{uj}$,
-independently over $u$. Put $B_j=\#\{u:\sigma(u)=j\}$. A weight sequence on
-$\{0,\ldots,m\}$ is admissible if it is nonnegative, has interval support,
-and satisfies $w(k)^2\ge w(k-1)w(k+1)$ at interior indices. A random vector
-is negatively associated (NA) if increasing real functions of disjoint
-coordinate sets have nonpositive covariance. It is conditionally negatively
-associated (CNA) if this holds after fixing arbitrary coordinates to values of
-positive joint probability.
+\maketitle
 
-\begin{theorem}\label{main}
-Give each assignment $\sigma$ weight
+\section{Introduction}
+
+\subsection{Competing urns}
+Throughout, $m\ge 0$ and $n\ge 1$ are integers, $[m]=\{1,\dots,m\}$ is a set of
+\emph{balls} and $[n]$ a set of \emph{urns}. Let $\sigma\colon[m]\to[n]$ be a
+random map whose values $\sigma(1),\dots,\sigma(m)$ are independent, with
+$\PP(\sigma(e)=j)=p_{ej}$. The balls need not be identically distributed, and
+some of the $p_{ej}$ may vanish. The \emph{occupancy} of urn $j$ is
 \[
-  \prod_{u=1}^{m} p_{u,\sigma(u)}\prod_{j=1}^{n} w_j(B_j).
+  B_j=B_j(\sigma)=\#\{e\in[m]:\sigma(e)=j\}.
 \]
-Assume the $w_j$ are admissible and the total mass is positive.
-Then $B$ is NA. For any nondecreasing maps $b_j$ from counts to
-finite ordered sets, the vector of reports $(b_j(B_j))_{j\le n}$ is CNA.
+Since the urns compete for the balls, one expects the occupancies to be negatively
+dependent, and a substantial literature makes this precise; see
+\cite{DR98,Pem00,KN12,BBL09,Chan25} and the references there. The notion that
+concerns us is the following.
+
+\begin{definition}\label{def:NA}
+Let $Z=(Z_1,\dots,Z_n)$ be a random vector with values in a finite subset of
+$\Z^n$. For $I\subseteq[n]$, a function $f\colon\Z^n\to\R$ \emph{depends only on
+$I$} if $f(x)=f(y)$ whenever $x_j=y_j$ for all $j\in I$; it is
+\emph{nondecreasing} if $f(x)\le f(y)$ whenever $x_j\le y_j$ for all $j\in[n]$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $Z$ is \emph{negatively associated} (NA) if
+\[
+   \EE\bigl[f(Z)\,g(Z)\bigr]\;\le\;\EE\bigl[f(Z)\bigr]\,\EE\bigl[g(Z)\bigr]
+\]
+for all disjoint $I,J\subseteq[n]$ and all nondecreasing
+$f,g\colon\Z^n\to\R$ such that $f$ depends only on $I$ and $g$ depends only on $J$.
+\item $Z$ is \emph{conditionally negatively associated} (CNA) if, for every
+$C\subseteq[n]$ and every $v\in\Z^C$ with $\PP(Z_j=v_j \text{ for all } j\in C)>0$,
+the vector $Z$ is NA under the conditional law given $\{Z_j=v_j \text{ for all } j\in C\}$.
+\end{enumerate}
+\end{definition}
+
+Negative association was introduced by Joag-Dev and Proschan \cite{JDP83}, and CNA
+is one of the strongest properties in the hierarchy of negative dependence
+conditions studied by Pemantle \cite{Pem00}. Dubhashi and Ranjan \cite{DR98} proved that the
+indicators $\one\{\sigma(e)=j\}$ are NA, which implies that $(B_1,\dots,B_n)$ is NA.
+Conditioning is more delicate. Kahn and Neiman \cite{KN12} considered the
+following measures. For each urn $j$ fix integers
+\begin{equation}\label{eq:cutpoints}
+  0=c_0(j)<c_1(j)<\dots<c_{k_j}(j)=m+1 ,
+\end{equation}
+and let
+\begin{equation}\label{eq:interval}
+  x_j=t \quad\Longleftrightarrow\quad c_t(j)\le B_j<c_{t+1}(j) \qquad (0\le t<k_j).
+\end{equation}
+The law of $(x_1,\dots,x_n)$ is a \emph{generalized interval urn measure}; when
+$k_j=2$ for all $j$, so that $x_j=\one\{B_j\ge c_1(j)\}$, it is a
+\emph{generalized threshold urn measure}. The adjective ``generalized'' refers to
+the fact that the balls need not be identically distributed. Kahn and Neiman
+proved that threshold and interval urn measures are CNA when the balls are
+identically distributed \cite[Theorems~1 and~2]{KN12}, proved a conditional
+negative correlation statement in the generalized setting
+\cite[Theorem~14]{KN12}, and asked:
+
+\begin{quote}
+\emph{Are generalized urn measures (or generalized threshold or interval urn
+measures) CNA?} \cite[Question~13]{KN12}
+\end{quote}
+
+The first author \cite{Chan25} answered the question for generalized urn
+measures: he proved that both $(\one\{B_j\ge1\})_{j\in[n]}$ and $(B_j)_{j\in[n]}$
+are CNA \cite[Theorems~1.2 and~1.3]{Chan25}, via a normalized matching property,
+and restated the remaining cases as \cite[Question~7.1]{Chan25}. In this paper we
+settle them.
+
+\begin{theorem}\label{thm:interval}
+Generalized interval urn measures are CNA. In particular, generalized threshold
+urn measures are CNA.
 \end{theorem}
-Taking all $w_j=1$ gives the interval question in Chan
-\cite[Question 7.1]{chan} and Kahn--Neiman \cite[Section 5]{kn}, including
-nonidentical balls and thresholds. Fixing a report multiplies $w_j$ by the
-indicator of an interval, preserving admissibility. Increasing functions of
-reports lift to increasing functions of the same count coordinates. It thus
-suffices to prove NA for every admissible tilt. We allow
-zero destination probabilities throughout.
 
-\section{Two count comparisons}
-\begin{lemma}\label{cross}
-Let $P_{ij}$ denote the unnormalized joint count masses in two different urns.
-For $i<i'$ and $j<j'$,
-$P_{ij}P_{i'j'}\le P_{ij'}P_{i'j}$. In particular the counts have nonpositive
-covariance.
-\end{lemma}
-\begin{proof}
-The four weight factors at the two tested urns give the same multiplier on
-both sides. Omit these factors before the comparison (no division is needed).
-Expand both products into pairs of assignments and group by the unordered
-pair of destinations of each labeled ball. The product of its two assignment
-probabilities is fixed within the group. A common destination contributes
-one ball to each copy there. Remove such balls and write $h_v$ for their
-number at urn $v$. Each remaining ball is a labeled undirected edge between
-its destinations. Orient it away from its destination in the first copy.
-At $v$, of degree $d$, the counts are $h_v+k,h_v+d-k$ for outdegree $k$.
-
-At each untested vertex the remaining weight is
-$g(k)=w_v(h_v+k)w_v(h_v+d-k)$. This is symmetric and increasing up to the
-middle: inside the positive support this follows by comparing consecutive
-ratios of $w_v$, and the positive support of $g$ is a centered interval.
-Consequently
+Explicitly: let $\sigma(1),\dots,\sigma(m)$ be independent with arbitrary
+distributions on $[n]$, and define $x=(x_1,\dots,x_n)$ by \eqref{eq:cutpoints}
+and \eqref{eq:interval}. Then for every $C\subseteq[n]$ and $v\in\Z^C$ with
+$\PP(x_C=v)>0$, all disjoint $I,J\subseteq[n]$, and all nondecreasing $f,g$
+depending only on $I$ and $J$ respectively,
 \[
- g(k)=\sum_{\ell=0}^{\lfloor d/2\rfloor}
-       (g(\ell)-g(\ell-1))\,\mathbf1_{\{\ell\le k\le d-\ell\}},
- \qquad g(-1)=0 .
+  \EE\bigl[f(x)\,g(x)\,\big|\,x_C=v\bigr]\;\le\;
+  \EE\bigl[f(x)\,\big|\,x_C=v\bigr]\;\EE\bigl[g(x)\,\big|\,x_C=v\bigr].
 \]
-Expanding over these vertices reduces the claim to an unweighted orientation
-comparison, with identical lower bounds on both in- and outdegree there.
+Taking $c_t(j)=t$ recovers CNA of the occupancy vector, and taking
+$k_j=2$, $c_1(j)=1$ recovers CNA of the occupation indicators.
 
-Write $N(a,b)$ for the number of orientations with outdegree at least $a$ and
-indegree at least $b$. Kahn--Neiman \cite[Lemma 8]{kn} give
-$N(a,b)\le N(r,s)$ when $a\ge r,s$ and $a+b\ge r+s$, coordinatewise.
-Take the larger tested counts $i',j'$ as the first-copy counts on the left,
-and subtract $h_v$ from the bounds in each copy. Their sums exhaust the
-degrees and hence impose exact counts. Exchange the two bounds only at the
-second tested vertex on the right. The former outdegree bound dominates both
-new bounds, and the sums agree at every vertex. Incompatible pooled totals
-or a tested count below $h_v$ give zero on both sides. This proves the
-comparison in every group, including parallel edges. An equal-destination
-ball has one paired assignment. Lemma 8 counts a graph loop in two
-orientations, so we apply it to the loopless graph after recording the offsets.
+\subsection{Log-concave tilts}
+Conditioning on $x_j=t$ restricts $B_j$ to an interval. The key to
+Theorem~\ref{thm:interval} is to enlarge the model to a class of measures which is
+closed under such restrictions and which is still amenable to the comparison
+arguments of \cite{KN12}.
 
-For total weight $Z$, $Z^2\Cov(B_1,B_2)$ equals the sum over $i<i',j<j'$ of
-$(i'-i)(j'-j)(P_{ij}P_{i'j'}-P_{ij'}P_{i'j})$, by expanding the covariance
-using two independent copies.
+\begin{definition}\label{def:admissible-intro}
+A sequence $w\colon\N\to[0,\infty)$ is \emph{admissible} if it is log-concave,
+\[
+  w(k)^2\ge w(k-1)\,w(k+1)\qquad(k\ge1),
+\]
+and has no internal zeros: if $w(i)>0$ and $w(k)>0$ with $i<k$, then $w(j)>0$ for
+all $i<j<k$.
+\end{definition}
+
+Let $p=(p_{ej})_{e\in[m],\,j\in[n]}$ be any matrix of nonnegative reals, and let
+$w=(w_1,\dots,w_n)$ be a tuple of admissible sequences. On the set
+$\Omega=[n]^{[m]}$ of all maps $\sigma\colon[m]\to[n]$ define the weight
+\begin{equation}\label{eq:muw}
+  \mu_w(\sigma)\;=\;\prod_{e\in[m]}p_{e,\sigma(e)}\;\prod_{j\in[n]}w_j\bigl(B_j(\sigma)\bigr),
+\end{equation}
+and write $|\mu_w|=\sum_{\sigma}\mu_w(\sigma)$. When $|\mu_w|>0$ we write $\PP_w$
+and $\EE_w$ for probabilities and expectations with respect to
+$\mu_w/|\mu_w|$. If the rows of $p$ are probability vectors and all $w_j\equiv1$,
+then $\PP_w$ is the law of the independent balls above.
+
+\begin{theorem}\label{thm:tilted}
+Let $p$ be a nonnegative $m\times n$ matrix and let $w_1,\dots,w_n$ be admissible
+sequences with $|\mu_w|>0$. Then, under $\PP_w$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item the occupancy vector $(B_1,\dots,B_n)$ is NA;
+\item for any nondecreasing maps $\varphi_j\colon\N\to\Z$ $(j\in[n])$, the vector
+$\bigl(\varphi_1(B_1),\dots,\varphi_n(B_n)\bigr)$ is CNA.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:interval} is the case $w_j\equiv1$ of
+Theorem~\ref{thm:tilted}(b), with $\varphi_j(k)$ the index of the interval
+in~\eqref{eq:cutpoints} containing~$k$. Part~(b) follows from part~(a), because
+fixing the value of $\varphi_j(B_j)$ multiplies $w_j$ by the indicator of an
+interval, which is again admissible (Section~\ref{sec:reduction}). Thus the whole
+problem is reduced to \emph{unconditional} negative association, at the price of
+the weights~$w_j$.
+
+Admissibility cannot be weakened to arbitrary nonnegative weights, and intervals
+cannot be replaced by arbitrary sets of counts; see
+Example~\ref{ex:noninterval}.
+
+Along the way we obtain the following statements, which may be of independent
+interest. Write $\mu_w(A)=\sum_{\sigma\in A}\mu_w(\sigma)$ for $A\subseteq\Omega$.
+
+\begin{theorem}[Reverse total positivity for two urns]\label{thm:rr2}
+Let $p$ and $w$ be as in Theorem~\ref{thm:tilted} $($the case $|\mu_w|=0$ is
+allowed$)$, let $u\ne v$ be urns, and put $M(i,j)=\mu_w(B_u=i,\,B_v=j)$. Then
+\[
+  M(i,j)\,M(k,l)\;\le\;M(i,l)\,M(k,j)\qquad\text{whenever } k\le i \text{ and } l\le j .
+\]
+\end{theorem}
+
+\begin{theorem}[Stochastic monotonicity]\label{thm:monotone}
+Let $p$ and $w$ be as in Theorem~\ref{thm:tilted}, let $u\in[n]$, and let
+$f\colon\Z^n\to\R$ be nondecreasing and depend only on $[n]\setminus\{u\}$. Then
+\[
+  \EE_w\bigl[f(B)\,\big|\,B_u=k\bigr]\;\le\;\EE_w\bigl[f(B)\,\big|\,B_u=l\bigr]
+\]
+for all $l\le k$ such that $\PP_w(B_u=k)>0$ and $\PP_w(B_u=l)>0$.
+\end{theorem}
+
+In words: conditionally on $B_u=k$, the occupancies of the other urns are
+stochastically decreasing in $k$. Since interval conditions on the other urns can
+be absorbed into $w$, the same holds after conditioning on any interval reports.
+
+\begin{theorem}[Ultra-log-concavity of marginals]\label{thm:ulc}
+Let $p$ and $w$ be as in Theorem~\ref{thm:tilted} $($the case $|\mu_w|=0$ is
+allowed$)$ and let $u\in[n]$. Then the sequence
+\[
+   q(k)=\mu_w(B_u=k)\Big/\binom{m}{k}\quad(0\le k\le m),\qquad q(k)=0\quad(k>m),
+\]
+is admissible.
+\end{theorem}
+
+For the last statement, replace each urn by $m$ labelled \emph{slots}: given
+$\sigma$, choose independently for each urn $j$ a uniformly random set of $B_j$ of
+its slots, and let $Y_{j,t}\in\{0,1\}$ indicate that slot $t$ of urn $j$ was
+chosen. Thus $B_j=\sum_{t}Y_{j,t}$.
+
+\begin{theorem}[Slots]\label{thm:slots}
+Let $p$ and $w$ be as in Theorem~\ref{thm:tilted}, and let $\sigma$ have law
+$\PP_w$. Then the vector $(Y_{j,t})_{j\in[n],\,t\in[m]}$ of slot indicators is CNA.
+\end{theorem}
+
+Since the $B_j$ are sums of disjoint blocks of the $Y_{j,t}$,
+Theorem~\ref{thm:slots} gives a second proof of Theorem~\ref{thm:tilted}(a).
+
+\subsection{Outline of the proofs}
+The standard route to negative association is the Feder--Mihail
+argument \cite{FM92} (see \cite[Theorem~4.8]{BBL09}): if a class of measures on
+$\{0,1\}^E$ is closed under conditioning on coordinates, each of its members is
+\emph{homogeneous} (the number of ones is constant), and each of its members has
+pairwise negatively correlated coordinates, then all its members are NA. Two
+obstacles prevent a direct application to interval reports. First, the reports are
+not $\{0,1\}$-valued, and even for thresholds the number of urns above their
+threshold is not constant. Second, a class containing the urn model and closed
+under conditioning on reports is needed, together with a correlation inequality
+valid throughout that class.
+
+We deal with the second obstacle by working with the measures $\mu_w$ of
+\eqref{eq:muw}. The required correlation inequality is Theorem~\ref{thm:rr2},
+which we prove in Section~\ref{sec:two-urn}. Following \cite{KN12}, we expand the
+product of two copies of the model over pairs of assignments $(\sigma,\tau)$ and
+group the pairs according to the unordered pairs $\{\sigma(e),\tau(e)\}$. Within a
+group the product of the probabilities $p_{e,\sigma(e)}p_{e,\tau(e)}$ is constant
+(this is the only place where independence of the balls is used, and it does not
+require them to be identically distributed), and the members of the group are the
+orientations of a multigraph on $[n]$. The weights $w_z(B_z(\sigma))\,w_z(B_z(\tau))$
+depend only on the smaller of the out- and in-degree of $z$, and they do so
+monotonically precisely because $w_z$ is admissible. This lets us write the
+weighted comparison as a positive combination of unweighted comparisons between
+numbers of orientations with prescribed lower bounds on all out- and in-degrees,
+and these are exactly the content of an inequality of Kahn and Neiman
+\cite[Lemma~8]{KN12}.
+
+For the first obstacle we give two solutions. In
+Sections~\ref{sec:pivot}--\ref{sec:thresholds} we encode each occupancy by its
+$m$ threshold indicators $\one\{B_j>t\}$, $0\le t<m$. Their total is $m$, so the
+encoding is homogeneous, and fixing one of them restricts $B_j$ to an interval.
+Indicators belonging to the same urn are \emph{positively} correlated, so the
+Feder--Mihail theorem does not apply. However, its proof only uses the following
+consequence of pairwise negative correlation: conditioning a coordinate to be $1$
+rather than $0$ lowers the mean of every nondecreasing function of the
+\emph{other} coordinates. We show that it is enough to know this for functions of
+coordinates in other \emph{blocks} (Proposition~\ref{prop:grouped}), and we
+derive that from Theorem~\ref{thm:rr2} by a comparison version of the
+Feder--Mihail induction (Proposition~\ref{prop:compare}), which also yields
+Theorem~\ref{thm:monotone}. This proof of Theorem~\ref{thm:tilted} is elementary
+and self-contained apart from \cite[Lemma~8]{KN12}.
+
+The second solution, in Section~\ref{sec:slots}, uses the slot indicators
+$Y_{j,t}$. Here the classical Feder--Mihail theorem applies, but one needs
+negative correlation of two slots of the \emph{same} urn after arbitrary
+conditioning. This is equivalent to a log-concavity property of the occupancy
+marginal, Theorem~\ref{thm:ulc}, which we obtain from the theory of Lorentzian
+polynomials of Br\"and\'en and Huh \cite{BH20}.
+
+\subsection{Formal verification}
+Theorems~\ref{thm:interval}--\ref{thm:slots} and all the intermediate statements
+used in their proofs, including the orientation inequality of Kahn and Neiman and
+the instance of the Br\"and\'en--Huh theory needed for Theorem~\ref{thm:ulc}, have
+been formalized in the Lean~4 proof assistant \cite{Lean4} on top of the
+Mathlib library \cite{Mathlib}, and checked by the Lean kernel.
+Section~\ref{sec:formal} describes the formalization and gives a dictionary
+between this paper and the formal development. The proofs below are complete and
+do not depend on the formalization.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} fixes notation for unnormalized measures and collects
+elementary facts about admissible sequences. Section~\ref{sec:reduction} reduces
+Theorem~\ref{thm:tilted}(b), and hence Theorem~\ref{thm:interval}, to
+Theorem~\ref{thm:tilted}(a). Section~\ref{sec:two-urn} proves
+Theorem~\ref{thm:rr2}. Section~\ref{sec:pivot} contains the abstract
+Feder--Mihail-type arguments, and Section~\ref{sec:thresholds} applies them to
+prove Theorems~\ref{thm:tilted}(a) and~\ref{thm:monotone}.
+Section~\ref{sec:slots} proves Theorems~\ref{thm:ulc} and~\ref{thm:slots}.
+Section~\ref{sec:remarks} contains examples and remarks, and
+Section~\ref{sec:formal} discusses the formalization.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Weights on a finite set}
+It is convenient to work with unnormalized measures, so that conditioning on an
+event of probability zero causes no difficulty: it produces the zero measure, for
+which all our inequalities hold trivially.
+
+Let $\Omega$ be a finite set. A \emph{weight} on $\Omega$ is a function
+$a\colon\Omega\to[0,\infty)$. For a weight $a$, a function $f\colon\Omega\to\R$
+and a subset $A\subseteq\Omega$ we write
+\[
+  |a|=\sum_{\omega\in\Omega}a(\omega),\qquad
+  a[f]=\sum_{\omega\in\Omega}a(\omega)f(\omega),\qquad
+  a(A)=\sum_{\omega\in A}a(\omega),\qquad
+  \supp a=\{\omega:a(\omega)>0\},
+\]
+and we let $a|_A=a\cdot\one_A$ be the restriction of $a$ to $A$. If $|a|>0$ we
+write $\EE_a[f]=a[f]/|a|$. For weights $a,b$ and a function $f$ we write
+\begin{equation}\label{eq:below}
+  a\below{f}b\qquad\Longleftrightarrow\qquad |b|\cdot a[f]\;\le\;|a|\cdot b[f].
+\end{equation}
+If $|a|>0$ and $|b|>0$ this says $\EE_a[f]\le\EE_b[f]$. If $|a|=0$ or $|b|=0$
+then both sides of \eqref{eq:below} vanish and $a\below{f}b$ holds. We also put
+\begin{equation}\label{eq:C}
+  C_a(f,g)=|a|\cdot a[fg]-a[f]\cdot a[g],
+\end{equation}
+so that $C_a(f,g)=|a|^2\Cov_a(f,g)$ if $|a|>0$, and $C_a(f,g)=0$ if $|a|=0$. Note
+that $C_a(f+c,g)=C_a(f,g)$ for constants $c$.
+
+\begin{lemma}[Mixtures]\label{lem:mixture}
+Let $a=\sum_{k\in K}a_k$ and $b=\sum_{l\in L}b_l$ be finite sums of weights. If
+$a_k\below{f}b_l$ for all $k\in K$ and $l\in L$, then $a\below{f}b$.
+\end{lemma}
+
+\begin{proof}
+$|b|\cdot a[f]=\sum_{k,l}|b_l|\,a_k[f]\le\sum_{k,l}|a_k|\,b_l[f]=|a|\cdot b[f]$.
 \end{proof}
 
-\begin{lemma}\label{single}
-If $p_k$ is the tilted marginal mass of $B_v=k$, then
-$q_k=p_k/\binom{m}{k}$ is log-concave with interval support.
+\begin{definition}\label{def:NAweights}
+Let $a$ be a weight on $\Omega$ and $Z=(Z_1,\dots,Z_n)\colon\Omega\to\Z^n$. We say
+that \emph{$Z$ is NA under $a$} if $C_a(f\circ Z,\,g\circ Z)\le0$ for all disjoint
+$I,J\subseteq[n]$ and all nondecreasing $f,g\colon\Z^n\to\R$ depending only on $I$
+and $J$ respectively. We say that \emph{$Z$ is CNA under $a$} if for all
+$C\subseteq[n]$ and $v\in\Z^C$, $Z$ is NA under $a|_{\{Z_j=v_j\,\forall j\in C\}}$.
+\end{definition}
+
+When $|a|>0$, these are the properties of Definition~\ref{def:NA} for the random
+vector $Z$ under the probability measure $a/|a|$.
+
+We shall use the following elementary fact several times.
+
+\begin{lemma}\label{lem:local-monotone}
+Let $f\colon\Z^n\to\R$ be nondecreasing and depend only on $I\subseteq[n]$. If
+$x,y\in\Z^n$ satisfy $x_j\le y_j$ for all $j\in I$, then $f(x)\le f(y)$.
 \end{lemma}
+
 \begin{proof}
-The unweighted count polynomial is the product of the linear forms
-$\sum_j p_{uj}z_j$, so it is Lorentzian. On the box of individual degrees
-at most $m$, multiply each monomial $z^\alpha$ by $\prod_j w_j(\alpha_j)$.
-This degree-preserving linear operator has symbol
-\[
- \prod_{j=1}^n\left(\sum_{k=0}^m\binom{m}{k}w_j(k)z_j^k y_j^{m-k}\right).
-\]
-Each factor is Lorentzian by the bivariate characterization, including weights
-supported on a single point. Products are Lorentzian, so the symbol theorem
-shows the operator preserves the Lorentzian property
-\cite[Example 2.26, Corollary 2.32, Theorem 3.2]{bh}.
-Identify the other urn variables with one variable. This nonnegative linear
-substitution preserves the property \cite[Theorem 2.10]{bh}; the resulting
-bivariate polynomial has coefficients $p_k$ up to common scaling. Apply the
-same bivariate characterization once more. For a single urn the marginal is
-deterministic.
+Let $x'_j=x_j$ for $j\in I$ and $x'_j=y_j$ for $j\notin I$. Then $f(x)=f(x')$
+because $f$ depends only on $I$, and $f(x')\le f(y)$ because $x'\le y$
+coordinatewise.
 \end{proof}
 
-\section{Shuffled slots and conditioning}
-Replace each urn by $m$ labeled binary slots. Given $B$, fill a uniform
-$B_j$-subset of its slots independently in each urn. Exactly $m$ slots are
-filled in all. A pinning in urn $j$ that prescribes $a$ ones and $d$ zeros
-at specified slots has likelihood
+\subsection{Admissible sequences}
+The following cross-multiplied form of Definition~\ref{def:admissible-intro} is
+the one used in the proofs (and in the formalization).
+
+\begin{lemma}\label{lem:ordered}
+A sequence $w\colon\N\to[0,\infty)$ is admissible if and only if
+\begin{equation}\label{eq:ordered}
+   w(i)\,w(j+1)\;\le\;w(i+1)\,w(j)\qquad\text{for all integers } 0\le i\le j .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Assume \eqref{eq:ordered}. Taking $(i,j)=(k-1,k)$ gives $w(k-1)w(k+1)\le w(k)^2$.
+Suppose $w(i)>0$ and $w(j)=0$ for some $i<j$. Then \eqref{eq:ordered} gives
+$w(i)w(j+1)\le w(i+1)w(j)=0$, so $w(j+1)=0$, and by induction $w(k)=0$ for all
+$k\ge j$. Hence $w$ has no internal zeros.
+
+Conversely, let $w$ be admissible and $0\le i\le j$. If $w(i)=0$ or $w(j+1)=0$,
+then \eqref{eq:ordered} holds because its left side is zero. Otherwise
+$w(k)>0$ for all $i\le k\le j+1$, since $w$ has no internal zeros. Log-concavity says that the
+ratios $\rho(k)=w(k+1)/w(k)$ satisfy $\rho(k)\le\rho(k-1)$ for $i<k\le j$, whence
+$w(j+1)/w(j)=\rho(j)\le\rho(i)=w(i+1)/w(i)$, which is \eqref{eq:ordered}.
+\end{proof}
+
+\begin{lemma}\label{lem:closure}
+Let $w$ and $w'$ be admissible sequences.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The product $k\mapsto w(k)w'(k)$ is admissible.
+\item For every $c\in\N$, the shift $k\mapsto w(c+k)$ is admissible.
+\item If $A\subseteq\N$ is an interval, that is, $i,k\in A$ and $i<j<k$ imply
+$j\in A$, then $\one_A$ is admissible. $($The empty set and unbounded intervals
+are allowed.$)$
+\item For every $c\in\Z$, the sequences $k\mapsto\max(k-c,0)$ and
+$k\mapsto\max(c-k,0)$ are admissible.
+\item The sequence $Sw$ defined by $(Sw)(k)=w(k)+w(k+1)$ is admissible.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Multiply the inequalities \eqref{eq:ordered} for $w$ and for $w'$; all four
+sides are nonnegative.
+
+(b) Inequality \eqref{eq:ordered} for the shifted sequence at $(i,j)$ is
+\eqref{eq:ordered} for $w$ at $(c+i,c+j)$.
+
+(c), (d) Each of these sequences is positive exactly on an interval of $\N$, so it
+has no internal zeros, and it remains to check $r(k)^2\ge r(k-1)r(k+1)$ for
+$k\ge1$. If $r(k)=0$ then $r(k-1)r(k+1)=0$, as there are no internal zeros. If
+$r(k)>0$: for $r=\one_A$ we have $r(k)^2=1\ge r(k-1)r(k+1)$; for
+$r(k)=\max(k-c,0)$ we have $r(k)^2=(k-c)^2\ge(k-c-1)(k-c+1)=r(k-1)r(k+1)$; and for
+$r(k)=\max(c-k,0)$ we have $r(k)^2=(c-k)^2\ge(c-k+1)(c-k-1)=r(k-1)r(k+1)$.
+
+(e) Let $r=Sw$ and $0\le i\le j$. If $i=j$, then \eqref{eq:ordered} for $r$ is an
+equality. If $i<j$, then
+\begin{align*}
+ r(i)\,r(j+1)&=w(i)w(j+1)+w(i)w(j+2)+w(i+1)w(j+1)+w(i+1)w(j+2),\\
+ r(i+1)\,r(j)&=w(i+1)w(j)+w(i+1)w(j+1)+w(i+2)w(j)+w(i+2)w(j+1),
+\end{align*}
+and the four terms of the first line are bounded by the four terms of the second
+line, in this order, by \eqref{eq:ordered} for $w$ at the pairs $(i,j)$,
+$(i,j+1)$, $(i+1,j)$ and $(i+1,j+1)$. The third pair requires $i+1\le j$, which
+holds because $i<j$.
+\end{proof}
+
+\subsection{The model}\label{sec:model}
+Fix $m$, $n$ and a nonnegative matrix $p=(p_{ej})$ as in the introduction, and let
+$\Omega=[n]^{[m]}$. For $\sigma\in\Omega$ put
 \[
- L(s)=\frac{(s)_a(m-s)_d}{(m)_{a+d}},\qquad s=B_j ,
+  \pi(\sigma)=\prod_{e\in[m]}p_{e,\sigma(e)},\qquad
+  B(\sigma)=\bigl(B_1(\sigma),\dots,B_n(\sigma)\bigr),
 \]
-where $(x)_a=x(x-1)\cdots(x-a+1)$, with value zero for $0\le x<a$.
-Each numerator factor is log-concave on its support (compare consecutive
-ratios), with the empty product equal to one. Hence all feasible pinnings
-give another admissible tilt. Given the counts and pins, the free subsets
-are uniform and independent between urns.
+so that $0\le B_j\le m$ and $\sum_jB_j=m$. A \emph{tilt} is a tuple
+$w=(w_1,\dots,w_n)$ of admissible sequences, and $\mu_w$ is the weight on
+$\Omega$ defined by \eqref{eq:muw}, that is, $\mu_w(\sigma)=\pi(\sigma)\prod_j
+w_j(B_j(\sigma))$. Only the values of $w_j$ on $\{0,\dots,m\}$ matter. If $w$ and
+$w'$ are tilts, then so is the coordinatewise product $ww'$, by
+Lemma~\ref{lem:closure}(a), and
+\begin{equation}\label{eq:tilt-product}
+  \mu_{ww'}(\sigma)=\mu_w(\sigma)\prod_{j\in[n]}w'_j\bigl(B_j(\sigma)\bigr).
+\end{equation}
+In particular, if $A_j\subseteq\N$ is an interval for each $j$, then
+\begin{equation}\label{eq:interval-restriction}
+  \mu_w\big|_{\{B_j\in A_j\,\forall j\}}=\mu_{w'}\qquad\text{with } w'_j=w_j\,\one_{A_j},
+\end{equation}
+and $w'$ is a tilt by Lemma~\ref{lem:closure}(a),(c). We emphasize that the class
+of weights $\{\mu_w : w \text{ a tilt}\}$ depends on the fixed matrix $p$, and
+that $|\mu_w|=0$ is allowed.
 
-For free slots in distinct urns the conditional means given the counts are
-$(B_j-a_j)/(m-a_j-d_j)$. Conditional independence and Lemma~\ref{cross}
-give nonpositive covariance after every feasible pinning.
+\section{Reduction to unconditional negative association}\label{sec:reduction}
 
-For two free slots in one urn, first apply the pins in all other urns.
-By Lemma~\ref{single}, the mass of each individual configuration of size
-$k$ in this urn is proportional to a log-concave sequence $q_k$ with
-interval support. Pinning one slot to zero leaves the sequence unchanged;
-pinning it to one shifts its argument by one. Summing out any further
-slot replaces $q_k$ by $q_k+q_{k+1}$. This operation preserves log-concavity:
-for $i<j$, expand the two sides of the ordered inequality
-$r_i r_{j+1}\le r_{i+1}r_j$ for $r_i=q_i+q_{i+1}$ and apply
-$q_aq_{b+1}\le q_{a+1}q_b$ to the four pairs
-$(i,j),(i+1,j),(i,j+1),(i+1,j+1)$. The ordered inequalities for $q$
-follow by multiplying its adjacent ratio inequalities inside the interval
-support; at zero endpoints the assertion follows directly. Extend by zero
-outside its range. Once only the tested pair remains, its four masses are
-proportional to $r_0,r_1,r_1,r_2$ for the final sequence $r$. Their covariance
-has the sign of $r_0r_2-r_1^2$, which is nonpositive.
+In the language of Definition~\ref{def:NAweights}, Theorem~\ref{thm:tilted}(a)
+states that $B$ is NA under $\mu_w$ for every tilt $w$. We now deduce
+Theorem~\ref{thm:tilted}(b) and Theorem~\ref{thm:interval} from this statement,
+which will be proved in Section~\ref{sec:thresholds} and again in
+Section~\ref{sec:slots}.
 
-The family of all feasible slot conditionings is closed under fixing a
-coordinate, homogeneous on the remaining slots, and pairwise negatively
-correlated by the two preceding comparisons. Borcea--Br\"and\'en--Liggett
-\cite[Theorem 4.8]{bbl} imply that each member is CNA. A count is the sum
-of slots in its own block, so disjoint increasing count tests lift to
-disjoint increasing slot tests. This proves Theorem~\ref{main}.
+\begin{proof}[Proof of Theorem~\ref{thm:tilted}(b), assuming
+Theorem~\ref{thm:tilted}(a) for all tilts]
+Let $\varphi_j\colon\N\to\Z$ be nondecreasing and put
+$\varphi(k)=(\varphi_1(k_1),\dots,\varphi_n(k_n))$ for $k\in\N^n$ and
+$Z=\varphi\circ B$. Fix $C\subseteq[n]$ and $v\in\Z^C$. For $j\in C$ let
+$A_j=\{k\in\N:\varphi_j(k)=v_j\}$, and for $j\notin C$ let $A_j=\N$. Since
+$\varphi_j$ is nondecreasing, each $A_j$ is an interval: if $i<j'<k$ and
+$\varphi_j(i)=\varphi_j(k)=v_j$, then $v_j\le\varphi_j(j')\le v_j$. By
+\eqref{eq:interval-restriction},
+\[
+  \mu_w\big|_{\{Z_j=v_j\,\forall j\in C\}}=\mu_{w'}
+\]
+for a tilt $w'$. Now let $I,J\subseteq[n]$ be disjoint and let $f,g\colon\Z^n\to\R$
+be nondecreasing and depend only on $I$ and $J$, respectively. Extend $\varphi$ to
+$\Z^n$ by $\varphi_j(k)=\varphi_j(0)$ for $k<0$. Then $f\circ\varphi$ is
+nondecreasing and depends only on $I$, and similarly for $g\circ\varphi$ and $J$.
+Theorem~\ref{thm:tilted}(a), applied to the tilt $w'$, gives
+\[
+  C_{\mu_{w'}}\bigl(f\circ Z,\;g\circ Z\bigr)
+  =C_{\mu_{w'}}\bigl((f\circ\varphi)\circ B,\;(g\circ\varphi)\circ B\bigr)\le0 .
+\]
+Hence $Z$ is NA under $\mu_w|_{\{Z_C=v\}}$, for every $C$ and $v$; that is, $Z$ is
+CNA under $\mu_w$.
+\end{proof}
 
-\begin{corollary}
-After any positive-probability interval reports, the conditional mean of an
-increasing test of the other urns decreases weakly as an exact query count
-increases through its supported levels.
+\begin{proof}[Proof of Theorem~\ref{thm:interval}, assuming
+Theorem~\ref{thm:tilted}]
+Let $p_{ej}=\PP(\sigma(e)=j)$ and $w_j\equiv1$, so that $\mu_w(\sigma)=\pi(\sigma)$
+is the law of $\sigma$. Let $\varphi_j(k)=\max\{t:c_t(j)\le k\}$ for $0\le k\le m$
+and $\varphi_j(k)=k_j-1$ for $k>m$. Then $\varphi_j$ is nondecreasing and
+$x_j=\varphi_j(B_j)$, so Theorem~\ref{thm:tilted}(b) applies.
+\end{proof}
+
+\section{The two-urn inequality}\label{sec:two-urn}
+
+In this section we prove Theorem~\ref{thm:rr2} and record two consequences.
+
+\subsection{Orientations}
+Let $G$ be a finite multigraph on a vertex set $V$, with labelled edges, parallel
+edges allowed and no loops. An \emph{orientation} of $G$ designates one endpoint
+of each edge as its \emph{tail} and the other as its \emph{head}; thus $G$ has
+$2^{|E(G)|}$ orientations. For an orientation and a vertex $z$, the
+\emph{out-degree} $d^+(z)$ is the number of edges with tail $z$ and the
+\emph{in-degree} $d^-(z)$ is the number of edges with head $z$, so that
+$d^+(z)+d^-(z)$ is the degree $d_G(z)$ of $z$. For $a,b\in\N^V$ let
+\[
+  N_G(a,b)=\#\bigl\{\text{orientations of } G:\ d^+(z)\ge a_z \text{ and } d^-(z)\ge b_z
+  \text{ for all } z\in V\bigr\}.
+\]
+
+\begin{lemma}[Kahn--Neiman {\cite[Lemma~8]{KN12}}]\label{lem:KN}
+Let $a,b,r,s\in\N^V$ satisfy $r_z\le a_z$, $s_z\le a_z$ and $r_z+s_z\le a_z+b_z$
+for all $z\in V$. Then $N_G(a,b)\le N_G(r,s)$.
+\end{lemma}
+
+The lemma is stated in \cite{KN12} for multigraphs which may also have loops; we
+only need the loopless case. Its proof is by induction on the number of edges
+plus the total slack $\sum_z(d_G(z)-a_z-b_z)$. In the main case, a vertex $z$ with
+$a_z+b_z=d_G(z)$ is removed and its incident edges are spliced together in pairs,
+and $N_G(a,b)$ and $N_G(r,s)$ are expressed as averages, over the ways of
+splicing, of the corresponding quantities for the smaller graphs.
+
+\subsection{Symmetric products of an admissible sequence}
+
+\begin{lemma}\label{lem:layers}
+Let $w$ be an admissible sequence and let $h,D\in\N$. There are real numbers
+$\delta(0),\dots,\delta(\lfloor D/2\rfloor)\ge0$ such that for all integers
+$c,c'\ge0$ with $c+c'=D$,
+\begin{equation}\label{eq:layers}
+   w(h+c)\,w(h+c')\;=\;\sum_{\ell=0}^{\lfloor D/2\rfloor}\delta(\ell)\,
+   \one\{\ell\le c\}\,\one\{\ell\le c'\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $0\le\ell\le\lfloor D/2\rfloor$ let $g(\ell)=w(h+\ell)\,w(h+D-\ell)$. If
+$\ell+1\le\lfloor D/2\rfloor$, then $h+\ell\le h+D-\ell-1$, and
+\eqref{eq:ordered} with $(i,j)=(h+\ell,\,h+D-\ell-1)$ reads
+\[
+  g(\ell)=w(h+\ell)\,w(h+D-\ell)\;\le\;w(h+\ell+1)\,w(h+D-\ell-1)=g(\ell+1).
+\]
+So $g$ is nonnegative and nondecreasing on $\{0,\dots,\lfloor D/2\rfloor\}$. Put
+$\delta(0)=g(0)$ and $\delta(\ell)=g(\ell)-g(\ell-1)$ for $\ell\ge1$; these are
+nonnegative and $g(t)=\sum_{\ell\le t}\delta(\ell)$. If $c+c'=D$, then
+$t=\min(c,c')\le\lfloor D/2\rfloor$ and $\{c,c'\}=\{t,D-t\}$, so the left side of
+\eqref{eq:layers} is $g(t)$; and the right side is
+$\sum_{\ell\le t}\delta(\ell)=g(t)$, since $\ell\le c$ and $\ell\le c'$ hold
+together exactly when $\ell\le t$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:rr2}}
+Fix a tilt $w$, urns $u\ne v$, and integers $k\le i$ and $l\le j$. For integers
+$i_1,j_1,i_2,j_2$ consider the function on $\Omega^2$
+\[
+  \chi_{i_1j_1;\,i_2j_2}(\sigma,\tau)=\one\bigl\{B_u(\sigma)=i_1,\ B_v(\sigma)=j_1,\
+  B_u(\tau)=i_2,\ B_v(\tau)=j_2\bigr\}.
+\]
+Then
+\begin{equation}\label{eq:two-copies}
+  M(i_1,j_1)\,M(i_2,j_2)=\sum_{(\sigma,\tau)\in\Omega^2}\mu_w(\sigma)\,\mu_w(\tau)\,
+  \chi_{i_1j_1;\,i_2j_2}(\sigma,\tau),
+\end{equation}
+and we must show that the sum for $(i,j;k,l)$ is at most the sum for $(i,l;k,j)$.
+
+\medskip\noindent\emph{Step 1: grouping by patterns.}
+The \emph{pattern} of a pair $(\sigma,\tau)\in\Omega^2$ is the sequence
+$\varepsilon=(\varepsilon_e)_{e\in[m]}$, where $\varepsilon_e$ is the multiset
+$\{\sigma(e),\tau(e)\}$. For a pattern $\varepsilon$ let $\Phi(\varepsilon)$ be
+the set of pairs with pattern $\varepsilon$. The sets $\Phi(\varepsilon)$
+partition $\Omega^2$, so by \eqref{eq:two-copies} it suffices to prove, for every
+pattern $\varepsilon$,
+\begin{equation}\label{eq:fibre-goal}
+  \sum_{(\sigma,\tau)\in\Phi(\varepsilon)}\mu_w(\sigma)\mu_w(\tau)\,
+  \chi_{ij;\,kl}(\sigma,\tau)\;\le\;
+  \sum_{(\sigma,\tau)\in\Phi(\varepsilon)}\mu_w(\sigma)\mu_w(\tau)\,
+  \chi_{il;\,kj}(\sigma,\tau).
+\end{equation}
+Fix $\varepsilon$. If $(\sigma,\tau)\in\Phi(\varepsilon)$, then
+$\{p_{e,\sigma(e)},p_{e,\tau(e)}\}$ is determined by $\varepsilon_e$ for each $e$,
+so the product
+\[
+  \pi(\sigma)\,\pi(\tau)=\prod_{e\in[m]}p_{e,\sigma(e)}\,p_{e,\tau(e)}=:\pi(\varepsilon)
+\]
+is the same for all $(\sigma,\tau)\in\Phi(\varepsilon)$.
+
+\medskip\noindent\emph{Step 2: orientations.}
+Let $L$ be the set of balls $e$ for which $\varepsilon_e=\{z,z\}$ for some $z$,
+and for $z\in[n]$ let $h_z=\#\{e\in L:\varepsilon_e=\{z,z\}\}$. Let $G$ be the
+multigraph on the vertex set $[n]$ whose edges are the balls $e\in[m]\setminus L$,
+the edge $e$ joining the two distinct elements of $\varepsilon_e$. It has no
+loops; let $D_z=d_G(z)$.
+Given $(\sigma,\tau)\in\Phi(\varepsilon)$, orient each edge $e$ of $G$ so that
+its tail is $\sigma(e)$ and its head is $\tau(e)$. This is a bijection from
+$\Phi(\varepsilon)$ onto the set of orientations of $G$: the inverse sends an
+orientation to the pair $(\sigma,\tau)$ with $\sigma(e)$ the tail and $\tau(e)$
+the head of $e$ for $e\notin L$, and $\sigma(e)=\tau(e)=z$ when
+$\varepsilon_e=\{z,z\}$. Under this bijection, for every urn $z$,
+\begin{equation}\label{eq:degrees}
+  B_z(\sigma)=h_z+d^+(z),\qquad B_z(\tau)=h_z+d^-(z),\qquad d^+(z)+d^-(z)=D_z .
+\end{equation}
+
+\medskip\noindent\emph{Step 3: removing the weights.}
+For each $z\in[n]$ apply Lemma~\ref{lem:layers} to $w_z$, $h_z$ and $D_z$, and
+let $\delta_z(\ell)\ge0$, $0\le\ell\le\lfloor D_z/2\rfloor$, be the resulting
+numbers. Let $\Lambda=\prod_{z}\{0,\dots,\lfloor D_z/2\rfloor\}$ and
+$\delta(\lambda)=\prod_z\delta_z(\lambda_z)\ge0$ for $\lambda\in\Lambda$. By
+\eqref{eq:degrees} and \eqref{eq:layers}, for $(\sigma,\tau)\in\Phi(\varepsilon)$,
+\begin{align*}
+  \mu_w(\sigma)\,\mu_w(\tau)
+  &=\pi(\varepsilon)\prod_{z\in[n]}w_z\bigl(h_z+d^+(z)\bigr)\,w_z\bigl(h_z+d^-(z)\bigr)\\
+  &=\pi(\varepsilon)\sum_{\lambda\in\Lambda}\delta(\lambda)\,
+     \one\bigl\{d^+(z)\ge\lambda_z \text{ and } d^-(z)\ge\lambda_z \text{ for all } z\bigr\}.
+\end{align*}
+For $\lambda\in\Lambda$ and integers $i_1,j_1,i_2,j_2$ let
+$N_\lambda(i_1,j_1;i_2,j_2)$ be the number of orientations of $G$ such that
+\begin{equation}\label{eq:Nlambda}
+\begin{gathered}
+  d^+(z)\ge\lambda_z \text{ and } d^-(z)\ge\lambda_z \text{ for all } z\in[n],\\
+  d^+(u)=i_1-h_u,\quad d^+(v)=j_1-h_v,\quad d^-(u)=i_2-h_u,\quad d^-(v)=j_2-h_v .
+\end{gathered}
+\end{equation}
+Then, by Step~2, the two sides of \eqref{eq:fibre-goal} are
+\[
+  \pi(\varepsilon)\sum_{\lambda\in\Lambda}\delta(\lambda)\,N_\lambda(i,j;k,l)
+  \qquad\text{and}\qquad
+  \pi(\varepsilon)\sum_{\lambda\in\Lambda}\delta(\lambda)\,N_\lambda(i,l;k,j).
+\]
+Since $\pi(\varepsilon)\ge0$ and $\delta(\lambda)\ge0$, it suffices to prove that
+for every $\lambda\in\Lambda$,
+\begin{equation}\label{eq:N-goal}
+  N_\lambda(i,j;k,l)\;\le\;N_\lambda(i,l;k,j).
+\end{equation}
+
+\medskip\noindent\emph{Step 4: applying the orientation inequality.}
+Write $i'=i-h_u$, $k'=k-h_u$, $j'=j-h_v$, $l'=l-h_v$, so $k'\le i'$ and
+$l'\le j'$. If $i'+k'\ne D_u$ or $j'+l'\ne D_v$, then no orientation satisfies the
+second line of \eqref{eq:Nlambda} for $(i,j;k,l)$, by the last identity in
+\eqref{eq:degrees}; so $N_\lambda(i,j;k,l)=0$ and \eqref{eq:N-goal} holds. The
+same is true if $k'<0$ or $l'<0$. Assume therefore that
+\[
+  0\le k'\le i',\qquad 0\le l'\le j',\qquad i'+k'=D_u,\qquad j'+l'=D_v .
+\]
+Because $d^+(u)+d^-(u)=D_u=i'+k'$, the two equalities $d^+(u)=i'$, $d^-(u)=k'$
+hold if and only if the two inequalities $d^+(u)\ge i'$, $d^-(u)\ge k'$ hold; and
+similarly at $v$, for either of the assignments $(j',l')$ and $(l',j')$ of the two
+values. Consequently
+\[
+  N_\lambda(i,j;k,l)=N_G(a,b)\qquad\text{and}\qquad N_\lambda(i,l;k,j)=N_G(r,s),
+\]
+where $a,b,r,s\in\N^{[n]}$ are given by
+\[
+\begin{array}{llll}
+  a_u=\max(\lambda_u,i'), & b_u=\max(\lambda_u,k'), & r_u=\max(\lambda_u,i'), & s_u=\max(\lambda_u,k'),\\[2pt]
+  a_v=\max(\lambda_v,j'), & b_v=\max(\lambda_v,l'), & r_v=\max(\lambda_v,l'), & s_v=\max(\lambda_v,j'),\\[2pt]
+  a_z=\lambda_z, & b_z=\lambda_z, & r_z=\lambda_z, & s_z=\lambda_z\qquad(z\ne u,v).
+\end{array}
+\]
+We check the hypotheses of Lemma~\ref{lem:KN}. At $u$: $r_u=a_u$,
+$s_u=b_u\le a_u$ because $k'\le i'$, and $r_u+s_u=a_u+b_u$. At $v$:
+$r_v=b_v\le a_v$ because $l'\le j'$, $s_v=a_v$, and $r_v+s_v=a_v+b_v$. At
+$z\ne u,v$ all four numbers are equal. Lemma~\ref{lem:KN} gives
+$N_G(a,b)\le N_G(r,s)$, which is \eqref{eq:N-goal}. This completes the proof of
+Theorem~\ref{thm:rr2}. \qed
+
+\begin{remark}
+Independence of the balls enters only through the identity
+$\pi(\sigma)\pi(\tau)=\pi(\varepsilon)$ of Step~1. Admissibility of the $w_z$
+enters only through Lemma~\ref{lem:layers}, where it is used at every vertex,
+including $u$ and~$v$.
+\end{remark}
+
+\subsection{Two consequences}
+We keep the notation $M(i,j)=\mu_w(B_u=i,B_v=j)$.
+
+\begin{corollary}\label{cor:threshold-bit}
+Let $w$ be a tilt, $u\ne v$ urns, $0\le l\le k$ and $t\in\Z$. Then
+\[
+  \mu_w\big|_{\{B_u=k\}}\;\below{\one\{B_v>t\}}\;\mu_w\big|_{\{B_u=l\}} .
+\]
 \end{corollary}
+
 \begin{proof}
-Exchangeability within the query block identifies the exterior law at a
-count with its law at any specified configuration of that size. Choose nested
-sets at the two supported sizes and pin their common bits. On the remaining
-difference the larger pattern requires all ones (an increasing event), and
-the smaller requires all zeros (a decreasing event). Slot NA bounds the
-larger conditional mean above by the common conditional mean, and the
-smaller one below by it.
+For $c\in\{k,l\}$ put $U_c=\sum_{y>t}M(c,y)$ and $L_c=\sum_{x\le t}M(c,x)$. By
+\eqref{eq:below} the claim is
+$(L_l+U_l)\,U_k\le(L_k+U_k)\,U_l$, that is, $L_l\,U_k\le L_k\,U_l$, that is,
+\[
+  \sum_{x\le t<y}M(k,y)\,M(l,x)\;\le\;\sum_{x\le t<y}M(k,x)\,M(l,y).
+\]
+This holds term by term, by Theorem~\ref{thm:rr2} applied with
+$(i,j;k,l)$ replaced by $(k,y;\,l,x)$.
 \end{proof}
 
-\paragraph{Alternative proof using deterministic thresholds.}
-For each urn $j$ encode $B_j$ by the truth values of $B_j>t$ for $0\leq t<m$. Fixing one of these bits restricts the tilt
-to an interval. On an exact slice $B_i=k$, the threshold bits outside urn
-$i$ sum to $m-k$. For two such slices, Lemma~\ref{cross} orders every exterior
-one-bit mean, including after any further exterior threshold pins.
-The homogeneous Feder--Mihail pivot argument lifts the comparison to every
-increasing exterior test. Mixing exact slices above and below a threshold
-then orders the same test across the threshold. A second pivot induction
-applied to tests on disjoint groups of urns proves Theorem~\ref{main}.
-When a pivot belongs to one test's group, the exterior comparison gives
-its nonpositive influence on the other test.
+\begin{corollary}\label{cor:cov-counts}
+Let $w$ be a tilt, $u\ne v$ urns, and $\phi,\psi\colon\Z\to\R$ nondecreasing. Then
+$C_{\mu_w}\bigl(\phi(B_u),\psi(B_v)\bigr)\le0$.
+\end{corollary}
 
-\paragraph{Formal statements and verification.}
-The Lean proofs share a formalization of Kahn--Neiman's Lemma~8 by edge
-splicing and induction. The
-\href{https://github.com/aviadr1/game-theory-lean/blob/01bf575/docs/research/IntervalUrns/SlotProof.lean\#L1038-L1067}{shuffled-slot proof}
-and the
-\href{https://github.com/aviadr1/game-theory-lean/blob/01bf575/docs/research/IntervalUrns/IntervalTheorem.lean\#L55-L62}{deterministic-threshold proof}
-establish the same interval-report theorem. In the
-\href{https://github.com/aviadr1/game-theory-lean/blob/01bf575/docs/research/IntervalUrns/IntervalTheorem.lean\#L64-L73}{unit-weight specialization},
-choose each report map to be the interval index for that urn.
-Dividing the formal inequality by the square of the observed event's
-positive probability gives the conditional covariance bound in Question~7.1.
-Both proofs use independence of the balls when grouping assignment pairs.
-The manuscript and formalization used AI assistance.
+\begin{proof}
+For any weight $a$ and functions $F,G$ we have
+$2\,C_a(F,G)=\sum_{\omega,\omega'}a(\omega)a(\omega')
+\bigl(F(\omega)-F(\omega')\bigr)\bigl(G(\omega)-G(\omega')\bigr)$. Hence
+\[
+  2\,C_{\mu_w}\bigl(\phi(B_u),\psi(B_v)\bigr)
+  =\sum_{i,j,k,l}M(i,j)\,M(k,l)\,\bigl(\phi(i)-\phi(k)\bigr)\bigl(\psi(j)-\psi(l)\bigr).
+\]
+Terms with $i=k$ or $j=l$ vanish. Exchanging $(i,j)$ with $(k,l)$ leaves a term
+unchanged, so the sum is twice the sum over $i>k$. In the part of that sum with
+$j<l$, rename $j\leftrightarrow l$. This gives
+\[
+  C_{\mu_w}\bigl(\phi(B_u),\psi(B_v)\bigr)
+  =\sum_{i>k,\ j>l}\bigl(\phi(i)-\phi(k)\bigr)\bigl(\psi(j)-\psi(l)\bigr)
+   \bigl[M(i,j)M(k,l)-M(i,l)M(k,j)\bigr],
+\]
+which is nonpositive by Theorem~\ref{thm:rr2}.
+\end{proof}
 
-\begin{thebibliography}{9}
-\bibitem{bbl} J. Borcea, P. Br\"and\'en and T. M. Liggett,
-\href{https://arxiv.org/abs/0707.2340}{Negative dependence and the geometry of polynomials},
-J. Amer. Math. Soc. 22 (2009), 521--567.
-\bibitem{bh} P. Br\"and\'en and J. Huh,
-\href{https://arxiv.org/abs/1902.03719}{Lorentzian polynomials},
-Ann. of Math. 192 (2020), 821--891.
-\bibitem{chan} S. H. Chan,
-\href{https://arxiv.org/abs/2509.06273}{Normalized matching property for competing urn models}, arXiv:2509.06273.
-\bibitem{kn} J. Kahn and M. Neiman,
-\href{https://arxiv.org/abs/1001.0610}{Conditional negative association for competing urns},
-Random Structures Algorithms 41 (2012), 262--281.
+\section{Pivot arguments}\label{sec:pivot}
+
+This section is independent of the urn model. Let $\Omega$ be a finite set, let
+$\iota$ be a finite index set, and let $X_i\colon\Omega\to\{0,1\}$, $i\in\iota$,
+be given functions, which we call \emph{bits}. For a weight $a$ on $\Omega$,
+$i\in\iota$ and $t\in\{0,1\}$, the \emph{pinned} weight is
+\[
+  a^{i,t}=a\big|_{\{X_i=t\}},\qquad\text{so that}\qquad a=a^{i,0}+a^{i,1}.
+\]
+Pins commute: $(a^{i,t})^{j,s}=(a^{j,s})^{i,t}$.
+
+\begin{definition}\label{def:hom-mono}
+Let $S\subseteq\iota$ and let $a,b$ be weights on $\Omega$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $a$ is \emph{homogeneous on $S$} if $\sum_{i\in S}X_i$ is constant on
+$\supp a$.
+\item A function $f\colon\Omega\to\R$ is \emph{$S$-monotone from $a$ to $b$} if
+$f(\omega)\le f(\omega')$ for all $\omega\in\supp a$ and $\omega'\in\supp b$ such
+that $X_i(\omega)\le X_i(\omega')$ for all $i\in S$. It is \emph{$S$-monotone on
+$a$} if it is $S$-monotone from $a$ to $a$.
+\end{enumerate}
+\end{definition}
+
+The following observations are immediate from the definitions.
+\begin{enumerate}[label=\textup{(M\arabic*)}]
+\item\label{M1} If $a$ is homogeneous on $S$ and $i\in S$, then $a^{i,t}$ is
+homogeneous on $S\setminus\{i\}$. If $a$ is homogeneous on $S$ and
+$A\subseteq\Omega$, then $a|_A$ is homogeneous on~$S$.
+\item\label{M2} If $f$ is $S$-monotone from $a$ to $b$, $S\subseteq S'$,
+$\supp a'\subseteq\supp a$ and $\supp b'\subseteq\supp b$, then $f$ is
+$S'$-monotone from $a'$ to $b'$.
+\item\label{M3} If $f$ is $S$-monotone from $a$ to $b$, $i\in S$ and
+$t\in\{0,1\}$, then $f$ is $(S\setminus\{i\})$-monotone from $a^{i,t}$ to
+$b^{i,t}$. Indeed, if $\omega\in\supp a^{i,t}$ and $\omega'\in\supp b^{i,t}$,
+then $X_i(\omega)=t=X_i(\omega')$.
+\end{enumerate}
+
+For a weight $a$, a bit $i$ and a function $f$, define the \emph{influence}
+\begin{equation}\label{eq:influence}
+  D^a_i(f)=|a^{i,0}|\cdot a^{i,1}[f]-|a^{i,1}|\cdot a^{i,0}[f]
+          =|a|\cdot a^{i,1}[f]-|a^{i,1}|\cdot a[f],
+\end{equation}
+where the second expression follows from $|a|=|a^{i,0}|+|a^{i,1}|$ and
+$a[f]=a^{i,0}[f]+a^{i,1}[f]$. By \eqref{eq:below},
+\begin{equation}\label{eq:influence-sign}
+  D^a_i(f)\ge0\iff a^{i,0}\below{f}a^{i,1},\qquad
+  D^a_i(f)\le0\iff a^{i,1}\below{f}a^{i,0}.
+\end{equation}
+
+\begin{lemma}[Existence of a pivot \cite{FM92}]\label{lem:pivot}
+Let $a$ be a weight which is homogeneous on $S\subseteq\iota$, and suppose that
+$|a^{i,1}|>0$ for some $i\in S$. Then for every $f\colon\Omega\to\R$ there is
+$i\in S$ such that $|a^{i,1}|>0$ and $a^{i,0}\below{f}a^{i,1}$.
+\end{lemma}
+
+\begin{proof}
+Let $r$ be the constant value of $\sum_{i\in S}X_i$ on $\supp a$. Then
+\[
+  \sum_{i\in S}a^{i,1}[f]=a\Bigl[f\sum_{i\in S}X_i\Bigr]=r\,a[f],\qquad
+  \sum_{i\in S}|a^{i,1}|=a\Bigl[\sum_{i\in S}X_i\Bigr]=r\,|a| ,
+\]
+so by the second expression in \eqref{eq:influence},
+$\sum_{i\in S}D^a_i(f)=|a|\cdot r\,a[f]-r\,|a|\cdot a[f]=0$. If $|a^{i,1}|=0$,
+then $a^{i,1}=0$ and $D^a_i(f)=0$. Hence the sum of $D^a_i(f)$ over the nonempty
+set $\{i\in S:|a^{i,1}|>0\}$ is zero, and $D^a_i(f)\ge0$ for some $i$ in this set.
+Apply \eqref{eq:influence-sign}.
+\end{proof}
+
+\begin{lemma}[Mixing]\label{lem:mixing}
+Let $a,b$ be weights, $i\in\iota$ and $f\colon\Omega\to\R$. Suppose that
+$|a^{i,1}|>0$ and
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $a\below{X_i}b$;
+\item $a^{i,0}\below{f}a^{i,1}$;
+\item $a^{i,0}\below{f}b^{i,0}$ and $a^{i,1}\below{f}b^{i,1}$.
+\end{enumerate}
+Then $a\below{f}b$.
+\end{lemma}
+
+\begin{proof}
+We may assume $|b|>0$; and $|a|\ge|a^{i,1}|>0$. Let
+$\alpha=|a^{i,1}|/|a|\in(0,1]$ and $\beta=|b^{i,1}|/|b|\in[0,1]$. Since
+$a[X_i]=|a^{i,1}|$ and $b[X_i]=|b^{i,1}|$, hypothesis (1) says $\alpha\le\beta$;
+in particular $|b^{i,1}|>0$. Let $x_1=\EE_{a^{i,1}}[f]$ and
+$y_1=\EE_{b^{i,1}}[f]$; then $x_1\le y_1$ by (3). If $\alpha<1$ let
+$x_0=\EE_{a^{i,0}}[f]$, and if $\beta<1$ let $y_0=\EE_{b^{i,0}}[f]$. We have
+\[
+  \EE_a[f]=(1-\alpha)x_0+\alpha x_1,\qquad\EE_b[f]=(1-\beta)y_0+\beta y_1,
+\]
+where a term with coefficient zero is omitted.
+
+If $\alpha=1$, then $\beta=1$ and $\EE_a[f]=x_1\le y_1=\EE_b[f]$.
+
+If $\alpha<1$, then $x_0\le x_1$ by (2), so
+$\EE_a[f]=x_0+\alpha(x_1-x_0)\le x_0+\beta(x_1-x_0)=(1-\beta)x_0+\beta x_1$.
+If $\beta=1$ the right side is $x_1\le y_1=\EE_b[f]$. If $\beta<1$, then
+$x_0\le y_0$ by (3), and $(1-\beta)x_0+\beta x_1\le(1-\beta)y_0+\beta y_1=\EE_b[f]$.
+\end{proof}
+
+\begin{proposition}[Comparison]\label{prop:compare}
+Let $\cD$ be a set of triples $(S,a,b)$, where $S\subseteq\iota$ and $a,b$ are
+weights on $\Omega$, such that for every $(S,a,b)\in\cD$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $a$ is homogeneous on $S$;
+\item $a\below{X_i}b$ for every $i\in S$;
+\item $(S\setminus\{i\},\,a^{i,t},\,b^{i,t})\in\cD$ for every $i\in S$ and
+$t\in\{0,1\}$.
+\end{enumerate}
+Then $a\below{f}b$ for every $(S,a,b)\in\cD$ and every $f\colon\Omega\to\R$ which
+is $S$-monotone from $a$ to $b$.
+\end{proposition}
+
+\begin{proof}
+By induction on $|S|$. Let $(S,a,b)\in\cD$ and let $f$ be $S$-monotone from $a$ to
+$b$.
+
+\emph{Case A: $|a^{i,1}|=0$ for all $i\in S$.} Then $X_i(\omega)=0$ for all
+$\omega\in\supp a$ and $i\in S$, so $X_i(\omega)\le X_i(\omega')$ for all
+$\omega\in\supp a$, $\omega'\in\supp b$ and $i\in S$. By monotonicity,
+$f(\omega)\le f(\omega')$ for all such $\omega,\omega'$, and therefore
+\[
+  |b|\cdot a[f]=\sum_{\omega,\omega'}a(\omega)\,b(\omega')\,f(\omega)
+  \le\sum_{\omega,\omega'}a(\omega)\,b(\omega')\,f(\omega')=|a|\cdot b[f].
+\]
+
+\emph{Case B: $|a^{i,1}|>0$ for some $i\in S$.} By (i) and
+Lemma~\ref{lem:pivot} there is $i\in S$ with $|a^{i,1}|>0$ and
+$a^{i,0}\below{f}a^{i,1}$. For $t\in\{0,1\}$ we have
+$(S\setminus\{i\},a^{i,t},b^{i,t})\in\cD$ by (iii), and $f$ is
+$(S\setminus\{i\})$-monotone from $a^{i,t}$ to $b^{i,t}$ by \ref{M3}; so
+$a^{i,t}\below{f}b^{i,t}$ by the induction hypothesis. Together with (ii), the
+hypotheses of Lemma~\ref{lem:mixing} hold, and $a\below{f}b$.
+\end{proof}
+
+The next identity is the law of total covariance for the partition
+$\{X_i=0\}\cup\{X_i=1\}$.
+
+\begin{lemma}\label{lem:total-cov}
+Let $a$ be a weight, $i\in\iota$, and $f,g\colon\Omega\to\R$. Write
+$a_0=|a^{i,0}|$ and $a_1=|a^{i,1}|$. Then
+\[
+  a_0\,a_1\,C_a(f,g)=|a|\,a_1\,C_{a^{i,0}}(f,g)+|a|\,a_0\,C_{a^{i,1}}(f,g)
+  +D^a_i(f)\,D^a_i(g).
+\]
+\end{lemma}
+
+\begin{proof}
+For $t\in\{0,1\}$ put $x_t=a^{i,t}[f]$, $y_t=a^{i,t}[g]$ and $z_t=a^{i,t}[fg]$.
+Then $C_a(f,g)=(a_0+a_1)(z_0+z_1)-(x_0+x_1)(y_0+y_1)$,
+$C_{a^{i,t}}(f,g)=a_tz_t-x_ty_t$, $D^a_i(f)=a_0x_1-a_1x_0$ and
+$D^a_i(g)=a_0y_1-a_1y_0$. Both sides of the identity are equal to
+\[
+  a_0a_1(a_0+a_1)(z_0+z_1)-a_0a_1(x_0+x_1)(y_0+y_1);
+\]
+for the right side this uses the identity
+\[
+  (a_0+a_1)(a_1x_0y_0+a_0x_1y_1)-(a_0x_1-a_1x_0)(a_0y_1-a_1y_0)
+  =a_0a_1(x_0+x_1)(y_0+y_1). \qedhere
+\]
+\end{proof}
+
+We now come to the main result of this section. Let $\gamma\colon\iota\to\kappa$
+be a map to a finite set; we think of $\gamma^{-1}(c)$, $c\in\kappa$, as
+\emph{blocks} of bits.
+
+\begin{proposition}[Negative association for blocks]\label{prop:grouped}
+Let $\cC$ be a set of pairs $(S,a)$, where $S\subseteq\iota$ and $a$ is a weight
+on $\Omega$, such that for every $(S,a)\in\cC$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $a$ is homogeneous on $S$;
+\item $(S\setminus\{i\},\,a^{i,t})\in\cC$ for every $i\in S$ and $t\in\{0,1\}$;
+\item if $i\in S$, $L\subseteq S$ and $\gamma(j)\ne\gamma(i)$ for all $j\in L$,
+then $a^{i,1}\below{f}a^{i,0}$ for every $f\colon\Omega\to\R$ which is
+$L$-monotone on $a$.
+\end{enumerate}
+Let $(S,a)\in\cC$, and let $I,J\subseteq S$ satisfy $\gamma(I)\cap\gamma(J)=\emptyset$.
+Then $C_a(f,g)\le0$ for all $f,g\colon\Omega\to\R$ such that $f$ is $I$-monotone
+on $a$ and $g$ is $J$-monotone on $a$.
+\end{proposition}
+
+\begin{proof}
+By induction on $|S|$. Let $(S,a)$, $I$, $J$, $f$, $g$ be as in the statement.
+
+\emph{Case A: $|a^{i,1}|=0$ for all $i\in S$.} Then $X_i=0$ on $\supp a$ for all
+$i\in I$. So for $\omega,\omega'\in\supp a$ we have both $f(\omega)\le f(\omega')$
+and $f(\omega')\le f(\omega)$, because $f$ is $I$-monotone on $a$. Thus $f$ is
+equal to a constant $c$ on $\supp a$, and
+$C_a(f,g)=|a|\cdot c\,a[g]-c\,|a|\cdot a[g]=0$.
+
+\emph{Case B: $|a^{i,1}|>0$ for some $i\in S$.} By (i) and
+Lemma~\ref{lem:pivot}, applied to $f$, there is $i\in S$ such that $|a^{i,1}|>0$
+and $a^{i,0}\below{f}a^{i,1}$, that is, $D^a_i(f)\ge0$ by
+\eqref{eq:influence-sign}. For $t\in\{0,1\}$, the pair
+$(S\setminus\{i\},a^{i,t})$ is in $\cC$ by (ii); the sets $I\setminus\{i\}$ and
+$J\setminus\{i\}$ are contained in $S\setminus\{i\}$ and have disjoint images
+under $\gamma$; and $f$ is $(I\setminus\{i\})$-monotone and $g$ is
+$(J\setminus\{i\})$-monotone on $a^{i,t}$, by \ref{M3} if $i$ belongs to the set
+in question and by \ref{M2} otherwise. By the induction hypothesis,
+\[
+  C_{a^{i,0}}(f,g)\le0\qquad\text{and}\qquad C_{a^{i,1}}(f,g)\le0 .
+\]
+If $|a^{i,0}|=0$, then $a=a^{i,1}$ and we are done. Otherwise, by
+Lemma~\ref{lem:total-cov} it remains to show that $D^a_i(f)\,D^a_i(g)\le0$.
+
+If $\gamma(i)\in\gamma(I)$, then $\gamma(i)\notin\gamma(J)$. By (iii) with $L=J$,
+$a^{i,1}\below{g}a^{i,0}$, that is, $D^a_i(g)\le0$; since $D^a_i(f)\ge0$, the
+product is nonpositive.
+
+If $\gamma(i)\notin\gamma(I)$, then (iii) with $L=I$ gives $D^a_i(f)\le0$. Hence
+$D^a_i(f)=0$ and the product is zero.
+\end{proof}
+
+When every block is a single bit, hypothesis (iii) follows from pairwise negative
+correlation, and we recover the theorem of Feder and Mihail in the form given
+by Borcea, Br\"and\'en and Liggett \cite[Theorem~4.8]{BBL09}. For distinct bits
+$i,j$ and a weight $a$, a direct computation from \eqref{eq:below} and
+\eqref{eq:C} shows
+\begin{equation}\label{eq:pair-nc}
+  a^{i,1}\below{X_j}a^{i,0}\quad\Longleftrightarrow\quad C_a(X_i,X_j)\le0 .
+\end{equation}
+Indeed, with $a_{st}=a(X_i=s,\,X_j=t)$, both statements read
+$a_{00}\,a_{11}\le a_{10}\,a_{01}$.
+
+\begin{corollary}[Feder--Mihail]\label{cor:FM}
+Let $\cC$ be a set of pairs $(S,a)$ as above, such that for every $(S,a)\in\cC$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $a$ is homogeneous on $S$;
+\item $(S\setminus\{i\},\,a^{i,t})\in\cC$ for every $i\in S$ and $t\in\{0,1\}$;
+\item[\textup{(iii$'$)}] $C_a(X_i,X_j)\le0$ for all distinct $i,j\in S$.
+\end{enumerate}
+Then for every $(S,a)\in\cC$, all disjoint $I,J\subseteq S$, and all $f,g$ such
+that $f$ is $I$-monotone on $a$ and $g$ is $J$-monotone on $a$, we have
+$C_a(f,g)\le0$.
+\end{corollary}
+
+\begin{proof}
+We verify hypothesis (iii) of Proposition~\ref{prop:grouped} for $\gamma$ the
+identity map of $\iota$. Let
+\[
+  \cD=\bigl\{(T,\,q^{i,1},\,q^{i,0})\ :\ i\in\iota\setminus T,\ (T\cup\{i\},q)\in\cC\bigr\}.
+\]
+We check the hypotheses of Proposition~\ref{prop:compare}. Let
+$(T,q^{i,1},q^{i,0})\in\cD$. (i) $(T,q^{i,1})\in\cC$ by (ii), so $q^{i,1}$ is
+homogeneous on $T$. (ii) For $j\in T$, $q^{i,1}\below{X_j}q^{i,0}$ by (iii$'$)
+for $(T\cup\{i\},q)$ and \eqref{eq:pair-nc}. (iii) For $j\in T$ and
+$t\in\{0,1\}$, the triple
+$\bigl(T\setminus\{j\},(q^{i,1})^{j,t},(q^{i,0})^{j,t}\bigr)$ equals
+$\bigl(T\setminus\{j\},(q^{j,t})^{i,1},(q^{j,t})^{i,0}\bigr)$, which lies in $\cD$
+because $\bigl((T\setminus\{j\})\cup\{i\},\,q^{j,t}\bigr)\in\cC$ by (ii).
+
+Now let $(S,a)\in\cC$, $i\in S$, $L\subseteq S\setminus\{i\}$, and let $f$ be
+$L$-monotone on $a$. Then $(S\setminus\{i\},a^{i,1},a^{i,0})\in\cD$, and $f$ is
+$(S\setminus\{i\})$-monotone from $a^{i,1}$ to $a^{i,0}$ by \ref{M2}.
+Proposition~\ref{prop:compare} gives $a^{i,1}\below{f}a^{i,0}$, which is (iii).
+\end{proof}
+
+\section{Threshold indicators: proof of Theorems~\ref{thm:tilted} and~\ref{thm:monotone}}
+\label{sec:thresholds}
+
+We return to the urn model of Section~\ref{sec:model}, with $\Omega=[n]^{[m]}$.
+Let
+\[
+  \iota=[n]\times\{0,1,\dots,m-1\},\qquad
+  X_{(j,t)}(\sigma)=\one\{B_j(\sigma)>t\},\qquad\gamma(j,t)=j .
+\]
+Thus the block of urn $j$ consists of its $m$ threshold indicators. We record
+three facts.
+\begin{enumerate}[label=\textup{(T\arabic*)}]
+\item\label{T1} Since $0\le B_j\le m$, we have $\sum_{t=0}^{m-1}X_{(j,t)}=B_j$ for
+each $j$. Hence $\sum_{i\in\iota}X_i=m$, and for each urn $u$, the sum of $X_i$
+over the set
+\[
+  O_u=\{(j,t)\in\iota:j\ne u\}
+\]
+equals $m-B_u$.
+\item\label{T2} If $w$ is a tilt, $i=(j,t)\in\iota$ and $s\in\{0,1\}$, then
+$(\mu_w)^{i,s}=\mu_{w'}$ for a tilt $w'$. This is
+\eqref{eq:interval-restriction}, with the interval $\{k:k>t\}$ if $s=1$ and
+$\{k:k\le t\}$ if $s=0$.
+\item\label{T3} Let $f\colon\Z^n\to\R$ be nondecreasing and depend only on
+$I\subseteq[n]$, and let $I'=I\times\{0,\dots,m-1\}$. If $\sigma,\tau\in\Omega$
+satisfy $X_i(\sigma)\le X_i(\tau)$ for all $i\in I'$, then
+$B_j(\sigma)\le B_j(\tau)$ for all $j\in I$ by \ref{T1}, and so
+$f(B(\sigma))\le f(B(\tau))$ by Lemma~\ref{lem:local-monotone}. In particular
+$f\circ B$ is $I'$-monotone from $a$ to $b$ for any weights $a,b$ on $\Omega$.
+\end{enumerate}
+
+\begin{proposition}\label{prop:slices}
+Let $w$ be a tilt, $u\in[n]$, and $0\le l\le k\le m$. Let
+$a=\mu_w|_{\{B_u=k\}}$ and $b=\mu_w|_{\{B_u=l\}}$. Then $a\below{f}b$ for every
+$f\colon\Omega\to\R$ which is $O_u$-monotone from $a$ to $b$.
+\end{proposition}
+
+\begin{proof}
+Let $\cD$ be the set of all triples
+\[
+  \bigl(T,\ \mu_q|_{\{B_u=k\}},\ \mu_q|_{\{B_u=l\}}\bigr)
+\]
+such that $q$ is a tilt, $T\subseteq O_u$, and $\mu_q|_{\{B_u=k\}}$ is
+homogeneous on $T$. We check the hypotheses of Proposition~\ref{prop:compare}.
+Hypothesis (i) holds by definition. For (ii), let $i=(v,t)\in T$; then $v\ne u$,
+and $\mu_q|_{\{B_u=k\}}\below{X_i}\mu_q|_{\{B_u=l\}}$ is
+Corollary~\ref{cor:threshold-bit} for the tilt $q$. For (iii), let $i\in T$ and
+$s\in\{0,1\}$. Restrictions commute, so by \ref{T2}
+\[
+  \bigl(\mu_q|_{\{B_u=c\}}\bigr)^{i,s}=\bigl((\mu_q)^{i,s}\bigr)\big|_{\{B_u=c\}}
+  =\mu_{q'}|_{\{B_u=c\}}\qquad(c\in\{k,l\})
+\]
+for a tilt $q'$, the same for $c=k$ and $c=l$; and
+$(\mu_q|_{\{B_u=k\}})^{i,s}$ is homogeneous on $T\setminus\{i\}$ by \ref{M1}.
+
+Finally, $(O_u,a,b)\in\cD$: on $\supp a$ we have $\sum_{i\in O_u}X_i=m-k$ by
+\ref{T1}. The claim follows from Proposition~\ref{prop:compare}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:monotone}]
+Let $f$ be nondecreasing and depend only on $[n]\setminus\{u\}$. By \ref{T3},
+$f\circ B$ is $O_u$-monotone from $a$ to $b$ for $a,b$ as in
+Proposition~\ref{prop:slices}. So $a\below{f\circ B}b$, which for $|a|,|b|>0$ is
+the assertion $\EE_w[f(B)\mid B_u=k]\le\EE_w[f(B)\mid B_u=l]$.
+\end{proof}
+
+\begin{proposition}\label{prop:external}
+Let $w$ be a tilt, let $i=(u,t)\in\iota$, and let $f\colon\Omega\to\R$ be
+$O_u$-monotone on $\mu_w$. Then $(\mu_w)^{i,1}\below{f}(\mu_w)^{i,0}$.
+\end{proposition}
+
+\begin{proof}
+We have
+\[
+  (\mu_w)^{i,1}=\sum_{k=t+1}^{m}\mu_w\big|_{\{B_u=k\}},\qquad
+  (\mu_w)^{i,0}=\sum_{l=0}^{t}\mu_w\big|_{\{B_u=l\}} .
+\]
+For $l\le t<k$, the function $f$ is $O_u$-monotone from $\mu_w|_{\{B_u=k\}}$ to
+$\mu_w|_{\{B_u=l\}}$ by \ref{M2}, so
+$\mu_w|_{\{B_u=k\}}\below{f}\mu_w|_{\{B_u=l\}}$ by
+Proposition~\ref{prop:slices}. Now apply Lemma~\ref{lem:mixture}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tilted}(a)]
+Let $\cC$ be the set of all pairs $(S,\mu_q)$ such that $q$ is a tilt,
+$S\subseteq\iota$, and $\mu_q$ is homogeneous on $S$. We check the hypotheses of
+Proposition~\ref{prop:grouped} for the block map $\gamma(j,t)=j$. Hypothesis (i)
+holds by definition, and (ii) holds by \ref{T2} and \ref{M1}. For (iii), let
+$(S,\mu_q)\in\cC$, $i=(u,t)\in S$, and let $L\subseteq S$ be such that
+$\gamma(j)\ne u$ for all $j\in L$; that is, $L\subseteq O_u$. If $f$ is
+$L$-monotone on $\mu_q$, then it is $O_u$-monotone on $\mu_q$ by \ref{M2}, and
+$(\mu_q)^{i,1}\below{f}(\mu_q)^{i,0}$ by Proposition~\ref{prop:external}.
+
+Now let $w$ be a tilt. Then $(\iota,\mu_w)\in\cC$ by \ref{T1}. Let
+$I,J\subseteq[n]$ be disjoint, and let $f,g\colon\Z^n\to\R$ be nondecreasing and
+depend only on $I$ and $J$, respectively. Put $I'=I\times\{0,\dots,m-1\}$ and
+$J'=J\times\{0,\dots,m-1\}$, so that $\gamma(I')\cap\gamma(J')=I\cap J=\emptyset$.
+By \ref{T3}, $f\circ B$ is $I'$-monotone and $g\circ B$ is $J'$-monotone on
+$\mu_w$. Proposition~\ref{prop:grouped} gives $C_{\mu_w}(f\circ B,g\circ B)\le0$.
+Thus $B$ is NA under $\mu_w$.
+\end{proof}
+
+Together with Section~\ref{sec:reduction}, this completes the proof of
+Theorems~\ref{thm:interval} and~\ref{thm:tilted}.
+
+\section{Slots: proof of Theorems~\ref{thm:ulc} and~\ref{thm:slots}}\label{sec:slots}
+
+\subsection{Ultra-log-concavity of the marginals}
+We use the theory of Lorentzian polynomials \cite{BH20}. Let
+$\mathrm{L}^d_n$ denote the set of Lorentzian polynomials of degree $d$ in $n$
+variables; these are homogeneous polynomials with nonnegative coefficients, and
+the zero polynomial is Lorentzian. We need the following facts.
+\begin{enumerate}[label=\textup{(L\arabic*)}]
+\item\label{L1} A homogeneous stable polynomial with nonnegative coefficients is
+Lorentzian \cite[Proposition~2.2]{BH20}. In particular, products of linear forms
+with nonnegative coefficients are Lorentzian.
+\item\label{L2} If $f\in\mathrm{L}^d_n$ and $A$ is an $n\times n'$ matrix with
+nonnegative entries, then $f(Ay)\in\mathrm{L}^d_{n'}$
+\cite[Theorem~2.10]{BH20}.
+\item\label{L3} A bivariate polynomial $\sum_{k=0}^{d}a_k\,x^ky^{d-k}$ with
+nonnegative coefficients is Lorentzian if and only if the sequence
+$a_k/\binom dk$, $0\le k\le d$, is log-concave with no internal zeros
+\cite[Example~2.26]{BH20}.
+\item\label{L4} Products of Lorentzian polynomials are Lorentzian
+\cite[Corollary~2.32 and Theorem~2.30]{BH20}.
+\item\label{L5} Let $\kappa\in\N^n$, let $\R_\kappa[z]$ be the space of
+polynomials in $z_1,\dots,z_n$ of degree at most $\kappa_j$ in $z_j$, and let
+$T\colon\R_\kappa[z]\to\R_\kappa[z]$ be a linear operator which maps every
+monomial to a multiple of itself. If the \emph{symbol}
+\[
+  \operatorname{sym}_T(z,y)=\sum_{0\le\alpha\le\kappa}\binom{\kappa}{\alpha}\,
+  T(z^\alpha)\,y^{\kappa-\alpha},\qquad
+  \binom{\kappa}{\alpha}=\prod_{j}\binom{\kappa_j}{\alpha_j},
+\]
+is a Lorentzian polynomial in the $2n$ variables $(z,y)$, then $T(f)$ is
+Lorentzian for every Lorentzian $f\in\R_\kappa[z]$ \cite[Theorem~3.2]{BH20}.
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ulc}]
+Let $f(z)=\prod_{e\in[m]}\sum_{j\in[n]}p_{ej}z_j=\sum_{\sigma\in\Omega}\pi(\sigma)\,z^{B(\sigma)}$.
+By \ref{L1}, $f\in\mathrm{L}^m_n$, and $f\in\R_\kappa[z]$ for
+$\kappa=(m,\dots,m)$. Let $T$ be the linear operator on $\R_\kappa[z]$ with
+$T(z^\alpha)=\prod_jw_j(\alpha_j)\,z^\alpha$. Its symbol factors as
+\[
+  \operatorname{sym}_T(z,y)=\prod_{j\in[n]}\ \sum_{k=0}^{m}\binom mk\,w_j(k)\,z_j^k\,y_j^{m-k}.
+\]
+Each factor is Lorentzian by \ref{L3}, because $w_j$ is admissible, so the symbol
+is Lorentzian by \ref{L4}. By \ref{L5},
+\[
+  T(f)(z)=\sum_{\sigma\in\Omega}\pi(\sigma)\prod_{j}w_j\bigl(B_j(\sigma)\bigr)\,z^{B(\sigma)}
+  =\sum_{\sigma\in\Omega}\mu_w(\sigma)\,z^{B(\sigma)}
+\]
+is Lorentzian. Substituting $z_u=x$ and $z_j=y$ for $j\ne u$ is a substitution as
+in \ref{L2}, so
+\[
+  \sum_{\sigma\in\Omega}\mu_w(\sigma)\,x^{B_u(\sigma)}y^{m-B_u(\sigma)}
+  =\sum_{k=0}^{m}\mu_w(B_u=k)\,x^ky^{m-k}
+\]
+is Lorentzian (if $n=1$ this polynomial is $\mu_w(B_1=m)\,x^m$, and the conclusion
+is trivial). By \ref{L3}, the sequence $q(k)=\mu_w(B_u=k)/\binom mk$,
+$0\le k\le m$, is log-concave with no internal zeros, and it remains so when
+extended by zero.
+\end{proof}
+
+\subsection{The slot measure}
+Let $\cY=\{0,1\}^{[n]\times[m]}$. For $y\in\cY$ and $j\in[n]$ write
+$y_j=(y_{j,t})_{t\in[m]}$ and $|y_j|=\sum_ty_{j,t}$, and let
+$|y|=(|y_1|,\dots,|y_n|)$. The bits on $\cY$ are the coordinate functions
+$Y_i(y)=y_i$, $i\in[n]\times[m]$. For a tilt $w$ define the weight $\nu_w$ on
+$\cY$ by
+\begin{equation}\label{eq:nu}
+  \nu_w(y)=\mu_w\bigl(B=|y|\bigr)\Big/\prod_{j\in[n]}\binom{m}{|y_j|}.
+\end{equation}
+Since there are $\prod_j\binom{m}{k_j}$ elements $y\in\cY$ with $|y|=k$, we have
+$\nu_w(|y|=k)=\mu_w(B=k)$ for all $k\in\N^n$, and hence
+\begin{equation}\label{eq:nu-mu}
+  \nu_w\bigl[F(|y|)\bigr]=\mu_w\bigl[F(B)\bigr]\qquad\text{for all } F\colon\Z^n\to\R .
+\end{equation}
+When $|\mu_w|>0$, the probability measure $\nu_w/|\nu_w|$ is the law of the slot
+indicators $(Y_{j,t})$ described before Theorem~\ref{thm:slots}. As
+$\mu_w(B=k)=0$ unless $\sum_jk_j=m$, the weight $\nu_w$ is homogeneous on
+$[n]\times[m]$.
+
+A \emph{pinning} is a pair $(A,\eta)$ with $A\subseteq[n]\times[m]$ and
+$\eta\in\{0,1\}^A$. We write
+\[
+  \nu_w^\eta=\nu_w\big|_{\{y\,:\,y_i=\eta_i \text{ for all } i\in A\}},
+\]
+and for each urn $j$ we let
+\[
+  a_j=\#\{t:(j,t)\in A,\ \eta_{j,t}=1\},\qquad
+  d_j=\#\{t:(j,t)\in A,\ \eta_{j,t}=0\},\qquad F_j=m-a_j-d_j
+\]
+be the numbers of slots of urn $j$ pinned to $1$, pinned to $0$, and free. For
+integers $x\ge0$ and $r\ge0$ let $\ff xr=x(x-1)\cdots(x-r+1)$, with $\ff x0=1$;
+note that $\ff xr=0$ if $x<r$.
+
+\begin{lemma}[Pinning is tilting]\label{lem:pin-tilt}
+Let $w$ be a tilt and $(A,\eta)$ a pinning. Define
+\[
+  w^\eta_j(s)=w_j(s)\,\prod_{c=0}^{a_j-1}\max(s-c,0)\,\prod_{c=0}^{d_j-1}\max(m-c-s,0)
+  \qquad(s\in\N).
+\]
+Then $w^\eta$ is a tilt, $w^\eta_j(s)=w_j(s)\,\ff{s}{a_j}\,\ff{m-s}{d_j}$ for
+$0\le s\le m$, and for every $y\in\cY$ with $y_i=\eta_i$ for all $i\in A$,
+\begin{equation}\label{eq:pin-tilt}
+  \nu_w(y)=\kappa_\eta\cdot\mu_{w^\eta}\bigl(B=|y|\bigr)\Big/\prod_{j\in[n]}\binom{F_j}{|y_j|-a_j},
+  \qquad \kappa_\eta=\prod_{j\in[n]}\frac{F_j!}{m!}>0 .
+\end{equation}
+Consequently, for every $k\in\N^n$,
+\begin{equation}\label{eq:pin-counts}
+  \nu^\eta_w\bigl(|y|=k\bigr)=\kappa_\eta\cdot\mu_{w^\eta}(B=k).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$w^\eta_j$ is admissible by Lemma~\ref{lem:closure}(a),(d), and the formula for
+$0\le s\le m$ is clear. Let $y$ agree with $\eta$ on $A$, and put $s=|y_j|$ and
+$c=s-a_j$, the number of free slots of urn $j$ on which $y$ is $1$; thus
+$0\le c\le F_j$ and $(m-s)-(F_j-c)=d_j$. Then
+\[
+  \binom ms^{-1}=\frac{s!\,(m-s)!}{m!}
+  =\frac{F_j!}{m!}\cdot\frac{s!}{c!}\cdot\frac{(m-s)!}{(F_j-c)!}\cdot\frac{c!\,(F_j-c)!}{F_j!}
+  =\frac{F_j!}{m!}\,\ff{s}{a_j}\,\ff{m-s}{d_j}\,\binom{F_j}{c}^{-1}.
+\]
+Taking the product over $j$ and using
+$\mu_{w^\eta}(B=k)=\mu_w(B=k)\prod_j\ff{k_j}{a_j}\ff{m-k_j}{d_j}$, which follows
+from \eqref{eq:tilt-product}, we obtain \eqref{eq:pin-tilt}.
+
+For \eqref{eq:pin-counts}: if $a_j\le k_j\le a_j+F_j$ for all $j$, there are
+$\prod_j\binom{F_j}{k_j-a_j}$ elements $y$ with $|y|=k$ which agree with $\eta$ on
+$A$, and \eqref{eq:pin-tilt} gives the claim. Otherwise there is no such $y$, and
+$\mu_{w^\eta}(B=k)=0$ because $\ff{k_j}{a_j}=0$ if $k_j<a_j$ and
+$\ff{m-k_j}{d_j}=0$ if $k_j>m-d_j=a_j+F_j$.
+\end{proof}
+
+In probabilistic terms: after pinning, the occupancy vector is distributed
+according to the tilted model $\mu_{w^\eta}$, and given the occupancies, the set
+of free slots of urn $j$ carrying a $1$ is a uniformly random subset of size
+$B_j-a_j$ of the $F_j$ free slots, independently over $j$. Indeed, by
+\eqref{eq:pin-tilt}, $\nu^\eta_w(y)$ depends on $y$ only through $|y|$.
+
+\begin{lemma}[Slots in different urns]\label{lem:cross}
+Let $w$ be a tilt, $(A,\eta)$ a pinning, and $i=(u,s)$, $i'=(v,t)$ slots not in
+$A$ with $u\ne v$. Then $C_{\nu^\eta_w}(Y_i,Y_{i'})\le0$.
+\end{lemma}
+
+\begin{proof}
+Fix $k\in\N^n$ with $a_j\le k_j\le a_j+F_j$ for all $j$. Among the
+$\prod_j\binom{F_j}{k_j-a_j}$ elements $y$ with $|y|=k$ which agree with $\eta$ on
+$A$, the proportion with $y_i=1$ is $(k_u-a_u)/F_u$, and the proportion with
+$y_i=y_{i'}=1$ is $(k_u-a_u)(k_v-a_v)/(F_uF_v)$, since the configurations of the
+free slots of distinct urns are chosen independently. All these $y$ have the same
+weight, so by \eqref{eq:pin-counts}
+\begin{gather*}
+  |\nu^\eta_w|=\kappa_\eta\,|\mu_{w^\eta}|,\qquad
+  \nu^\eta_w[Y_i]=\frac{\kappa_\eta}{F_u}\,\mu_{w^\eta}[B_u-a_u],\qquad
+  \nu^\eta_w[Y_{i'}]=\frac{\kappa_\eta}{F_v}\,\mu_{w^\eta}[B_v-a_v],\\
+  \nu^\eta_w[Y_iY_{i'}]=\frac{\kappa_\eta}{F_uF_v}\,\mu_{w^\eta}\bigl[(B_u-a_u)(B_v-a_v)\bigr].
+\end{gather*}
+Therefore
+\[
+  C_{\nu^\eta_w}(Y_i,Y_{i'})=\frac{\kappa_\eta^2}{F_uF_v}\,C_{\mu_{w^\eta}}(B_u-a_u,\,B_v-a_v)
+  =\frac{\kappa_\eta^2}{F_uF_v}\,C_{\mu_{w^\eta}}(B_u,B_v)\le0
+\]
+by Corollary~\ref{cor:cov-counts} for the tilt $w^\eta$.
+\end{proof}
+
+\begin{lemma}[Slots in the same urn]\label{lem:same}
+Let $w$ be a tilt, $(A,\eta)$ a pinning, and $i=(u,s)$, $i'=(u,t)$ distinct slots
+of the same urn $u$, not in $A$. Then $C_{\nu^\eta_w}(Y_i,Y_{i'})\le0$.
+\end{lemma}
+
+\begin{proof}
+Let $A'=\{(j,t')\in A:j\ne u\}$ and $\eta'=\eta|_{A'}$; this is a pinning with no
+pinned slots in urn $u$. Apply Lemma~\ref{lem:pin-tilt} to $(A',\eta')$: the tilt
+$w'=w^{\eta'}$ satisfies $w'_u=w_u$, and by \eqref{eq:pin-tilt}, for $y$ agreeing
+with $\eta'$ on $A'$, the weight $\nu_w(y)$ equals $\kappa_{\eta'}\,\mu_{w'}(B=|y|)$
+divided by $\binom{m}{|y_u|}\prod_{j\ne u}\binom{F_j}{|y_j|-a_j}$. (For $j\ne u$ the numbers $a_j$, $d_j$, $F_j$ are the same for $(A',\eta')$ as
+for $(A,\eta)$.) Fix $\zeta\in\{0,1\}^{[m]}$ and sum over all such $y$ with
+$y_u=\zeta$. For given values $k_j$ of $|y_j|$, $j\ne u$, with
+$a_j\le k_j\le a_j+F_j$ for all $j\ne u$, there are
+$\prod_{j\ne u}\binom{F_j}{k_j-a_j}$ such $y$; for other values of
+$(k_j)_{j\ne u}$ there are none, and then also $\mu_{w'}(B=k)=0$ for
+$k=(|\zeta|,(k_j)_{j\ne u})$, as in the proof of Lemma~\ref{lem:pin-tilt}. Hence
+\begin{equation}\label{eq:urn-config}
+  \nu^{\eta'}_w(y_u=\zeta)=\kappa_{\eta'}\cdot\frac{\mu_{w'}(B_u=|\zeta|)}{\binom{m}{|\zeta|}}
+  =\kappa_{\eta'}\,q(|\zeta|),
+\end{equation}
+where $q(k)=\mu_{w'}(B_u=k)/\binom mk$ for $0\le k\le m$ and $q(k)=0$ for $k>m$.
+By Theorem~\ref{thm:ulc}, $q$ is admissible, and so is the shifted sequence
+$r(c)=q(a_u+c)$, by Lemma~\ref{lem:closure}(b).
+
+Let $F=F_u\ge2$ and $K=F-2$. For $\theta,\theta'\in\{0,1\}$, the event
+$\{Y_i=\theta,\,Y_{i'}=\theta'\}$ under $\nu^\eta_w$ is the union of the events
+$\{y_u=\zeta\}$ under $\nu^{\eta'}_w$, over those $\zeta$ which agree with $\eta$
+on the $a_u+d_u$ pinned slots of urn $u$ and have $\zeta_s=\theta$,
+$\zeta_t=\theta'$. Such a $\zeta$ is determined by its restriction to the
+remaining $K$ free slots; if this restriction has $c$ ones, then
+$|\zeta|=a_u+\theta+\theta'+c$. By \eqref{eq:urn-config},
+\[
+  \nu^\eta_w\bigl(Y_i=\theta,\,Y_{i'}=\theta'\bigr)
+  =\kappa_{\eta'}\sum_{c=0}^{K}\binom Kc\,r(\theta+\theta'+c)
+  =\kappa_{\eta'}\,\bigl(S^Kr\bigr)(\theta+\theta'),
+\]
+where $S$ is the operator of Lemma~\ref{lem:closure}(e); the identity
+$(S^Kr)(x)=\sum_c\binom Kc\,r(x+c)$ follows by induction on $K$. Let
+$A_x=(S^Kr)(x)$. By Lemma~\ref{lem:closure}(e), applied $K$ times, $S^Kr$ is
+admissible, so $A_0A_2\le A_1^2$. Finally, with
+$a_{\theta\theta'}=\nu^\eta_w(Y_i=\theta,Y_{i'}=\theta')$,
+\[
+  C_{\nu^\eta_w}(Y_i,Y_{i'})=a_{00}\,a_{11}-a_{10}\,a_{01}
+  =\kappa_{\eta'}^2\,\bigl(A_0A_2-A_1^2\bigr)\le0 . \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:slots}]
+Let $\iota=[n]\times[m]$ and let $\cC$ be the set of all pairs $(S,\nu^\eta_w)$
+where $w$ is a tilt, $S\subseteq\iota$, and $(\iota\setminus S,\eta)$ is a
+pinning. We check the hypotheses of Corollary~\ref{cor:FM}. (i) On
+$\supp\nu^\eta_w$ we have $\sum_{i\in\iota}Y_i=m$ and $Y_i=\eta_i$ for
+$i\notin S$, so $\sum_{i\in S}Y_i$ is constant. (ii) Pinning a further slot
+$i\in S$ to $t$ gives $(S\setminus\{i\},\nu^{\eta'}_w)$, where $\eta'$ extends
+$\eta$ by $\eta'_i=t$. (iii$'$) is Lemma~\ref{lem:cross} for slots in different
+urns and Lemma~\ref{lem:same} for slots in the same urn.
+
+Let $(S,\nu^\eta_w)\in\cC$, let $I,J\subseteq S$ be disjoint, and let
+$f,g\colon\Z^{\iota}\to\R$ be nondecreasing and depend only on $I$ and $J$,
+respectively. Then $f$ is $I$-monotone and $g$ is $J$-monotone on any weight, by
+Lemma~\ref{lem:local-monotone} (with $\iota$ in place of $[n]$), and Corollary~\ref{cor:FM} gives
+$C_{\nu^\eta_w}(f,g)\le0$. If $I$ or $J$ meets $\iota\setminus S$, the same
+conclusion holds, because the pinned coordinates are constant on
+$\supp\nu^\eta_w$: replace $f$ by the function $y\mapsto f(\tilde y)$, where
+$\tilde y_i=\eta_i$ for $i\notin S$ and $\tilde y_i=y_i$ otherwise, which agrees
+with $f$ on the support, is nondecreasing, and depends only on $I\cap S$; and
+similarly for $g$. Hence $Y$ is NA under $\nu^\eta_w$ for every pinning, that is,
+$Y$ is CNA under $\nu_w$.
+\end{proof}
+
+\begin{proof}[Second proof of Theorem~\ref{thm:tilted}(a)]
+Let $I,J\subseteq[n]$ be disjoint and let $f,g\colon\Z^n\to\R$ be nondecreasing
+and depend only on $I$ and $J$. The functions $y\mapsto f(|y|)$ and
+$y\mapsto g(|y|)$ on $\cY$ are nondecreasing and depend only on
+$I\times[m]$ and $J\times[m]$, which are disjoint. By Theorem~\ref{thm:slots}
+(with the empty pinning) and \eqref{eq:nu-mu},
+\[
+  C_{\mu_w}\bigl(f(B),g(B)\bigr)=C_{\nu_w}\bigl(f(|y|),g(|y|)\bigr)\le0 . \qedhere
+\]
+\end{proof}
+
+\section{Examples and remarks}\label{sec:remarks}
+
+\begin{example}[Intervals are needed]\label{ex:noninterval}
+Let $m=2$ and $n=3$, with both balls uniform on the three urns, and condition on
+the event $\{B_1\in\{0,2\}\}$, which is not an interval condition. Equivalently,
+take $w_1=(1,0,1,0,\dots)$, which has an internal zero, and $w_2=w_3\equiv1$. Of
+the nine equally likely assignments, five satisfy the condition: one has
+$B=(2,0,0)$, and the others have $(B_2,B_3)$ equal to $(2,0)$, $(1,1)$, $(1,1)$,
+$(0,2)$. Given the condition,
+\[
+  \PP(B_2\ge1,\ B_3\ge1)=\tfrac25>\tfrac9{25}=\PP(B_2\ge1)\,\PP(B_3\ge1),
+\]
+so $B$ is not NA. Thus Theorem~\ref{thm:tilted} fails for weights with internal
+zeros, and Theorem~\ref{thm:interval} does not extend to conditioning on
+arbitrary sets of counts.
+\end{example}
+
+\begin{example}[Conditioning on sums over several urns]
+Let $m=2$ and $n=4$; ball~$1$ is uniform on urns $\{1,3\}$ and ball~$2$ is uniform
+on urns $\{2,4\}$. Conditionally on $\{B_1+B_2=1\}$, exactly one of the two balls
+is in its lower urn, so $B_1=B_4$ and $\Cov(B_1,B_4)=1/4>0$. Thus the results of
+this paper do not extend to conditioning on the total occupancy of a set of urns
+when the balls are not identically distributed.
+\end{example}
+
+\begin{remark}[On the two proofs]
+The proof in Section~\ref{sec:thresholds} uses only Theorem~\ref{thm:rr2}, and
+therefore applies to any class of weights on $[n]^{[m]}$ which is closed under
+restricting one occupancy to an interval and all of whose members satisfy the
+conclusion of Theorem~\ref{thm:rr2}. The proof in Section~\ref{sec:slots} needs
+Theorem~\ref{thm:ulc} in addition, but yields the stronger
+Theorem~\ref{thm:slots}. Neither argument uses the independence of the balls
+beyond its role in Theorems~\ref{thm:rr2} and~\ref{thm:ulc}.
+\end{remark}
+
+\begin{remark}[External fields]
+For $\theta\in(0,\infty)^n$ the sequences $w_j(k)=\theta_j^k$ are admissible.
+Hence all the results above hold for the occupancies after an arbitrary external
+field is applied to the counts, and, by Lemma~\ref{lem:closure}(a), in
+combination with any other admissible tilt.
+\end{remark}
+
+\section{The formalization}\label{sec:formal}
+
+The results of this paper have been formalized in Lean~4 \cite{Lean4} using
+Mathlib \cite{Mathlib}. The development is part of the public repository
+\begin{center}
+\url{https://github.com/aviadr1/game-theory-lean}
+\end{center}
+The statements and their proofs are in the directory \lean{tools/mathlib}, and
+the supporting theory is in \lean{docs/research/IntervalUrns}. The script
+\lean{tools/mathlib/verify.py} rebuilds the development, replays every
+declaration in the Lean kernel, and checks that no axioms are used beyond the
+three standard axioms of Lean's logic, namely \lean{propext},
+\lean{Classical.choice} and \lean{Quot.sound}.
+
+The formal statement of Theorem~\ref{thm:tilted}(a) is
+\begin{center}
+\lean{MathlibProblems.CompetingUrns.TiltedCountNA.statement}.
+\end{center}
+It quantifies over all $m$, $n$, all nonnegative real matrices $p$, and all
+families of nonnegative sequences satisfying \eqref{eq:ordered} (called
+\lean{Ordered} there), and asserts $C_{\mu_w}(f\circ B,g\circ B)\le0$ in the
+cross-multiplied form \eqref{eq:C}. The formal statement of
+Theorem~\ref{thm:tilted}(b) is
+\begin{center}
+\lean{MathlibProblems.CompetingUrns.IntervalReportsCNA.statement},
+\end{center}
+and its specialization to $w\equiv1$, which is Theorem~\ref{thm:interval}, is
+\lean{IntervalUrns.chan_interval_reports}. Table~\ref{tab:lean} lists the formal
+counterparts of the other statements.
+
+\begin{table}[ht]
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+In this paper & In the formalization\\
+\midrule
+Lemma~\ref{lem:closure}(e), (b) & \lean{ordered_delete}, \lean{ordered_shift}\\
+Section~\ref{sec:reduction} & \lean{IntervalReportsFromTiltedCounts.proof}\\
+Lemma~\ref{lem:KN} & \lean{StarContraction.graph_comparison}, \lean{orientation_bound}\\
+Lemma~\ref{lem:layers} & \lean{centered_product}, \lean{weighted_count_comparison}\\
+Theorem~\ref{thm:rr2}, Steps 1--2 & \lean{OrientationComparison.proof}\\
+Theorem~\ref{thm:rr2} & \lean{count_minors_of_orientation_bounds}\\
+Corollary~\ref{cor:threshold-bit} & \lean{pair_of_minors}\\
+Corollary~\ref{cor:cov-counts} & \lean{CovarianceFromMinors.proof}\\
+Lemma~\ref{lem:pivot} & \lean{FederMihail.find_pivot}\\
+Lemma~\ref{lem:mixing} & \lean{FederMihail.mix_below}\\
+Proposition~\ref{prop:compare} & \lean{FederMihail.compare_family}\\
+Proposition~\ref{prop:grouped} & \lean{FederMihail.grouped_association}\\
+Corollary~\ref{cor:FM} & \lean{FederMihail.homogeneous_CNA}\\
+Proposition~\ref{prop:slices} & \lean{exact_compare}\\
+Theorem~\ref{thm:tilted}(a), first proof & \lean{tilted_NA_of_orientation_bounds}\\
+Theorem~\ref{thm:ulc} & \lean{tilted_marginal_ulc}\\
+Lemma~\ref{lem:pin-tilt} & \lean{pinned_assignment_law}\\
+Lemmas~\ref{lem:cross} and~\ref{lem:same} & \lean{cross_urn_slot_nc}, \lean{same_urn_slot_nc}\\
+Theorem~\ref{thm:slots} & \lean{pinnedSlotNC_of_lorentzian}, \lean{count_NA_of_slot_NC}\\
+Theorem~\ref{thm:tilted}(a), second proof & \lean{tilted_count_NA_via_slots}\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Correspondence with the Lean development.}\label{tab:lean}
+\end{table}
+
+Three differences between the paper and the formalization should be mentioned.
+First, the formalization does not cite \cite{KN12}: it contains a complete proof
+of Lemma~\ref{lem:KN}, following the argument of Kahn and Neiman. Second, the
+theory of Lorentzian polynomials is not available in Mathlib. The formal proof of
+Theorem~\ref{thm:ulc} therefore establishes the required instance directly: it
+starts from the stability of a product of linear forms, uses the Gauss--Lucas
+theorem to pass to derivatives, analyses the signature of the resulting
+quadratic forms under admissible tilts, and removes strict positivity assumptions
+by a limiting argument. Third, the slot measure \eqref{eq:nu} is realized in the
+formalization by choosing, independently of $\sigma$, a uniformly random
+permutation of the slots of each urn, and declaring slot $t$ of urn $j$ to be
+occupied if its image is among the first $B_j$ slots; this gives the same law.
+
+\subsection*{Acknowledgements}
+The arguments in this paper were found and formalized with substantial assistance
+from large language models, and the formal proofs were checked by the Lean
+kernel. The exposition has been written so that it can be verified independently
+of the formalization.
+
+\begin{thebibliography}{BBL09}
+
+\bibitem[BBL09]{BBL09}
+J.~Borcea, P.~Br\"and\'en and T.~M.~Liggett,
+\emph{Negative dependence and the geometry of polynomials},
+J.~Amer.\ Math.\ Soc.\ \textbf{22} (2009), 521--567.
+
+\bibitem[BH20]{BH20}
+P.~Br\"and\'en and J.~Huh,
+\emph{Lorentzian polynomials},
+Ann.\ of Math.\ (2) \textbf{192} (2020), 821--891.
+
+\bibitem[Chan25]{Chan25}
+S.~H.~Chan,
+\emph{Normalized matching property for competing urn models},
+preprint (2025), \href{https://arxiv.org/abs/2509.06273}{arXiv:2509.06273}.
+
+\bibitem[DR98]{DR98}
+D.~Dubhashi and D.~Ranjan,
+\emph{Balls and bins: a study in negative dependence},
+Random Structures Algorithms \textbf{13} (1998), 99--124.
+
+\bibitem[FM92]{FM92}
+T.~Feder and M.~Mihail,
+\emph{Balanced matroids},
+in: Proceedings of the 24th Annual ACM Symposium on Theory of Computing (STOC),
+ACM, 1992, pp.~26--38.
+
+\bibitem[JDP83]{JDP83}
+K.~Joag-Dev and F.~Proschan,
+\emph{Negative association of random variables, with applications},
+Ann.\ Statist.\ \textbf{11} (1983), 286--295.
+
+\bibitem[KN12]{KN12}
+J.~Kahn and M.~Neiman,
+\emph{Conditional negative association for competing urns},
+Random Structures Algorithms \textbf{41} (2012), 262--281.
+
+\bibitem[Lean4]{Lean4}
+L.~de~Moura and S.~Ullrich,
+\emph{The Lean 4 theorem prover and programming language},
+in: Automated Deduction -- CADE 28, Lecture Notes in Comput.\ Sci.\ 12699,
+Springer, 2021, pp.~625--635.
+
+\bibitem[Mathlib]{Mathlib}
+The mathlib Community,
+\emph{The Lean mathematical library},
+in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified
+Programs and Proofs (CPP 2020), ACM, 2020, pp.~367--381.
+
+\bibitem[Pem00]{Pem00}
+R.~Pemantle,
+\emph{Towards a theory of negative dependence},
+J.~Math.\ Phys.\ \textbf{41} (2000), 1371--1390.
+
 \end{thebibliography}
+
 \end{document}
