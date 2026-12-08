@@ -6,6 +6,8 @@ For the public-hand variant with compulsory Coup at ten, see [which hand wins at
 
 Explore the [deck model](../../Games/Coup/Rules.lean) and the [endgame proofs](../../Games/Coup/Endgame.lean).
 
+[Is there a perfect opening hand in three-player Coup?](coup-opening-hands.md) covers honest counterplays, what you learn from a challenge, and research on bluffing.
+
 ## Rules, Symmetries & Exact Court Deck Combinatorics (`Games/Coup/Rules.lean`)
 * **Court Deck:** 5 roles (`Duke`, `Assassin`, `Captain`, `Ambassador`, `Contessa`) × 3 copies = **15 cards** (`deckSize_eq`).
 * **Symmetry group:** $(S_3)^5$ of order $6^5 = \mathbf{7{,}776}$ (`deckCopySymmetryOrder_eq`) from permuting the 3 identical copies of each role, plus seat symmetry $S_n$.
