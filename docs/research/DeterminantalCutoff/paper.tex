@@ -849,8 +849,12 @@ positive semidefinite matrices when $k=2$?
 \end{question}
 
 Lemma~\ref{lem:two} concerns a combination of two matrices. For $k=2$ the Gram
-matrix in question is a combination of four, and we have not found the
-replacement.
+matrix in question is a combination of four. If $B=0$ and $d\ge3$, the term with
+$T=\emptyset$ does not contribute to the four coefficients, and three matrices
+remain. In this case an identity of the required kind exists, and the resulting
+inequality is formalized in the repository of Appendix~\ref{sec:formal} (the
+declaration \lean{det_all_deg_two_cutoffs_rr2}). For $B\ne0$ we have not found
+the replacement.
 
 \subsection{Counts in blocks}
 Theorem~\ref{thm:blocks} came out of a question about counts. Let
@@ -912,8 +916,24 @@ Section~\ref{ss:several}.
 
 \subsection{Beyond determinantal measures}
 Does Theorem~\ref{thm:goldman} hold for every strongly Rayleigh measure in place
-of $\mu$? The proof above uses the matrices behind $f$ and has no evident
-counterpart for a general real stable polynomial. We do not know the answer.
+of $\mu$? The proof above uses the matrices behind $f$ and has no counterpart
+for a general real stable polynomial.
+
+After this note was drafted, formal proofs that the answer is positive were
+added to the repository of Appendix~\ref{sec:formal}. They use a different
+method, and we do not reproduce them. The declaration
+\lean{stronglyRayleigh_lower_cutoff_neg_corr} states the inequality of
+Theorem~\ref{thm:goldman} for every strongly Rayleigh measure whose sets all
+have the same size. The declaration
+\lean{stronglyRayleigh_measure_lower_cutoff_neg_corr} states it for every
+strongly Rayleigh measure such that $\PP(i\notin S,\ j\notin S,\ S\cap
+R=\emptyset)>0$. The second statement gives the general case by a limit: if $g$
+is the generating polynomial of a strongly Rayleigh measure and
+$\varepsilon>0$, then $g(z_1+\varepsilon,\dots,z_m+\varepsilon)$ has nonnegative
+coefficients and is again real stable, the empty set has positive weight in the
+corresponding measure, and this measure tends to the given one as
+$\varepsilon\to0$. We do not know whether this extension of Goldman's theorem is
+in the literature.
 
 \subsection*{Use of AI tools}
 The proofs in this note were found and formalized in Lean, and the text was
@@ -942,7 +962,7 @@ declarations quoted in Section~\ref{sec:final} are in
 declaration in the Lean kernel, and checks that no axioms are used beyond the
 three standard axioms of Lean's logic, namely \lean{propext},
 \lean{Classical.choice} and \lean{Quot.sound}. The names in
-Table~\ref{tab:lean} refer to commit \lean{31bbf7d} of the repository, which
+Table~\ref{tab:lean} refer to commit \lean{b6962c5} of the repository, which
 uses Lean~4.36.0 and the matching release of Mathlib.
 
 \begin{table}[ht]
