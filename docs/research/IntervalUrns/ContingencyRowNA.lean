@@ -624,4 +624,30 @@ theorem fisher_yates_row_reports {R n : ℕ} (m : Fin R → ℕ) (h : Fin n → 
   fisher_yates_row_reports_tilted m h c hc r₀ (fun _ _ => 1) (fun _ _ => zero_le_one)
     (fun _ => ordered_const 1) b hb C I J v hIJ f g hf hg
 
+/-- **Interval reports of a column.** For nondecreasing maps `b r`, the reports
+`b r (X r j₀)` of the entries of a column of a weighted Fisher–Yates contingency table are
+conditionally negatively associated: for every set `C` of rows and all values `v`, on the event
+that `b r (X r j₀) = v r` for all `r ∈ C`, nondecreasing functions of disjoint sets of reports
+are negatively correlated. The conditioning event is the product of indicators in the weight. -/
+theorem fisher_yates_col_reports {R n : ℕ} (m : Fin R → ℕ) (h : Fin n → ℕ)
+    (c : Fin R → Fin n → ℝ) (hc : ∀ r j, 0 ≤ c r j) (j₀ : Fin n)
+    (b : Fin R → ℕ → ℕ) (hb : ∀ r, Monotone (b r))
+    (C I J : Finset (Fin R)) (v : Counts R) (hIJ : Disjoint I J)
+    (f g : Counts R → ℝ) (hf : localTest I f) (hg : localTest J g) :
+    (∑ X ∈ validTables m h,
+        fyWeight c X * ∏ r, (if r ∈ C then (if b r (X r j₀) = v r then (1 : ℝ) else 0) else 1)) *
+      (∑ X ∈ validTables m h,
+        fyWeight c X * (∏ r, (if r ∈ C then (if b r (X r j₀) = v r then (1 : ℝ) else 0) else 1)) *
+          (f (report b (fun r => X r j₀)) * g (report b (fun r => X r j₀)))) ≤
+    (∑ X ∈ validTables m h,
+        fyWeight c X * (∏ r, (if r ∈ C then (if b r (X r j₀) = v r then (1 : ℝ) else 0) else 1)) *
+          f (report b (fun r => X r j₀))) *
+      (∑ X ∈ validTables m h,
+        fyWeight c X * (∏ r, (if r ∈ C then (if b r (X r j₀) = v r then (1 : ℝ) else 0) else 1)) *
+          g (report b (fun r => X r j₀))) :=
+  fisher_yates_col_NA m h c hc j₀ (restrictBins (fun _ _ => 1) b C v)
+    (restrictBins_nonneg (fun _ _ => zero_le_one) b C v)
+    (restrictBins_ordered (fun _ _ => zero_le_one) (fun _ => ordered_const 1) hb C v)
+    I J hIJ (f ∘ report b) (g ∘ report b) (localTest_report hf hb) (localTest_report hg hb)
+
 end IntervalUrns.ContingencyRowNA
