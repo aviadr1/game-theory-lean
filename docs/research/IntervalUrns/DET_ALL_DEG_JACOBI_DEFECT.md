@@ -13,7 +13,7 @@ In [`DetDeg3IntervalCNA.lean`](DetDeg3IntervalCNA.lean), we proved two separate 
 - **Goldman Theorem 3** proves the corresponding pairwise negative correlation for **two** disjoint conditioning sets $A_1, A_2$, while three or more sets remain an open conjecture.
 - For measures, the weighted case $0 < \alpha < 1$ reduces to $\alpha = 0$ one dimension up (by adding one coordinate carrying one free element and one element of $R$).
 
-**What this module adds:** a short, basis-free proof (replacing principal angles and the CS decomposition with a 3-line $2 \times 2$ determinant identity and a 3-line matrix-inversion identity), the closed-form gap formula $(x^\top W_\alpha y)^2 + (1-\alpha)(\det A)(\det B)\det G(B^{-1} - A^{-1}; x, y)$, the arbitrary-rank block-count $\mathrm{RR}_2$ form, and a Lean 4 kernel-verified formalization.
+**What this module adds:** another proof, by a 3-line $2 \times 2$ determinant identity and a 3-line matrix-inversion identity, and a Lean 4 kernel-verified formalization. The comparison in [`../DeterminantalCutoff/`](../DeterminantalCutoff/README.md) shows that the additions are limited to these. Goldman's own proof of his Theorem 1 takes about a page (principal angles enter only in his two-set Theorem 3). The two terms of the gap formula $(x^\top W_\alpha y)^2 + (1-\alpha)(\det A)(\det B)\det G(B^{-1} - A^{-1}; x, y)$ are, at $\alpha = 0$, the two terms of his formula in other notation. The arbitrary-rank block form for every $\alpha \le 1$ also follows from his formula, by linearity in the two blocks and because the defect is a quadratic polynomial in $1 - \alpha$.
 
 ## 2. Main Results Proved in `DetAllDegJacobiDefect.lean`
 
