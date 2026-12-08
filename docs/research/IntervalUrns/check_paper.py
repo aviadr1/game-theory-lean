@@ -257,12 +257,10 @@ def check_necessity(rng, stats):
         gaps = [(i, k) for i, k in zip(supp, supp[1:]) if k - i >= 2]
         if gaps:                                  # Case 2: an internal zero
             i, k = gaps[0]
-            d, s = k - i, 1
-            while (2 ** d - 2) * s ** d * w[k] <= w[i]:
-                s += 1
-            p = [[1, 0, 0]] * i + [[s, 1, 1]] * d
+            d = k - i
+            p = [[1, 0, 0]] * i + [[1, 1, 0]] + [[1, 0, 1]] * (d - 1)
             c, tot = cov(p, w, k)
-            assert tot > 0 and c == w[i] * ((2 ** d - 2) * s ** d * w[k] - w[i]) > 0
+            assert tot == w[i] + w[k] > 0 and c == w[i] * w[k] > 0
             stats["necessity cases"] += 1
         else:
             assert is_ordered(w)
