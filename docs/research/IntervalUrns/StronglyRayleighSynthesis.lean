@@ -293,54 +293,50 @@ theorem externalField_isStronglyRayleigh {N d : ℕ} (μ : Finset (Fin N) → �
 /-- **Arbitrary-$k$ Simultaneous Lower Cutoffs for Projection DPPs, Linear Matroids, and Uniform Spanning Trees**:
 Conditioning `detGramMeasure B` on `∀ i ∈ S, |T ∩ R i| ≥ 1` (for ANY finite family `{R i}_{i ∈ S}`
 avoiding `{e, f}` with pairwise-empty vanishing) preserves exact pairwise negative correlation! -/
-theorem detGram_k_lower_cutoffs_neg_corr {d N : ℕ} {ι : Type*} [DecidableEq ι]
+theorem detGram_missesAtMostOne_k_lower_cutoffs_neg_corr {d N : ℕ} {ι : Type*} [DecidableEq ι]
     (B : Matrix (Fin d) (Fin N) ℝ)
     (hfull : ∃ (T₀ : Finset (Fin N)) (hT₀ : T₀.card = d),
       (B.submatrix id (fun r => (T₀.orderIsoOfFin hT₀ r : Fin N))).det ≠ 0)
     (S : Finset ι) (hSne : S.Nonempty)
     (R : ι → Finset (Fin N)) (e f : Fin N) (hef : e ≠ f)
     (heR : ∀ i ∈ S, e ∉ R i) (hfR : ∀ i ∈ S, f ∉ R i)
-    (hpair_vanish : ∀ ω : Fin N → Bool, ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
-      (∀ r ∈ R i, ω r = false) → (∀ r ∈ R j, ω r = false) → toBoolMeasure d (detGramMeasure B) ω = 0)
+    (hpair_vanish : MissesAtMostOne (toBoolMeasure d (detGramMeasure B)) R S)
     (hpos : ∀ i ∈ S, 0 < ∑ ω : Fin N → Bool,
       if ω e = false ∧ ω f = false ∧ (∀ r ∈ R i, ω r = false) then toBoolMeasure d (detGramMeasure B) ω else 0) :
     let ν := toBoolMeasure d (detGramMeasure B)
     let Z (be bf : Bool) : ℝ := ∑ ω : Fin N → Bool,
       if ω e = be ∧ ω f = bf ∧ (∀ i ∈ S, ∃ r ∈ R i, ω r = true) then ν ω else 0
     Z false false * Z true true ≤ Z true false * Z false true :=
-  stronglyRayleigh_measure_k_lower_cutoffs_neg_corr S hSne (detGram_isStronglyRayleigh B hfull)
+  stronglyRayleigh_missesAtMostOne_k_lower_cutoffs_neg_corr S hSne (detGram_isStronglyRayleigh B hfull)
     R e f hef heR hfR hpair_vanish hpos
 
-/-- **Arbitrary-$k$ Simultaneous Upper Cutoffs (Goldman's $k$-Set Event `R_1 ⊄ T ∧ … ∧ R_k ⊄ T`)
-for Projection DPPs, Linear Matroids, and Uniform Spanning Trees**. -/
-theorem detGram_k_upper_cutoffs_neg_corr {d N : ℕ} {ι : Type*} [DecidableEq ι]
+/-- **Simultaneous $k$ Upper Cutoffs under `FillsAtMostOne` for Projection DPPs, Linear Matroids,
+and Uniform Spanning Trees**. -/
+theorem detGram_fillsAtMostOne_k_upper_cutoffs_neg_corr {d N : ℕ} {ι : Type*} [DecidableEq ι]
     (B : Matrix (Fin d) (Fin N) ℝ)
     (hfull : ∃ (T₀ : Finset (Fin N)) (hT₀ : T₀.card = d),
       (B.submatrix id (fun r => (T₀.orderIsoOfFin hT₀ r : Fin N))).det ≠ 0)
     (S : Finset ι) (hSne : S.Nonempty)
     (R : ι → Finset (Fin N)) (e f : Fin N) (hef : e ≠ f)
     (heR : ∀ i ∈ S, e ∉ R i) (hfR : ∀ i ∈ S, f ∉ R i)
-    (hpair_vanish : ∀ ω : Fin N → Bool, ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
-      (∀ r ∈ R i, ω r = true) → (∀ r ∈ R j, ω r = true) → toBoolMeasure d (detGramMeasure B) ω = 0)
+    (hpair_vanish : FillsAtMostOne (toBoolMeasure d (detGramMeasure B)) R S)
     (hpos : ∀ i ∈ S, 0 < ∑ ω : Fin N → Bool,
       if ω e = true ∧ ω f = true ∧ (∀ r ∈ R i, ω r = true) then toBoolMeasure d (detGramMeasure B) ω else 0) :
     let ν := toBoolMeasure d (detGramMeasure B)
     let Z (be bf : Bool) : ℝ := ∑ ω : Fin N → Bool,
       if ω e = be ∧ ω f = bf ∧ (∀ i ∈ S, ∃ r ∈ R i, ω r = false) then ν ω else 0
     Z false false * Z true true ≤ Z true false * Z false true :=
-  stronglyRayleigh_measure_k_upper_cutoffs_neg_corr S hSne (detGram_isStronglyRayleigh B hfull)
+  stronglyRayleigh_fillsAtMostOne_k_upper_cutoffs_neg_corr S hSne (detGram_isStronglyRayleigh B hfull)
     R e f hef heR hfR hpair_vanish hpos
 
-/-- **Arbitrary-$k$ Simultaneous Lower Cutoffs for Every Finite-Time Symmetric Exclusion Process (SEP)**. -/
-theorem sep_k_lower_cutoffs_neg_corr {N d : ℕ} {ι : Type*} [DecidableEq ι]
+/-- **Simultaneous $k$ Lower Cutoffs under `MissesAtMostOne` for Every Finite-Time Symmetric Exclusion Process (SEP)**. -/
+theorem sep_missesAtMostOne_k_lower_cutoffs_neg_corr {N d : ℕ} {ι : Type*} [DecidableEq ι]
     (T₀ : Finset (Fin N)) (hT₀ : T₀.card = d)
     (steps : List (Fin N × Fin N × ℝ)) (hsteps : ∀ s ∈ steps, 0 ≤ s.2.2 ∧ s.2.2 ≤ 1)
     (S : Finset ι) (hSne : S.Nonempty)
     (R : ι → Finset (Fin N)) (e f : Fin N) (hef : e ≠ f)
     (heR : ∀ i ∈ S, e ∉ R i) (hfR : ∀ i ∈ S, f ∉ R i)
-    (hpair_vanish : ∀ ω : Fin N → Bool, ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
-      (∀ r ∈ R i, ω r = false) → (∀ r ∈ R j, ω r = false) →
-        toBoolMeasure d (sepChain steps (fun T => if T = T₀ then 1 else 0)) ω = 0)
+    (hpair_vanish : MissesAtMostOne (toBoolMeasure d (sepChain steps (fun T => if T = T₀ then 1 else 0))) R S)
     (hpos : ∀ i ∈ S, 0 < ∑ ω : Fin N → Bool,
       if ω e = false ∧ ω f = false ∧ (∀ r ∈ R i, ω r = false) then
         toBoolMeasure d (sepChain steps (fun T => if T = T₀ then 1 else 0)) ω else 0) :
@@ -348,7 +344,7 @@ theorem sep_k_lower_cutoffs_neg_corr {N d : ℕ} {ι : Type*} [DecidableEq ι]
     let Z (be bf : Bool) : ℝ := ∑ ω : Fin N → Bool,
       if ω e = be ∧ ω f = bf ∧ (∀ i ∈ S, ∃ r ∈ R i, ω r = true) then ν ω else 0
     Z false false * Z true true ≤ Z true false * Z false true :=
-  stronglyRayleigh_measure_k_lower_cutoffs_neg_corr S hSne
+  stronglyRayleigh_missesAtMostOne_k_lower_cutoffs_neg_corr S hSne
     (sep_isStronglyRayleigh T₀ hT₀ steps hsteps) R e f hef heR hfR hpair_vanish hpos
 
 /-- **Sharp $S_3$-Symmetric Third-Cumulant Inequality for Every Finite-Time Symmetric Exclusion Process (SEP)**:

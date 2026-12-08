@@ -1220,4 +1220,191 @@ theorem stronglyRayleigh_measure_lower_cutoff_neg_corr {n : ℕ}
       hZ_eq true false, hZ_eq false true, hZ_eq false false, hZ_eq true true] at hmain
   linarith
 
+/-! ### 8. Shift Lemma (`g(z + ε)`) & Unconditional Lower-Cutoff Negative Correlation -/
+
+/-- **Additive Shift of a Measure on `{0, 1}^n` (`srShift n ε μ`)**:
+The measure whose generating polynomial is `g_μ(z₁ + ε, …, zₙ + ε)`:
+`(srShift n ε μ) ω = ∑_{τ ≥ ω} μ τ * ε ^ |{i : τ i = true ∧ ω i = false}|`. -/
+def srShift (n : ℕ) (ε : ℝ) (μ : (Fin n → Bool) → ℝ) : (Fin n → Bool) → ℝ :=
+  fun ω => ∑ τ : Fin n → Bool,
+    if ∀ i, ω i = true → τ i = true
+    then μ τ * ε ^ (Finset.univ.filter (fun i : Fin n => τ i = true ∧ ω i = false)).card
+    else 0
+
+/-- Generating polynomial identity: `f_{srShift n ε μ}(z) = f_μ(z + ε)`. -/
+lemma srShift_genPoly {n : ℕ} (ε : ℝ) (μ : (Fin n → Bool) → ℝ) (z : Fin n → ℂ) :
+    (∑ ω : Fin n → Bool, (srShift n ε μ ω : ℂ) * ∏ i : Fin n, if ω i then z i else 1) =
+    ∑ τ : Fin n → Bool, (μ τ : ℂ) * ∏ i : Fin n, if τ i then z i + (ε : ℂ) else 1 := by
+  unfold srShift
+  simp only [Complex.ofReal_sum]
+  simp_rw [Finset.sum_mul]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun τ _ => ?_
+  have hprod : (∏ i : Fin n, if τ i then z i + (ε : ℂ) else 1) =
+      ∑ ω : Fin n → Bool,
+        if ∀ i, ω i = true → τ i = true
+        then ((ε : ℂ) ^ (Finset.univ.filter (fun i : Fin n => τ i = true ∧ ω i = false)).card) *
+          ∏ i : Fin n, if ω i then z i else 1
+        else 0 := by
+    let S : Finset (Fin n) := Finset.univ.filter (fun i => τ i = true)
+    have hL : (∏ i : Fin n, if τ i then z i + (ε : ℂ) else 1) = ∏ i ∈ S, (z i + (ε : ℂ)) := by
+      rw [Finset.prod_ite, Finset.prod_const_one, mul_one]
+    rw [hL, Finset.prod_add, ← Finset.sum_filter]
+    refine Finset.sum_bij (fun A _ => fun i => decide (i ∈ A)) ?_ ?_ ?_ ?_
+    · intro A hA
+      have hAS : A ⊆ S := Finset.mem_powerset.mp hA
+      refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun i hi => ?_⟩
+      exact (Finset.mem_filter.mp (hAS (of_decide_eq_true hi))).2
+    · intro A₁ _ A₂ _ heq
+      ext i
+      have hi := congrFun heq i
+      simp only [decide_eq_decide] at hi
+      exact hi
+    · intro ω hω
+      have hle := (Finset.mem_filter.mp hω).2
+      let A : Finset (Fin n) := Finset.univ.filter (fun i => ω i = true)
+      have hAS : A ⊆ S := fun i hi =>
+        Finset.mem_filter.mpr ⟨Finset.mem_univ i, hle i (Finset.mem_filter.mp hi).2⟩
+      refine ⟨A, Finset.mem_powerset.mpr hAS, ?_⟩
+      funext i; simp only [A, Finset.mem_filter, Finset.mem_univ, true_and]; cases ω i <;> rfl
+    · intro A hA
+      have hAS : A ⊆ S := Finset.mem_powerset.mp hA
+      have h1 : (∏ i ∈ A, z i) = ∏ i : Fin n, if decide (i ∈ A) then z i else 1 := by
+        rw [Finset.prod_ite, Finset.prod_const_one, mul_one]
+        congr 1; ext i; simp
+      have h2 : (∏ i ∈ S \ A, (ε : ℂ)) =
+          (ε : ℂ) ^ (Finset.univ.filter (fun i : Fin n => τ i = true ∧ decide (i ∈ A) = false)).card := by
+        rw [Finset.prod_const]
+        congr 2; ext i
+        simp only [Finset.mem_sdiff, S, Finset.mem_filter, Finset.mem_univ, true_and, decide_eq_false_iff_not]
+      rw [h1, h2, mul_comm]
+  rw [hprod, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun ω _ => ?_
+  by_cases hle : ∀ i, ω i = true → τ i = true
+  · rw [if_pos hle, if_pos hle]; push_cast; ring
+  · rw [if_neg hle, if_neg hle, Complex.ofReal_zero, zero_mul, mul_zero]
+
+/-- **Shift Preservation Lemma (`isStronglyRayleigh_shift`)**:
+For any Strongly Rayleigh measure `μ` on `{0, 1}^n` and any `ε > 0`, the shifted measure
+`srShift n ε μ` (with generating polynomial `g_μ(z + ε)`) is again Strongly Rayleigh,
+and assigns **strictly positive** weight to the empty configuration `fun _ => false`! -/
+theorem isStronglyRayleigh_shift {n : ℕ} {μ : (Fin n → Bool) → ℝ}
+    (hSR : IsStronglyRayleigh n μ) {ε : ℝ} (hε : 0 < ε) :
+    IsStronglyRayleigh n (srShift n ε μ) ∧ 0 < srShift n ε μ (fun _ => false) := by
+  refine ⟨⟨fun ω => Finset.sum_nonneg fun τ _ => by
+      split_ifs
+      · exact mul_nonneg (hSR.1 τ) (pow_nonneg (le_of_lt hε) _)
+      · exact le_rfl,
+    fun z hz => ?_⟩, ?_⟩
+  · rw [srShift_genPoly]
+    refine hSR.2 (fun i => z i + (ε : ℂ)) fun i => ?_
+    rcases hz i with him | ⟨him0, hre⟩
+    · left; simpa using him
+    · right; refine ⟨by simpa using him0, by simp; linarith⟩
+  · -- Strict positivity at `fun _ => false`: `μ` is not identically zero (evaluating `f_μ` at `1`)!
+    have hne : ∃ τ₀ : Fin n → Bool, 0 < μ τ₀ := by
+      by_contra hall; push Not at hall
+      have h0 : ∀ τ, μ τ = 0 := fun τ => le_antisymm (hall τ) (hSR.1 τ)
+      have hzero := hSR.2 (fun _ => (1 : ℂ)) (fun _ => Or.inr ⟨by simp, by norm_num⟩)
+      exact hzero (Finset.sum_eq_zero fun τ _ => by simp [h0 τ])
+    obtain ⟨τ₀, hτ₀⟩ := hne
+    unfold srShift
+    refine Finset.sum_pos' (fun τ _ => by
+      simp only [Bool.false_eq_true, false_implies, implies_true, ↓reduceIte]
+      exact mul_nonneg (hSR.1 τ) (pow_nonneg (le_of_lt hε) _))
+      ⟨τ₀, Finset.mem_univ τ₀, by
+        simp only [Bool.false_eq_true, false_implies, implies_true, ↓reduceIte]
+        exact mul_pos hτ₀ (pow_pos hε _)⟩
+
+/-- Pointwise limit: as `ε → 0`, `srShift n ε μ ω → μ ω`. -/
+lemma tendsto_srShift {n : ℕ} (μ : (Fin n → Bool) → ℝ) (ω : Fin n → Bool) :
+    Filter.Tendsto (fun ε : ℝ => srShift n ε μ ω) (nhds 0) (nhds (μ ω)) := by
+  unfold srShift
+  have hsum_eq : μ ω = ∑ τ : Fin n → Bool, if τ = ω then μ τ else 0 := by
+    rw [Finset.sum_eq_single ω]
+    · simp
+    · intro τ _ hne; simp [hne]
+    · intro h; exact absurd (Finset.mem_univ _) h
+  rw [hsum_eq]
+  have htend_sum : ∀ (S : Finset (Fin n → Bool)) (f : (Fin n → Bool) → ℝ → ℝ) (g : (Fin n → Bool) → ℝ),
+      (∀ τ ∈ S, Filter.Tendsto (f τ) (nhds 0) (nhds (g τ))) →
+      Filter.Tendsto (fun ε => ∑ τ ∈ S, f τ ε) (nhds 0) (nhds (∑ τ ∈ S, g τ)) := by
+    intro S f g
+    induction S using Finset.induction_on with
+    | empty => intro _; simp
+    | @insert a S ha ih =>
+      intro h; simp only [Finset.sum_insert ha]
+      exact (h a (Finset.mem_insert_self a S)).add (ih fun τ hτ => h τ (Finset.mem_insert_of_mem hτ))
+  refine htend_sum _ _ _ fun τ _ => ?_
+  by_cases hle : ∀ i, ω i = true → τ i = true
+  · simp_rw [if_pos hle]
+    by_cases heq : τ = ω
+    · subst heq
+      have hcard0 : (Finset.univ.filter (fun i : Fin n => τ i = true ∧ τ i = false)).card = 0 := by
+        rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+        intro i _ ⟨h1, h2⟩; rw [h1] at h2; exact Bool.noConfusion h2
+      simp only [hcard0, pow_zero, mul_one, ↓reduceIte]
+      exact tendsto_const_nhds
+    · simp only [heq, ↓reduceIte]
+      have hcard_pos : 0 < (Finset.univ.filter (fun i : Fin n => τ i = true ∧ ω i = false)).card := by
+        refine Finset.card_pos.mpr ?_
+        by_contra hempty
+        rw [Finset.not_nonempty_iff_eq_empty, Finset.filter_eq_empty_iff] at hempty
+        apply heq; funext i
+        cases hω : ω i with
+        | true => exact hle i hω
+        | false =>
+          cases hτ : τ i with
+          | false => rfl
+          | true => exact absurd ⟨hτ, hω⟩ (hempty (Finset.mem_univ i))
+      have hpow : Filter.Tendsto
+          (fun ε : ℝ => ε ^ (Finset.univ.filter (fun i : Fin n => τ i = true ∧ ω i = false)).card)
+          (nhds 0) (nhds 0) := by
+        simpa [zero_pow (ne_of_gt hcard_pos)] using
+          (continuous_pow (Finset.univ.filter (fun i : Fin n => τ i = true ∧ ω i = false)).card).tendsto (0 : ℝ)
+      simpa [mul_zero] using hpow.const_mul (μ τ)
+  · have hne : τ ≠ ω := fun h => hle (fun i hi => h ▸ hi)
+    simp_rw [if_neg hle, if_neg hne]; exact tendsto_const_nhds
+
+/-- **UNCONDITIONAL Lower-Cutoff Negative Correlation for ALL Strongly Rayleigh Measures**
+(removes the `hpos0` positivity hypothesis from `stronglyRayleigh_measure_lower_cutoff_neg_corr`
+via the shift lemma `srShift n ε μ` as `ε → 0⁺`!):
+For ANY Strongly Rayleigh measure `μ` on `{0, 1}^n`, ANY block `R`, and ANY `e ≠ f` outside `R`,
+conditioning on `|T ∩ R| ≥ 1` preserves exact pairwise negative correlation `Z 0 0 * Z 1 1 ≤ Z 1 0 * Z 0 1`! -/
+theorem stronglyRayleigh_measure_lower_cutoff_neg_corr_uncond {n : ℕ}
+    {μ : (Fin n → Bool) → ℝ} (hSR : IsStronglyRayleigh n μ)
+    (R : Finset (Fin n)) (e f : Fin n) (hef : e ≠ f) (heR : e ∉ R) (hfR : f ∉ R) :
+    let Z (be bf : Bool) : ℝ :=
+      ∑ ω : Fin n → Bool, if ω e = be ∧ ω f = bf ∧ (∃ r ∈ R, ω r = true) then μ ω else 0
+    Z false false * Z true true ≤ Z true false * Z false true := by
+  intro Z
+  let Zε (ε : ℝ) (be bf : Bool) : ℝ :=
+    ∑ ω : Fin n → Bool, if ω e = be ∧ ω f = bf ∧ (∃ r ∈ R, ω r = true) then srShift n ε μ ω else 0
+  have hZε_tend : ∀ be bf, Filter.Tendsto (fun ε : ℝ => Zε ε be bf) (nhdsWithin 0 (Set.Ioi 0)) (nhds (Z be bf)) := by
+    intro be bf
+    have htend_sum : ∀ (S : Finset (Fin n → Bool)) (F : (Fin n → Bool) → ℝ → ℝ) (G : (Fin n → Bool) → ℝ),
+        (∀ ω ∈ S, Filter.Tendsto (F ω) (nhdsWithin 0 (Set.Ioi 0)) (nhds (G ω))) →
+        Filter.Tendsto (fun ε => ∑ ω ∈ S, F ω ε) (nhdsWithin 0 (Set.Ioi 0)) (nhds (∑ ω ∈ S, G ω)) := by
+      intro S F G
+      induction S using Finset.induction_on with
+      | empty => intro _; simp
+      | @insert a S ha ih =>
+        intro h; simp only [Finset.sum_insert ha]
+        exact (h a (Finset.mem_insert_self a S)).add (ih fun ω hω => h ω (Finset.mem_insert_of_mem hω))
+    refine htend_sum _ _ _ fun ω _ => ?_
+    split_ifs
+    · exact (tendsto_srShift μ ω).mono_left nhdsWithin_le_nhds
+    · exact tendsto_const_nhds
+  have hle_ev : ∀ᶠ ε in nhdsWithin (0 : ℝ) (Set.Ioi 0),
+      Zε ε false false * Zε ε true true ≤ Zε ε true false * Zε ε false true := by
+    filter_upwards [self_mem_nhdsWithin] with ε hε
+    obtain ⟨hSRε, hpos_empty⟩ := isStronglyRayleigh_shift hSR hε
+    have hpos0 : 0 < ∑ ω : Fin n → Bool,
+        if ω e = false ∧ ω f = false ∧ (∀ r ∈ R, ω r = false) then srShift n ε μ ω else 0 := by
+      refine Finset.sum_pos' (fun ω _ => by split_ifs; exact hSRε.1 ω; exact le_rfl)
+        ⟨fun _ => false, Finset.mem_univ _, by simpa using hpos_empty⟩
+    exact stronglyRayleigh_measure_lower_cutoff_neg_corr hSRε R e f heR hfR hef hpos0
+  exact le_of_tendsto_of_tendsto ((hZε_tend false false).mul (hZε_tend true true))
+    ((hZε_tend true false).mul (hZε_tend false true)) hle_ev
+
 end IntervalUrns.MobiusRayleighContraction

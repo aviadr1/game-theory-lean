@@ -411,21 +411,33 @@ private lemma block_rayleigh_loewner {n : ℕ}
   exact ⟨hposR, by rw [← heval0 false false, ← heval1 false false]; exact ha_ge 1 ⟨by norm_num, le_rfl⟩,
     hcon.2.2.1, hcon.2.2.2.1, hloew⟩
 
-/-- **Simultaneous $k$ Non-Pólya–Schur LOWER Cutoffs for ALL Strongly Rayleigh Measures**
-(Zero Determinantal / Matroidal / Block-Disjointness Assumptions!):
+/-- Predicate asserting that `μ` gives zero weight to every configuration missing two distinct
+blocks `R i` and `R j` (`i, j ∈ S, i ≠ j`), so the excluded events are mutually exclusive. -/
+def MissesAtMostOne {n : ℕ} {ι : Type*} (μ : (Fin n → Bool) → ℝ)
+    (R : ι → Finset (Fin n)) (S : Finset ι) : Prop :=
+  ∀ ω : Fin n → Bool, ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
+    (∀ r ∈ R i, ω r = false) → (∀ r ∈ R j, ω r = false) → μ ω = 0
+
+/-- Dual predicate asserting that `μ` gives zero weight to every configuration filling two distinct
+blocks `R i` and `R j` (`i, j ∈ S, i ≠ j`). -/
+def FillsAtMostOne {n : ℕ} {ι : Type*} (μ : (Fin n → Bool) → ℝ)
+    (R : ι → Finset (Fin n)) (S : Finset ι) : Prop :=
+  ∀ ω : Fin n → Bool, ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
+    (∀ r ∈ R i, ω r = true) → (∀ r ∈ R j, ω r = true) → μ ω = 0
+
+/-- **Simultaneous $k$ Lower Cutoffs under `MissesAtMostOne` (All Strongly Rayleigh Measures)**:
 For EVERY `n : ℕ`, EVERY Strongly Rayleigh measure `μ` on `{0, 1}^n`, EVERY distinct `e, f : Fin n`,
 and ANY finite family of blocks `R : ι → Finset (Fin n)` (`i ∈ S`, `S.Nonempty`) avoiding `{e, f}`:
-- If `μ(ω) = 0` whenever `ω` misses **two distinct** blocks `R i` and `R j` (`i, j ∈ S, i ≠ j`),
+- If `MissesAtMostOne μ R S` (`μ(ω) = 0` whenever `ω` misses two distinct blocks `R i` and `R j`),
 - And for every `i ∈ S`, `0 < ∑_{ω(e)=0, ω(f)=0, T ∩ R_i = ∅} μ(ω)`,
 then conditioning on **ALL $|S|$ LOWER CUTOFFS SIMULTANEOUSLY** (`∀ i ∈ S, |T ∩ R_i| ≥ 1`)
 preserves exact pairwise negative correlation: `Z₀₀ · Z₁₁ ≤ Z₁₀ · Z₀₁`! -/
-theorem stronglyRayleigh_measure_k_lower_cutoffs_neg_corr {n : ℕ} {ι : Type*} [DecidableEq ι]
+theorem stronglyRayleigh_missesAtMostOne_k_lower_cutoffs_neg_corr {n : ℕ} {ι : Type*} [DecidableEq ι]
     (S : Finset ι) (hSne : S.Nonempty)
     {μ : (Fin n → Bool) → ℝ} (hSR : IsStronglyRayleigh n μ)
     (R : ι → Finset (Fin n)) (e f : Fin n) (hef : e ≠ f)
     (heR : ∀ i ∈ S, e ∉ R i) (hfR : ∀ i ∈ S, f ∉ R i)
-    (hpair_vanish : ∀ ω : Fin n → Bool, ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
-      (∀ r ∈ R i, ω r = false) → (∀ r ∈ R j, ω r = false) → μ ω = 0)
+    (hpair_vanish : MissesAtMostOne μ R S)
     (hpos : ∀ i ∈ S, 0 < ∑ ω : Fin n → Bool,
       if ω e = false ∧ ω f = false ∧ (∀ r ∈ R i, ω r = false) then μ ω else 0) :
     let Z (be bf : Bool) : ℝ := ∑ ω : Fin n → Bool,
@@ -521,7 +533,7 @@ theorem stronglyRayleigh_measure_k_lower_cutoffs_neg_corr {n : ℕ} {ι : Type*}
 If `μ` is Strongly Rayleigh and supported on subsets of size `≥ d`, and for every two distinct
 blocks `R i, R j` (`i, j ∈ S`), `(Finset.univ \ (R i ∪ R j)).card < d`, then conditioning on
 `∀ i ∈ S, |T ∩ R_i| ≥ 1` preserves exact pairwise negative correlation! -/
-theorem stronglyRayleigh_homog_k_lower_cutoffs_neg_corr {n d : ℕ} {ι : Type*} [DecidableEq ι]
+theorem stronglyRayleigh_homog_missesAtMostOne_k_lower_cutoffs_neg_corr {n d : ℕ} {ι : Type*} [DecidableEq ι]
     (S : Finset ι) (hSne : S.Nonempty)
     {μ : (Fin n → Bool) → ℝ} (hSR : IsStronglyRayleigh n μ)
     (hdeg : ∀ ω : Fin n → Bool, (Finset.univ.filter (fun i => ω i = true)).card < d → μ ω = 0)
@@ -534,7 +546,7 @@ theorem stronglyRayleigh_homog_k_lower_cutoffs_neg_corr {n d : ℕ} {ι : Type*}
       if ω e = be ∧ ω f = bf ∧ (∀ i ∈ S, ∃ r ∈ R i, ω r = true)
       then μ ω else 0
     Z false false * Z true true ≤ Z true false * Z false true := by
-  refine stronglyRayleigh_measure_k_lower_cutoffs_neg_corr S hSne hSR R e f hef heR hfR ?_ hpos
+  refine stronglyRayleigh_missesAtMostOne_k_lower_cutoffs_neg_corr S hSne hSR R e f hef heR hfR ?_ hpos
   intro ω i hi j hj hij hmi hmj
   apply hdeg
   have hsub : Finset.univ.filter (fun x => ω x = true) ⊆ Finset.univ \ (R i ∪ R j) := by
@@ -552,13 +564,12 @@ theorem stronglyRayleigh_homog_k_lower_cutoffs_neg_corr {n d : ℕ} {ι : Type*}
 Conditioning on **ALL $|S|$ UPPER CUTOFFS SIMULTANEOUSLY** (`∀ i ∈ S, |T ∩ R_i| ≤ |R_i| - 1`)
 whenever `μ` vanishes on configurations filling any two distinct blocks `R i, R j` preserves
 exact pairwise negative correlation: `Z₀₀ · Z₁₁ ≤ Z₁₀ · Z₀₁`! -/
-theorem stronglyRayleigh_measure_k_upper_cutoffs_neg_corr {n : ℕ} {ι : Type*} [DecidableEq ι]
+theorem stronglyRayleigh_fillsAtMostOne_k_upper_cutoffs_neg_corr {n : ℕ} {ι : Type*} [DecidableEq ι]
     (S : Finset ι) (hSne : S.Nonempty)
     {μ : (Fin n → Bool) → ℝ} (hSR : IsStronglyRayleigh n μ)
     (R : ι → Finset (Fin n)) (e f : Fin n) (hef : e ≠ f)
     (heR : ∀ i ∈ S, e ∉ R i) (hfR : ∀ i ∈ S, f ∉ R i)
-    (hpair_vanish : ∀ ω : Fin n → Bool, ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
-      (∀ r ∈ R i, ω r = true) → (∀ r ∈ R j, ω r = true) → μ ω = 0)
+    (hpair_vanish : FillsAtMostOne μ R S)
     (hpos : ∀ i ∈ S, 0 < ∑ ω : Fin n → Bool,
       if ω e = true ∧ ω f = true ∧ (∀ r ∈ R i, ω r = true) then μ ω else 0) :
     let Z (be bf : Bool) : ℝ := ∑ ω : Fin n → Bool,
@@ -590,7 +601,7 @@ theorem stronglyRayleigh_measure_k_upper_cutoffs_neg_corr {n : ℕ} {ι : Type*}
       simp only [eFlip, μbar, Equiv.coe_fn_mk, Bool.not_not, Bool.not_eq_false']
     rw [hEq]
     exact hpos i hi
-  have hbar := stronglyRayleigh_measure_k_lower_cutoffs_neg_corr S hSne hSR_bar R e f hef
+  have hbar := stronglyRayleigh_missesAtMostOne_k_lower_cutoffs_neg_corr S hSne hSR_bar R e f hef
     heR hfR hpair_bar hpos_bar
   dsimp only at hbar
   have hZ_rel : ∀ be bf,
