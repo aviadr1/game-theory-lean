@@ -190,7 +190,7 @@ Theorem~\ref{thm:interval} is a statement of \emph{unconditional} negative
 association for the occupancies in a class of measures which is closed under
 such restrictions. We prove it for the following class, which contains the
 interval-conditioned urn models. No sequence outside this class can be added
-to it (Proposition~\ref{prop:necessary}).
+to it when there are at least three urns (Proposition~\ref{prop:necessary}).
 
 \begin{definition}\label{def:admissible-intro}
 A sequence $w\colon\N\to[0,\infty)$ is \emph{admissible} if it is log-concave,
@@ -288,8 +288,10 @@ $f\colon\Z^n\to\R$ which depends only on $[n]\setminus\{u\}$,
 
 Here $a[g]=\sum_\sigma a(\sigma)g(\sigma)$; weights, their restrictions
 $a|_A$, and negative association under a weight are defined in
-Section~\ref{sec:prelim}. Since only the law of $B$ matters, the theorem applies
-to any nonnegative function on $\{k\in\N^n:k_1+\dots+k_n=m\}$, composed with $B$.
+Section~\ref{sec:prelim}. Only the law of $B$ matters: every nonnegative
+function $G$ on $\{k\in\N^n:k_1+\dots+k_n=m\}$ is the law of $B$ under the weight
+$\sigma\mapsto G(B(\sigma))\prod_jB_j(\sigma)!/m!$, so the theorem holds verbatim
+for sets of such functions $G$, with \ref{W1} and \ref{W2} read for $G$.
 The weights $\mu_w$, $w$ a tuple of
 admissible sequences, satisfy \ref{W1} because the product of an admissible
 sequence and the indicator of an interval is admissible, and \ref{W2} by
@@ -298,8 +300,8 @@ interval-conditioned urn models themselves (all $w_j$ indicators of intervals)
 also satisfy \ref{W1}, and \ref{W2} for them is Theorem~\ref{thm:rr2} for
 indicators of intervals, whose adjacent case is the inequality of Kahn and
 Neiman discussed above. In this sense Theorem~\ref{thm:interval} is
-Theorem~\ref{thm:criterion} applied to their inequality, and no other weights
-are needed for it. Part~(b) of Theorem~\ref{thm:criterion} gives:
+Theorem~\ref{thm:criterion} applied to the two-urn inequality for interval
+conditions, and no other weights are needed for it. Part~(b) of Theorem~\ref{thm:criterion} gives:
 
 \begin{theorem}[Stochastic monotonicity]\label{thm:monotone}
 Let $p$ and $w$ be as in Theorem~\ref{thm:tilted}, let $u\in[n]$, and let
@@ -390,7 +392,7 @@ self-contained apart from \cite[Lemma~8]{KN12}. Its logical structure is
 \[
 \begin{array}{c}
 \text{Lemmas~\ref{lem:KN},~\ref{lem:layers}}\Rightarrow\text{Theorem~\ref{thm:rr2}};\\[3pt]
-\text{\ref{W2}}\Rightarrow\text{Corollary~\ref{cor:threshold-bit}}
+\text{\ref{W1},~\ref{W2}}\Rightarrow\text{Corollary~\ref{cor:threshold-bit}}
 \xRightarrow{\ \text{Prop.~\ref{prop:compare}}\ }
 \text{Propositions~\ref{prop:slices},~\ref{prop:external}}
 \xRightarrow{\ \text{Prop.~\ref{prop:grouped}}\ }
@@ -1600,19 +1602,28 @@ urns. Note that the two balls have different distributions.
 The next proposition shows that the class of admissible sequences in
 Theorem~\ref{thm:tilted} cannot be enlarged: if a set of sequences contains the
 constant sequence $1$ and Theorem~\ref{thm:tilted}(a) holds for all tuples of
-its members and all $p$, then all its members are admissible.
+its members and all $m$, $n$ and $p$ (three urns suffice), then all its members
+are admissible. With two urns there is no restriction: $B_2=m-B_1$, so
+$(B_1,B_2)$ is NA under every weight.
 
 \begin{proposition}[Admissibility is necessary]\label{prop:necessary}
-Let $w\colon\N\to[0,\infty)$ be a sequence which is not admissible. Then there
-are $m$ and a nonnegative $m\times3$ matrix $p$ such that, for the weights
-$w_1=w$ and $w_2=w_3\equiv1$, we have $|\mu_w|>0$ and
+For a sequence $w\colon\N\to[0,\infty)$ the following are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $w$ is admissible;
+\item for all $m$, $n$, $p$ and every urn $u$, the vector $B$ is NA under the
+weight $\mu_w$ with $w_u=w$ and $w_j\equiv1$ for $j\ne u$.
+\end{enumerate}
+More precisely, if $w$ is not admissible, then there are $m$ and a nonnegative
+$m\times3$ matrix $p$ such that, for the weights $w_1=w$ and $w_2=w_3\equiv1$,
+we have $|\mu_w|>0$ and
 \[
   C_{\mu_w}\bigl(\one\{B_2\ge1\},\,\one\{B_3\ge1\}\bigr)>0 .
 \]
-In particular $B$ is not NA under $\mu_w$.
 \end{proposition}
 
 \begin{proof}
+If $w$ is admissible, then (ii) holds by Theorem~\ref{thm:tilted}(a), since the
+constant sequence $1$ is admissible. It remains to prove the last statement.
 Write $x_j=\one\{B_j\ge1\}$ for $j=2,3$, and
 $a_{\alpha\beta}=\mu_w(x_2=\alpha,\,x_3=\beta)$ for $\alpha,\beta\in\{0,1\}$. A
 direct computation from \eqref{eq:C} gives
@@ -1630,16 +1641,16 @@ $w(k-1)\,w(k+1)-w(k)^2>0$.
 
 \emph{Case 2: $w$ is log-concave but has an internal zero.} Then there are
 $i<k$ with $w(i)>0$, $w(k)>0$ and $w(j)=0$ for $i<j<k$, and $d=k-i\ge2$. Let
-$m=k$ and fix $c>0$. The first $i$ balls go to urn~$1$, and each of the remaining
-$d$ balls has $p_{e1}=c$ and $p_{e2}=p_{e3}=1$. An assignment has positive weight
+$m=k$ and fix $L>0$. The first $i$ balls go to urn~$1$, and each of the remaining
+$d$ balls has $p_{e1}=L$ and $p_{e2}=p_{e3}=1$. An assignment has positive weight
 only if $B_1\in\{i,k\}$, that is, if the $d$ free balls are all in urn~$1$
-(weight $c^d\,w(k)$) or all in urns $2$ and $3$ (weight $w(i)$ each, for $2^d$
+(weight $L^d\,w(k)$) or all in urns $2$ and $3$ (weight $w(i)$ each, for $2^d$
 assignments). Hence
 \[
-  a_{00}=c^d\,w(k),\qquad a_{10}=a_{01}=w(i),\qquad a_{11}=(2^d-2)\,w(i),
+  a_{00}=L^d\,w(k),\qquad a_{10}=a_{01}=w(i),\qquad a_{11}=(2^d-2)\,w(i),
 \]
-and $C_{\mu_w}(x_2,x_3)=w(i)\bigl((2^d-2)\,c^d\,w(k)-w(i)\bigr)$, which is positive
-when $c$ is large.
+and $C_{\mu_w}(x_2,x_3)=w(i)\bigl((2^d-2)\,L^d\,w(k)-w(i)\bigr)$, which is positive
+when $L$ is large.
 \end{proof}
 
 \begin{corollary}[External fields on occupation indicators]\label{cor:fields}
@@ -1661,67 +1672,78 @@ The fields $W\in(\{0\}\cup[1,\infty))^n$ are those which appear in the property
 $\mathrm{R}^+$ of \cite[Conjecture~15]{KN12}.
 
 Theorem~\ref{thm:tilted} also applies to a classical model in which no urns are
-visible at first sight. Let $m\in\N^R$ and $h\in\N^n$ have the same sum, let
-$c=(c_{rj})$ be a nonnegative $R\times n$ matrix, and let $\cT$ be the set of
-$R\times n$ matrices $X$ with entries in $\N$, row sums $m$ and column sums $h$.
-The \emph{weighted Fisher--Yates weight} on $\cT$ is
+visible at first sight. Let $\rho\in\N^R$ and $h\in\N^n$ have the same sum, let
+$c=(c_{sj})$ be a nonnegative $R\times n$ matrix, and let $\cT$ be the set of
+$R\times n$ matrices $N=(N_{sj})$ with entries in $\N$, row sums $\rho$ and
+column sums $h$. The \emph{weighted Fisher--Yates weight} on $\cT$ is
 \[
-  \lambda_c(X)=\prod_{r,j}\frac{c_{rj}^{X_{rj}}}{X_{rj}!},
+  \lambda_c(N)=\prod_{s,j}\frac{c_{sj}^{N_{sj}}}{N_{sj}!},
 \]
 with $0^0=1$. For $c\equiv1$ it is proportional to the law of the contingency
-table of two independent uniformly random partitions with block sizes $m$ and
+table of two independent uniformly random partitions with block sizes $\rho$ and
 $h$, and each row then has a multivariate hypergeometric law.
 
 \begin{corollary}[Rows and columns of contingency tables]\label{cor:tables}
-Let $r$ be a row. Then the vector $(X_{r1},\dots,X_{rn})$ is NA under
+Let $s$ be a row. Then the vector $(N_{s1},\dots,N_{sn})$ is NA under
 $\lambda_c$. More generally, for any nondecreasing maps
 $\varphi_j\colon\N\to\Z$, the vector
 \[
-  \bigl(\varphi_1(X_{r1}),\dots,\varphi_n(X_{rn})\bigr)
+  \bigl(\varphi_1(N_{s1}),\dots,\varphi_n(N_{sn})\bigr)
 \]
 is CNA under $\lambda_c$. The same holds for every column.
 \end{corollary}
 
 \begin{proof}
-Transposing, it suffices to treat rows, and we take $r=1$. We show more: for
-admissible sequences $u_1,\dots,u_n$, the first row is NA under the weight
-$\lambda_c(X)\prod_ju_j(X_{1j})$. The statement on CNA follows from this as in
-Section~\ref{sec:reduction}, since fixing $\varphi_j(X_{1j})$ multiplies $u_j$
-by the indicator of an interval.
+Since $\lambda_c(N)=\lambda_{c^{\mathsf T}}(N^{\mathsf T})$, it suffices to treat
+rows, and we take $s=1$. We show more: for admissible sequences
+$\tau_1,\dots,\tau_n$, the first row is NA under the weight
+$\lambda'(N)=\lambda_c(N)\prod_j\tau_j(N_{1j})$. The statement on CNA follows
+from this as in Section~\ref{sec:reduction}, since fixing $\varphi_j(N_{1j})$
+multiplies $\tau_j$ by the indicator of an interval.
 
-Consider the urn model with $M=\sum_{r\ge2}m_r$ balls, of which $m_r$ have
-$p_{ej}=c_{rj}$, for each $r\ge2$, and the sequences
+Consider the urn model with $M=\sum_{s\ge2}\rho_s$ balls, of which $\rho_s$ have
+$p_{ej}=c_{sj}$, for each $s\ge2$, and the sequences
 \[
-  w_j(k)=\frac{c_{1j}^{\,h_j-k}}{(h_j-k)!}\,u_j(h_j-k)\quad(0\le k\le h_j),\qquad
+  w_j(k)=\frac{c_{1j}^{\,h_j-k}}{(h_j-k)!}\,\tau_j(h_j-k)\quad(0\le k\le h_j),\qquad
   w_j(k)=0\quad(k>h_j).
 \]
-Each $w_j$ is admissible: $k\mapsto c_{1j}^{h_j-k}/(h_j-k)!$ has nonincreasing
-successive ratios $(h_j-k)/c_{1j}$ on $\{0,\dots,h_j\}$ (and is the indicator of
-$\{h_j\}$ if $c_{1j}=0$), the reflection $k\mapsto u_j(h_j-k)$ of an admissible
-sequence is admissible on $\{0,\dots,h_j\}$ by Definition~\ref{def:admissible-intro},
-and Lemma~\ref{lem:closure}(a),(c) applies. Expanding
-$\prod_{r\ge2}\bigl(\sum_jc_{rj}z_j\bigr)^{m_r}$ in two ways gives, for
-$k\in\N^n$,
+Each $w_j$ is admissible. Indeed, it is the product of the two sequences which
+equal $c_{1j}^{h_j-k}/(h_j-k)!$ and $\tau_j(h_j-k)$ for $k\le h_j$ and vanish
+for $k>h_j$, so by Lemma~\ref{lem:closure}(a) it suffices to check these. The
+first has successive ratios $(h_j-k)/c_{1j}$, which decrease in $k$, if
+$c_{1j}>0$, and is the indicator of $\{h_j\}$ if $c_{1j}=0$. For the second,
+the inequality of Definition~\ref{def:admissible-intro} at $k$ is that
+inequality for $\tau_j$ at $h_j-k$ when $1\le k<h_j$, and its right-hand side
+vanishes when $k\ge h_j$; the support is the mirror image of
+$\operatorname{supp}\tau_j\cap[0,h_j]$, an interval.
+
+Expanding $\prod_{s\ge2}\bigl(\sum_jc_{sj}z_j\bigr)^{\rho_s}$ in two ways gives,
+for $k\in\N^n$,
 \[
-  \sum_{\sigma:\,B(\sigma)=k}\pi(\sigma)=\prod_{r\ge2}m_r!\;\cdot
-  \sum_{X'}\ \prod_{r\ge2}\prod_j\frac{c_{rj}^{X'_{rj}}}{X'_{rj}!},
+  \sum_{\sigma:\,B(\sigma)=k}\pi(\sigma)=\prod_{s\ge2}\rho_s!\;\cdot
+  \sum_{N'}\ \prod_{s\ge2}\prod_j\frac{c_{sj}^{N'_{sj}}}{N'_{sj}!},
 \]
-where $X'$ runs over the $(R-1)\times n$ matrices with row sums
-$m_2,\dots,m_R$ and column sums $k$. A table $X\in\cT$ with first row $x$ is
-such an $X'$ with $k=h-x$. Hence, for every $x\in\N^n$,
+where $N'$ runs over the $(R-1)\times n$ matrices with row sums
+$\rho_2,\dots,\rho_R$ and column sums $k$. A table $N\in\cT$ with first row
+$\ell$ is such an $N'$ with $k=h-\ell$. Hence, for every $\ell\in\N^n$,
 \[
-  \sum_{X\in\cT:\,X_{1\cdot}=x}\lambda_c(X)\prod_ju_j(x_j)
-  \;=\;\Bigl(\prod_{r\ge2}m_r!\Bigr)^{-1}\mu_w(B=h-x).
+  \sum_{N\in\cT:\,N_{1\cdot}=\ell}\lambda'(N)
+  \;=\;\Bigl(\prod_{s\ge2}\rho_s!\Bigr)^{-1}\mu_w(B=h-\ell).
 \]
-So the first row, under the weight above, has the law of $h-B$ under $\mu_w$, up
-to a constant factor. If $f$ and $g$ are nondecreasing and depend on disjoint sets
-of coordinates, then $f(h-B)$ and $g(h-B)$ are nonincreasing in $B$, and
-$C_{\mu_w}\bigl(f(h-B),g(h-B)\bigr)=C_{\mu_w}\bigl(-f(h-B),-g(h-B)\bigr)\le0$ by
-Theorem~\ref{thm:tilted}(a).
+Since $w_j(k)=0$ for $k>h_j$, the vector $h-B$ lies in $\N^n$ on the support of
+$\mu_w$. So $\lambda'[F(N_{1\cdot})]=\bigl(\prod_{s\ge2}\rho_s!\bigr)^{-1}\mu_w[F(h-B)]$
+for every function $F$ on $\N^n$: the first row under $\lambda'$ has the law of
+$h-B$ under $\mu_w$, up to a constant factor. If $f$ and $g$ are nondecreasing
+and depend on disjoint sets of coordinates, then $-f(h-B)$ and $-g(h-B)$ are
+nondecreasing functions of $B$ which depend on the same sets of coordinates, and
+\[
+  C_{\mu_w}\bigl(f(h-B),\,g(h-B)\bigr)=C_{\mu_w}\bigl(-f(h-B),\,-g(h-B)\bigr)\le0
+\]
+by Theorem~\ref{thm:tilted}(a) (if $|\mu_w|=0$ there is nothing to prove).
 \end{proof}
 
 The entries of the whole table are not NA: for $c\equiv1$ and all row and column
-sums equal to one, $X$ is a uniformly random permutation matrix, and two
+sums equal to one, $N$ is a uniformly random permutation matrix, and two
 entries in different rows and columns are positively correlated.
 
 \begin{remark}[Strongly Rayleigh and Lorentzian measures]\label{rem:SR}
@@ -1762,15 +1784,17 @@ balls beyond its role in Theorems~\ref{thm:rr2} and~\ref{thm:ulc}.
 conditioned on intervals \cite[Question~17]{KN12}? The proofs above do not
 decide this.
 \item Which external fields on the slot indicators preserve negative
-association? For the reports the answer is known: a factor $W_j(x_j)$ on the
-report $x_j=\varphi_j(B_j)$ is the tilt $w_j=W_j\circ\varphi_j$, so
-Theorem~\ref{thm:tilted}(b) applies when every $W_j\circ\varphi_j$ is
+association? For the reports, a factor $F_j(x_j)$ on the report
+$x_j=\varphi_j(B_j)$ is the tilt $w_j=F_j\circ\varphi_j$, so
+Theorem~\ref{thm:tilted}(b) applies when every $F_j\circ\varphi_j$ is
 admissible, and by Proposition~\ref{prop:necessary} the conclusion can fail
-otherwise. For the slots, a field which is constant on the slots of each urn
-is the tilt $w_j(k)\,\theta_j^k$ and is covered by Theorem~\ref{thm:slots}, and
-for $w\equiv1$ every field is covered, by the strongly Rayleigh property of
-Remark~\ref{rem:SR}. We do not know what happens for fields which distinguish
-the slots of one urn when $w\not\equiv1$.
+otherwise (for $n\ge3$ and suitable $m$, $p$ and reports of the other urns).
+For the slots, a field which is constant on the slots of each urn is the tilt
+$w_j(k)\,b_j^{\,k}$ with constants $b_j\ge0$, and is covered by
+Theorem~\ref{thm:slots}; and for $w\equiv1$ every field is covered, since the
+strongly Rayleigh property of Remark~\ref{rem:SR} is preserved by external
+fields \cite[Section~4]{BBL09}. We do not know what happens for fields which
+distinguish the slots of one urn when $w\not\equiv1$.
 \item Does Theorem~\ref{thm:interval} or Theorem~\ref{thm:tilted} hold when the
 product of linear forms $\prod_e\sum_jp_{ej}z_j$ is replaced by an arbitrary
 homogeneous stable polynomial with nonnegative coefficients, that is, for sums
@@ -1779,11 +1803,13 @@ Theorem~\ref{thm:criterion}, the analogue of Theorem~\ref{thm:interval} would
 follow from the two-block inequality \ref{W2} for such measures under interval
 conditions on the other blocks, and the analogue of
 Theorem~\ref{thm:tilted} from \ref{W2} under admissible tilts of the other
-blocks. For three blocks there are no other blocks to sum over, and the
-analogue of Theorem~\ref{thm:tilted} has been formalized for polynomials with
-positive coefficients (\lean{BoldAdvances.realStable3_tilted_cna} in the
-repository of Section~\ref{sec:formal}, added after the commit cited there).
-The question is open for four or more blocks.
+blocks; conditions or tilts on the two blocks themselves do not affect
+\ref{W2}, as in the remark after the proof of Theorem~\ref{thm:rr2}. For three
+blocks there are no other blocks to sum over, and the analogue of
+Theorem~\ref{thm:tilted} holds for polynomials with positive coefficients. We
+do not give a proof here; a formal proof is in the repository of
+Section~\ref{sec:formal} (\lean{BoldAdvances.realStable3_tilted_cna}). We do not
+know the answer for four or more blocks.
 \end{enumerate}
 
 \section{The formalization}\label{sec:formal}
@@ -1858,15 +1884,18 @@ Proposition~\ref{prop:compare} & \lean{FederMihail.compare_family}\\
 Proposition~\ref{prop:grouped} & \lean{FederMihail.grouped_association}\\
 Corollary~\ref{cor:FM} & \lean{FederMihail.homogeneous_CNA}\\
 Proposition~\ref{prop:slices} & \lean{exact_compare}\\
-Theorem~\ref{thm:criterion}(a) & \lean{CoupConjectures.count_law_NA_of_rr2}\\
+Theorem~\ref{thm:criterion}(a) & \lean{Conjectures.count_NA_of_cross_urn_rr2}\\
+Theorem~\ref{thm:criterion}(b) & \lean{PaperStatements.criterion_slice_compare}\\
 Theorem~\ref{thm:monotone} & \lean{Extensions.exact_count_regression_antitone}\\
-Proposition~\ref{prop:necessary}, as an equivalence & \lean{CoupConjectures.ordered_iff_preserves_competing_urn_na}\\
+Example~\ref{ex:noninterval} & \lean{PaperStatements.internal_zero_positive_cov}\\
 Second example of Section~\ref{sec:remarks} & \lean{Extensions.laminar_nonidentical_counterexample}\\
+Proposition~\ref{prop:necessary} & \lean{CoupConjectures.ordered_iff_preserves_competing_urn_na}\\
+Corollary~\ref{cor:fields} & \lean{PaperStatements.occupation_fields_CNA}, \lean{occupation_fields_positive_cov}\\
 Theorem~\ref{thm:tilted}(a), first proof & \lean{tilted_NA_of_orientation_bounds}\\
 Theorem~\ref{thm:ulc} & \lean{tilted_marginal_ulc}\\
 Lemma~\ref{lem:pin-tilt} & \lean{pinned_assignment_law}\\
 Lemmas~\ref{lem:cross} and~\ref{lem:same} & \lean{cross_urn_slot_nc}, \lean{same_urn_slot_nc}\\
-Theorem~\ref{thm:slots}, ingredients & \lean{pinnedSlotNC_of_lorentzian}, \lean{count_NA_of_slot_NC}\\
+Theorem~\ref{thm:slots} & \lean{tilted_slot_CNA}\\
 Theorem~\ref{thm:tilted}(a), second proof & \lean{tilted_count_NA_via_slots}\\
 \bottomrule
 \end{tabular}
@@ -1884,7 +1913,7 @@ auxiliary declarations are private to their modules. The combined statements are
 In the formal statements the test functions are defined on $\N^n$, where $B$
 takes its values, and not on $\Z^n$; a nondecreasing function on $\Z^n$
 restricts to one on $\N^n$, so nothing is lost.
-Five further differences between the paper and the formalization should be mentioned.
+Four further differences between the paper and the formalization should be mentioned.
 First, the formalization does not cite \cite{KN12}: it contains a complete proof
 of Lemma~\ref{lem:KN}, by the splicing induction sketched after that lemma. Second, the
 theory of Lorentzian polynomials is not available in Mathlib. The formal proof of
@@ -1896,12 +1925,7 @@ by a limiting argument. Third, the slot measure \eqref{eq:nu} is realized in the
 formalization by choosing, independently of $\sigma$, a uniformly random
 permutation of the slots of each urn, and declaring slot $t$ of urn $j$ to be
 occupied if its image is among the first $B_j$ slots; this gives the same law.
-Fourth, Theorem~\ref{thm:slots} is not a single declaration. The formalization
-proves that any two free slots are negatively correlated under every pinning
-(\lean{pinnedSlotNC_of_lorentzian}, which is hypothesis (iii$'$) of
-Corollary~\ref{cor:FM}), proves Corollary~\ref{cor:FM} in general, and combines
-the two only for functions of the occupancies (\lean{count_NA_of_slot_NC}), which
-is what the second proof of Theorem~\ref{thm:tilted}(a) needs. Fifth, two
+Fourth, two
 statements are formalized in an equivalent form or by a different route. The
 formal counterpart of Theorem~\ref{thm:ulc} concerns the marginal of $B_u$ with
 the factor $w_u$ removed, from which Theorem~\ref{thm:ulc} follows by
