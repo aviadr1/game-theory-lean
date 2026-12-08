@@ -956,9 +956,14 @@ Mathlib~\cite{Mathlib}. It is part of the public repository
 \url{https://github.com/aviadr1/game-theory-lean}
 \end{center}
 in the directory \lean{docs/research/IntervalUrns}, in the files
-\lean{DetAllDegJacobiDefect.lean} and \lean{DetAllDegApplications.lean}; the two
-declarations quoted in Section~\ref{sec:final} are in
-\lean{DetDeg3IntervalCNA.lean}. The script \lean{tools/mathlib/verify.py} rebuilds the development, replays every
+\lean{DetAllDegJacobiDefect.lean} and \lean{DetAllDegApplications.lean}. The
+declarations quoted in Section~\ref{sec:final} are in four other files of that
+directory:
+\begin{center}
+\lean{DetDeg3IntervalCNA.lean},\quad \lean{DetAllDegTwoCutoffs.lean},\\
+\lean{StronglyRayleighLowerCutoff.lean},\quad \lean{MobiusRayleighContraction.lean}.
+\end{center}
+The script \lean{tools/mathlib/verify.py} rebuilds the development, replays every
 declaration in the Lean kernel, and checks that no axioms are used beyond the
 three standard axioms of Lean's logic, namely \lean{propext},
 \lean{Classical.choice} and \lean{Quot.sound}. The names in
