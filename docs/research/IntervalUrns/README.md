@@ -6,7 +6,7 @@ Each ball independently chooses an urn according to its own distribution. Each u
 
 ## The paper
 
-The paper is a draft prepared by Aviad Rozenhek and proposed as a joint paper with Swee Hong Chan, who has not yet reviewed or approved it. It writes out every step of both proofs below, so that the argument can be checked without the Lean code. Its last section maps each numbered statement to its Lean declaration. It is not approved for posting. [PDF](paper.pdf) · [LaTeX source](paper.tex)
+The paper is a draft prepared by Aviad Rozenhek and proposed as a joint paper with Swee Hong Chan, who has not yet reviewed or approved it. It writes out every step of both proofs below, so that the argument can be checked without the Lean code. Its appendix maps each numbered statement to its Lean declaration. It is not approved for posting. [PDF](paper.pdf) · [LaTeX source](paper.tex)
 
 | Paper section | Content |
 | --- | --- |
@@ -15,8 +15,9 @@ The paper is a draft prepared by Aviad Rozenhek and proposed as a joint paper wi
 | 5 | The Feder–Mihail pivot argument, in a form that compares two measures and a form for blocks of bits. |
 | 6 | First proof, with threshold indicators. It works for any class of measures that is closed under interval restrictions and satisfies the two-urn comparison. It also shows that the other urns are stochastically decreasing in one urn’s exact count. |
 | 7 | Second proof, with shuffled slots, and ultra-log-concavity of each urn’s marginal. |
-| 8 | Two examples, a proof that the log-concavity condition on the weights cannot be weakened, an application to the rows and columns of weighted contingency tables with fixed margins, the relation to strongly Rayleigh and Lorentzian measures, and open questions. |
-| 9 | The formalization. |
+| 8 | Two examples, a proof that the log-concavity condition on the weights cannot be weakened, and an application to the rows and columns of weighted contingency tables with fixed margins. |
+| 9 | The relation to strongly Rayleigh and Lorentzian measures, and open problems. |
+| Appendix A | The formalization: what the Lean statements say, and a table from each numbered statement to its declaration. |
 
 ## Reading the Lean statement
 

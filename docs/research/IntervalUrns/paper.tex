@@ -1,18 +1,17 @@
-\documentclass[11pt]{amsart}
-\usepackage{amssymb,mathtools,enumitem,booktabs,microtype,xcolor}
-\usepackage[margin=1.2in]{geometry}
-\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\documentclass[11pt,reqno]{amsart}
+\input{preamble}
 
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\newtheorem{example}[theorem]{Example}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
-\numberwithin{equation}{section}
+% Styles for the figures of this paper.
+\tikzset{
+  fact/.style={draw=black, rounded corners=2pt, align=center, inner sep=4pt,
+    text width=3.3cm, font=\footnotesize},
+  quoted/.style={fact, draw=quiet, densely dashed},
+  gives/.style={->, shorten >=1.5pt, shorten <=1.5pt},
+}
+% A row of cells: \cellrow{y}{number of cells}{list of filled cells}
+\newcommand{\cellrow}[3]{%
+  \foreach \t in {1,...,#2} { \draw[quiet] (0.42*\t, #1) rectangle ++(0.34, 0.34); }
+  \foreach \t in {#3} { \fill[ink] (0.42*\t, #1) rectangle ++(0.34, 0.34); }}
 
 \newcommand{\N}{\mathbb{Z}_{\ge 0}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -86,11 +85,11 @@ random map whose values $\sigma(1),\dots,\sigma(m)$ are independent, with
 $\PP(\sigma(e)=j)=p_{ej}$. The balls need not be identically distributed, and
 some of the $p_{ej}$ may vanish. The \emph{occupancy} of urn $j$ is
 \[
-  B_j=B_j(\sigma)=\#\{e\in[m]:\sigma(e)=j\}.
+  B_j=B_j(\sigma)=\#\{e\in[m]:\sigma(e)=j\};
 \]
+see Figure~\ref{fig:model}.
 Since the urns compete for the balls, one expects the occupancies to be negatively
-dependent, and a substantial literature makes this precise; see
-\cite{DR98,Pem00,KN12,BBL09,Chan25} and the references there. The notion that
+dependent, and a substantial literature makes this precise; see~\cite{DR98,Pem00,KN12,BBL09,Chan25} and the references there. The notion that
 concerns us is the following.
 
 \begin{definition}\label{def:NA}
@@ -111,11 +110,11 @@ the vector $Z$ is NA under the conditional law given $\{Z_j=v_j \text{ for all }
 \end{enumerate}
 \end{definition}
 
-Negative association was introduced by Joag-Dev and Proschan \cite{JDP83}, and CNA
+Negative association was introduced by Joag-Dev and Proschan~\cite{JDP83}, and CNA
 is among the stronger properties in the hierarchy of negative dependence
-conditions studied by Pemantle \cite{Pem00}. Dubhashi and Ranjan \cite{DR98} proved that the
+conditions studied by Pemantle~\cite{Pem00}. Dubhashi and Ranjan~\cite{DR98} proved that the
 indicators $\one\{\sigma(e)=j\}$ are NA, which implies that $(B_1,\dots,B_n)$ is NA.
-Conditioning is more delicate. Kahn and Neiman \cite{KN12} considered the
+Conditioning is more delicate. Kahn and Neiman~\cite{KN12} considered the
 following measures. For each urn $j$ fix integers
 \begin{equation}\label{eq:cutpoints}
   0=c_0(j)<c_1(j)<\dots<c_{k_j}(j)=m+1 ,
@@ -124,27 +123,61 @@ and let
 \begin{equation}\label{eq:interval}
   x_j=t \quad\Longleftrightarrow\quad c_t(j)\le B_j<c_{t+1}(j) \qquad (0\le t<k_j).
 \end{equation}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm, y=0.3cm]
+  % urn j is centred at x = 3.6 j; one ball has height 1
+  \foreach \j/\k in {1/4, 2/0, 3/3} {
+    \draw[rounded corners=2pt] (3.6*\j-0.45, 7.9) -- (3.6*\j-0.45, -0.25)
+      -- (3.6*\j+0.45, -0.25) -- (3.6*\j+0.45, 7.9);
+    \ifnum\k>0
+      \foreach \t in {1,...,\k} { \node[ball, minimum size=6.5pt] at (3.6*\j, \t-0.5) {}; }
+    \fi
+    \foreach \t in {0,...,7} { \draw[quiet] (3.6*\j+0.78, \t) -- ++(0.07, 0); }
+    \draw[accent, densely dashed] (3.6*\j+0.45, \k) -- (3.6*\j+0.95, \k);
+  }
+  % the interval partitions: segment from count a to count b, with its index
+  \foreach \j/\a/\b/\t/\c in {1/0/1/0/ink, 1/2/4/1/accent, 1/5/7/2/ink,
+      2/0/0/0/accent, 2/1/7/1/ink,
+      3/0/0/0/ink, 3/1/2/1/ink, 3/3/3/2/accent, 3/4/7/3/ink} {
+    \draw[\c, line width=1.5pt] (3.6*\j+0.98, \a-0.3) -- (3.6*\j+0.98, \b+0.3)
+      node[midway, right=1pt, text=\c] {$\t$};
+  }
+  \node at (3.6, -2.2) {$B_1=4,\ x_1=1$};
+  \node at (7.2, -2.2) {$B_2=0,\ x_2=0$};
+  \node at (10.8, -2.2) {$B_3=3,\ x_3=2$};
+  \node[ball, fill=accent, minimum size=6.5pt] (new) at (7.2, 12.5) {};
+  \node[right=3pt of new] {ball $e$};
+  \draw[->, quiet] (new) -- (3.6, 8.4) node[pos=0.55, above left=-2pt, text=black] {$p_{e1}$};
+  \draw[->, quiet] (new) -- (7.2, 8.4) node[pos=0.55, right, text=black] {$p_{e2}$};
+  \draw[->, quiet] (new) -- (10.8, 8.4) node[pos=0.55, above right=-2pt, text=black] {$p_{e3}$};
+\end{tikzpicture}
+\caption{Seven balls in three urns. Each ball chooses its urn independently, with
+its own distribution. Beside each urn is its partition of $\{0,\dots,7\}$ into
+intervals; the report $x_j$ is the index of the interval which contains the
+occupancy $B_j$. The second urn has a single threshold. Here $x=(1,0,2)$.}
+\label{fig:model}
+\end{figure}
+
 The law of $(x_1,\dots,x_n)$ is a \emph{generalized interval urn measure}; when
 $k_j=2$ for all $j$, so that $x_j=\one\{B_j\ge c_1(j)\}$, it is a
 \emph{generalized threshold urn measure}. The adjective ``generalized'' refers to
 the fact that the balls need not be identically distributed; here $k_j\ge1$ is
 arbitrary. Kahn and Neiman proved that threshold and interval urn measures are
-CNA when the balls are identically distributed \cite[Theorems~1 and~2]{KN12},
+CNA when the balls are identically distributed~\cite[Theorems~1 and~2]{KN12},
 and asked:
 
 \begin{quote}
 \emph{Are generalized urn measures (or generalized threshold or interval urn
-measures) CNA?} \cite[Question~13]{KN12}
+measures) CNA?}~\cite[Question~13]{KN12}
 \end{quote}
 
 They called this the most interesting question left open by their work, and
 pointed out that a negative answer would give a counterexample to the
-conjecture of Pemantle \cite{Pem00} that conditional negative correlation
-implies CNA, and to a weaker conjecture of their own
-\cite[Conjecture~15]{KN12}.
+conjecture of Pemantle~\cite{Pem00} that conditional negative correlation
+implies CNA, and to a weaker conjecture of their own~\cite[Conjecture~15]{KN12}.
 
-It is important for what follows to recall how much of the argument of
-\cite{KN12} does \emph{not} use identical distributions. Fix interval conditions
+It is important for what follows to recall how much of the argument of~\cite{KN12} does \emph{not} use identical distributions. Fix interval conditions
 on some of the urns, let $X$ and $Y$ be the numbers of balls in two disjoint sets
 of the remaining urns, and write $\mu_k(l)$ for the conditional probability that
 $Y=l$ given $X=k$. Kahn and Neiman proved, for arbitrary independent balls,
@@ -152,19 +185,18 @@ $Y=l$ given $X=k$. Kahn and Neiman proved, for arbitrary independent balls,
   \frac{\mu_{k+1}(l+1)}{\mu_{k+1}(l)}\;\le\;\frac{\mu_k(l+1)}{\mu_k(l)}
 \end{equation}
 whenever neither side is $0/0$ \cite[(10) and Theorem~4(a)]{KN12}, and also that
-the conditional law of $X$ is ultra-log-concave \cite[(15)]{KN12}. In their
+the conditional law of $X$ is ultra-log-concave~\cite[(15)]{KN12}. In their
 words, ``it is only in the derivation of Theorem~2 from (10) that we need the
 $\sigma(i)$'s to be i.i.d.'' They also proved a monotonicity statement for the
-set of balls in a single urn in the generalized setting
-\cite[Theorem~14]{KN12}, and announced without proof a positive answer to
+set of balls in a single urn in the generalized setting~\cite[Theorem~14]{KN12}, and announced without proof a positive answer to
 Question~13 when each ball chooses between two urns only.
 
-The first author \cite{Chan25} answered the question for generalized urn
+The first author~\cite{Chan25} answered the question for generalized urn
 measures: he proved that both $(\one\{B_j\ge1\})_{j\in[n]}$ and $(B_j)_{j\in[n]}$
-are CNA \cite[Theorems~1.2 and~1.3]{Chan25}, via a normalized matching property,
-and restated the remaining cases as \cite[Question~7.1]{Chan25}. Whether the
+are CNA~\cite[Theorems~1.2 and~1.3]{Chan25}, via a normalized matching property,
+and restated the remaining cases as~\cite[Question~7.1]{Chan25}. Whether the
 normalized matching property persists under conditioning on intervals is itself
-an open question \cite[Question~17]{KN12}, as far as we know, and the method of the present paper
+an open question~\cite[Question~17]{KN12}, as far as we know, and the method of the present paper
 does not go through it. We settle the remaining cases.
 
 \begin{theorem}\label{thm:interval}
@@ -252,13 +284,12 @@ When the $w_j$ are indicators of intervals, the case $(k,l)=(i-1,j-1)$ of
 Theorem~\ref{thm:rr2} is \eqref{eq:KN10} for single urns. We prove the
 inequality for all $k\le i$ and $l\le j$ directly, since this is the form used
 below, and since the adjacent case alone does not control the zeros of $M$. Our
-proof for admissible weights (Section~\ref{sec:two-urn}) follows \cite{KN12}:
-it rests on their inequality for orientations of multigraphs
-\cite[Lemma~8]{KN12}, and the only addition is a decomposition of the weights
+proof for admissible weights (Section~\ref{sec:two-urn}) follows~\cite{KN12}:
+it rests on their inequality for orientations of multigraphs~\cite[Lemma~8]{KN12}, and the only addition is a decomposition of the weights
 (Lemma~\ref{lem:layers}).
 
 The second part derives negative association from the two-urn inequality. This
-is where \cite{KN12} needs identically distributed balls, and it is the
+is where~\cite{KN12} needs identically distributed balls, and it is the
 contribution of this paper. The statement involves a weight only through the
 law of the vector $B$ under it and under its restrictions; the independence of
 the balls plays no role.
@@ -331,8 +362,7 @@ allowed$)$ and let $u\in[n]$. Then the sequence
 is admissible.
 \end{theorem}
 
-When the $w_j$ are indicators of intervals, this is contained in
-\cite[(15)]{KN12}, which is proved there by a different method. For the last statement, replace each urn by $m$ labelled \emph{slots}: given
+When the $w_j$ are indicators of intervals, this is contained in~\cite[(15)]{KN12}, which is proved there by a different method. For the last statement, replace each urn by $m$ labelled \emph{slots}: given
 $\sigma$, choose independently for each urn $j$ a uniformly random set of $B_j$ of
 its slots, and let $Y_{j,t}\in\{0,1\}$ indicate that slot $t$ of urn $j$ was
 chosen. Thus $B_j=\sum_{t}Y_{j,t}$.
@@ -347,7 +377,7 @@ Theorem~\ref{thm:slots} gives a second proof of Theorem~\ref{thm:tilted}(a).
 
 \subsection{Outline of the proofs}
 The standard route to negative association is the Feder--Mihail
-argument \cite{FM92} (see \cite[Theorem~4.8]{BBL09}): if a class of measures on
+argument~\cite{FM92} (see~\cite[Theorem~4.8]{BBL09}): if a class of measures on
 $\{0,1\}^E$ is closed under conditioning on coordinates, each of its members is
 \emph{homogeneous} (the number of ones is constant), and each of its members has
 pairwise negatively correlated coordinates, then all its members are NA. Two
@@ -359,7 +389,7 @@ valid throughout that class.
 
 We deal with the second obstacle by working with the measures $\mu_w$ of
 \eqref{eq:muw}. The required correlation inequality is Theorem~\ref{thm:rr2},
-which we prove in Section~\ref{sec:two-urn}. Following \cite{KN12}, we expand the
+which we prove in Section~\ref{sec:two-urn}. Following~\cite{KN12}, we expand the
 product of two copies of the model over pairs of assignments $(\sigma,\tau)$ and
 group the pairs according to the unordered pairs $\{\sigma(e),\tau(e)\}$. Within a
 group the product of the probabilities $p_{e,\sigma(e)}p_{e,\tau(e)}$ is constant
@@ -370,11 +400,10 @@ depend only on the smaller of the out- and in-degree of $z$, and they do so
 monotonically precisely because $w_z$ is admissible. This lets us write the
 weighted comparison as a positive combination of unweighted comparisons between
 numbers of orientations with prescribed lower bounds on all out- and in-degrees,
-and these are exactly the content of an inequality of Kahn and Neiman
-\cite[Lemma~8]{KN12}.
+and these are exactly the content of an inequality of Kahn and Neiman~\cite[Lemma~8]{KN12}.
 
-For the first obstacle we give two solutions. In
-Sections~\ref{sec:pivot}--\ref{sec:thresholds} we encode each occupancy by its
+For the first obstacle we give two solutions; see Figure~\ref{fig:encodings}.
+In Sections~\ref{sec:pivot}--\ref{sec:thresholds} we encode each occupancy by its
 $m$ threshold indicators $\one\{B_j>t\}$, $0\le t<m$. Their total is $m$, so the
 encoding is homogeneous, and fixing one of them restricts $B_j$ to an interval.
 Indicators belonging to the same urn are \emph{positively} correlated, so the
@@ -388,43 +417,91 @@ Feder--Mihail induction (Proposition~\ref{prop:compare}), which also yields
 Theorem~\ref{thm:monotone}. This is Theorem~\ref{thm:criterion}; it uses nothing
 about the model except the two-urn inequality and closure under interval
 restrictions. The resulting proof of Theorem~\ref{thm:tilted} is elementary and
-self-contained apart from \cite[Lemma~8]{KN12}. Its logical structure is
-\[
-\begin{array}{c}
-\text{Lemmas~\ref{lem:KN},~\ref{lem:layers}}\Rightarrow\text{Theorem~\ref{thm:rr2}};\\[3pt]
-\text{\ref{W1},~\ref{W2}}\Rightarrow\text{Corollary~\ref{cor:threshold-bit}}
-\xRightarrow{\ \text{Prop.~\ref{prop:compare}}\ }
-\text{Propositions~\ref{prop:slices},~\ref{prop:external}}
-\xRightarrow{\ \text{Prop.~\ref{prop:grouped}}\ }
-\text{Theorem~\ref{thm:criterion}};\\[3pt]
-\text{Theorems~\ref{thm:rr2},~\ref{thm:criterion}}\Rightarrow
-\text{Theorem~\ref{thm:tilted}(a)}\Rightarrow\text{Theorem~\ref{thm:tilted}(b)}
-\Rightarrow\text{Theorem~\ref{thm:interval}}.
-\end{array}
-\]
+self-contained apart from~\cite[Lemma~8]{KN12}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \begin{scope}
+    \node[anchor=west] at (0.3, 1.75) {(a) threshold indicators $X_{(j,t)}=\one\{B_j>t\}$};
+    \cellrow{0.84}{6}{1,2,3}
+    \cellrow{0.42}{6}{1}
+    \cellrow{0}{6}{1,2}
+    \foreach \j/\y in {1/0.84, 2/0.42, 3/0} { \node[anchor=east] at (0.36, \y+0.17) {urn $\j$}; }
+    \foreach \t in {0,...,5} { \node[text=quiet] at (0.42*\t+0.59, -0.3) {\footnotesize$\t$}; }
+    \node[anchor=east, text=quiet] at (0.36, -0.3) {\footnotesize$t$};
+  \end{scope}
+  \begin{scope}[xshift=7.2cm]
+    \node[anchor=west] at (0.3, 1.75) {(b) slot indicators $Y_{j,t}$};
+    \cellrow{0.84}{6}{2,4,5}
+    \cellrow{0.42}{6}{3}
+    \cellrow{0}{6}{1,6}
+    \foreach \j/\k/\y in {1/3/0.84, 2/1/0.42, 3/2/0} {
+      \node[anchor=west] at (3.0, \y+0.17) {$B_{\j}=\k$}; }
+    \foreach \t in {1,...,6} { \node[text=quiet] at (0.42*\t+0.17, -0.3) {\footnotesize$\t$}; }
+  \end{scope}
+\end{tikzpicture}
+\caption{Two encodings of the occupancy vector $B=(3,1,2)$ of $m=6$ balls by
+$\{0,1\}$-valued indicators. In both, each urn is a block of $m$ indicators which
+sum to $B_j$, so the total number of ones is always $m$. In~(a) the ones of a
+block are pushed to the left, and the encoding is a function of $B$. In~(b) the
+positions of the ones in each block are chosen uniformly at random.}
+\label{fig:encodings}
+\end{figure}
 
 The second solution, in Section~\ref{sec:slots}, uses the slot indicators
-$Y_{j,t}$. Here the classical Feder--Mihail theorem applies, but one needs
+$Y_{j,t}$ of Figure~\ref{fig:encodings}(b). Here the classical Feder--Mihail theorem applies, but one needs
 negative correlation of two slots of the \emph{same} urn after arbitrary
 conditioning. This follows from a log-concavity property of the occupancy
 marginal, Theorem~\ref{thm:ulc}, which we obtain from the theory of Lorentzian
-polynomials of Br\"and\'en and Huh \cite{BH20}.
+polynomials of Br\"and\'en and Huh~\cite{BH20}.
+
+Figure~\ref{fig:structure} shows how the results depend on one another.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \node[quoted] (kn) at (0, 0) {Lemma~\ref{lem:KN}\\ orientations~\cite{KN12}};
+  \node[fact] (lay) at (4.5, 0) {Lemma~\ref{lem:layers}\\ layers of a tilt};
+  \node[quoted] (bh) at (9.6, 0) {Lorentzian\\ polynomials~\cite{BH20}};
+  \node[fact] (rr) at (2.25, -1.75) {Theorem~\ref{thm:rr2}\\ two-urn inequality};
+  \node[fact] (ulc) at (9.6, -1.75) {Theorem~\ref{thm:ulc}\\ ultra-log-concavity};
+  \node[fact] (crit) at (2.25, -3.7) {Theorem~\ref{thm:criterion}\\ two urns to all urns\\
+    {\scriptsize Propositions~\ref{prop:compare}, \ref{prop:grouped}, \ref{prop:slices}, \ref{prop:external}}};
+  \node[fact] (slots) at (9.6, -3.7) {Theorem~\ref{thm:slots}\\ slots are CNA\\
+    {\scriptsize Lemmas~\ref{lem:cross}, \ref{lem:same}, Corollary~\ref{cor:FM}}};
+  \node[fact, line width=1pt] (na) at (5.9, -5.7) {Theorem~\ref{thm:tilted}(a)\\ $B$ is NA under $\mu_w$};
+  \node[fact] (mono) at (0.4, -5.7) {Theorem~\ref{thm:monotone}\\ monotonicity};
+  \node[fact] (cna) at (5.9, -7.4) {Theorems~\ref{thm:tilted}(b), \ref{thm:interval}\\ reports are CNA};
+  \draw[gives] (kn) -- (rr);
+  \draw[gives] (lay) -- (rr);
+  \draw[gives] (bh) -- (ulc);
+  \draw[gives] (rr) -- (crit);
+  \draw[gives] (ulc) -- (slots);
+  \draw[gives] (rr.east) -- (slots.north west);
+  \draw[gives] (crit) -- (na);
+  \draw[gives] (crit) -- (mono);
+  \draw[gives, densely dashed] (slots) -- (na);
+  \draw[gives] (na) -- node[right, font=\scriptsize] {Section~\ref{sec:reduction}} (cna);
+\end{tikzpicture}
+\caption{The structure of the proofs. Dashed boxes are quoted from the
+literature. The left-hand route, through threshold indicators, is elementary
+apart from the orientation inequality of Kahn and Neiman. The right-hand route,
+through slots, gives a second proof of Theorem~\ref{thm:tilted}(a), drawn as a
+dashed arrow.}
+\label{fig:structure}
+\end{figure}
 
 \subsection{Formal verification}
-Theorems~\ref{thm:interval}, \ref{thm:tilted}, \ref{thm:rr2},
-\ref{thm:monotone} and~\ref{thm:ulc} and the intermediate statements used in
-their proofs, including the orientation inequality of Kahn and Neiman and
-the instance of the Br\"and\'en--Huh theory needed for Theorem~\ref{thm:ulc}, have
-been formalized in the Lean~4 proof assistant \cite{Lean4} on top of the
-Mathlib library \cite{Mathlib}, and checked by the Lean kernel. So have both
-proofs of Theorem~\ref{thm:tilted}, and part~(a) of
-Theorem~\ref{thm:criterion}. For Theorem~\ref{thm:slots} the formalization
-contains the ingredients and the consequence for the occupancies, but not the
-statement itself. Proposition~\ref{prop:necessary} is formalized in the form
-of an equivalence, without the explicit example. Corollaries~\ref{cor:fields}
-and~\ref{cor:tables} are not formalized. Section~\ref{sec:formal} describes the formalization and gives
-a dictionary between this paper and the formal development. The proofs below are
-complete and do not depend on the formalization.
+Every theorem, proposition and corollary of this paper, and both counterexamples
+of Section~\ref{sec:remarks}, have been formalized in the Lean~4 proof assistant~\cite{Lean4} on top of the Mathlib library~\cite{Mathlib}, and checked by the
+Lean kernel. The formal development is self-contained: it includes proofs of the
+orientation inequality of Kahn and Neiman and of the instance of the
+Br\"and\'en--Huh theory needed for Theorem~\ref{thm:ulc}, and both proofs of
+Theorem~\ref{thm:tilted}. Appendix~\ref{sec:formal} says precisely what the
+formal statements are and gives a dictionary between this paper and the formal
+development. The proofs below are complete as written and can be read without
+it.
 
 \subsection{Organization}
 Section~\ref{sec:prelim} fixes notation for unnormalized measures and collects
@@ -435,27 +512,27 @@ Theorem~\ref{thm:rr2}. Section~\ref{sec:pivot} contains the abstract
 Feder--Mihail-type arguments, and Section~\ref{sec:thresholds} applies them to
 prove Theorems~\ref{thm:criterion}, \ref{thm:tilted}(a) and~\ref{thm:monotone}.
 Section~\ref{sec:slots} proves Theorems~\ref{thm:ulc} and~\ref{thm:slots}.
-Section~\ref{sec:remarks} contains examples, the necessity of admissibility,
-an application to contingency tables, remarks on related classes of measures,
-and open questions, and
-Section~\ref{sec:formal} discusses the formalization.
+Section~\ref{sec:remarks} shows that the hypotheses cannot be weakened and
+gives an application to contingency tables. Section~\ref{sec:final} contains
+remarks on related classes of measures and open problems, and
+Appendix~\ref{sec:formal} describes the formalization.
 
 \section{Preliminaries}\label{sec:prelim}
 
 \subsection{Weights on a finite set}
 It is convenient to work with unnormalized measures, so that conditioning on an
 event of probability zero causes no difficulty: it produces the zero measure, for
-which all our inequalities hold trivially.
+which both sides of all our inequalities vanish.
 
 Let $\Omega$ be a finite set. A \emph{weight} on $\Omega$ is a function
 $a\colon\Omega\to[0,\infty)$. For a weight $a$, a function $f\colon\Omega\to\R$
 and a subset $A\subseteq\Omega$ we write
-\[
+\begin{gather*}
   |a|=\sum_{\omega\in\Omega}a(\omega),\qquad
-  a[f]=\sum_{\omega\in\Omega}a(\omega)f(\omega),\qquad
+  a[f]=\sum_{\omega\in\Omega}a(\omega)f(\omega),\\
   a(A)=\sum_{\omega\in A}a(\omega),\qquad
   \supp a=\{\omega:a(\omega)>0\},
-\]
+\end{gather*}
 and we let $a|_A=a\cdot\one_A$ be the restriction of $a$ to $A$. If $|a|>0$ we
 write $\EE_a[f]=a[f]/|a|$. For weights $a,b$ and a function $f$ we write
 \begin{equation}\label{eq:below}
@@ -659,9 +736,9 @@ Let $a,b,r,s\in\N^V$ satisfy $r_z\le a_z$, $s_z\le a_z$ and $r_z+s_z\le a_z+b_z$
 for all $z\in V$. Then $N_G(a,b)\le N_G(r,s)$.
 \end{lemma}
 
-The lemma is stated in \cite{KN12} for multigraphs which may also have loops; we
+The lemma is stated in~\cite{KN12} for multigraphs which may also have loops; we
 only need the loopless case. We do not reproduce the proof. In the form in
-which it has been formalized (Section~\ref{sec:formal}), it is an induction on
+which it has been formalized (Appendix~\ref{sec:formal}), it is an induction on
 the number of edges, after a reduction to the case in which $a_z+b_z=d_G(z)$ for
 some vertex $z$ of positive degree. Such a vertex is removed and its incident
 edges are spliced together in pairs, and $N_G(a,b)$ and $N_G(r,s)$ are expressed
@@ -696,7 +773,8 @@ $\sum_{\ell\le t}\delta(\ell)=g(t)$, since $\ell\le c$ and $\ell\le c'$ hold
 together exactly when $\ell\le t$.
 \end{proof}
 
-\subsection{Proof of Theorem~\ref{thm:rr2}}
+\subsection{Proof of the two-urn inequality}
+\begin{proof}[Proof of Theorem~\ref{thm:rr2}]
 Fix a tilt $w$, urns $u\ne v$, and integers $k\le i$ and $l\le j$. For integers
 $i_1,j_1,i_2,j_2$ consider the function on $\Omega^2$
 \[
@@ -710,7 +788,7 @@ Then
 \end{equation}
 and we must show that the sum for $(i,j;k,l)$ is at most the sum for $(i,l;k,j)$.
 
-\medskip\noindent\emph{Step 1: grouping by patterns.}
+\step{Grouping by patterns.}
 The \emph{pattern} of a pair $(\sigma,\tau)\in\Omega^2$ is the sequence
 $\varepsilon=(\varepsilon_e)_{e\in[m]}$, where $\varepsilon_e$ is the multiset
 $\{\sigma(e),\tau(e)\}$. For a pattern $\varepsilon$ let $\Phi(\varepsilon)$ be
@@ -731,7 +809,7 @@ so the product
 \]
 is the same for all $(\sigma,\tau)\in\Phi(\varepsilon)$.
 
-\medskip\noindent\emph{Step 2: orientations.}
+\step{Orientations.}
 Let $L$ be the set of balls $e$ for which $\varepsilon_e=\{z,z\}$ for some $z$,
 and for $z\in[n]$ let $h_z=\#\{e\in L:\varepsilon_e=\{z,z\}\}$. Let $G$ be the
 multigraph on the vertex set $[n]$ whose edges are the balls $e\in[m]\setminus L$,
@@ -746,8 +824,40 @@ $\varepsilon_e=\{z,z\}$. Under this bijection, for every urn $z$,
 \begin{equation}\label{eq:degrees}
   B_z(\sigma)=h_z+d^+(z),\qquad B_z(\tau)=h_z+d^-(z),\qquad d^+(z)+d^-(z)=D_z .
 \end{equation}
+Figure~\ref{fig:orientation} shows an example.
 
-\medskip\noindent\emph{Step 3: removing the weights.}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \node[anchor=west, inner sep=0pt] at (0, 0.55) {%
+    \begin{tabular}{@{}r@{\quad}ccccc@{}}
+      ball $e$ & $1$ & $2$ & $3$ & $4$ & $5$\\ \midrule
+      $\sigma(e)$ & $1$ & $2$ & $1$ & $3$ & $2$\\
+      $\tau(e)$ & $2$ & $1$ & $3$ & $3$ & $3$
+    \end{tabular}};
+  \begin{scope}[xshift=7.3cm]
+    \node[circle, draw, inner sep=2.5pt] (v1) at (0, 1.5) {$1$};
+    \node[circle, draw, inner sep=2.5pt] (v2) at (3.2, 1.5) {$2$};
+    \node[circle, draw, inner sep=2.5pt] (v3) at (1.6, -0.6) {$3$};
+    \draw[->, ink] (v1) to[bend left=18] node[above, text=black] {\footnotesize$e=1$} (v2);
+    \draw[->, ink] (v2) to[bend left=18] node[below, text=black] {\footnotesize$e=2$} (v1);
+    \draw[->, ink] (v1) -- node[left, text=black] {\footnotesize$e=3$} (v3);
+    \draw[->, ink] (v2) -- node[right, text=black] {\footnotesize$e=5$} (v3);
+    \node[ball, fill=quiet] (l) at (2.35, -0.95) {};
+    \node[right=1pt of l, text=quiet] {\footnotesize$e=4$, so $h_3=1$};
+  \end{scope}
+\end{tikzpicture}
+\caption{A pair $(\sigma,\tau)$ of assignments of five balls to three urns, and
+the corresponding orientation: ball $e$ is an edge with tail $\sigma(e)$ and
+head $\tau(e)$. Ball~$4$ lies in urn~$3$ under both assignments; it is not an
+edge and is counted by $h_3$. Together with $h$, the out-degrees give
+$B(\sigma)=(2,2,1)$ and the in-degrees give $B(\tau)=(1,1,3)$, as in
+\eqref{eq:degrees}. Reversing edges runs through all pairs with the same
+pattern.}
+\label{fig:orientation}
+\end{figure}
+
+\step{Removing the weights.}
 For each $z\in[n]$ apply Lemma~\ref{lem:layers} to $w_z$, $h_z$ and $D_z$, and
 let $\delta_z(\ell)\ge0$, $0\le\ell\le\lfloor D_z/2\rfloor$, be the resulting
 numbers. Let $\Lambda=\prod_{z}\{0,\dots,\lfloor D_z/2\rfloor\}$ and
@@ -779,7 +889,7 @@ for every $\lambda\in\Lambda$,
   N_\lambda(i,j;k,l)\;\le\;N_\lambda(i,l;k,j).
 \end{equation}
 
-\medskip\noindent\emph{Step 4: applying the orientation inequality.}
+\step{Applying the orientation inequality.}
 Write $i'=i-h_u$, $k'=k-h_u$, $j'=j-h_v$, $l'=l-h_v$, so $k'\le i'$ and
 $l'\le j'$. If $i'+k'\ne D_u$ or $j'+l'\ne D_v$, then no orientation satisfies the
 second line of \eqref{eq:Nlambda} for $(i,j;k,l)$, by the last identity in
@@ -809,8 +919,8 @@ We check the hypotheses of Lemma~\ref{lem:KN}. At $u$: $r_u=a_u$,
 $s_u=b_u\le a_u$ because $k'\le i'$, and $r_u+s_u=a_u+b_u$. At $v$:
 $r_v=b_v\le a_v$ because $l'\le j'$, $s_v=a_v$, and $r_v+s_v=a_v+b_v$. At
 $z\ne u,v$ all four numbers are equal. Lemma~\ref{lem:KN} gives
-$N_G(a,b)\le N_G(r,s)$, which is \eqref{eq:N-goal}. This completes the proof of
-Theorem~\ref{thm:rr2}. \qed
+$N_G(a,b)\le N_G(r,s)$, which is \eqref{eq:N-goal}.
+\end{proof}
 
 \begin{remark}
 Independence of the balls enters only through the identity
@@ -850,25 +960,27 @@ $(i,j;k,l)$ replaced by $(k,y;\,l,x)$.
 \end{proof}
 
 \begin{corollary}\label{cor:cov-counts}
-Let $w$ be a tilt, $u\ne v$ urns, and $\phi,\psi\colon\Z\to\R$ nondecreasing. Then
-$C_{\mu_w}\bigl(\phi(B_u),\psi(B_v)\bigr)\le0$.
+Let $w$ be a tilt, $u\ne v$ urns, and $\alpha,\beta\colon\Z\to\R$ nondecreasing functions. Then
+$C_{\mu_w}\bigl(\alpha(B_u),\beta(B_v)\bigr)\le0$.
 \end{corollary}
 
 \begin{proof}
-For any weight $a$ and functions $\Phi,\Psi$ we have
-$2\,C_a(\Phi,\Psi)=\sum_{\omega,\omega'}a(\omega)a(\omega')
-\bigl(\Phi(\omega)-\Phi(\omega')\bigr)\bigl(\Psi(\omega)-\Psi(\omega')\bigr)$. Hence,
-with $M(i,j)=\mu_w(B_u=i,B_v=j)$,
+For any weight $a$ and functions $\Phi$ and $\Psi$ we have
 \[
-  2\,C_{\mu_w}\bigl(\phi(B_u),\psi(B_v)\bigr)
-  =\sum_{i,j,k,l}M(i,j)\,M(k,l)\,\bigl(\phi(i)-\phi(k)\bigr)\bigl(\psi(j)-\psi(l)\bigr).
+  2\,C_a(\Phi,\Psi)=\sum_{\omega,\omega'}a(\omega)\,a(\omega')
+  \bigl(\Phi(\omega)-\Phi(\omega')\bigr)\bigl(\Psi(\omega)-\Psi(\omega')\bigr).
+\]
+Hence, with $M(i,j)=\mu_w(B_u=i,B_v=j)$,
+\[
+  2\,C_{\mu_w}\bigl(\alpha(B_u),\beta(B_v)\bigr)
+  =\sum_{i,j,k,l}M(i,j)\,M(k,l)\,\bigl(\alpha(i)-\alpha(k)\bigr)\bigl(\beta(j)-\beta(l)\bigr).
 \]
 Terms with $i=k$ or $j=l$ vanish. Exchanging $(i,j)$ with $(k,l)$ leaves a term
 unchanged, so the sum is twice the sum over $i>k$. In the part of that sum with
 $j<l$, rename $j\leftrightarrow l$. This gives
 \[
-  C_{\mu_w}\bigl(\phi(B_u),\psi(B_v)\bigr)
-  =\sum_{i>k,\ j>l}\bigl(\phi(i)-\phi(k)\bigr)\bigl(\psi(j)-\psi(l)\bigr)
+  C_{\mu_w}\bigl(\alpha(B_u),\beta(B_v)\bigr)
+  =\sum_{i>k,\ j>l}\bigl(\alpha(i)-\alpha(k)\bigr)\bigl(\beta(j)-\beta(l)\bigr)
    \bigl[M(i,j)M(k,l)-M(i,l)M(k,j)\bigr],
 \]
 which is nonpositive by Theorem~\ref{thm:rr2}.
@@ -923,7 +1035,7 @@ $a[f]=a^{i,0}[f]+a^{i,1}[f]$. By \eqref{eq:below},
   D^a_i(f)\le0\iff a^{i,1}\below{f}a^{i,0}.
 \end{equation}
 
-\begin{lemma}[Existence of a pivot \cite{FM92}]\label{lem:pivot}
+\begin{lemma}[Existence of a pivot~\cite{FM92}]\label{lem:pivot}
 Let $a$ be a weight which is homogeneous on $S\subseteq\iota$, and suppose that
 $|a^{i,1}|>0$ for some $i\in S$. Then for every $f\colon\Omega\to\R$ there is
 $i\in S$ such that $|a^{i,1}|>0$ and $a^{i,0}\below{f}a^{i,1}$.
@@ -1103,7 +1215,7 @@ $D^a_i(f)=0$ and the product is zero.
 
 When every block is a single bit, hypothesis (iii) follows from pairwise negative
 correlation, and we recover the theorem of Feder and Mihail in the form given
-by Borcea, Br\"and\'en and Liggett \cite[Theorem~4.8]{BBL09}. For distinct bits
+by Borcea, Br\"and\'en and Liggett~\cite[Theorem~4.8]{BBL09}. For distinct bits
 $i,j$ and a weight $a$, a direct computation from \eqref{eq:below} and
 \eqref{eq:C} shows
 \begin{equation}\label{eq:pair-nc}
@@ -1167,7 +1279,8 @@ urns we would like to run the Feder--Mihail induction of
 Proposition~\ref{prop:compare} on the bits of the other urns, comparing the two
 conditional measures. But that induction needs the number of ones among those
 bits to be constant, and it is not: it equals $m-B_u$, which varies on
-$\{B_u>t\}$. The remedy is to cut both events into the slices $\{B_u=k\}$. On a
+$\{B_u>t\}$. The remedy is to cut both events into the slices $\{B_u=k\}$
+(Figure~\ref{fig:slices}). On a
 slice the bits of the other urns are homogeneous, and two slices $\{B_u=k\}$
 and $\{B_u=l\}$ with $l\le k$ can be compared by Proposition~\ref{prop:compare},
 using the two-urn inequality in the form of Corollary~\ref{cor:threshold-bit}
@@ -1177,6 +1290,35 @@ Averaging over $k>t$ and $l\le t$ then gives hypothesis~(iii)
 (Proposition~\ref{prop:external}). Every measure met along the way is obtained
 from the original one by restricting occupancies to intervals, which is why
 \ref{W1} is the right closure condition.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \begin{scope}
+    \node[anchor=west] at (0.3, 1.75) {$\{B_u=1\}$: five ones below};
+    \cellrow{0.84}{6}{1}
+    \cellrow{0.42}{6}{1,2,3}
+    \cellrow{0}{6}{1,2}
+    \draw[accent, line width=1pt] (0.36, 0.78) rectangle (2.92, 1.24);
+    \node[anchor=east] at (0.36, 1.01) {urn $u$};
+  \end{scope}
+  \begin{scope}[xshift=7.2cm]
+    \node[anchor=west] at (0.3, 1.75) {$\{B_u=3\}$: three ones below};
+    \cellrow{0.84}{6}{1,2,3}
+    \cellrow{0.42}{6}{1,2}
+    \cellrow{0}{6}{1}
+    \draw[accent, line width=1pt] (0.36, 0.78) rectangle (2.92, 1.24);
+    \node[anchor=east] at (0.36, 1.01) {urn $u$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Two slices for $m=6$ balls and three urns, in the encoding of
+Figure~\ref{fig:encodings}(a). On a slice $\{B_u=k\}$ the block of urn $u$ is
+fixed and the other blocks contain exactly $m-k$ ones, so the other bits are
+homogeneous. Proposition~\ref{prop:slices} compares two slices: every
+nondecreasing function of the other urns has, on the higher slice, a mean which
+is at most its mean on the lower slice.}
+\label{fig:slices}
+\end{figure}
 
 For example, let $m=2$ and $n=3$. Urn $j$ has the bits $X_{(j,0)}=\one\{B_j\ge1\}$
 and $X_{(j,1)}=\one\{B_j\ge2\}$, and $\sum_iX_i=2$. To compare
@@ -1306,30 +1448,32 @@ Theorems~\ref{thm:interval} and~\ref{thm:tilted}.
 \section{Slots: proof of Theorems~\ref{thm:ulc} and~\ref{thm:slots}}\label{sec:slots}
 
 \subsection{Ultra-log-concavity of the marginals}
-We use the theory of Lorentzian polynomials \cite{BH20}. Let
-$\mathrm{L}^d_n$ denote the set of Lorentzian polynomials of degree $d$ in $n$
-variables; these are homogeneous polynomials with nonnegative coefficients, and
-the zero polynomial is Lorentzian. We need the following facts; the numbering
-of the results of \cite{BH20} is that of the arXiv version \texttt{1902.03719v8}.
+We use the theory of Lorentzian polynomials of Br\"and\'en and
+Huh~\cite{BH20}. Let $\mathrm{L}^d_n$ be the set of Lorentzian polynomials of
+degree $d$ in $n$ variables. These are homogeneous polynomials with nonnegative
+coefficients, and the zero polynomial is Lorentzian. We need the following facts; the
+numbering of results is that of version~8 of the arXiv preprint
+of~\cite{BH20}.
 \begin{enumerate}[label=\textup{(L\arabic*)}]
-\item\label{L1} A homogeneous stable polynomial with nonnegative coefficients is
-Lorentzian \cite[Proposition~2.2]{BH20}. In particular, products of linear forms
-with nonnegative coefficients are Lorentzian. (The zero polynomial is stable by
-convention.)
+\item\label{L1} By~\cite[Proposition~2.2]{BH20}, every homogeneous stable
+polynomial with nonnegative coefficients is Lorentzian. In particular, a
+product of linear forms with nonnegative coefficients is Lorentzian. (The zero
+polynomial is stable by convention.)
 \item\label{L2} If $f\in\mathrm{L}^d_n$ and $A$ is an $n\times n'$ matrix with
 nonnegative entries, then $f(Ay)\in\mathrm{L}^d_{n'}$
 \cite[Theorem~2.10]{BH20}. In particular, a Lorentzian polynomial remains
 Lorentzian when it is regarded as a polynomial in a larger set of variables.
-\item\label{L3} A bivariate polynomial $\sum_{k=0}^{d}a_k\,x^ky^{d-k}$ with
-nonnegative coefficients is Lorentzian if and only if the sequence
-$a_k/\binom dk$, $0\le k\le d$, is log-concave with no internal zeros
-\cite[Example~2.26]{BH20}.
-\item\label{L4} Products of Lorentzian polynomials are Lorentzian
-\cite[Corollary~2.32 and Theorem~2.30]{BH20}.
+\item\label{L3} Let $a_0,\dots,a_d\ge0$. The bivariate polynomial
+$\sum_{k=0}^{d}a_k\,x^ky^{d-k}$ is Lorentzian if and only if the sequence
+\[
+  a_k\Big/\binom dk\qquad(0\le k\le d)
+\]
+is log-concave with no internal zeros~\cite[Example~2.26]{BH20}.
+\item\label{L4} Products of Lorentzian polynomials are Lorentzian~\cite[Corollary~2.32 and Theorem~2.30]{BH20}.
 \item\label{L5} Let $\kappa\in\N^n$, let $\R_\kappa[z]$ be the space of
 polynomials in $z_1,\dots,z_n$ of degree at most $\kappa_j$ in $z_j$, and let
 $T\colon\R_\kappa[z]\to\R_\kappa[z]$ be a linear operator which maps every
-monomial to a multiple of itself; in the terminology of \cite{BH20}, $T$ is
+monomial to a multiple of itself; in the terminology of~\cite{BH20}, $T$ is
 homogeneous of degree~$0$. If the \emph{symbol}
 \[
   \operatorname{sym}_T(z,y)=\sum_{0\le\alpha\le\kappa}\binom{\kappa}{\alpha}\,
@@ -1374,7 +1518,7 @@ extended by zero.
 The polynomial $T(f)$ of the preceding proof is the generating polynomial of the
 occupancy vector under $\mu_w$. The generating polynomial of the weight
 introduced next is its
-\emph{polarization} in the sense of \cite[Section~3.1]{BH20}: each variable
+\emph{polarization} in the sense of~\cite[Section~3.1]{BH20}: each variable
 $z_j$ is replaced by $m$ variables, one for each slot of urn~$j$, in the
 symmetric way.
 
@@ -1554,7 +1698,7 @@ with $f$ on the support, is nondecreasing, and depends only on $I\cap S$; and
 similarly for $g$. Hence $Y$ is NA under $\nu^\eta_w$ for every pinning. If
 $C\subseteq\iota$ and $v\in\Z^C\setminus\{0,1\}^C$, then
 $\nu_w|_{\{Y_i=v_i\,\forall i\in C\}}$ is the zero weight, under which $Y$ is
-trivially NA. So $Y$ is CNA under $\nu_w$.
+NA because both sides of the defining inequality vanish. So $Y$ is CNA under $\nu_w$.
 \end{proof}
 
 \begin{proof}[Second proof of Theorem~\ref{thm:tilted}(a)]
@@ -1569,7 +1713,13 @@ $I\times[m]$ and $J\times[m]$, which are disjoint. By Theorem~\ref{thm:slots}
 \]
 \end{proof}
 
-\section{Examples and remarks}\label{sec:remarks}
+\section{Sharpness and an application}\label{sec:remarks}
+
+We show that neither intervals nor admissibility can be relaxed
+(Examples~\ref{ex:noninterval} and~\ref{ex:sums},
+Proposition~\ref{prop:necessary}), and give two consequences of
+Theorem~\ref{thm:tilted}: for external fields (Corollary~\ref{cor:fields}) and
+for contingency tables (Corollary~\ref{cor:tables}).
 
 \begin{example}[Intervals are needed]\label{ex:noninterval}
 Let $m=3$ and $n=3$, with all balls uniform on the three urns, and condition on
@@ -1589,7 +1739,7 @@ Theorem~\ref{thm:interval} does not extend to conditioning on arbitrary sets of
 counts.
 \end{example}
 
-\begin{example}[Conditioning on sums over several urns]
+\begin{example}[Conditioning on sums over several urns]\label{ex:sums}
 Let $m=2$ and $n=4$; ball~$1$ is uniform on urns $\{1,3\}$ and ball~$2$ is uniform
 on urns $\{2,4\}$. Here $B_1$ and $B_2$ indicate that ball~$1$ is in urn~$1$ and that ball~$2$ is
 in urn~$2$, and $B_4=1-B_2$. Conditionally on $\{B_1+B_2=1\}$ we therefore have
@@ -1669,7 +1819,7 @@ $W_2=W_3=1$ in which $x_2$ and $x_3$ are positively correlated.
 \end{proof}
 
 The fields $W\in(\{0\}\cup[1,\infty))^n$ are those which appear in the property
-$\mathrm{R}^+$ of \cite[Conjecture~15]{KN12}.
+$\mathrm{R}^+$ of~\cite[Conjecture~15]{KN12}.
 
 Theorem~\ref{thm:tilted} also applies to a classical model in which no urns are
 visible at first sight. Let $\rho\in\N^R$ and $h\in\N^n$ have the same sum, let
@@ -1694,6 +1844,7 @@ is CNA under $\lambda_c$. The same holds for every column.
 \end{corollary}
 
 \begin{proof}
+\step{Reduction to a tilted statement for one row.}
 Since $\lambda_c(N)=\lambda_{c^{\mathsf T}}(N^{\mathsf T})$, it suffices to treat
 rows, and we take $s=1$. We show more: for admissible sequences
 $\tau_1,\dots,\tau_n$, the first row is NA under the weight
@@ -1701,6 +1852,7 @@ $\lambda'(N)=\lambda_c(N)\prod_j\tau_j(N_{1j})$. The statement on CNA follows
 from this as in Section~\ref{sec:reduction}, since fixing $\varphi_j(N_{1j})$
 multiplies $\tau_j$ by the indicator of an interval.
 
+\step{The other rows are balls.}
 Consider the urn model with $M=\sum_{s\ge2}\rho_s$ balls, of which $\rho_s$ have
 $p_{ej}=c_{sj}$, for each $s\ge2$, and the sequences
 \[
@@ -1717,6 +1869,7 @@ inequality for $\tau_j$ at $h_j-k$ when $1\le k<h_j$, and its right-hand side
 vanishes when $k\ge h_j$; the support is the mirror image of
 $\operatorname{supp}\tau_j\cap[0,h_j]$, an interval.
 
+\step{The first row is $h-B$.}
 Expanding $\prod_{s\ge2}\bigl(\sum_jc_{sj}z_j\bigr)^{\rho_s}$ in two ways gives,
 for $k\in\N^n$,
 \[
@@ -1733,7 +1886,10 @@ $\ell$ is such an $N'$ with $k=h-\ell$. Hence, for every $\ell\in\N^n$,
 Since $w_j(k)=0$ for $k>h_j$, the vector $h-B$ lies in $\N^n$ on the support of
 $\mu_w$. So $\lambda'[F(N_{1\cdot})]=\bigl(\prod_{s\ge2}\rho_s!\bigr)^{-1}\mu_w[F(h-B)]$
 for every function $F$ on $\N^n$: the first row under $\lambda'$ has the law of
-$h-B$ under $\mu_w$, up to a constant factor. If $f$ and $g$ are nondecreasing
+$h-B$ under $\mu_w$, up to a constant factor.
+
+\step{Conclusion.}
+If $f$ and $g$ are nondecreasing
 and depend on disjoint sets of coordinates, then $-f(h-B)$ and $-g(h-B)$ are
 nondecreasing functions of $B$ which depend on the same sets of coordinates, and
 \[
@@ -1746,28 +1902,28 @@ The entries of the whole table are not NA: for $c\equiv1$ and all row and column
 sums equal to one, $N$ is a uniformly random permutation matrix, and two
 entries in different rows and columns are positively correlated.
 
-\begin{remark}[Strongly Rayleigh and Lorentzian measures]\label{rem:SR}
+\section{Final remarks and open problems}\label{sec:final}
+
+\subsection{Strongly Rayleigh and Lorentzian measures}\label{rem:SR}
 For $w\equiv1$ the generating polynomial
 $\sum_\sigma\pi(\sigma)z^{B(\sigma)}=\prod_e\sum_jp_{ej}z_j$ is stable, and so is
 its polarization, which is the generating polynomial of the slot weight
-$\nu_w$ (see the proof of \cite[Proposition~3.1]{BH20}). So for $w\equiv1$ the
+$\nu_w$ (see the proof of~\cite[Proposition~3.1]{BH20}). So for $w\equiv1$ the
 slot indicators form a strongly Rayleigh measure, and
 Theorem~\ref{thm:slots} is then contained in the results of Borcea, Br\"and\'en
-and Liggett on such measures \cite[Section~4]{BBL09}. Restricting occupancies to
+and Liggett on such measures~\cite[Section~4]{BBL09}. Restricting occupancies to
 intervals does not preserve stability: for three identical balls and two urns,
 the condition $B_1\le2$ gives the polynomial $z_2(3z_1^2+3z_1z_2+z_2^2)$, which is
 not stable. For general tilts the generating polynomial of $\nu_w$ is still
-Lorentzian, by the proof of Theorem~\ref{thm:ulc} and
-\cite[Proposition~3.1]{BH20}. But Lorentzian polynomials of degree $d$ satisfy
+Lorentzian, by the proof of Theorem~\ref{thm:ulc} and~\cite[Proposition~3.1]{BH20}. But Lorentzian polynomials of degree $d$ satisfy
 negative correlation only up to the factor $2(1-1/d)$, and this factor is
-optimal \cite[Propositions~2.19 and~2.24]{BH20}. So for $m\ge3$
+optimal~\cite[Propositions~2.19 and~2.24]{BH20}. So for $m\ge3$
 Theorem~\ref{thm:slots} does not follow from the Lorentzian property alone; the correlation of slots in
 different urns comes from Lemma~\ref{lem:KN}. Lemma~\ref{lem:same}, for slots of
 one urn, is an instance of the relation between ultra-log-concavity and negative
-dependence for exchangeable measures studied by Pemantle \cite{Pem00}.
-\end{remark}
+dependence for exchangeable measures studied by Pemantle~\cite{Pem00}.
 
-\begin{remark}[On the two proofs]
+\subsection{The two proofs}
 The proof in Section~\ref{sec:thresholds} works for any class of weights
 satisfying \ref{W1} and \ref{W2}, and in particular within the class of
 interval-conditioned urn models. The proof in Section~\ref{sec:slots} needs the
@@ -1776,14 +1932,14 @@ pinning slots produces the falling-factorial weights of
 Lemma~\ref{lem:pin-tilt}; it also needs Theorem~\ref{thm:ulc}, but it yields the
 stronger Theorem~\ref{thm:slots}. Neither argument uses the independence of the
 balls beyond its role in Theorems~\ref{thm:rr2} and~\ref{thm:ulc}.
-\end{remark}
 
-\subsection{Open questions}
-\begin{enumerate}[label=\textup{(\arabic*)}]
-\item Does the normalized matching property hold for generalized urn models
-conditioned on intervals \cite[Question~17]{KN12}? The proofs above do not
+\subsection{Normalized matching}
+Does the normalized matching property hold for generalized urn models
+conditioned on intervals~\cite[Question~17]{KN12}? The proofs above do not
 decide this.
-\item Which external fields on the slot indicators preserve negative
+
+\subsection{External fields}
+Which external fields on the slot indicators preserve negative
 association? For the reports, a factor $F_j(x_j)$ on the report
 $x_j=\varphi_j(B_j)$ is the tilt $w_j=F_j\circ\varphi_j$, so
 Theorem~\ref{thm:tilted}(b) applies when every $F_j\circ\varphi_j$ is
@@ -1792,10 +1948,12 @@ otherwise (for $n\ge3$ and suitable $m$, $p$ and reports of the other urns).
 For the slots, a field which is constant on the slots of each urn is the tilt
 $w_j(k)\,b_j^{\,k}$ with constants $b_j\ge0$, and is covered by
 Theorem~\ref{thm:slots}; and for $w\equiv1$ every field is covered, since the
-strongly Rayleigh property of Remark~\ref{rem:SR} is preserved by external
-fields \cite[Section~4]{BBL09}. We do not know what happens for fields which
+strongly Rayleigh property of Section~\ref{rem:SR} is preserved by external
+fields~\cite[Section~4]{BBL09}. We do not know what happens for fields which
 distinguish the slots of one urn when $w\not\equiv1$.
-\item Does Theorem~\ref{thm:interval} or Theorem~\ref{thm:tilted} hold when the
+
+\subsection{Stable polynomials}
+Does Theorem~\ref{thm:interval} or Theorem~\ref{thm:tilted} hold when the
 product of linear forms $\prod_e\sum_jp_{ej}z_j$ is replaced by an arbitrary
 homogeneous stable polynomial with nonnegative coefficients, that is, for sums
 over disjoint blocks of a homogeneous strongly Rayleigh measure? By
@@ -1808,14 +1966,27 @@ blocks; conditions or tilts on the two blocks themselves do not affect
 blocks there are no other blocks to sum over, and the analogue of
 Theorem~\ref{thm:tilted} holds for polynomials with positive coefficients. We
 do not give a proof here; a formal proof is in the repository of
-Section~\ref{sec:formal} (\lean{BoldAdvances.realStable3_tilted_cna}). We do not
+Appendix~\ref{sec:formal} (\lean{BoldAdvances.realStable3_tilted_cna}). We do not
 know the answer for four or more blocks.
-\end{enumerate}
 
+\subsection*{Use of AI tools}
+% Before submission: add the authors' own statement that they have verified the
+% proofs and take responsibility for the content.
+The proofs in this paper were found, and formalized in Lean, with substantial
+assistance from large language models (OpenAI Codex), working under the
+direction of the second author. The text of this paper was drafted with
+assistance from a large language model (Anthropic's Claude) from the formal
+development, and checked against it; the numbered statements were also tested
+by exact computation on small cases (the script \lean{check_paper.py}, next to
+the source of this paper in the repository). The formal statements listed in Appendix~\ref{sec:formal} were
+checked by the Lean kernel. The exposition is written so that every step can be
+verified by a reader without reference to the formalization or to these tools.
+
+\appendix
 \section{The formalization}\label{sec:formal}
 
-The main results of this paper have been formalized in Lean~4 \cite{Lean4} using
-Mathlib \cite{Mathlib}. The development is part of the public repository
+The formal development is written in Lean~4~\cite{Lean4} on top of
+Mathlib~\cite{Mathlib}. It is part of the public repository
 \begin{center}
 \url{https://github.com/aviadr1/game-theory-lean}
 \end{center}
@@ -1825,7 +1996,7 @@ the supporting theory is in \lean{docs/research/IntervalUrns}. The script
 declaration in the Lean kernel, and checks that no axioms are used beyond the
 three standard axioms of Lean's logic, namely \lean{propext},
 \lean{Classical.choice} and \lean{Quot.sound}. The names below refer to commit
-\lean{63b1bf0} of the repository, which uses Lean~4.36.0 and the matching
+\lean{113fa55} of the repository, which uses Lean~4.36.0 and the matching
 release of Mathlib.
 
 A formal proof establishes the formal statement, so we describe the latter
@@ -1860,9 +2031,9 @@ Theorem~\ref{thm:tilted}(b) is
 \begin{center}
 \lean{MathlibProblems.CompetingUrns.IntervalReportsCNA.statement},
 \end{center}
-and its specialization to $w\equiv1$, which is Theorem~\ref{thm:interval}, is
-\lean{IntervalUrns.chan_interval_reports}. Table~\ref{tab:lean} lists the formal
-counterparts of the other statements.
+and Theorem~\ref{thm:interval}, its specialization to $w\equiv1$, is the
+declaration \lean{IntervalUrns.chan_interval_reports}. Table~\ref{tab:lean}
+lists the formal counterparts of the other statements.
 
 \begin{table}[ht]
 \small
@@ -1876,7 +2047,7 @@ Lemma~\ref{lem:KN} & \lean{StarContraction.graph_comparison}, \lean{orientation_
 Lemma~\ref{lem:layers} & \lean{centered_product}, \lean{weighted_count_comparison}\\
 Theorem~\ref{thm:rr2}, Steps 1--2 & \lean{OrientationComparison.proof}\\
 Theorem~\ref{thm:rr2} & \lean{count_minors_of_orientation_bounds}\\
-Corollary~\ref{cor:threshold-bit} & \lean{pair_of_minors}\\
+Corollary~\ref{cor:threshold-bit} & \lean{pair_of_cells}, \lean{pair_of_minors}\\
 Corollary~\ref{cor:cov-counts} & \lean{CovarianceFromMinors.proof}\\
 Lemma~\ref{lem:pivot} & \lean{FederMihail.find_pivot}\\
 Lemma~\ref{lem:mixing} & \lean{FederMihail.mix_below}\\
@@ -1887,34 +2058,38 @@ Proposition~\ref{prop:slices} & \lean{exact_compare}\\
 Theorem~\ref{thm:criterion}(a) & \lean{Conjectures.count_NA_of_cross_urn_rr2}\\
 Theorem~\ref{thm:criterion}(b) & \lean{PaperStatements.criterion_slice_compare}\\
 Theorem~\ref{thm:monotone} & \lean{Extensions.exact_count_regression_antitone}\\
-Example~\ref{ex:noninterval} & \lean{PaperStatements.internal_zero_positive_cov}\\
-Second example of Section~\ref{sec:remarks} & \lean{Extensions.laminar_nonidentical_counterexample}\\
-Proposition~\ref{prop:necessary} & \lean{CoupConjectures.ordered_iff_preserves_competing_urn_na}\\
-Corollary~\ref{cor:fields} & \lean{PaperStatements.occupation_fields_CNA}, \lean{occupation_fields_positive_cov}\\
 Theorem~\ref{thm:tilted}(a), first proof & \lean{tilted_NA_of_orientation_bounds}\\
 Theorem~\ref{thm:ulc} & \lean{tilted_marginal_ulc}\\
 Lemma~\ref{lem:pin-tilt} & \lean{pinned_assignment_law}\\
-Lemmas~\ref{lem:cross} and~\ref{lem:same} & \lean{cross_urn_slot_nc}, \lean{same_urn_slot_nc}\\
+Lemma~\ref{lem:cross} & \lean{cross_urn_slot_nc}\\
+Lemma~\ref{lem:same} & \lean{same_urn_slot_nc}\\
 Theorem~\ref{thm:slots} & \lean{tilted_slot_CNA}\\
 Theorem~\ref{thm:tilted}(a), second proof & \lean{tilted_count_NA_via_slots}\\
+Example~\ref{ex:noninterval} & \lean{PaperStatements.internal_zero_positive_cov}\\
+Example~\ref{ex:sums} & \lean{Extensions.laminar_nonidentical_counterexample}\\
+Proposition~\ref{prop:necessary} & \lean{ordered_iff_preserves_competing_urn_na}\\
+Corollary~\ref{cor:fields}, positive part & \lean{PaperStatements.occupation_fields_CNA}\\
+Corollary~\ref{cor:fields}, failure & \lean{PaperStatements.occupation_fields_positive_cov}\\
+Corollary~\ref{cor:tables}, rows & \lean{ContingencyRowNA.fisher_yates_row_NA}\\
+Corollary~\ref{cor:tables}, columns & \lean{ContingencyRowNA.fisher_yates_col_NA}\\
+Corollary~\ref{cor:tables}, reports & \lean{ContingencyRowNA.fisher_yates_row_reports}\\
 \bottomrule
 \end{tabular}
 \medskip
 \caption{Correspondence with the Lean development. The entries for
-Theorem~\ref{thm:rr2}, Corollary~\ref{cor:threshold-bit} and the first proof of
-Theorem~\ref{thm:tilted}(a) take the orientation inequality as a hypothesis,
-which is supplied by \lean{orientation_bound}, and the entry for
-Corollary~\ref{cor:threshold-bit} concerns the weights $\mu_w$ only. Some of the
-auxiliary declarations are private to their modules. The combined statements are
-\lean{TiltedCountNA.proof} and \lean{IntervalReportsCNA.proof} in
-\lean{tools/mathlib/MathlibSolutions}.}\label{tab:lean}
+Theorem~\ref{thm:rr2} and the first proof of Theorem~\ref{thm:tilted}(a) take
+the orientation inequality as a hypothesis, which is supplied by
+\lean{orientation_bound}; the combined statements are
+\lean{TiltedCountNA.proof} and \lean{IntervalReportsCNA.proof} in the directory
+\lean{tools/mathlib/MathlibSolutions}. Some auxiliary declarations are private
+to their modules.}\label{tab:lean}
 \end{table}
 
 In the formal statements the test functions are defined on $\N^n$, where $B$
 takes its values, and not on $\Z^n$; a nondecreasing function on $\Z^n$
 restricts to one on $\N^n$, so nothing is lost.
 Four further differences between the paper and the formalization should be mentioned.
-First, the formalization does not cite \cite{KN12}: it contains a complete proof
+First, the formalization does not cite~\cite{KN12}: it contains a complete proof
 of Lemma~\ref{lem:KN}, by the splicing induction sketched after that lemma. Second, the
 theory of Lorentzian polynomials is not available in Mathlib. The formal proof of
 Theorem~\ref{thm:ulc} therefore establishes the required instance directly: it
@@ -1933,19 +2108,6 @@ Lemma~\ref{lem:closure}(a). The formal proof of Theorem~\ref{thm:monotone}
 compares adjacent values of $B_u$ by applying Theorem~\ref{thm:tilted}(a) to a
 tilt supported on two adjacent values, and then chains these comparisons, instead
 of using Proposition~\ref{prop:slices}.
-
-\subsection*{Use of AI tools}
-% Before submission: add the authors' own statement that they have verified the
-% proofs and take responsibility for the content.
-The proofs in this paper were found, and formalized in Lean, with substantial
-assistance from large language models (OpenAI Codex), working under the
-direction of the second author. The text of this paper was drafted with
-assistance from a large language model (Anthropic's Claude) from the formal
-development, and checked against it; the numbered statements were also tested
-by exact computation on small cases (the script \lean{check_paper.py}, next to
-the source of this paper in the repository). The formal statements listed in Section~\ref{sec:formal} were
-checked by the Lean kernel. The exposition is written so that every step can be
-verified by a reader without reference to the formalization or to these tools.
 
 \begin{thebibliography}{BBL09}
 
