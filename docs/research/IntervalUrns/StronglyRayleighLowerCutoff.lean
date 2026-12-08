@@ -1953,7 +1953,7 @@ theorem realStable_bivar_lower_cutoff_rr2 {d : ℕ} (a b c dd : Polynomial ℝ)
 /-! ## Part 5: Main Frontier Theorems for All Homogeneous Strongly Rayleigh Measures -/
 
 /-- Helper: express `evalC T z` in terms of `tensorCountLaw T` and `validCounts d n`. -/
-private lemma evalC_eq_sum_validCounts {d n : ℕ} (T : SymTensor d n) (z : Fin n → ℂ) :
+lemma evalC_eq_sum_validCounts {d n : ℕ} (T : SymTensor d n) (z : Fin n → ℂ) :
     evalC T z = ∑ c ∈ validCounts d n, (tensorCountLaw T c : ℂ) * ∏ k : Fin n, (z k) ^ (c k) := by
   unfold evalC tensorCountLaw
   have hpush : ∀ c : Counts n,
@@ -1995,7 +1995,7 @@ Then `P_η` is a degree-`d` polynomial with leading coefficient `∑ a, T_η.coe
 complex root `r` of `P_η` has `r.im ≤ -ε₀`, hence `‖r‖ ≥ ε₀`. Factoring `P_η` over `ℂ` gives
 `‖evalC T_η z‖ = ‖P_η.eval 0‖ ≥ (∑ a, T_η.coeff a) * ε₀^d`. Letting `η → 0⁺` yields
 `‖evalC T' z‖ ≥ (∑ a, T'.coeff a) * ε₀^d > 0`. -/
-private lemma realStable_tiltVars_factorMult_nonneg {d n : ℕ} (hn : 0 < n) (T : SymTensor d n)
+lemma realStable_tiltVars_factorMult_nonneg {d n : ℕ} (hn : 0 < n) (T : SymTensor d n)
     (hRS : RealStable T) (hnn : ∀ a, 0 ≤ T.coeff a)
     (α β : Fin n → Fin d → ℝ) (hα : ∀ j i, 0 ≤ α j i) (hβ : ∀ j i, 0 ≤ β j i)
     (hne : ∃ a, 0 < (tiltVars (fun j => factorMult d (α j) (β j)) T).coeff a) :
@@ -2200,7 +2200,7 @@ private lemma realStable_tiltVars_factorMult_nonneg {d n : ℕ} (hn : 0 < n) (T 
   exact norm_pos_iff.mp hpos_rhs
 
 /-- Helper: the number of embeddings `σ : Fin d ↪ Fin N` with image `T` (of size `d`) is `d!`. -/
-private lemma card_emb_image_eq_factorial {N d : ℕ} {T : Finset (Fin N)} (hT_card : T.card = d) :
+lemma card_emb_image_eq_factorial {N d : ℕ} {T : Finset (Fin N)} (hT_card : T.card = d) :
     (Finset.univ.filter (fun σ : Fin d ↪ Fin N => Finset.univ.image σ = T)).card =
       Nat.factorial d := by
   have hbij : (Finset.univ.filter (fun σ : Fin d ↪ Fin N => Finset.univ.image σ = T)).card =
