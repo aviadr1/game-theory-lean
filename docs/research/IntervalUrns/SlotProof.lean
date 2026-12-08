@@ -1059,6 +1059,22 @@ theorem tilted_count_NA_via_slots : MathlibProblems.CompetingUrns.TiltedCountNA.
   intro a
   exact mul_nonneg (Finset.prod_nonneg fun r _ => hp r _) (Finset.prod_nonneg fun z _ => hw z _)
 
+/-- **Conditional negative association of the slot indicators** for tilted
+competing urns: after pinning any set of slots to any values, increasing tests
+of disjoint sets of the remaining slots have nonpositive covariance. -/
+theorem tilted_slot_CNA {m n : ℕ}
+    (p : Fin m → Fin n → ℝ) (hp : ∀ r j, 0 ≤ p r j)
+    (w : Fin n → ℕ → ℝ) (hw : ∀ j k, 0 ≤ w j k) (hord : ∀ j, Ordered (w j))
+    (S : Finset (Slots m n)) (v : Slots m n → Bool)
+    (I J : Finset (Slots m n)) (hI : I ⊆ S) (hJ : J ⊆ S) (disj : Disjoint I J)
+    (f g : SlotSample m n → ℝ)
+    (hf : FederMihail.across occupied I (pinnedMass (mass p w) S v) (pinnedMass (mass p w) S v) f)
+    (hg : FederMihail.across occupied J (pinnedMass (mass p w) S v) (pinnedMass (mass p w) S v) g) :
+    negCov (pinnedMass (mass p w) S v) f g :=
+  slot_CNA_of_slot_NC (mass p w)
+    (fun _ => mul_nonneg (Finset.prod_nonneg fun r _ => hp r _) (Finset.prod_nonneg fun z _ => hw z _))
+    (pinnedSlotNC_of_lorentzian p hp w hw hord) S v I J hI hJ disj f g hf hg
+
 /-- Second (shuffled-slots + Brändén–Huh Lorentzian) kernel proof of conditional
 negative association for monotone interval reports (including Chan's Question 7.1). -/
 theorem interval_report_CNA_via_slots :
