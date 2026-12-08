@@ -1,6 +1,6 @@
 # Goldman's Theorem 3 and the Full Two-Block `PF₂` Square for All Strongly Rayleigh Measures
 
-**Lean module**: [`StronglyRayleighGoldmanTwoBlocks.lean`](StronglyRayleighGoldmanTwoBlocks.lean)
+**Lean module**: `StronglyRayleighGoldmanTwoBlocks.lean`
 **Main theorems**:
 - `stronglyRayleigh_two_blocks_pf2_rr2`: full `[0, 1]²` `PF₂` square for all Strongly Rayleigh measures
 - `stronglyRayleigh_goldman_theorem3`: Goldman's Theorem 3 for all Strongly Rayleigh measures (corollary at `α₁ = α₂ = 0`)
@@ -22,7 +22,7 @@ $$
 
 Setting `α₁ = α₂ = 0` yields **Goldman's Theorem 3 for all Strongly Rayleigh measures**: conditioning on the two simultaneous non-Pólya–Schur events `|ω ∩ R₁| ≥ 1` and `|ω ∩ R₂| ≥ 1` preserves negative correlation between `e` and `f`.
 
-Previously, Goldman (arXiv:2005.12824, Theorem 3) proved this only for determinantal point processes (via the CS decomposition for two subspaces), and [`DetGoldmanTwoBlocks.lean`](DetGoldmanTwoBlocks.lean) (PR #216) gave a matrix root-monotonicity proof for all determinantal measures. The proof here removes matrices, determinants, and homogeneity entirely: the root-monotonicity mechanism lives natively on real-stable multilinear generating polynomials.
+Previously, Goldman (arXiv:2005.12824, Theorem 3) proved this only for determinantal point processes (via the CS decomposition for two subspaces), and `DetGoldmanTwoBlocks.lean` (PR #216) gave a matrix root-monotonicity proof for all determinantal measures. The proof here removes matrices, determinants, and homogeneity entirely: the root-monotonicity mechanism lives natively on real-stable multilinear generating polynomials.
 
 ## Proof architecture (5 steps, zero matrices)
 
