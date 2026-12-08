@@ -1,11 +1,11 @@
 module
 
 public import MathlibProblems.CompetingUrns.TiltedCountNA
-import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Fintype.Perm
+public import Mathlib.Data.Fintype.Perm
 import Mathlib.Topology.Connected.Basic
 import Mathlib.Topology.MetricSpace.ProperSpace.Real
 import Mathlib.Topology.Order.IntermediateValue
@@ -24,7 +24,7 @@ namespace BrandenHuhULC
 /-- A symmetric `d`-tensor on `Fin n`, representing a homogeneous degree-`d` polynomial
     `P(x) = ∑ a : Fin d → Fin n, coeff a * ∏ r, x (a r)`. -/
 @[ext]
-structure SymTensor (d n : ℕ) where
+public structure SymTensor (d n : ℕ) where
   coeff : (Fin d → Fin n) → ℝ
   symm : ∀ (a : Fin d → Fin n) (σ : Equiv.Perm (Fin d)), coeff (a ∘ σ) = coeff a
 
@@ -59,23 +59,23 @@ lemma cnt_cons {d n : ℕ} (k : Fin n) (a : Fin d → Fin n) (z : Fin n) :
   simp
 
 /-- Evaluation of a symmetric `d`-tensor at `z : Fin n → ℂ`. -/
-def evalC {d n : ℕ} (T : SymTensor d n) (z : Fin n → ℂ) : ℂ :=
+@[expose] public def evalC {d n : ℕ} (T : SymTensor d n) (z : Fin n → ℂ) : ℂ :=
   ∑ a : Fin d → Fin n, (T.coeff a : ℂ) * ∏ r : Fin d, z (a r)
 
 /-- Extend a permutation on `Fin d` to `Fin (d + 1)` by fixing `0`. -/
-def permCons {d : ℕ} (σ : Equiv.Perm (Fin d)) : Equiv.Perm (Fin (d + 1)) where
+@[expose] public def permCons {d : ℕ} (σ : Equiv.Perm (Fin d)) : Equiv.Perm (Fin (d + 1)) where
   toFun := Fin.cases 0 (fun r => (σ r).succ)
   invFun := Fin.cases 0 (fun r => (σ.symm r).succ)
   left_inv i := by refine Fin.cases ?_ ?_ i <;> simp
   right_inv i := by refine Fin.cases ?_ ?_ i <;> simp
 
-lemma fin_cons_comp_perm {d n : ℕ} (k : Fin n) (a : Fin d → Fin n) (σ : Equiv.Perm (Fin d)) :
+public lemma fin_cons_comp_perm {d n : ℕ} (k : Fin n) (a : Fin d → Fin n) (σ : Equiv.Perm (Fin d)) :
     Fin.cons (α := fun _ => Fin n) k (a ∘ σ) = (Fin.cons (α := fun _ => Fin n) k a) ∘ permCons σ := by
   funext i
   refine Fin.cases ?_ ?_ i <;> simp [permCons]
 
 /-- Partial derivative `∂_k T` (up to positive factor `d + 1`). -/
-def deriv {d n : ℕ} (k : Fin n) (T : SymTensor (d + 1) n) : SymTensor d n where
+@[expose] public def deriv {d n : ℕ} (k : Fin n) (T : SymTensor (d + 1) n) : SymTensor d n where
   coeff a := T.coeff (Fin.cons k a)
   symm a σ := by rw [fin_cons_comp_perm, T.symm]
 
@@ -121,15 +121,15 @@ lemma dirDeriv_comm {d n : ℕ} (v₁ v₂ : Fin n → ℝ) (T : SymTensor (d + 
   rw [h]; ring
 
 /-- Symmetric Hessian matrix of a degree-2 `SymTensor`. -/
-def hessian {n : ℕ} (T : SymTensor 2 n) : Fin n → Fin n → ℝ :=
+@[expose] public def hessian {n : ℕ} (T : SymTensor 2 n) : Fin n → Fin n → ℝ :=
   fun i j => T.coeff ![i, j]
 
 /-- Bilinear form `aᵀ H b`. -/
-def bilin {n : ℕ} (H : Fin n → Fin n → ℝ) (a b : Fin n → ℝ) : ℝ :=
+@[expose] public def bilin {n : ℕ} (H : Fin n → Fin n → ℝ) (a b : Fin n → ℝ) : ℝ :=
   ∑ i : Fin n, ∑ j : Fin n, a i * H i j * b j
 
 /-- Quadratic form `xᵀ H x`. -/
-def qf {n : ℕ} (H : Fin n → Fin n → ℝ) (x : Fin n → ℝ) : ℝ :=
+@[expose] public def qf {n : ℕ} (H : Fin n → Fin n → ℝ) (x : Fin n → ℝ) : ℝ :=
   bilin H x x
 
 lemma hessian_symm {n : ℕ} (T : SymTensor 2 n) (i j : Fin n) :
@@ -353,7 +353,7 @@ lemma deriv_iterDeriv {d n : ℕ} (c : Fin n) :
 
 /-! ## 2. Real Stability, Gauss–Lucas, and Degree-2 Signature -/
 
-def RealStable {d n : ℕ} (T : SymTensor d n) : Prop :=
+@[expose] public def RealStable {d n : ℕ} (T : SymTensor d n) : Prop :=
   ∀ z : Fin n → ℂ, (∀ j, 0 < (z j).im) → evalC T z ≠ 0
 
 lemma SymTensor.cast_realStable {d₁ d₂ n : ℕ} (h : d₁ = d₂) (T : SymTensor d₁ n) (hRS : RealStable T) :
@@ -652,7 +652,7 @@ lemma realStable_iterDeriv {d n : ℕ} : ∀ {k : ℕ} (b : Fin k → Fin n) (T 
       (deriv_coeff_pos (b 0) T hpos) (realStable_deriv (b 0) T hpos hRS)
 
 /-- `AtMostOnePosEig H`: negative semidefinite on some hyperplane `ker w`. -/
-def AtMostOnePosEig {n : ℕ} (H : Fin n → Fin n → ℝ) : Prop :=
+@[expose] public def AtMostOnePosEig {n : ℕ} (H : Fin n → Fin n → ℝ) : Prop :=
   ∃ w : Fin n → ℝ, ∀ x : Fin n → ℝ, (∑ i : Fin n, w i * x i = 0) → qf H x ≤ 0
 
 /-- Degree-2 real-stable symmetric tensor with positive entries has `AtMostOnePosEig`. -/
