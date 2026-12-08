@@ -43,6 +43,19 @@ def compile_paper(tex):
     return kind
 
 
+def end_of_line(logged):
+    """The last words of an overfull line, recovered from TeX's dump of the line.
+
+    The dump shows font switches as \font/name tokens, formulas and boxes as [] or $,
+    and possible hyphenations as -. What is left is enough to find the line in the
+    source; the words at its end are the ones in the margin.
+    """
+    text = re.sub(r"\\[A-Za-z]+/\S+\s?", "", logged)
+    text = re.sub(r"\[\]|\$|\\[a-z]+ ?|\|", " ", text).replace("-", "")
+    words = text.split()
+    return " ".join(words[-8:])
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
@@ -52,10 +65,12 @@ def main():
     # TeX wraps log lines at 79 columns; undo that before matching.
     log = re.sub(r"(?<=.{79})\n", "", log)
 
-    overfull = {}
-    for width, where in re.findall(r"Overfull \\hbox \(([\d.]+)pt too wide\) (.*?lines? [\d-]+)", log):
-        if float(width) >= 1.0:
-            overfull[where] = max(float(width), overfull.get(where, 0))
+    overfull, sticking_out = {}, {}
+    for m in re.finditer(r"Overfull \\hbox \(([\d.]+)pt too wide\) (.*?lines? [\d-]+)\n(.*)", log):
+        width, where = float(m.group(1)), m.group(2)
+        if width >= 1.0 and width > overfull.get(where, 0):
+            overfull[where] = width
+            sticking_out[where] = end_of_line(m.group(3))
     unresolved = sorted(set(re.findall(r"(?:Reference|Citation) `([^']+)' on page", log)))
     duplicate = sorted(set(re.findall(r"Label `([^']+)' multiply defined", log)))
     missing = sorted(set(re.findall(r"Missing character: There is no (\S+)", log)))
@@ -63,6 +78,8 @@ def main():
     print(f"built {tex.with_suffix('.pdf')} with {kind}")
     for where, width in sorted(overfull.items(), key=lambda kv: -kv[1]):
         print(f"  overfull by {width:.1f}pt  {where}")
+        if sticking_out[where]:
+            print(f"      the line ends: ... {sticking_out[where]}")
     for name in unresolved:
         print(f"  unresolved reference or citation: {name}")
     for name in duplicate:

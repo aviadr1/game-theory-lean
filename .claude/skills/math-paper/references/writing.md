@@ -120,19 +120,38 @@ the phenomenon is visible.
 - Separate plainly: what is quoted, what is a routine extension, what is new.
 - State the limits of the result: a counterexample to the natural stronger statement
   belongs in the paper, and so does "we do not know whether ...".
-- If the result or its proof has been formally verified, say exactly which statements,
-  in one paragraph, and put the dictionary in an appendix. The paper's proofs must be
-  complete without it. Describe the formalization as a fact about the paper, not as a
-  list of what is missing.
+- If the result or its proof has been formally verified, say so in one short
+  paragraph of the introduction, as a positive fact: what is formalized, in which
+  system, and that the proofs in the paper are complete without it. Put the precise
+  formal statements and the dictionary from numbered statements to declarations in an
+  appendix.
+- Do not print a list of exceptions ("Theorem 1.9 is formalized only in part,
+  Corollaries 8.4 and 8.5 are not formalized"). A reader takes it to mean that those
+  results are less certain than the others, which is not what a missing formalization
+  says. Either formalize the statement, so that the paragraph can say "every theorem,
+  proposition and corollary", or describe the scope once, plainly, in the appendix.
+  When the paper and the formal development are being written together, formalizing
+  the remaining statements is usually less work than explaining why they are missing.
+- The dictionary must have a row for every numbered result, and each row must name a
+  declaration whose statement is the result, not an ingredient of it. Cite the commit
+  of the repository that contains every declaration listed.
 - If AI tools were used, say so where the venue asks, and let the authors write the
   sentence in which they take responsibility.
 
 ## 7. The end of the paper
 
-Finish with what the result leaves open: two to four precise questions, each with a
-sentence on why the method here does not settle it. Then acknowledgements, then
-references. Appendices hold what a reader may want to check and need not read: long
-computations, tables, the formalization dictionary.
+Finish with a section called "Final remarks and open problems": a short subsection
+for each comparison with neighbouring theories, each remark on the method, and each of
+two to four precise questions, with a sentence on why the method here does not settle
+it. This is the usual last section in combinatorics and discrete probability
+(`field.md`), and readers look for it. Then acknowledgements and any statement on the
+use of AI tools, then appendices, then references. Appendices hold what a reader may
+want to check and need not read: long computations, tables, the formalization
+dictionary.
+
+Sharpness belongs to the results, not to the remarks: counterexamples showing that a
+hypothesis cannot be dropped, and applications, go in their own section before the
+final remarks.
 
 ## 8. Sentence-level habits
 

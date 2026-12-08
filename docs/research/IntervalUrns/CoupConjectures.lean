@@ -59,6 +59,407 @@ private lemma localTest_single_coord {n : ℕ} (j : Fin n) :
     dsimp only
     rw [hxy j (Finset.mem_singleton_self j)]
 
+/-- A nonnegative sequence which is not `Ordered` either violates log-concavity at
+three consecutive indices, or has an internal zero: two positive values `w a`,
+`w c` with `a + 1 < c` and `w x = 0` for all `a < x < c`. -/
+theorem not_ordered_cases {w : ℕ → ℝ} (hw0 : ∀ k, 0 ≤ w k) (hnotOrd : ¬ Ordered w) :
+    (∃ k, w (k + 1) * w (k + 1) < w k * w (k + 2)) ∨
+      (∃ a c, a + 1 < c ∧ 0 < w a ∧ 0 < w c ∧ ∀ x, a < x → x < c → w x = 0) := by
+  classical
+  -- Use `ordered_of_adj_and_interval_support`: either an adjacent log-convexity violation
+  -- or an internal zero hole `a < b < c` with `w a > 0, w b = 0, w c > 0`.
+  have hviol : (∃ k, w (k + 1) * w (k + 1) < w k * w (k + 2)) ∨
+      (∃ a b c, a < b ∧ b < c ∧ 0 < w a ∧ w b = 0 ∧ 0 < w c) := by
+    by_contra hnone
+    push Not at hnone
+    apply hnotOrd
+    apply ordered_of_adj_and_interval_support hw0 hnone.1
+    intro a b c ha hb hac hcb
+    by_cases h1 : a = c
+    · rwa [← h1]
+    · by_cases h2 : c = b
+      · rwa [h2]
+      · by_contra hwc0
+        have hwc_eq : w c = 0 := le_antisymm (le_of_not_gt hwc0) (hw0 c)
+        exact absurd hb (not_lt_of_ge (hnone.2 a c b (by omega) (by omega) ha hwc_eq))
+  rcases hviol with ⟨k, hk⟩ | ⟨a₀, b₀, c₀, hab₀, hbc₀, ha₀, hb₀, hc₀⟩
+  · exact Or.inl ⟨k, hk⟩
+  · right
+    -- Extract tight endpoints `a < b₀ < c` with `w a > 0, w c > 0` and `∀ x, a < x → x < c → w x = 0`.
+    have hex_c : ∃ x, b₀ < x ∧ 0 < w x := ⟨c₀, hbc₀, hc₀⟩
+    let c := Nat.find hex_c
+    have hc_spec : b₀ < c ∧ 0 < w c := Nat.find_spec hex_c
+    have hc_min : ∀ x, b₀ < x → x < c → w x = 0 := fun x hbx hxc =>
+      le_antisymm (le_of_not_gt fun hpos => Nat.find_min hex_c hxc ⟨hbx, hpos⟩) (hw0 x)
+    have hex_d : ∃ d, 1 ≤ d ∧ d ≤ b₀ ∧ 0 < w (b₀ - d) :=
+      ⟨b₀ - a₀, by omega, by omega, by rwa [show b₀ - (b₀ - a₀) = a₀ by omega]⟩
+    let d := Nat.find hex_d
+    have hd_spec : 1 ≤ d ∧ d ≤ b₀ ∧ 0 < w (b₀ - d) := Nat.find_spec hex_d
+    let a := b₀ - d
+    have ha_lt_b : a < b₀ := by omega
+    have hb_lt_c : b₀ < c := hc_spec.1
+    have ha_pos : 0 < w a := hd_spec.2.2
+    have hc_pos : 0 < w c := hc_spec.2
+    have hzero_mid : ∀ x, a < x → x < c → w x = 0 := by
+      intro x hax hxc
+      by_cases hxb : x < b₀
+      · have hlt : b₀ - x < d := by omega
+        have h1 : ¬ (1 ≤ b₀ - x ∧ b₀ - x ≤ b₀ ∧ 0 < w (b₀ - (b₀ - x))) :=
+          Nat.find_min hex_d hlt
+        have hnot : ¬ (0 < w x) := fun hpos => h1 ⟨by omega, by omega, by rwa [show b₀ - (b₀ - x) = x by omega]⟩
+        exact le_antisymm (le_of_not_gt hnot) (hw0 x)
+      · by_cases heq : x = b₀
+        · exact heq ▸ hb₀
+        · exact hc_min x (by omega) hxc
+    exact ⟨a, c, by omega, ha_pos, hc_pos, hzero_mid⟩
+
+/-- The witness for a failure of log-concavity at `k, k + 1, k + 2`: `k + 2` balls and
+three urns, with weight `w` on urn `0` and weight `1` on urns `1` and `2`. The first `k`
+balls go to urn `0`, ball `k` chooses between urns `0` and `1`, and ball `k + 1` between
+urns `0` and `2`. The law is carried by four assignments `A b1 b2`, where `b1` and `b2`
+say whether urns `1` and `2` are occupied, with masses `w (k + 2)`, `w (k + 1)`,
+`w (k + 1)` and `w k`. -/
+theorem convexity_witness (w : ℕ → ℝ) (k : ℕ) :
+    ∃ p : Fin (k + 2) → Fin 3 → ℝ, (∀ u j, 0 ≤ p u j) ∧
+      ∃ A : Bool → Bool → Fin (k + 2) → Fin 3,
+        (∀ b1 b2, occupancy (A b1 b2) 1 = if b1 then 1 else 0) ∧
+        (∀ b1 b2, occupancy (A b1 b2) 2 = if b2 then 1 else 0) ∧
+        ∀ F : (Fin (k + 2) → Fin 3) → ℝ,
+          (∑ a : Fin (k + 2) → Fin 3,
+            mass p (Function.update (fun _ _ => 1) (0 : Fin 3) w) a * F a) =
+          ∑ bb : Bool × Bool,
+            w (k + (if bb.1 then 0 else 1) + (if bb.2 then 0 else 1)) * F (A bb.1 bb.2) := by
+  classical
+  let p : Fin (k + 2) → Fin 3 → ℝ := fun u j =>
+    if u.val < k then (if j = 0 then 1 else 0)
+    else if u.val = k then (if j = 0 ∨ j = 1 then 1 else 0)
+    else (if j = 0 ∨ j = 2 then 1 else 0)
+  have hp : ∀ u j, 0 ≤ p u j := fun u j => by dsimp only [p]; split_ifs <;> norm_num
+  let mkA (b1 b2 : Bool) : Fin (k + 2) → Fin 3 := fun u =>
+    if u.val < k then 0
+    else if u.val = k then (if b1 then 1 else 0)
+    else (if b2 then 2 else 0)
+  have hmk_inj : Function.Injective (fun bb : Bool × Bool => mkA bb.1 bb.2) := by
+    rintro ⟨b1, b2⟩ ⟨c1, c2⟩ heq
+    have h1 := congrFun heq ⟨k, by omega⟩
+    have h2 := congrFun heq ⟨k + 1, by omega⟩
+    simp only [mkA, lt_irrefl, ↓reduceIte, show ¬ (k + 1 < k) by omega,
+      show ¬ (k + 1 = k) by omega] at h1 h2
+    ext <;> cases b1 <;> cases c1 <;> cases b2 <;> cases c2 <;> simp_all
+  have hprod_zero (a : Fin (k + 2) → Fin 3) (hnot : ∀ bb : Bool × Bool, a ≠ mkA bb.1 bb.2) :
+      (∏ u : Fin (k + 2), p u (a u)) = 0 := by
+    apply Finset.prod_eq_zero_iff.mpr
+    by_contra hall; push Not at hall
+    have hlt : ∀ u : Fin (k + 2), u.val < k → a u = 0 := by
+      intro u hu
+      have h := hall u (Finset.mem_univ u)
+      dsimp only [p] at h; simp only [hu, ↓reduceIte] at h
+      by_contra hne; exact h (by simp [hne])
+    have heqk : a ⟨k, by omega⟩ = 0 ∨ a ⟨k, by omega⟩ = 1 := by
+      have h := hall ⟨k, by omega⟩ (Finset.mem_univ _)
+      dsimp only [p] at h; simp only [lt_irrefl, ↓reduceIte] at h
+      by_contra hne; exact h (by simp [hne])
+    have heqk1 : a ⟨k + 1, by omega⟩ = 0 ∨ a ⟨k + 1, by omega⟩ = 2 := by
+      have h := hall ⟨k + 1, by omega⟩ (Finset.mem_univ _)
+      dsimp only [p] at h
+      simp only [show ¬ (k + 1 < k) by omega, show ¬ (k + 1 = k) by omega, ↓reduceIte] at h
+      by_contra hne; exact h (by simp [hne])
+    let b1 : Bool := decide (a ⟨k, by omega⟩ = 1)
+    let b2 : Bool := decide (a ⟨k + 1, by omega⟩ = 2)
+    apply hnot (b1, b2)
+    funext u
+    by_cases h1 : u.val < k
+    · simp [mkA, h1, hlt u h1]
+    · by_cases h2 : u.val = k
+      · have hu : u = ⟨k, by omega⟩ := Fin.ext h2
+        rw [hu]
+        rcases heqk with h0 | h1'
+        · simp [mkA, b1, h0]
+        · simp [mkA, b1, h1']
+      · have h3 : u.val = k + 1 := by omega
+        have hu : u = ⟨k + 1, by omega⟩ := Fin.ext h3
+        rw [hu]
+        rcases heqk1 with h0 | h2'
+        · simp [mkA, b2, h0, show ¬ (k + 1 < k) by omega]
+        · simp [mkA, b2, h2', show ¬ (k + 1 < k) by omega]
+  have hprod_one (b1 b2 : Bool) : (∏ u : Fin (k + 2), p u (mkA b1 b2 u)) = 1 := by
+    apply Finset.prod_eq_one; intro u _
+    dsimp only [p, mkA]
+    by_cases h1 : u.val < k
+    · simp [h1]
+    · by_cases h2 : u.val = k
+      · cases b1 <;> simp [h2]
+      · cases b2 <;> simp [h1, h2]
+  have hocc0 (b1 b2 : Bool) :
+      occupancy (mkA b1 b2) 0 = k + (if b1 then 0 else 1) + (if b2 then 0 else 1) := by
+    unfold occupancy
+    have hsplit : (Finset.univ.filter fun u : Fin (k + 2) => mkA b1 b2 u = 0) =
+        (Finset.univ.filter fun u : Fin (k + 2) => u.val < k) ∪
+        (if b1 then ∅ else {⟨k, by omega⟩}) ∪
+        (if b2 then ∅ else {⟨k + 1, by omega⟩}) := by
+      ext u; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_union]
+      by_cases h1 : u.val < k
+      · simp [mkA, h1]
+      · by_cases h2 : u.val = k
+        · have hu : u = ⟨k, by omega⟩ := Fin.ext h2
+          rw [hu]; cases b1 <;> cases b2 <;> simp [mkA, Fin.ext_iff]
+        · have h3 : u.val = k + 1 := by omega
+          have hu : u = ⟨k + 1, by omega⟩ := Fin.ext h3
+          rw [hu]; cases b1 <;> cases b2 <;> simp [mkA, Fin.ext_iff,
+            show ¬ (k + 1 < k) by omega]
+    rw [hsplit]
+    have hd1 : Disjoint (Finset.univ.filter fun u : Fin (k + 2) => u.val < k)
+        (if b1 then ∅ else {⟨k, by omega⟩}) := by
+      cases b1 <;> simp [Finset.disjoint_singleton_right]
+    have hd2 : Disjoint ((Finset.univ.filter fun u : Fin (k + 2) => u.val < k) ∪
+        (if b1 then ∅ else {⟨k, by omega⟩}))
+        (if b2 then ∅ else {⟨k + 1, by omega⟩}) := by
+      cases b1 <;> cases b2 <;> simp [Finset.disjoint_singleton_right, Fin.ext_iff]
+    rw [Finset.card_union_of_disjoint hd2, Finset.card_union_of_disjoint hd1]
+    have hcard_lt : (Finset.univ.filter fun u : Fin (k + 2) => u.val < k).card = k := by
+      refine Finset.card_bij (fun u hu => (⟨u.val, (Finset.mem_filter.mp hu).2⟩ : Fin k))
+        (fun _ _ => Finset.mem_univ _) (fun _ _ _ _ h => Fin.ext (by simpa using congrArg Fin.val h))
+        (fun v _ => ⟨⟨v.val, by omega⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, v.2⟩, rfl⟩)
+      |>.trans (by simp)
+    rw [hcard_lt]; cases b1 <;> cases b2 <;> simp
+  have hocc1 (b1 b2 : Bool) : occupancy (mkA b1 b2) 1 = if b1 then 1 else 0 := by
+    unfold occupancy
+    have hset : (Finset.univ.filter fun u : Fin (k + 2) => mkA b1 b2 u = 1) =
+        if b1 then {⟨k, by omega⟩} else ∅ := by
+      ext u; simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      by_cases h1 : u.val < k
+      · cases b1 <;> simp [mkA, h1, Fin.ext_iff]; omega
+      · by_cases h2 : u.val = k
+        · have hu : u = ⟨k, by omega⟩ := Fin.ext h2
+          rw [hu]; cases b1 <;> simp [mkA]
+        · have h3 : u.val = k + 1 := by omega
+          have hu : u = ⟨k + 1, by omega⟩ := Fin.ext h3
+          rw [hu]; cases b1 <;> cases b2 <;> simp [mkA, Fin.ext_iff,
+            show ¬ (k + 1 < k) by omega]
+    rw [hset]; cases b1 <;> simp
+  have hocc2 (b1 b2 : Bool) : occupancy (mkA b1 b2) 2 = if b2 then 1 else 0 := by
+    unfold occupancy
+    have hset : (Finset.univ.filter fun u : Fin (k + 2) => mkA b1 b2 u = 2) =
+        if b2 then {⟨k + 1, by omega⟩} else ∅ := by
+      ext u; simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      by_cases h1 : u.val < k
+      · cases b2 <;> simp [mkA, h1, Fin.ext_iff]; omega
+      · by_cases h2 : u.val = k
+        · have hu : u = ⟨k, by omega⟩ := Fin.ext h2
+          rw [hu]; cases b1 <;> cases b2 <;> simp [mkA, Fin.ext_iff]
+        · have h3 : u.val = k + 1 := by omega
+          have hu : u = ⟨k + 1, by omega⟩ := Fin.ext h3
+          rw [hu]; cases b2 <;> simp [mkA, show ¬ (k + 1 < k) by omega]
+    rw [hset]; cases b2 <;> simp
+  have hmass_mk (b1 b2 : Bool) :
+      mass p (Function.update (fun _ _ => 1) (0 : Fin 3) w) (mkA b1 b2) =
+        w (k + (if b1 then 0 else 1) + (if b2 then 0 else 1)) := by
+    unfold mass
+    rw [hprod_one, one_mul, Fin.prod_univ_three,
+      Function.update_self, Function.update_of_ne (by decide : (1 : Fin 3) ≠ 0),
+      Function.update_of_ne (by decide : (2 : Fin 3) ≠ 0), hocc0]
+    ring
+  have hsum_reduce (F : (Fin (k + 2) → Fin 3) → ℝ) :
+      (∑ a : Fin (k + 2) → Fin 3,
+        mass p (Function.update (fun _ _ => 1) (0 : Fin 3) w) a * F a) =
+      ∑ bb : Bool × Bool,
+        w (k + (if bb.1 then 0 else 1) + (if bb.2 then 0 else 1)) * F (mkA bb.1 bb.2) := by
+    rw [← Finset.sum_subset (s₁ := Finset.univ.image (fun bb : Bool × Bool => mkA bb.1 bb.2))
+      (Finset.subset_univ _)]
+    · rw [Finset.sum_image (fun x _ y _ h => hmk_inj h)]
+      apply Finset.sum_congr rfl; intro bb _
+      rw [hmass_mk]
+    · intro a _ hnot
+      have h0 : (∏ u : Fin (k + 2), p u (a u)) = 0 := hprod_zero a (fun bb h =>
+        hnot (Finset.mem_image.mpr ⟨bb, Finset.mem_univ _, h.symm⟩))
+      simp [mass, h0]
+  exact ⟨p, hp, mkA, hocc1, hocc2, hsum_reduce⟩
+
+/-- The witness for an internal zero `w x = 0` for `a < x < c`: `c` balls and three urns,
+with weight `w` on urn `0` and weight `1` on urns `1` and `2`. The first `a` balls go to urn
+`0`, ball `a` chooses between urns `0` and `1`, and the later balls between urns `0` and `2`.
+The law is carried by two assignments: all balls in urn `0`, with mass `w c`, and no free
+ball in urn `0`, with mass `w a`. -/
+theorem gap_witness (w : ℕ → ℝ) (a c : ℕ) (hac : a + 1 < c)
+    (hzero_mid : ∀ x, a < x → x < c → w x = 0) :
+    ∃ p : Fin c → Fin 3 → ℝ, (∀ u j, 0 ≤ p u j) ∧
+      ∃ aAll0 aSplit : Fin c → Fin 3,
+        occupancy aAll0 1 = 0 ∧ occupancy aAll0 2 = 0 ∧
+        occupancy aSplit 1 = 1 ∧ occupancy aSplit 2 = c - a - 1 ∧
+        ∀ F : (Fin c → Fin 3) → ℝ,
+          (∑ f_a : Fin c → Fin 3,
+            mass p (Function.update (fun _ _ => 1) (0 : Fin 3) w) f_a * F f_a) =
+          w c * F aAll0 + w a * F aSplit := by
+  classical
+  let p : Fin c → Fin 3 → ℝ := fun u j =>
+    if u.val < a then (if j = 0 then 1 else 0)
+    else if u.val = a then (if j = 0 ∨ j = 1 then 1 else 0)
+    else (if j = 0 ∨ j = 2 then 1 else 0)
+  have hp : ∀ u j, 0 ≤ p u j := fun u j => by dsimp only [p]; split_ifs <;> norm_num
+  let aAll0 : Fin c → Fin 3 := fun _ => 0
+  let aSplit : Fin c → Fin 3 := fun u =>
+    if u.val < a then 0 else if u.val = a then 1 else 2
+  have hne_two : aAll0 ≠ aSplit := by
+    intro h
+    have := congrFun h ⟨a, by omega⟩
+    simp [aAll0, aSplit] at this
+  have hmass_other (f_a : Fin c → Fin 3) (h1 : f_a ≠ aAll0) (h2 : f_a ≠ aSplit) :
+      mass p (Function.update (fun _ _ => 1) (0 : Fin 3) w) f_a = 0 := by
+    unfold mass
+    by_cases hprod : (∏ u : Fin c, p u (f_a u)) = 0
+    · rw [hprod, zero_mul]
+    · have hall : ∀ u : Fin c, p u (f_a u) ≠ 0 := fun u hu =>
+        hprod (Finset.prod_eq_zero (Finset.mem_univ u) hu)
+      have hlt : ∀ u : Fin c, u.val < a → f_a u = 0 := by
+        intro u hu
+        have h := hall u; dsimp only [p] at h; simp only [hu, ↓reduceIte] at h
+        by_contra hne; exact h (by simp [hne])
+      have heqa : f_a ⟨a, by omega⟩ = 0 ∨ f_a ⟨a, by omega⟩ = 1 := by
+        have h := hall ⟨a, by omega⟩; dsimp only [p] at h
+        simp only [lt_irrefl, ↓reduceIte] at h
+        by_contra hne; exact h (by simp [hne])
+      have hgta : ∀ u : Fin c, a < u.val → f_a u = 0 ∨ f_a u = 2 := by
+        intro u hu
+        have h := hall u; dsimp only [p] at h
+        simp only [show ¬ (u.val < a) by omega, show ¬ (u.val = a) by omega, ↓reduceIte] at h
+        by_contra hne; exact h (by simp [hne])
+      have hge_a : a ≤ occupancy f_a 0 := by
+        unfold occupancy
+        have hsub : (Finset.univ.filter fun u : Fin c => u.val < a) ⊆
+            Finset.univ.filter (fun u : Fin c => f_a u = 0) := by
+          intro u hu
+          exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hlt u (Finset.mem_filter.mp hu).2⟩
+        have hcard_lt : (Finset.univ.filter fun u : Fin c => u.val < a).card = a := by
+          refine Finset.card_bij (fun u hu => (⟨u.val, (Finset.mem_filter.mp hu).2⟩ : Fin a))
+            (fun _ _ => Finset.mem_univ _) (fun _ _ _ _ h => Fin.ext (by simpa using congrArg Fin.val h))
+            (fun v _ => ⟨⟨v.val, by omega⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, v.2⟩, rfl⟩)
+          |>.trans (by simp)
+        rw [← hcard_lt]; exact Finset.card_le_card hsub
+      have hle_c : occupancy f_a 0 ≤ c := by
+        simpa [occupancy] using Finset.card_filter_le Finset.univ (fun u : Fin c => f_a u = 0)
+      have hne_c : occupancy f_a 0 ≠ c := by
+        intro heq
+        apply h1; funext u
+        have hfull : (Finset.univ.filter fun v : Fin c => f_a v = 0) = Finset.univ :=
+          Finset.eq_of_subset_of_card_le (Finset.subset_univ _) (by simpa [occupancy] using heq.ge)
+        dsimp only [aAll0]
+        have hm : u ∈ Finset.univ.filter (fun v : Fin c => f_a v = 0) := by
+          rw [hfull]; exact Finset.mem_univ u
+        exact (Finset.mem_filter.mp hm).2
+      have hne_a : occupancy f_a 0 ≠ a := by
+        intro heq
+        apply h2; funext u
+        have hsub : (Finset.univ.filter fun v : Fin c => v.val < a) ⊆
+            Finset.univ.filter (fun v : Fin c => f_a v = 0) := by
+          intro v hv
+          exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hlt v (Finset.mem_filter.mp hv).2⟩
+        have hcard_lt : (Finset.univ.filter fun v : Fin c => v.val < a).card = a := by
+          refine Finset.card_bij (fun v hv => (⟨v.val, (Finset.mem_filter.mp hv).2⟩ : Fin a))
+            (fun _ _ => Finset.mem_univ _) (fun _ _ _ _ h => Fin.ext (by simpa using congrArg Fin.val h))
+            (fun v _ => ⟨⟨v.val, by omega⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, v.2⟩, rfl⟩)
+          |>.trans (by simp)
+        have heq_set : (Finset.univ.filter fun v : Fin c => f_a v = 0) =
+            Finset.univ.filter fun v : Fin c => v.val < a :=
+          (Finset.eq_of_subset_of_card_le hsub (by rw [hcard_lt]; exact heq.le)).symm
+        by_cases h1' : u.val < a
+        · simp [aSplit, h1', hlt u h1']
+        · have hnz : f_a u ≠ 0 := by
+            intro h0
+            have hmem : u ∈ Finset.univ.filter (fun v : Fin c => f_a v = 0) :=
+              Finset.mem_filter.mpr ⟨Finset.mem_univ _, h0⟩
+            rw [heq_set] at hmem
+            exact h1' (Finset.mem_filter.mp hmem).2
+          by_cases h2' : u.val = a
+          · have hu : u = ⟨a, by omega⟩ := Fin.ext h2'
+            rw [hu]
+            have h1val : f_a ⟨a, by omega⟩ = 1 := heqa.resolve_left (by rwa [← hu])
+            simp [aSplit, h1val]
+          · have h2val : f_a u = 2 := (hgta u (by omega)).resolve_left hnz
+            simp [aSplit, h1', h2', h2val]
+      have hw0_mid : w (occupancy f_a 0) = 0 := hzero_mid _ (by omega) (by omega)
+      rw [Fin.prod_univ_three, Function.update_self, hw0_mid]
+      ring
+  have hmass_all0 : mass p (Function.update (fun _ _ => 1) (0 : Fin 3) w) aAll0 = w c := by
+    unfold mass
+    have hp1 : (∏ u : Fin c, p u (aAll0 u)) = 1 := by
+      apply Finset.prod_eq_one; intro u _; dsimp only [p, aAll0]
+      by_cases h1 : u.val < a
+      · simp [h1]
+      · by_cases h2 : u.val = a <;> simp [h1, h2]
+    have ho0 : occupancy aAll0 0 = c := by simp [occupancy, aAll0]
+    rw [hp1, one_mul, Fin.prod_univ_three,
+      Function.update_self, Function.update_of_ne (by decide : (1 : Fin 3) ≠ 0),
+      Function.update_of_ne (by decide : (2 : Fin 3) ≠ 0), ho0]
+    ring
+  have hmass_split : mass p (Function.update (fun _ _ => 1) (0 : Fin 3) w) aSplit = w a := by
+    unfold mass
+    have hp1 : (∏ u : Fin c, p u (aSplit u)) = 1 := by
+      apply Finset.prod_eq_one; intro u _; dsimp only [p, aSplit]
+      by_cases h1 : u.val < a
+      · simp [h1]
+      · by_cases h2 : u.val = a <;> simp [h1, h2]
+    have ho0 : occupancy aSplit 0 = a := by
+      unfold occupancy
+      have hset : (Finset.univ.filter fun u : Fin c => aSplit u = 0) =
+          Finset.univ.filter fun u : Fin c => u.val < a := by
+        ext u; simp only [Finset.mem_filter, Finset.mem_univ, true_and, aSplit]
+        by_cases h1 : u.val < a
+        · simp [h1]
+        · by_cases h2 : u.val = a <;> simp [h1, h2]
+      rw [hset]
+      refine Finset.card_bij (fun u hu => (⟨u.val, (Finset.mem_filter.mp hu).2⟩ : Fin a))
+        (fun _ _ => Finset.mem_univ _) (fun _ _ _ _ h => Fin.ext (by simpa using congrArg Fin.val h))
+        (fun v _ => ⟨⟨v.val, by omega⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, v.2⟩, rfl⟩)
+      |>.trans (by simp)
+    rw [hp1, one_mul, Fin.prod_univ_three,
+      Function.update_self, Function.update_of_ne (by decide : (1 : Fin 3) ≠ 0),
+      Function.update_of_ne (by decide : (2 : Fin 3) ≠ 0), ho0]
+    ring
+  have ho_all0_1 : occupancy aAll0 1 = 0 := by simp [occupancy, aAll0]
+  have ho_all0_2 : occupancy aAll0 2 = 0 := by simp [occupancy, aAll0]
+  have ho_split_1 : occupancy aSplit 1 = 1 := by
+    unfold occupancy
+    have hset : (Finset.univ.filter fun u : Fin c => aSplit u = 1) = {⟨a, by omega⟩} := by
+      ext u; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton, aSplit]
+      by_cases h1 : u.val < a
+      · simp [h1, Fin.ext_iff]; omega
+      · by_cases h2 : u.val = a
+        · simp [h2, Fin.ext_iff]
+        · simp [h1, h2, Fin.ext_iff]
+    rw [hset]; simp
+  have ho_split_2 : occupancy aSplit 2 = c - a - 1 := by
+    unfold occupancy
+    have hset : (Finset.univ.filter fun u : Fin c => aSplit u = 2) =
+        Finset.univ.filter fun u : Fin c => a < u.val := by
+      ext u; simp only [Finset.mem_filter, Finset.mem_univ, true_and, aSplit]
+      by_cases h1 : u.val < a
+      · simp [h1]; omega
+      · by_cases h2 : u.val = a
+        · simp [h2]
+        · simp [h1, h2]; omega
+    rw [hset]
+    refine Finset.card_bij (fun u hu => (⟨u.val - a - 1, by
+        have := (Finset.mem_filter.mp hu).2; omega⟩ : Fin (c - a - 1)))
+      (fun _ _ => Finset.mem_univ _)
+      (fun u₁ hu₁ u₂ hu₂ h => by
+        have h1 := (Finset.mem_filter.mp hu₁).2
+        have h2 := (Finset.mem_filter.mp hu₂).2
+        have hv := congrArg Fin.val h; dsimp at hv; exact Fin.ext (by omega))
+      (fun v _ => ⟨⟨v.val + a + 1, by omega⟩,
+        Finset.mem_filter.mpr ⟨Finset.mem_univ _, by dsimp; omega⟩, Fin.ext (by dsimp; omega)⟩)
+    |>.trans (by simp)
+  have hsum_two (F : (Fin c → Fin 3) → ℝ) :
+      (∑ f_a : Fin c → Fin 3,
+        mass p (Function.update (fun _ _ => 1) (0 : Fin 3) w) f_a * F f_a) =
+      w c * F aAll0 + w a * F aSplit := by
+    rw [← Finset.sum_subset (s₁ := {aAll0, aSplit}) (Finset.subset_univ _)]
+    · rw [Finset.sum_pair hne_two, hmass_all0, hmass_split]
+    · intro f_a _ hnot
+      simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hnot
+      rw [hmass_other f_a hnot.1 hnot.2, zero_mul]
+  exact ⟨p, hp, aAll0, aSplit, ho_all0_1, ho_all0_2, ho_split_1, ho_split_2, hsum_two⟩
+
+
 /-- **Conjecture C1 (`ordered_iff_preserves_competing_urn_na`)**:
 A nonnegative weight `w : ℕ → ℝ` preserves negative association across all non-identical
 competing-urn laws (even with unit weights on all other urns!) **if and only if** `Ordered w`. -/
@@ -82,194 +483,33 @@ theorem ordered_iff_preserves_competing_urn_na (w : ℕ → ℝ) (hw0 : ∀ k, 0
     exact tilted_count_NA m n p hp _ hw'0 hw'ord I J hIJ f g hf hg
   · intro hNA
     by_contra hnotOrd
-    -- Use `ordered_of_adj_and_interval_support`: either an adjacent log-convexity violation
-    -- or an internal zero hole `a < b < c` with `w a > 0, w b = 0, w c > 0`.
-    have hviol : (∃ k, w (k + 1) * w (k + 1) < w k * w (k + 2)) ∨
-        (∃ a b c, a < b ∧ b < c ∧ 0 < w a ∧ w b = 0 ∧ 0 < w c) := by
-      by_contra hnone
-      push Not at hnone
-      apply hnotOrd
-      apply ordered_of_adj_and_interval_support hw0 hnone.1
-      intro a b c ha hb hac hcb
-      by_cases h1 : a = c
-      · rwa [← h1]
-      · by_cases h2 : c = b
-        · rwa [h2]
-        · by_contra hwc0
-          have hwc_eq : w c = 0 := le_antisymm (le_of_not_gt hwc0) (hw0 c)
-          exact absurd hb (not_lt_of_ge (hnone.2 a c b (by omega) (by omega) ha hwc_eq))
-    rcases hviol with ⟨k, hk⟩ | ⟨a₀, b₀, c₀, hab₀, hbc₀, ha₀, hb₀, hc₀⟩
+    rcases not_ordered_cases hw0 hnotOrd with
+      ⟨k, hk⟩ | ⟨a, c, hac, ha_pos, hc_pos, hzero_mid⟩
     · -- Case 1: `w (k + 1)^2 < w k * w (k + 2)`.
-      -- Build `m = k + 2` balls into `n = 3` urns:
-      -- balls `< k` deterministic in urn `0`; ball `k` on `{0, 1}`; ball `k + 1` on `{0, 2}`.
-      let m := k + 2
-      let p : Fin m → Fin 3 → ℝ := fun u j =>
-        if u.val < k then (if j = 0 then 1 else 0)
-        else if u.val = k then (if j = 0 ∨ j = 1 then 1 else 0)
-        else (if j = 0 ∨ j = 2 then 1 else 0)
-      have hp : ∀ u j, 0 ≤ p u j := fun u j => by dsimp only [p]; split_ifs <;> norm_num
+      obtain ⟨p, hp, mkA, hocc1, hocc2, hsum_reduce⟩ := convexity_witness w k
       have hnc := hNA p hp (0 : Fin 3) ({1} : Finset (Fin 3)) ({2} : Finset (Fin 3))
         (by decide) (fun x => (x 1 : ℝ)) (fun x => (x 2 : ℝ))
         (localTest_single_coord 1) (localTest_single_coord 2)
       unfold negCov at hnc
-      -- Define the 4 surviving assignments indexed by `Bool × Bool`:
-      let mkA (b1 b2 : Bool) : Fin m → Fin 3 := fun u =>
-        if u.val < k then 0
-        else if u.val = k then (if b1 then 1 else 0)
-        else (if b2 then 2 else 0)
-      have hmk_inj : Function.Injective (fun bb : Bool × Bool => mkA bb.1 bb.2) := by
-        rintro ⟨b1, b2⟩ ⟨c1, c2⟩ heq
-        have h1 := congrFun heq ⟨k, by omega⟩
-        have h2 := congrFun heq ⟨k + 1, by omega⟩
-        simp only [mkA, lt_irrefl, ↓reduceIte, show ¬ (k + 1 < k) by omega,
-          show ¬ (k + 1 = k) by omega] at h1 h2
-        ext <;> cases b1 <;> cases c1 <;> cases b2 <;> cases c2 <;> simp_all
-      have hprod_zero (a : Fin m → Fin 3) (hnot : ∀ bb : Bool × Bool, a ≠ mkA bb.1 bb.2) :
-          (∏ u : Fin m, p u (a u)) = 0 := by
-        apply Finset.prod_eq_zero_iff.mpr
-        by_contra hall; push Not at hall
-        have hlt : ∀ u : Fin m, u.val < k → a u = 0 := by
-          intro u hu
-          have h := hall u (Finset.mem_univ u)
-          dsimp only [p] at h; simp only [hu, ↓reduceIte] at h
-          by_contra hne; exact h (by simp [hne])
-        have heqk : a ⟨k, by omega⟩ = 0 ∨ a ⟨k, by omega⟩ = 1 := by
-          have h := hall ⟨k, by omega⟩ (Finset.mem_univ _)
-          dsimp only [p] at h; simp only [lt_irrefl, ↓reduceIte] at h
-          by_contra hne; exact h (by simp [hne])
-        have heqk1 : a ⟨k + 1, by omega⟩ = 0 ∨ a ⟨k + 1, by omega⟩ = 2 := by
-          have h := hall ⟨k + 1, by omega⟩ (Finset.mem_univ _)
-          dsimp only [p] at h
-          simp only [show ¬ (k + 1 < k) by omega, show ¬ (k + 1 = k) by omega, ↓reduceIte] at h
-          by_contra hne; exact h (by simp [hne])
-        let b1 : Bool := decide (a ⟨k, by omega⟩ = 1)
-        let b2 : Bool := decide (a ⟨k + 1, by omega⟩ = 2)
-        apply hnot (b1, b2)
-        funext u
-        by_cases h1 : u.val < k
-        · simp [mkA, h1, hlt u h1]
-        · by_cases h2 : u.val = k
-          · have hu : u = ⟨k, by omega⟩ := Fin.ext h2
-            rw [hu]
-            rcases heqk with h0 | h1'
-            · simp [mkA, b1, h0]
-            · simp [mkA, b1, h1']
-          · have h3 : u.val = k + 1 := by omega
-            have hu : u = ⟨k + 1, by omega⟩ := Fin.ext h3
-            rw [hu]
-            rcases heqk1 with h0 | h2'
-            · simp [mkA, b2, h0, show ¬ (k + 1 < k) by omega]
-            · simp [mkA, b2, h2', show ¬ (k + 1 < k) by omega]
-      have hprod_one (b1 b2 : Bool) : (∏ u : Fin m, p u (mkA b1 b2 u)) = 1 := by
-        apply Finset.prod_eq_one; intro u _
-        dsimp only [p, mkA]
-        by_cases h1 : u.val < k
-        · simp [h1]
-        · by_cases h2 : u.val = k
-          · cases b1 <;> simp [h2]
-          · cases b2 <;> simp [h1, h2]
-      have hocc0 (b1 b2 : Bool) :
-          occupancy (mkA b1 b2) 0 = k + (if b1 then 0 else 1) + (if b2 then 0 else 1) := by
-        unfold occupancy
-        have hsplit : (Finset.univ.filter fun u : Fin m => mkA b1 b2 u = 0) =
-            (Finset.univ.filter fun u : Fin m => u.val < k) ∪
-            (if b1 then ∅ else {⟨k, by omega⟩}) ∪
-            (if b2 then ∅ else {⟨k + 1, by omega⟩}) := by
-          ext u; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_union]
-          by_cases h1 : u.val < k
-          · simp [mkA, h1]
-          · by_cases h2 : u.val = k
-            · have hu : u = ⟨k, by omega⟩ := Fin.ext h2
-              rw [hu]; cases b1 <;> cases b2 <;> simp [mkA, Fin.ext_iff]
-            · have h3 : u.val = k + 1 := by omega
-              have hu : u = ⟨k + 1, by omega⟩ := Fin.ext h3
-              rw [hu]; cases b1 <;> cases b2 <;> simp [mkA, Fin.ext_iff,
-                show ¬ (k + 1 < k) by omega]
-        rw [hsplit]
-        have hd1 : Disjoint (Finset.univ.filter fun u : Fin m => u.val < k)
-            (if b1 then ∅ else {⟨k, by omega⟩}) := by
-          cases b1 <;> simp [Finset.disjoint_singleton_right]
-        have hd2 : Disjoint ((Finset.univ.filter fun u : Fin m => u.val < k) ∪
-            (if b1 then ∅ else {⟨k, by omega⟩}))
-            (if b2 then ∅ else {⟨k + 1, by omega⟩}) := by
-          cases b1 <;> cases b2 <;> simp [Finset.disjoint_singleton_right, Fin.ext_iff]
-        rw [Finset.card_union_of_disjoint hd2, Finset.card_union_of_disjoint hd1]
-        have hcard_lt : (Finset.univ.filter fun u : Fin m => u.val < k).card = k := by
-          refine Finset.card_bij (fun u hu => (⟨u.val, (Finset.mem_filter.mp hu).2⟩ : Fin k))
-            (fun _ _ => Finset.mem_univ _) (fun _ _ _ _ h => Fin.ext (by simpa using congrArg Fin.val h))
-            (fun v _ => ⟨⟨v.val, by omega⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, v.2⟩, rfl⟩)
-          |>.trans (by simp)
-        rw [hcard_lt]; cases b1 <;> cases b2 <;> simp
-      have hocc1 (b1 b2 : Bool) : occupancy (mkA b1 b2) 1 = if b1 then 1 else 0 := by
-        unfold occupancy
-        have hset : (Finset.univ.filter fun u : Fin m => mkA b1 b2 u = 1) =
-            if b1 then {⟨k, by omega⟩} else ∅ := by
-          ext u; simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-          by_cases h1 : u.val < k
-          · cases b1 <;> simp [mkA, h1, Fin.ext_iff]; omega
-          · by_cases h2 : u.val = k
-            · have hu : u = ⟨k, by omega⟩ := Fin.ext h2
-              rw [hu]; cases b1 <;> simp [mkA]
-            · have h3 : u.val = k + 1 := by omega
-              have hu : u = ⟨k + 1, by omega⟩ := Fin.ext h3
-              rw [hu]; cases b1 <;> cases b2 <;> simp [mkA, Fin.ext_iff,
-                show ¬ (k + 1 < k) by omega]
-        rw [hset]; cases b1 <;> simp
-      have hocc2 (b1 b2 : Bool) : occupancy (mkA b1 b2) 2 = if b2 then 1 else 0 := by
-        unfold occupancy
-        have hset : (Finset.univ.filter fun u : Fin m => mkA b1 b2 u = 2) =
-            if b2 then {⟨k + 1, by omega⟩} else ∅ := by
-          ext u; simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-          by_cases h1 : u.val < k
-          · cases b2 <;> simp [mkA, h1, Fin.ext_iff]; omega
-          · by_cases h2 : u.val = k
-            · have hu : u = ⟨k, by omega⟩ := Fin.ext h2
-              rw [hu]; cases b1 <;> cases b2 <;> simp [mkA, Fin.ext_iff]
-            · have h3 : u.val = k + 1 := by omega
-              have hu : u = ⟨k + 1, by omega⟩ := Fin.ext h3
-              rw [hu]; cases b2 <;> simp [mkA, show ¬ (k + 1 < k) by omega]
-        rw [hset]; cases b2 <;> simp
-      have hmass_mk (b1 b2 : Bool) :
-          mass p (Function.update (fun _ _ => 1) (0 : Fin 3) w) (mkA b1 b2) =
-            w (k + (if b1 then 0 else 1) + (if b2 then 0 else 1)) := by
-        unfold mass
-        rw [hprod_one, one_mul, Fin.prod_univ_three,
-          Function.update_self, Function.update_of_ne (by decide : (1 : Fin 3) ≠ 0),
-          Function.update_of_ne (by decide : (2 : Fin 3) ≠ 0), hocc0]
-        ring
-      have hsum_reduce (F : (Fin m → Fin 3) → ℝ) :
-          (∑ a : Fin m → Fin 3,
-            mass p (Function.update (fun _ _ => 1) (0 : Fin 3) w) a * F a) =
-          ∑ bb : Bool × Bool,
-            w (k + (if bb.1 then 0 else 1) + (if bb.2 then 0 else 1)) * F (mkA bb.1 bb.2) := by
-        rw [← Finset.sum_subset (s₁ := Finset.univ.image (fun bb : Bool × Bool => mkA bb.1 bb.2))
-          (Finset.subset_univ _)]
-        · rw [Finset.sum_image (fun x _ y _ h => hmk_inj h)]
-          apply Finset.sum_congr rfl; intro bb _
-          rw [hmass_mk]
-        · intro a _ hnot
-          have h0 : (∏ u : Fin m, p u (a u)) = 0 := hprod_zero a (fun bb h =>
-            hnot (Finset.mem_image.mpr ⟨bb, Finset.mem_univ _, h.symm⟩))
-          simp [mass, h0]
-      have hZ : (∑ a : Fin m → Fin 3, mass p (Function.update (fun _ _ => 1) 0 w) a) =
+      have hZ : (∑ a : Fin (k + 2) → Fin 3, mass p (Function.update (fun _ _ => 1) 0 w) a) =
           w (k + 2) + 2 * w (k + 1) + w k := by
         have h1 := hsum_reduce (fun _ => (1 : ℝ))
         simp only [mul_one, Fintype.sum_prod_type, Fintype.sum_bool, ↓reduceIte,
           Bool.false_eq_true, add_zero] at h1
         rw [h1]; ring
-      have hS1 : (∑ a : Fin m → Fin 3, mass p (Function.update (fun _ _ => 1) 0 w) a *
+      have hS1 : (∑ a : Fin (k + 2) → Fin 3, mass p (Function.update (fun _ _ => 1) 0 w) a *
           ((occupancy a 1 : ℝ))) = w (k + 1) + w k := by
         have h1 := hsum_reduce (fun a => (occupancy a 1 : ℝ))
         simp only [Fintype.sum_prod_type, Fintype.sum_bool, hocc1, ↓reduceIte,
           Bool.false_eq_true, Nat.cast_zero, Nat.cast_one, mul_zero, mul_one, add_zero] at h1
         rw [h1]; ring
-      have hS2 : (∑ a : Fin m → Fin 3, mass p (Function.update (fun _ _ => 1) 0 w) a *
+      have hS2 : (∑ a : Fin (k + 2) → Fin 3, mass p (Function.update (fun _ _ => 1) 0 w) a *
           ((occupancy a 2 : ℝ))) = w (k + 1) + w k := by
         have h1 := hsum_reduce (fun a => (occupancy a 2 : ℝ))
         simp only [Fintype.sum_prod_type, Fintype.sum_bool, hocc2, ↓reduceIte,
           Bool.false_eq_true, Nat.cast_zero, Nat.cast_one, mul_zero, mul_one, add_zero] at h1
         rw [h1]; ring
-      have hS12 : (∑ a : Fin m → Fin 3, mass p (Function.update (fun _ _ => 1) 0 w) a *
+      have hS12 : (∑ a : Fin (k + 2) → Fin 3, mass p (Function.update (fun _ _ => 1) 0 w) a *
           ((occupancy a 1 : ℝ) * (occupancy a 2 : ℝ))) = w k := by
         have h1 := hsum_reduce (fun a => (occupancy a 1 : ℝ) * (occupancy a 2 : ℝ))
         simp only [Fintype.sum_prod_type, Fintype.sum_bool, hocc1, hocc2, ↓reduceIte,
@@ -278,206 +518,13 @@ theorem ordered_iff_preserves_competing_urn_na (w : ℕ → ℝ) (hw0 : ∀ k, 0
       simp only [Function.comp_apply] at hnc
       rw [hZ, hS1, hS2, hS12] at hnc
       nlinarith
-    · -- Case 2: internal zero hole `a₀ < b₀ < c₀` with `w a₀ > 0, w b₀ = 0, w c₀ > 0`.
-      -- Extract tight endpoints `a < b₀ < c` with `w a > 0, w c > 0` and `∀ x, a < x → x < c → w x = 0`.
-      have hex_c : ∃ x, b₀ < x ∧ 0 < w x := ⟨c₀, hbc₀, hc₀⟩
-      let c := Nat.find hex_c
-      have hc_spec : b₀ < c ∧ 0 < w c := Nat.find_spec hex_c
-      have hc_min : ∀ x, b₀ < x → x < c → w x = 0 := fun x hbx hxc =>
-        le_antisymm (le_of_not_gt fun hpos => Nat.find_min hex_c hxc ⟨hbx, hpos⟩) (hw0 x)
-      have hex_d : ∃ d, 1 ≤ d ∧ d ≤ b₀ ∧ 0 < w (b₀ - d) :=
-        ⟨b₀ - a₀, by omega, by omega, by rwa [show b₀ - (b₀ - a₀) = a₀ by omega]⟩
-      let d := Nat.find hex_d
-      have hd_spec : 1 ≤ d ∧ d ≤ b₀ ∧ 0 < w (b₀ - d) := Nat.find_spec hex_d
-      let a := b₀ - d
-      have ha_lt_b : a < b₀ := by omega
-      have hb_lt_c : b₀ < c := hc_spec.1
-      have ha_pos : 0 < w a := hd_spec.2.2
-      have hc_pos : 0 < w c := hc_spec.2
-      have hzero_mid : ∀ x, a < x → x < c → w x = 0 := by
-        intro x hax hxc
-        by_cases hxb : x < b₀
-        · have hlt : b₀ - x < d := by omega
-          have h1 : ¬ (1 ≤ b₀ - x ∧ b₀ - x ≤ b₀ ∧ 0 < w (b₀ - (b₀ - x))) :=
-            Nat.find_min hex_d hlt
-          have hnot : ¬ (0 < w x) := fun hpos => h1 ⟨by omega, by omega, by rwa [show b₀ - (b₀ - x) = x by omega]⟩
-          exact le_antisymm (le_of_not_gt hnot) (hw0 x)
-        · by_cases heq : x = b₀
-          · exact heq ▸ hb₀
-          · exact hc_min x (by omega) hxc
-      -- Now build `m = c` balls into `n = 3` urns:
-      -- balls `< a` deterministic in `0`; ball `a` on `{0, 1}`; balls `> a` on `{0, 2}`.
-      -- Because `w x = 0` for all `a < x < c`, ONLY TWO assignments survive!
-      let p : Fin c → Fin 3 → ℝ := fun u j =>
-        if u.val < a then (if j = 0 then 1 else 0)
-        else if u.val = a then (if j = 0 ∨ j = 1 then 1 else 0)
-        else (if j = 0 ∨ j = 2 then 1 else 0)
-      have hp : ∀ u j, 0 ≤ p u j := fun u j => by dsimp only [p]; split_ifs <;> norm_num
+    · -- Case 2: an internal zero `w x = 0` for `a < x < c` with `w a > 0`, `w c > 0`.
+      obtain ⟨p, hp, aAll0, aSplit, ho_all0_1, ho_all0_2, ho_split_1, ho_split_2, hsum_two⟩ :=
+        gap_witness w a c hac hzero_mid
       have hnc := hNA p hp (0 : Fin 3) ({1} : Finset (Fin 3)) ({2} : Finset (Fin 3))
         (by decide) (fun x => (x 1 : ℝ)) (fun x => (x 2 : ℝ))
         (localTest_single_coord 1) (localTest_single_coord 2)
       unfold negCov at hnc
-      let aAll0 : Fin c → Fin 3 := fun _ => 0
-      let aSplit : Fin c → Fin 3 := fun u =>
-        if u.val < a then 0 else if u.val = a then 1 else 2
-      have hne_two : aAll0 ≠ aSplit := by
-        intro h
-        have := congrFun h ⟨a, by omega⟩
-        simp [aAll0, aSplit] at this
-      have hmass_other (f_a : Fin c → Fin 3) (h1 : f_a ≠ aAll0) (h2 : f_a ≠ aSplit) :
-          mass p (Function.update (fun _ _ => 1) (0 : Fin 3) w) f_a = 0 := by
-        unfold mass
-        by_cases hprod : (∏ u : Fin c, p u (f_a u)) = 0
-        · rw [hprod, zero_mul]
-        · have hall : ∀ u : Fin c, p u (f_a u) ≠ 0 := fun u hu =>
-            hprod (Finset.prod_eq_zero (Finset.mem_univ u) hu)
-          have hlt : ∀ u : Fin c, u.val < a → f_a u = 0 := by
-            intro u hu
-            have h := hall u; dsimp only [p] at h; simp only [hu, ↓reduceIte] at h
-            by_contra hne; exact h (by simp [hne])
-          have heqa : f_a ⟨a, by omega⟩ = 0 ∨ f_a ⟨a, by omega⟩ = 1 := by
-            have h := hall ⟨a, by omega⟩; dsimp only [p] at h
-            simp only [lt_irrefl, ↓reduceIte] at h
-            by_contra hne; exact h (by simp [hne])
-          have hgta : ∀ u : Fin c, a < u.val → f_a u = 0 ∨ f_a u = 2 := by
-            intro u hu
-            have h := hall u; dsimp only [p] at h
-            simp only [show ¬ (u.val < a) by omega, show ¬ (u.val = a) by omega, ↓reduceIte] at h
-            by_contra hne; exact h (by simp [hne])
-          have hge_a : a ≤ occupancy f_a 0 := by
-            unfold occupancy
-            have hsub : (Finset.univ.filter fun u : Fin c => u.val < a) ⊆
-                Finset.univ.filter (fun u : Fin c => f_a u = 0) := by
-              intro u hu
-              exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hlt u (Finset.mem_filter.mp hu).2⟩
-            have hcard_lt : (Finset.univ.filter fun u : Fin c => u.val < a).card = a := by
-              refine Finset.card_bij (fun u hu => (⟨u.val, (Finset.mem_filter.mp hu).2⟩ : Fin a))
-                (fun _ _ => Finset.mem_univ _) (fun _ _ _ _ h => Fin.ext (by simpa using congrArg Fin.val h))
-                (fun v _ => ⟨⟨v.val, by omega⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, v.2⟩, rfl⟩)
-              |>.trans (by simp)
-            rw [← hcard_lt]; exact Finset.card_le_card hsub
-          have hle_c : occupancy f_a 0 ≤ c := by
-            simpa [occupancy] using Finset.card_filter_le Finset.univ (fun u : Fin c => f_a u = 0)
-          have hne_c : occupancy f_a 0 ≠ c := by
-            intro heq
-            apply h1; funext u
-            have hfull : (Finset.univ.filter fun v : Fin c => f_a v = 0) = Finset.univ :=
-              Finset.eq_of_subset_of_card_le (Finset.subset_univ _) (by simpa [occupancy] using heq.ge)
-            dsimp only [aAll0]
-            have hm : u ∈ Finset.univ.filter (fun v : Fin c => f_a v = 0) := by
-              rw [hfull]; exact Finset.mem_univ u
-            exact (Finset.mem_filter.mp hm).2
-          have hne_a : occupancy f_a 0 ≠ a := by
-            intro heq
-            apply h2; funext u
-            have hsub : (Finset.univ.filter fun v : Fin c => v.val < a) ⊆
-                Finset.univ.filter (fun v : Fin c => f_a v = 0) := by
-              intro v hv
-              exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hlt v (Finset.mem_filter.mp hv).2⟩
-            have hcard_lt : (Finset.univ.filter fun v : Fin c => v.val < a).card = a := by
-              refine Finset.card_bij (fun v hv => (⟨v.val, (Finset.mem_filter.mp hv).2⟩ : Fin a))
-                (fun _ _ => Finset.mem_univ _) (fun _ _ _ _ h => Fin.ext (by simpa using congrArg Fin.val h))
-                (fun v _ => ⟨⟨v.val, by omega⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, v.2⟩, rfl⟩)
-              |>.trans (by simp)
-            have heq_set : (Finset.univ.filter fun v : Fin c => f_a v = 0) =
-                Finset.univ.filter fun v : Fin c => v.val < a :=
-              (Finset.eq_of_subset_of_card_le hsub (by rw [hcard_lt]; exact heq.le)).symm
-            by_cases h1' : u.val < a
-            · simp [aSplit, h1', hlt u h1']
-            · have hnz : f_a u ≠ 0 := by
-                intro h0
-                have hmem : u ∈ Finset.univ.filter (fun v : Fin c => f_a v = 0) :=
-                  Finset.mem_filter.mpr ⟨Finset.mem_univ _, h0⟩
-                rw [heq_set] at hmem
-                exact h1' (Finset.mem_filter.mp hmem).2
-              by_cases h2' : u.val = a
-              · have hu : u = ⟨a, by omega⟩ := Fin.ext h2'
-                rw [hu]
-                have h1val : f_a ⟨a, by omega⟩ = 1 := heqa.resolve_left (by rwa [← hu])
-                simp [aSplit, h1val]
-              · have h2val : f_a u = 2 := (hgta u (by omega)).resolve_left hnz
-                simp [aSplit, h1', h2', h2val]
-          have hw0_mid : w (occupancy f_a 0) = 0 := hzero_mid _ (by omega) (by omega)
-          rw [Fin.prod_univ_three, Function.update_self, hw0_mid]
-          ring
-      have hmass_all0 : mass p (Function.update (fun _ _ => 1) (0 : Fin 3) w) aAll0 = w c := by
-        unfold mass
-        have hp1 : (∏ u : Fin c, p u (aAll0 u)) = 1 := by
-          apply Finset.prod_eq_one; intro u _; dsimp only [p, aAll0]
-          by_cases h1 : u.val < a
-          · simp [h1]
-          · by_cases h2 : u.val = a <;> simp [h1, h2]
-        have ho0 : occupancy aAll0 0 = c := by simp [occupancy, aAll0]
-        rw [hp1, one_mul, Fin.prod_univ_three,
-          Function.update_self, Function.update_of_ne (by decide : (1 : Fin 3) ≠ 0),
-          Function.update_of_ne (by decide : (2 : Fin 3) ≠ 0), ho0]
-        ring
-      have hmass_split : mass p (Function.update (fun _ _ => 1) (0 : Fin 3) w) aSplit = w a := by
-        unfold mass
-        have hp1 : (∏ u : Fin c, p u (aSplit u)) = 1 := by
-          apply Finset.prod_eq_one; intro u _; dsimp only [p, aSplit]
-          by_cases h1 : u.val < a
-          · simp [h1]
-          · by_cases h2 : u.val = a <;> simp [h1, h2]
-        have ho0 : occupancy aSplit 0 = a := by
-          unfold occupancy
-          have hset : (Finset.univ.filter fun u : Fin c => aSplit u = 0) =
-              Finset.univ.filter fun u : Fin c => u.val < a := by
-            ext u; simp only [Finset.mem_filter, Finset.mem_univ, true_and, aSplit]
-            by_cases h1 : u.val < a
-            · simp [h1]
-            · by_cases h2 : u.val = a <;> simp [h1, h2]
-          rw [hset]
-          refine Finset.card_bij (fun u hu => (⟨u.val, (Finset.mem_filter.mp hu).2⟩ : Fin a))
-            (fun _ _ => Finset.mem_univ _) (fun _ _ _ _ h => Fin.ext (by simpa using congrArg Fin.val h))
-            (fun v _ => ⟨⟨v.val, by omega⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, v.2⟩, rfl⟩)
-          |>.trans (by simp)
-        rw [hp1, one_mul, Fin.prod_univ_three,
-          Function.update_self, Function.update_of_ne (by decide : (1 : Fin 3) ≠ 0),
-          Function.update_of_ne (by decide : (2 : Fin 3) ≠ 0), ho0]
-        ring
-      have ho_all0_1 : occupancy aAll0 1 = 0 := by simp [occupancy, aAll0]
-      have ho_all0_2 : occupancy aAll0 2 = 0 := by simp [occupancy, aAll0]
-      have ho_split_1 : occupancy aSplit 1 = 1 := by
-        unfold occupancy
-        have hset : (Finset.univ.filter fun u : Fin c => aSplit u = 1) = {⟨a, by omega⟩} := by
-          ext u; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton, aSplit]
-          by_cases h1 : u.val < a
-          · simp [h1, Fin.ext_iff]; omega
-          · by_cases h2 : u.val = a
-            · simp [h2, Fin.ext_iff]
-            · simp [h1, h2, Fin.ext_iff]
-        rw [hset]; simp
-      have ho_split_2 : occupancy aSplit 2 = c - a - 1 := by
-        unfold occupancy
-        have hset : (Finset.univ.filter fun u : Fin c => aSplit u = 2) =
-            Finset.univ.filter fun u : Fin c => a < u.val := by
-          ext u; simp only [Finset.mem_filter, Finset.mem_univ, true_and, aSplit]
-          by_cases h1 : u.val < a
-          · simp [h1]; omega
-          · by_cases h2 : u.val = a
-            · simp [h2]
-            · simp [h1, h2]; omega
-        rw [hset]
-        refine Finset.card_bij (fun u hu => (⟨u.val - a - 1, by
-            have := (Finset.mem_filter.mp hu).2; omega⟩ : Fin (c - a - 1)))
-          (fun _ _ => Finset.mem_univ _)
-          (fun u₁ hu₁ u₂ hu₂ h => by
-            have h1 := (Finset.mem_filter.mp hu₁).2
-            have h2 := (Finset.mem_filter.mp hu₂).2
-            have hv := congrArg Fin.val h; dsimp at hv; exact Fin.ext (by omega))
-          (fun v _ => ⟨⟨v.val + a + 1, by omega⟩,
-            Finset.mem_filter.mpr ⟨Finset.mem_univ _, by dsimp; omega⟩, Fin.ext (by dsimp; omega)⟩)
-        |>.trans (by simp)
-      have hsum_two (F : (Fin c → Fin 3) → ℝ) :
-          (∑ f_a : Fin c → Fin 3,
-            mass p (Function.update (fun _ _ => 1) (0 : Fin 3) w) f_a * F f_a) =
-          w c * F aAll0 + w a * F aSplit := by
-        rw [← Finset.sum_subset (s₁ := {aAll0, aSplit}) (Finset.subset_univ _)]
-        · rw [Finset.sum_pair hne_two, hmass_all0, hmass_split]
-        · intro f_a _ hnot
-          simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hnot
-          rw [hmass_other f_a hnot.1 hnot.2, zero_mul]
       have hZ := hsum_two (fun _ => (1 : ℝ))
       have hS1 := hsum_two (fun x => (occupancy x 1 : ℝ))
       have hS2 := hsum_two (fun x => (occupancy x 2 : ℝ))

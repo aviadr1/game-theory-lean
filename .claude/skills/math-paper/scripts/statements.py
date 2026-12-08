@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Print every theorem-like statement of a paper in a normal form, for diffing.
+"""Print every numbered statement of a paper (theorems, definitions, examples, remarks)
+in a normal form, for diffing.
 
     python3 statements.py paper.tex > before.txt     # before a restyle or rewrite
     python3 statements.py paper.tex > after.txt      # after it
@@ -12,7 +13,8 @@ import re
 import sys
 from pathlib import Path
 
-ENVS = "theorem|proposition|lemma|corollary|definition|conjecture|question|claim"
+ENVS = ("theorem|proposition|lemma|corollary|definition|conjecture|question|claim|"
+        "example|remark|assumption|hypothesis|problem")
 
 
 def main():

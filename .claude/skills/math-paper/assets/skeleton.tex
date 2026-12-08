@@ -68,11 +68,32 @@ $(B_j)_{j\in I}$ and $g$ of $(B_j)_{j\in J}$,
 
 \subsection{Earlier work}
 
-Say exactly what was known, with theorem numbers, and what is new here.
+Say exactly what was known, with theorem numbers, and what is new here. Mark each
+term where it is defined: a random vector is \defn{negatively associated} if
+nondecreasing functions of disjoint sets of its coordinates have nonpositive
+covariance.
 
 \subsection{Idea of the proof}
 
-One page that a reader can stop after and still know why the theorem is true.
+One page that a reader can stop after and still know why the theorem is true. If
+several results feed one another, end with a diagram such as \cref{fig:structure}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \node[quoted] (kn) at (0, 0) {\cite[Lemma~8]{KN10}\\ quoted from the literature};
+  \node[fact] (aux) at (4.5, 0) {An auxiliary lemma\\ of this paper};
+  \node[fact] (two) at (2.25, -1.75) {\cref{lem:two}\\ two-urn inequality};
+  \node[fact, line width=1pt] (main) at (2.25, -3.5) {\cref{thm:main}\\ negative association};
+  \draw[gives] (kn) -- (two);
+  \draw[gives] (aux) -- (two);
+  \draw[gives] (two) -- (main);
+\end{tikzpicture}
+\caption{The structure of the proof. A dashed box is a result quoted from the
+literature, the heavy box is the main theorem, and an arrow means that the result at
+its tail is used to prove the result at its head.}
+\label{fig:structure}
+\end{figure}
 
 \section{Proof of the main result}
 
@@ -96,8 +117,19 @@ display, end the display with \verb|\qedhere|:
 \]
 \end{proof}
 
-\begin{thebibliography}{KN12}
-\bibitem[KN12]{KN12}
+\section{Final remarks and open problems}
+
+\subsection{A comparison}
+One short subsection for each remark on neighbouring theories or on the method.
+
+\subsection{An open problem}
+State each question precisely, and say why the method of this paper does not settle it.
+
+\subsection*{Acknowledgements}
+Thanks and funding go here, last before the references.
+
+\begin{thebibliography}{KN10}
+\bibitem[KN10]{KN10}
 J.~Kahn and M.~Neiman, \emph{Negative correlation and log-concavity},
 Random Structures Algorithms \textbf{37} (2010), 367--388.
 \end{thebibliography}

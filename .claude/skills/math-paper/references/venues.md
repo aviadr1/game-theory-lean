@@ -64,7 +64,8 @@ When converting to a journal class:
 
 ## Bibliography
 
-- For a short list, a hand-written `thebibliography` is fine and travels well.
+- For a short list, a hand-written `thebibliography` is fine and travels well; it is
+  what most papers in this area do (`field.md`).
 - For more than about twenty items use BibTeX with `amsalpha` (labels like `[KN12]`) or
   `amsplain` (numbers), taking entries from MathSciNet or zbMATH when possible and
   adding arXiv identifiers.

@@ -3,6 +3,8 @@
 
     python3 lint.py path/to/paper.tex          # report, most valuable findings first
     python3 lint.py path/to/paper.tex --all    # list every location, not the first few
+    python3 lint.py path/to/paper.tex --fix-ties   # rewrite the file: a tie before every
+                                                   # \\cite and between "Theorem" and \\ref
 
 Every finding is a suggestion with a line number. None is a rule without exceptions:
 read the line before changing it. The checks work on the LaTeX source, so they miss
@@ -39,13 +41,31 @@ def inline_math(text):
         yield m.start(), (m.group(1) or m.group(2))
 
 
+KINDS = (r"Theorem|Lemma|Proposition|Corollar(?:y|ies)|Section|Definition|Remark|Figure|"
+         r"Table|Example|Step|Appendix|Conjecture|Question|Claim")
+
+
+def fix_ties(path):
+    """Replace the breakable space before \\cite, and between a word like Theorem and
+    \\ref, by a tie. This is the one repair that is safe to make without reading."""
+    raw = path.read_text()
+    new, cites = re.subn(r"(?<=[A-Za-z,;:)}])[ \n](?=\\cite\b)", "~", raw)
+    new, refs = re.subn(r"\b((?:" + KINDS + r")s?)[ \n](?=\\(?:eq)?ref\{)", r"\1~", new)
+    path.write_text(new)
+    print(f"lint: {cites} ties before \\cite and {refs} before \\ref written to {path}")
+    print("      (a paragraph may now break differently: build again and look)")
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if len(args) != 1:
         sys.exit(__doc__)
+    if "--fix-ties" in sys.argv:
+        return fix_ties(Path(args[0]))
     show_all = "--all" in sys.argv
     raw = Path(args[0]).read_text()
     text = strip_comments(raw)
+    raw_with_pictures = text
     # Pictures and verbatim text are not prose: blank them, keeping line numbers.
     text = re.sub(r"\\begin\{(tikzpicture|verbatim|lstlisting)\}.*?\\end\{\1\}",
                   lambda m: re.sub(r"[^\n]", " ", m.group(0)), text, flags=re.S)
@@ -103,7 +123,8 @@ def main():
     # ---- displays and references --------------------------------------------------
     labels = set(re.findall(r"\\label\{([^}]+)\}", text))
     used = set()
-    for group in re.findall(r"\\(?:eq|c|C|auto|page)?ref\*?\{([^}]+)\}", text):
+    # References made inside pictures count: a diagram of results cites them.
+    for group in re.findall(r"\\(?:eq|c|C|auto|page)?ref\*?\{([^}]+)\}", raw_with_pictures):
         used.update(name.strip() for name in group.split(","))
     for m in re.finditer(r"\\begin\{(equation|align|gather|multline)\}(.*?)\\end\{\1\}", text, flags=re.S):
         own = re.findall(r"\\label\{([^}]+)\}", m.group(2))
@@ -127,8 +148,26 @@ def main():
     for m in re.finditer(r"\b(?:Theorem|Lemma|Proposition|Corollar(?:y|ies)|Section|Definition|"
                          r"Remark|Figure|Table|Example|Step)s?\s+\\(?:eq)?ref\{", text):
         add(r"breakable space before \ref (write Theorem~\ref{...})", m.start())
-    for m in re.finditer(r"[A-Za-z] \\cite", text):
-        add(r"breakable space before \cite", m.start())
+    for m in re.finditer(r"[A-Za-z,;:)}][ \n]\\cite\b", text):
+        add(r"breakable space before \cite (--fix-ties repairs these)", m.start())
+
+    # ---- structure typed by hand --------------------------------------------------
+    for m in re.finditer(r"\\(?:emph|textit|textbf|underline)\{\s*(?:Step\s*\d|First\b|Second\b|Third\b)"
+                         r"|\{\\(?:em|it|bf)\s+Step\s*\d", text):
+        add(r"step marker typed by hand (use \step{What the step achieves.})", m.start())
+    for m in re.finditer(r"\\qed\b(?!here)|\\(?:Box|blacksquare)\s*\$?\s*\n\s*\n", text):
+        add(r"end-of-proof mark typed by hand (use the proof environment)", m.start())
+    for m in re.finditer(r"\\\[(.*?)\\\]|\\begin\{(" + DISPLAY_ENVS + r")\}(.*?)\\end\{\2\}", text, flags=re.S):
+        arrows = len(re.findall(r"\\(?:x?Rightarrow|Longrightarrow|implies)\b", m.group(0)))
+        if arrows >= 3:
+            add("chain of implications in a display (draw it as a diagram of boxes and arrows)",
+                m.start(), f"{arrows} arrows")
+    for m in re.finditer(r"\\begin\{figure\*?\}(.*?)\\end\{figure\*?\}", raw_with_pictures, flags=re.S):
+        caption = re.search(r"\\caption\{", m.group(1))
+        if not caption:
+            add("figure without a caption", m.start())
+        elif len(re.findall(r"[A-Za-z]{2,}", m.group(1)[caption.end():])) < 12:
+            add("caption too short to be read without the text", m.start())
 
     # ---- old or fragile markup ----------------------------------------------------
     for m in re.finditer(r"\$\$", text):

@@ -88,6 +88,32 @@ def PinnedSlotNC {m n} (μ : (Fin m → Fin n) → ℝ) : Prop :=
     below (pin occupied (pinnedMass μ S v) i true)
       (pin occupied (pinnedMass μ S v) i false) (bit occupied j)
 
+/-- The pinned slot laws of a law whose free slots are pairwise negatively
+correlated under every pinning form a conditioning-closed homogeneous family. -/
+theorem slot_family {m n} (μ : (Fin m → Fin n) → ℝ) (hn : ∀ a, 0 ≤ μ a)
+    (K : PinnedSlotNC μ) :
+    HomogeneousFamily occupied
+      (fun S (law : SlotSample m n → ℝ) => ∃ v, law = pinnedMass μ S v) := {
+  nonneg := by
+    rintro S _ ⟨v,rfl⟩ x
+    unfold pinnedMass
+    split <;> simp [hn]
+  fixedRank := by rintro S _ ⟨v,rfl⟩; exact slot_rank μ S v
+  condition := by rintro S _ ⟨v,rfl⟩ i hi t; exact ⟨_, add_pin μ S v i t hi⟩
+  pairwise := by rintro S _ ⟨v,rfl⟩; exact K S v }
+
+/-- **Conditional negative association of the slot indicators.** After pinning
+the slots outside `S` to arbitrary values `v`, tests which are increasing in
+disjoint sets `I`, `J` of free slots have nonpositive covariance. -/
+theorem slot_CNA_of_slot_NC {m n} (μ : (Fin m → Fin n) → ℝ) (hn : ∀ a, 0 ≤ μ a)
+    (K : PinnedSlotNC μ) (S : Finset (Slots m n)) (v : Slots m n → Bool)
+    (I J : Finset (Slots m n)) (hI : I ⊆ S) (hJ : J ⊆ S) (disj : Disjoint I J)
+    (f g : SlotSample m n → ℝ)
+    (hf : across occupied I (pinnedMass μ S v) (pinnedMass μ S v) f)
+    (hg : across occupied J (pinnedMass μ S v) (pinnedMass μ S v) g) :
+    negCov (pinnedMass μ S v) f g :=
+  homogeneous_CNA (slot_family μ hn K) S _ ⟨v,rfl⟩ I J hI hJ disj f g hf hg
+
 private theorem local_le' {n} {I : Finset (Fin n)} {f : Counts n → ℝ} (hf : localTest I f)
     {x y : Counts n} (h : ∀ j ∈ I, x j ≤ y j) : f x ≤ f y := by
   calc
@@ -119,14 +145,7 @@ theorem count_NA_of_slot_NC {m n} (μ : (Fin m → Fin n) → ℝ) (hn : ∀ a, 
     (f g : Counts n → ℝ) (hf : localTest I f) (hg : localTest J g) :
     negCov μ (f ∘ occupancy) (g ∘ occupancy) := by
   let C := fun S (law : SlotSample m n → ℝ) => ∃ v, law = pinnedMass μ S v
-  have H : HomogeneousFamily occupied C := {
-    nonneg := by
-      rintro S _ ⟨v,rfl⟩ x
-      unfold pinnedMass
-      split <;> simp [hn]
-    fixedRank := by rintro S _ ⟨v,rfl⟩; exact slot_rank μ S v
-    condition := by rintro S _ ⟨v,rfl⟩ i hi t; exact ⟨_, add_pin μ S v i t hi⟩
-    pairwise := by rintro S _ ⟨v,rfl⟩; exact K S v }
+  have H : HomogeneousFamily occupied C := slot_family μ hn K
   let law := fun (x : SlotSample m n) => μ x.1
   have full : C Finset.univ law := ⟨fun _ => false, by funext x; simp [law,pinnedMass]⟩
   have disj : Disjoint (I ×ˢ (Finset.univ : Finset (Fin m))) (J ×ˢ Finset.univ) :=
