@@ -13,6 +13,7 @@
 \newcommand{\below}[1]{\preceq_{#1}}
 \newcommand{\cC}{\mathcal{C}}
 \newcommand{\cD}{\mathcal{D}}
+\newcommand{\cM}{\mathcal{M}}
 \newcommand{\cW}{\mathcal{W}}
 \newcommand{\cT}{\mathcal{T}}
 \newcommand{\cY}{\mathcal{Y}}
@@ -230,6 +231,12 @@ and has no internal zeros: if $w(i)>0$ and $w(k)>0$ with $i<k$, then $w(j)>0$ fo
 all $i<j<k$.
 \end{definition}
 
+In the language of total positivity, the admissible sequences are the P\'olya
+frequency sequences of order two ($\mathrm{PF}_2$) which vanish on the negative
+integers. This is the class of weights in the classical theorem of
+Efron~\cite{Efr65} on independent random variables conditioned on their sum, to
+which we return in Section~\ref{sec:efron}.
+
 Let $p=(p_{ej})_{e\in[m],\,j\in[n]}$ be any matrix of nonnegative reals, and let
 $w=(w_1,\dots,w_n)$ be a tuple of admissible sequences. On the set
 $\Omega=[n]^{[m]}$ of all maps $\sigma\colon[m]\to[n]$ define the weight
@@ -277,6 +284,8 @@ allowed$)$, let $u\ne v$ be urns, and put $M(i,j)=\mu_w(B_u=i,\,B_v=j)$. Then
 \]
 \end{theorem}
 
+In the language of total positivity, the theorem says that $M$ is \emph{reverse
+rule of order two} ($\mathrm{RR}_2$); see~\cite{KR80}.
 When the $w_j$ are indicators of intervals, the case $(k,l)=(i-1,j-1)$ of
 Theorem~\ref{thm:rr2} is \eqref{eq:KN10} for single urns. We prove the
 inequality for all $k\le i$ and $l\le j$ directly, since this is the form used
@@ -998,7 +1007,55 @@ which is nonpositive by Theorem~\ref{thm:rr2}.
 
 This section is independent of the urn model. Let $\Omega$ be a finite set, let
 $\iota$ be a finite index set, and let $X_i\colon\Omega\to\{0,1\}$, $i\in\iota$,
-be given functions, which we call \defn{bits}. For a weight $a$ on $\Omega$,
+be given functions, which we call \defn{bits}. For $A\subseteq\iota$ we write
+$X_A=(X_i)_{i\in A}$.
+
+The section contains two variants of the theorem of Feder and
+Mihail~\cite{FM92}. We first state them for probability measures, assuming that
+all conditioning events have positive probability. Say that a probability
+measure $P$ on $\Omega$ is homogeneous on $S\subseteq\iota$ if the number of
+$i\in S$ with $X_i=1$ is $P$-almost surely constant.
+
+\emph{Comparison $($Proposition~\ref{prop:compare}$)$.} Let $P$ and $Q$ be
+probability measures on $\Omega$, with $P$ homogeneous on $S$. Suppose that
+\[
+  \EE_P\bigl[X_i\,\big|\,X_A=\eta\bigr]\;\le\;\EE_Q\bigl[X_i\,\big|\,X_A=\eta\bigr]
+  \qquad\text{for all } A\subseteq S,\ \eta\in\{0,1\}^A \text{ and } i\in S\setminus A .
+\]
+Then $\EE_P[F(X_S)]\le\EE_Q[F(X_S)]$ for every nondecreasing
+$F\colon\{0,1\}^S\to\R$; that is, the law of $X_S$ under $Q$ stochastically
+dominates its law under $P$. When $P$ and $Q$ are one measure conditioned on
+$X_i=1$ and on $X_i=0$, and the hypothesis comes from pairwise negative
+correlation, this is the central step of the proof of Feder and Mihail, and the
+proof is theirs. We need it for two measures which are not related in this way:
+in Section~\ref{sec:thresholds}, $P$ and $Q$ are the urn model conditioned on
+two different values of one occupancy.
+
+\emph{Blocks $($Proposition~\ref{prop:grouped}$)$.} Let the bits be partitioned
+into blocks, and let $\cM$ be a set of probability measures on $\Omega$, each
+homogeneous on $\iota$, which is closed under conditioning on the values of
+bits. Suppose that for every $P\in\cM$ and every bit $i$,
+\[
+  \EE_P\bigl[F(X_L)\,\big|\,X_i=1\bigr]\;\le\;\EE_P\bigl[F(X_L)\,\big|\,X_i=0\bigr]
+\]
+whenever $L$ is a set of bits in blocks other than the block of $i$ and
+$F\colon\{0,1\}^L\to\R$ is nondecreasing. Then for every $P\in\cM$, nondecreasing
+functions of bits in two disjoint sets of blocks are negatively correlated.
+Nothing is assumed about two bits of the same block. When every block is a
+single bit, the hypothesis follows, by the comparison statement, from pairwise
+negative correlation of the bits under every $P\in\cM$, and this is the theorem
+of Feder and Mihail
+(Corollary~\ref{cor:FM}).
+
+The statements below are longer than this summary for three reasons. Measures
+are not normalized (Section~\ref{sec:prelim}), so that conditioning events of
+measure zero need no separate treatment. The set $S$ of bits which have not yet
+been pinned is part of the data. And functions are required to be monotone only
+between points of the supports (Definition~\ref{def:hom-mono}): once a bit has
+been pinned it is removed from $S$, and monotonicity in the remaining bits then
+holds only between points at which the pinned bit has the same value.
+
+For a weight $a$ on $\Omega$,
 $i\in\iota$ and $t\in\{0,1\}$, the \defn{pinned} weight is
 \[
   a^{i,t}=a\big|_{\{X_i=t\}},\qquad\text{so that}\qquad a=a^{i,0}+a^{i,1}.
@@ -1945,6 +2002,66 @@ Lemma~\ref{lem:pin-tilt}; it also needs Theorem~\ref{thm:ulc}, but it yields the
 stronger Theorem~\ref{thm:slots}. Neither argument uses the independence of the
 balls beyond its role in Theorems~\ref{thm:rr2} and~\ref{thm:ulc}.
 
+The two encodings of Figure~\ref{fig:encodings} are two ways of making the
+occupancy vector homogeneous, and they differ in what happens inside an urn.
+The threshold indicators of one urn are nondecreasing functions of the same
+occupancy, so they are positively correlated, and the theorem of Feder and
+Mihail has to be replaced by Proposition~\ref{prop:grouped}. The slot indicators
+of one urn are exchangeable, and their negative correlation under pinning is
+the log-concavity asserted in Theorem~\ref{thm:ulc}: Lemma~\ref{lem:same}
+derives the former from the latter, and conversely, if all slots of urn $u$
+except two are pinned, $c$ of them to~$1$, and no other slot is pinned, then
+by~\eqref{eq:urn-config} the two free slots $i,i'$ satisfy
+\[
+  C_{\nu^\eta_w}(Y_i,Y_{i'})\;=\;q(c)\,q(c+2)-q(c+1)^2,
+  \qquad q(k)=\mu_w(B_u=k)\Big/\binom mk .
+\]
+So ultra-log-concavity of the marginals is what the symmetric encoding
+requires, and the proof in Section~\ref{sec:thresholds} shows that negative
+association of the occupancies does not depend on it.
+
+\subsection{Identically distributed balls and Efron's theorem}\label{sec:efron}
+Suppose that the balls are identically distributed, $p_{ej}=p_j$ for all $e$.
+Then for every $k\in\N^n$ with $k_1+\dots+k_n=m$,
+\[
+  \mu_w(B=k)\;=\;m!\,\prod_{j\in[n]}g_j(k_j),\qquad g_j(k)=\frac{p_j^{\,k}\,w_j(k)}{k!}\,\one\{k\le m\},
+\]
+because the number of assignments with occupancy vector $k$ is the multinomial
+coefficient, and each of them has the same weight. Assume $|\mu_w|>0$. Then no
+$g_j$ vanishes identically, and the law of $B$ under $\PP_w$ is the law of a
+vector $Z=(Z_1,\dots,Z_n)$ of independent random variables, where
+$\PP(Z_j=k)$ is proportional to $g_j(k)$, conditioned on the event
+$Z_1+\dots+Z_n=m$. Each
+$g_j$ is admissible, by Lemma~\ref{lem:closure}(a),(c) and the admissibility of
+the sequence $p_j^{\,k}/k!$. By a theorem of Efron~\cite{Efr65}, for independent
+random variables with $\mathrm{PF}_2$ distributions and every nondecreasing
+function $\psi$, the conditional expectation of $\psi(Z)$ given that
+$Z_1+\dots+Z_n=s$ is nondecreasing in $s$; and Joag-Dev and Proschan~\cite{JDP83} deduced that such
+variables, conditioned on their sum, are negatively associated (see also the
+discussion in~\cite{Pem00}). So for identically distributed balls
+Theorem~\ref{thm:tilted}(a) follows from these two theorems, and
+Theorem~\ref{thm:monotone} is Efron's theorem for the variables $Z_j$,
+$j\ne u$, whose sum is $m-k$ on the event $\{Z_u=k\}$.
+
+For balls with different distributions the law of $B$ is in general not of this
+product form. Let $m=n=3$ and write $P(k)=\PP(B=k)$. If there are functions
+$g_1,g_2,g_3$ such that $P(k)=g_1(k_1)\,g_2(k_2)\,g_3(k_3)$ for all $k$ with
+$k_1+k_2+k_3=3$, then
+\[
+  P(2,1,0)\,P(0,2,1)\,P(1,0,2)\;=\;P(1,2,0)\,P(0,1,2)\,P(2,0,1),
+\]
+since each side is the product of the nine numbers $g_j(0)$, $g_j(1)$, $g_j(2)$,
+$j\in[3]$. Now take three balls and
+three urns, and let ball $e$ fall into urn $e$ with probability $1/3$ and into
+urn $e+1$ (indices modulo $3$) with probability $2/3$. Each probability on the
+left is $2/27$ and each probability on the right is $4/27$. In this sense
+Theorem~\ref{thm:monotone} is a version of Efron's theorem without the product
+structure, with the two-urn inequality of Theorem~\ref{thm:rr2} in its place,
+and the passage from it to negative association in
+Sections~\ref{sec:pivot}--\ref{sec:thresholds} corresponds to the step of
+Joag-Dev and Proschan. We do not know whether Theorem~\ref{thm:tilted} for
+balls with different distributions can be derived from the classical theorems.
+
 \subsection{Normalized matching}
 Does the normalized matching property hold for generalized urn models
 conditioned on intervals~\cite[Question~17]{KN12}? The proofs above do not
@@ -2155,6 +2272,11 @@ D.~Dubhashi and D.~Ranjan,
 \emph{Balls and bins: a study in negative dependence},
 Random Structures Algorithms \textbf{13} (1998), 99--124.
 
+\bibitem[Efr65]{Efr65}
+B.~Efron,
+\emph{Increasing properties of P\'olya frequency functions},
+Ann.\ Math.\ Statist.\ \textbf{36} (1965), 272--279.
+
 \bibitem[FM92]{FM92}
 T.~Feder and M.~Mihail,
 \emph{Balanced matroids},
@@ -2172,6 +2294,12 @@ J.~Kahn and M.~Neiman,
 Random Structures Algorithms \textbf{41} (2012), 262--281,
 \href{https://arxiv.org/abs/1001.0610}{arXiv:1001.0610}. We use the numbering of
 the arXiv version.
+
+\bibitem[KR80]{KR80}
+S.~Karlin and Y.~Rinott,
+\emph{Classes of orderings of measures and related correlation inequalities.
+II. Multivariate reverse rule distributions},
+J.~Multivariate Anal.\ \textbf{10} (1980), 499--516.
 
 \bibitem[Lean4]{Lean4}
 L.~de~Moura and S.~Ullrich,

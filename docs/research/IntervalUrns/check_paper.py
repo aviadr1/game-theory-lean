@@ -404,13 +404,45 @@ def check_examples(stats):
     stats["examples"] += 2
 
 
+def check_product_form(rng, stats):
+    """Section 9: identical balls give a product law; a nonidentical example does not."""
+    from math import factorial
+    for _ in range(40):
+        m, n = rng.randint(1, 4), rng.randint(2, 3)
+        row = [rng.choice([0, 1, 1, 2, 5]) for _ in range(n)]
+        if not any(row):
+            row[0] = 1
+        w = [admissible(rng, m) for _ in range(n)]
+        law = count_law([row] * m, w)
+        for k in product(range(m + 1), repeat=n):
+            if sum(k) == m:
+                closed = factorial(m) * prod(Fr(row[j] ** k[j]) * w[j][k[j]] / factorial(k[j])
+                                             for j in range(n))
+                assert law.get(k, 0) == closed, ("product form", row, w, k)
+        # the factor k -> p^k w(k)/k! is admissible
+        for j in range(n):
+            g = [Fr(row[j] ** k) * w[j][k] / factorial(k) for k in range(m + 1)] + [Fr(0)]
+            assert is_ordered(g), ("product factor", row[j], w[j])
+        stats["product-form checks"] += 1
+    left = [(2, 1, 0), (0, 2, 1), (1, 0, 2)]
+    right = [(1, 2, 0), (0, 1, 2), (2, 0, 1)]
+    ones = [[1] * 5] * 3
+    law = count_law([[1, 2, 4]] * 3, ones)          # identical balls: the relation holds
+    assert prod(law[k] for k in left) == prod(law[k] for k in right)
+    law = count_law([[1, 2, 0], [0, 1, 2], [2, 0, 1]], ones)   # ball e: urn e w.p. 1/3, urn e+1 w.p. 2/3
+    assert sum(law.values()) == 27
+    assert [law[k] for k in left] == [2, 2, 2] and [law[k] for k in right] == [4, 4, 4]
+    stats["product-form checks"] += 2
+
+
 def main(seed=20261207):
     rng = Random(seed)
     stats = dict.fromkeys(
         ["sequence lemmas", "orientation comparisons", "ULC marginals", "two-urn minors",
          "slice comparisons", "NA tests", "CNA tests", "pinning identities",
          "pinned slot pairs", "slot CNA tests", "necessity cases",
-         "contingency table tests", "general criterion tests", "examples"], 0)
+         "contingency table tests", "general criterion tests", "examples",
+         "product-form checks"], 0)
     check_sequences(rng, stats)
     check_orientations(rng, stats)
     check_counts(rng, stats)
@@ -419,6 +451,7 @@ def main(seed=20261207):
     check_tables(rng, stats)
     check_criterion(rng, stats)
     check_examples(stats)
+    check_product_form(Random(seed + 1), stats)
     for name, value in stats.items():
         print(f"{value:>9}  {name}")
     print("all checks passed")
