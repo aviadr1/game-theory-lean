@@ -45,16 +45,23 @@ installs on the fly.
 
 ### 2. Fix the structure (the largest gain)
 
-Read `references/writing.md`. The usual repairs, most valuable first:
+Read `references/writing.md`, and `references/field.md` for what readers and coauthors
+in combinatorics and discrete probability expect of a paper's shape. The usual repairs,
+most valuable first:
 
 - Move the main theorem forward and state it with the least notation that makes it true.
 - Add an "idea of the proof" passage that a reader can stop after.
 - Add figures. A paper about a combinatorial or probabilistic object with no picture of
   that object is missing its best paragraph. Aim for a figure of the model in the
-  introduction and one for each construction the proof depends on.
+  introduction, one for each construction the proof depends on, and a diagram of which
+  result gives which. `references/figures.md` has a recipe for each kind and the checks
+  a figure must pass; a figure with a wrong number in it is worse than none.
 - Break long proofs into steps with `\step{What this step achieves.}` (defined in the
-  preamble), or into numbered claims.
+  preamble), or into claims with the `claim` environment.
 - Display the formulas the argument turns on; leave short ones in the line.
+- End with a section of final remarks and open problems, then acknowledgements; move
+  tables and dictionaries a reader need not read into an appendix.
+- Mark each term where it is defined with `\defn{...}`.
 
 ### 3. Apply the page design
 
@@ -64,9 +71,11 @@ theorem set-up with `\input{preamble}`; keep the paper's notation macros.
 house style; build it once to see the target. Read `references/typesetting.md` for the
 conventions the preamble assumes (displays, delimiters, references, tables, figures).
 
-A narrower line makes some displays too wide. `build.py` lists them. Fix each by
+A narrower line makes some displays too wide. `build.py` lists them, with the last
+words of each offending line so that it can be found in the source. Fix each by
 breaking the display at a relation with `align` or `multline`, or by rewording the
-paragraph. Never fix one with `\small`, `\resizebox`, negative space or `\sloppy`: the
+paragraph. A reworded paragraph breaks differently, so build again after every few
+repairs: fixing one line can push the next one out. Never fix one with `\small`, `\resizebox`, negative space or `\sloppy`: the
 reader sees those.
 
 If the paper is going to a journal that requires its own class, read
@@ -107,7 +116,10 @@ overfull lines and no unresolved references before the work is called done. Run
 | sentence begins with a symbol | the eye misses the sentence break | start with a word: "The function $f$ ..." |
 | numbered display never cited | numbers are for looking things up; unused ones are noise | use `\[ ... \]` |
 | word that asserts ease | "clearly" is where referees find the gap | give the one-line reason |
-| breakable space before `\ref`, `\cite` | "Theorem" ends a line, "3.2" starts the next | `Theorem~\ref{...}`, or `\cref` |
+| breakable space before `\ref`, `\cite` | "Theorem" ends a line, "3.2" starts the next | `lint.py paper.tex --fix-ties` rewrites them all |
+| step marker or end-of-proof mark typed by hand | spacing and numbering drift from proof to proof | `\step{...}` inside a `proof` environment |
+| chain of implications in a display | the reader cannot see what feeds what | a diagram of boxes and arrows (`figures.md`) |
+| caption too short | a figure is often read before the text | say in sentences what the reader should see |
 
 ## Boundaries
 
@@ -116,5 +128,8 @@ overfull lines and no unresolved references before the work is called done. Run
 - Do not invent citations, journal data or MSC codes; look them up or leave a marked gap.
 - Author order, affiliations, acknowledgements and any statement about who approved the
   manuscript are the authors' decisions. Keep what is there.
+- Do not present a paper as joint work that a named coauthor has agreed to unless they
+  have. A draft prepared for a prospective coauthor says so on its first page until
+  they have read it.
 - A PDF checked into the repository must be rebuilt from the committed source in the
   same commit.
