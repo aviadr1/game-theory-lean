@@ -84,6 +84,9 @@ For agents that use MCP, see the [upstream Beam setup guide](https://github.com/
   after merging `main`, take either side and run `python3 scripts/catalog.py generate`.
 - Proposing well-sourced problems and formalizing rules (with sanity checks) is as
   valuable as solving.
+- Papers under `docs/research` follow the `math-paper` skill in `.claude/skills/math-paper`:
+  its `SKILL.md` is the workflow, and its scripts build the PDF, render pages to look at, and
+  check that a restyle changed no statement.
 - Films count too: with [drip](https://github.com/8bitgfx/drip) an agent can storyboard
   and render one (`/drip:motion`). Follow VIDEOS.md, and only present as proved what the
   Lean theorem actually proves.

@@ -1,0 +1,105 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble}
+
+% Notation: one macro per object, named for what it means.
+\newcommand{\N}{\mathbb{Z}_{\ge 0}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\one}{\mathbf{1}}
+
+\title[Short title for the running head]{A title that states the result}
+\author{First Author}
+\address{Department, University, City, Country}
+\email{first@example.org}
+\author{Second Author}
+\address{Department, University, City, Country}
+\email{second@example.org}
+\subjclass[2020]{Primary 60C05; Secondary 05A20}
+\keywords{Negative association, urn models}
+
+\begin{document}
+
+\begin{abstract}
+One paragraph, at most 150 words, no citations and almost no symbols: the object, the
+question, the answer, and the one idea in the proof that is new.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Open with the object and the question in words a probabilist outside the subfield can
+follow. Put $m$ balls independently into $n$ urns and let $B_j$ be the number of balls
+in urn~$j$; \cref{fig:model} shows an example.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.5cm, y=1cm]
+  \foreach \j/\k in {1/2, 2/0, 3/3, 4/1} {
+    \node[urn] (u\j) at (\j, 0) {};
+    \node[below=2pt of u\j] {$B_{\j}=\k$};
+    \ifnum\k>0
+      \foreach \t in {1,...,\k} { \node[ball] at ($(u\j.south)+(0, 0.22*\t)$) {}; }
+    \fi
+  }
+  \node[ball, fill=accent] (new) at (2.5, 1.5) {};
+  \foreach \j in {1,...,4} { \draw[->, quiet] (new) -- (u\j.north); }
+  \draw[->, accent] (new) -- (u3.north);
+  \node[right=4pt of new] {ball $e$, with its own law $p_{e,\cdot}$};
+\end{tikzpicture}
+\caption{Six balls in four urns. Each ball chooses its urn independently, with its own
+distribution. A caption says what the reader should see, in full sentences.}
+\label{fig:model}
+\end{figure}
+
+\subsection{The main result}
+
+State the theorem as early as the notation allows, and say in one sentence what it
+means before saying how it is proved.
+
+\begin{theorem}\label{thm:main}
+For all disjoint sets of urns $I$ and $J$ and all nondecreasing functions $f$ of
+$(B_j)_{j\in I}$ and $g$ of $(B_j)_{j\in J}$,
+\[
+  \Cov\bigl(f(B), g(B)\bigr) \le 0 .
+\]
+\end{theorem}
+
+\subsection{Earlier work}
+
+Say exactly what was known, with theorem numbers, and what is new here.
+
+\subsection{Idea of the proof}
+
+One page that a reader can stop after and still know why the theorem is true.
+
+\section{Proof of the main result}
+
+Begin each section with two sentences on what it proves and how.
+
+\begin{lemma}\label{lem:two}
+For urns $u\ne v$ and integers $k\le i$ and $l\le j$,
+\begin{equation}\label{eq:two-urn}
+  \PP(B_u=i, B_v=j)\,\PP(B_u=k, B_v=l) \le \PP(B_u=i, B_v=l)\,\PP(B_u=k, B_v=j).
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Proof of \cref{thm:main}]
+\step{Reduction to two urns.} Each step opens with what it achieves, so that a reader
+can skip its details and still follow the proof.
+
+\step{The two-urn inequality.} Apply \eqref{eq:two-urn}. If the proof ends with a
+display, end the display with \verb|\qedhere|:
+\[
+  \EE\bigl[f(B)\,g(B)\bigr] \le \EE\bigl[f(B)\bigr]\,\EE\bigl[g(B)\bigr]. \qedhere
+\]
+\end{proof}
+
+\begin{thebibliography}{KN12}
+\bibitem[KN12]{KN12}
+J.~Kahn and M.~Neiman, \emph{Negative correlation and log-concavity},
+Random Structures Algorithms \textbf{37} (2010), 367--388.
+\end{thebibliography}
+
+\end{document}
