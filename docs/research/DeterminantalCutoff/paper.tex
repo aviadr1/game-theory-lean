@@ -1,0 +1,1098 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble}
+\usepackage{array}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\Gm}[3]{\Gamma_{#1}(#2,#3)}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+
+\title[Determinantal measures conditioned to meet a set]{Negative correlation in determinantal measures\\ conditioned to meet a set: a proof by matrix identities}
+
+\author{Aviad Rozenhek}
+\address{CTO, tapin.io}
+
+\date{Draft of December 8, 2026}
+
+\subjclass[2020]{Primary 60C05; Secondary 15A15, 15A45, 60G55}
+\keywords{Determinantal measures, negative correlation, strongly Rayleigh measures,
+Rayleigh measures, positive semidefinite matrices, formal verification}
+
+\begin{document}
+
+\begin{abstract}
+Take a random basis of a family of vectors, chosen with probability proportional
+to the squared volume it spans, and condition it to contain at least one vector of
+a given set. The conditioned measure need not be strongly Rayleigh. A theorem of
+Goldman states that any two vectors outside the set are nevertheless negatively
+correlated, and gives their covariance as minus a sum of two nonnegative terms.
+We give another proof of the theorem and of the formula, by matrix identities:
+the expansion of a determinant to second order, an identity for determinants of
+two-by-two matrices, and the fact that inversion reverses the order of positive
+definite matrices. In this form the two terms are
+a square and a Gram determinant of the difference of two inverse matrices. The
+identity and the inequalities have been formalized in Lean~4.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Determinantal measures}
+Let $v_1,\dots,v_m$ be vectors in $\R^d$. Choose a set $S\subseteq[m]$ of $d$ of
+them with probability proportional to $\det(V_S)^2$, where $V_S$ is the square
+matrix whose columns are the $v_e$ with $e\in S$; this is the squared volume of
+the parallelepiped that they span. By the matrix-tree theorem, the uniform
+spanning tree of a graph arises in this way, with one vector for each edge. Such
+measures are the basic
+examples of \emph{determinantal} measures~\cite{Lyo03}, and they repel: two
+elements $i\ne j$ are less likely to lie in $S$ together than independence would
+predict,
+\begin{equation}\label{eq:nc}
+  \PP(i\in S,\ j\in S)\ \le\ \PP(i\in S)\,\PP(j\in S).
+\end{equation}
+
+We work with a slightly larger class. Throughout, a symmetric real matrix $M$ is
+\defn{positive semidefinite} if $a^\T M a\ge0$ for all vectors $a$, and
+\defn{positive definite} if $a^\T M a>0$ for all $a\ne0$. Let $C$ be a positive
+semidefinite $d\times d$ matrix, and put
+\begin{equation}\label{eq:f}
+  f(z_1,\dots,z_m) \;=\; \det\Bigl(C+\sum_{e=1}^m z_e\,v_ev_e^\T\Bigr)
+  \;=\; \sum_{S\subseteq[m]} a_S \prod_{e\in S} z_e .
+\end{equation}
+The polynomial $f$ has degree at most one in each variable and its coefficients
+$a_S$ are nonnegative (Lemma~\ref{lem:coeff}). Whenever $f(1,\dots,1)>0$ we call
+the probability measure
+\[
+  \mu(S) \;=\; \frac{a_S}{f(1,\dots,1)} \qquad (S\subseteq[m])
+\]
+the \defn{determinantal measure with data $(v,C)$}, and we write $S$ for a random
+set with this law. For $C=0$ this is the measure of the first paragraph, since
+then $a_S=\det(V_S)^2$ when $\abs{S}=d$ and $a_S=0$ otherwise. For $C$ the
+identity matrix it is the $L$-ensemble with $L=(v_e^\T v_{e'})_{e,e'}$.
+
+When $f$ is not identically zero it is real stable~\cite[Proposition~3.2]{BBL09}:
+it does not vanish when all variables have positive imaginary part. Measures with a real
+stable generating polynomial are called \emph{strongly Rayleigh}. By a theorem of
+Borcea, Br\"and\'en and Liggett~\cite[Theorem~4.9]{BBL09} they are negatively
+associated, and remain so under external fields and under conditioning on events
+of the form $\{e\in S\}$ and $\{e\notin S\}$; inequality~\eqref{eq:nc} is the
+simplest consequence.
+
+\subsection{Conditioning to meet a set}\label{ss:meet}
+Conditioning on the event that $S$ meets a given set $R$ is a different matter.
+Figure~\ref{fig:example} shows a small example: there, the conditioned law of
+$S\setminus R$ is uniform on seven sets, and its generating polynomial is not
+real stable (Example~\ref{ex:seven}). So the conditioned measure need not be
+strongly Rayleigh, and in particular it need not be a determinantal measure in
+the sense above; Goldman makes the same observation with another
+example~\cite[Example~1 and the remark after it]{Gol20}. The theory of stable
+polynomials therefore says nothing about the conditioned measure. Goldman proved
+that inequality~\eqref{eq:nc} survives.
+
+\begin{theorem}[Goldman~{\cite[Theorem~1]{Gol20}}]\label{thm:goldman}
+Let $\mu$ be the determinantal measure with data $(v,C)$, and let $R\subseteq[m]$
+be a set with $\PP(S\cap R\ne\emptyset)>0$. Then for all distinct
+$i,j\in[m]\setminus R$,
+\[
+  \PP\bigl(i\in S,\ j\in S \bigm| S\cap R\ne\emptyset\bigr)
+  \;\le\;
+  \PP\bigl(i\in S \bigm| S\cap R\ne\emptyset\bigr)\,
+  \PP\bigl(j\in S \bigm| S\cap R\ne\emptyset\bigr).
+\]
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \begin{scope}
+    \node[anchor=west] at (-0.1, 2.35) {(a) six vectors in $\R^3$};
+    \foreach \k in {1,2,3} {
+      \node at (1.1*\k, 1.75) {$e_\k$};
+      \node[draw, minimum width=0.8cm, minimum height=0.55cm] (a\k) at (1.1*\k, 1.1) {$\k$};
+      \node[draw=accent, text=accent, minimum width=0.8cm, minimum height=0.55cm] (r\k) at (1.1*\k, 0.3) {$r_\k$};
+    }
+    \node[anchor=east, text=quiet] at (0.5, 1.1) {\footnotesize free};
+    \node[anchor=east, text=accent] at (0.5, 0.3) {\footnotesize $R$};
+    \node[anchor=west, text width=3.9cm] at (-0.1, -0.75)
+      {\footnotesize A basis takes one of the two parallel vectors in each column.};
+  \end{scope}
+  \begin{scope}[xshift=6.1cm, yshift=-1.25cm]
+    \node[anchor=west] at (0.2, 3.7) {(b) $S\setminus R$, given $S\cap R\ne\emptyset$};
+    \foreach \t in {1,2,3} { \node[text=quiet] at (0.42*\t+0.17, 3.12) {\footnotesize$\t$}; }
+    \cellrow{2.52}{3}{}
+    \cellrow{2.1}{3}{1}
+    \cellrow{1.68}{3}{2}
+    \cellrow{1.26}{3}{3}
+    \cellrow{0.84}{3}{1,2}
+    \cellrow{0.42}{3}{1,3}
+    \cellrow{0}{3}{2,3}
+    \draw[quiet] (1.75, 0) -- (1.87, 0) -- (1.87, 2.86) -- (1.75, 2.86);
+    \node[anchor=west, align=left] at (1.95, 1.43) {\footnotesize probability $\tfrac17$ each};
+    \cellrow{-0.6}{3}{1,2,3}
+    \draw[accent] (0.3, -0.43) -- (1.75, -0.43);
+    \node[anchor=west, text=accent] at (1.95, -0.43) {\footnotesize excluded};
+  \end{scope}
+\end{tikzpicture}
+\caption{The example of Example~\ref{ex:seven}. Here $d=3$, $C=0$, and each
+standard basis vector $e_k$ appears twice, as the element $k$ and as the element
+$r_k$ of $R$. The eight bases have equal weight. Conditioning on $S\cap
+R\ne\emptyset$ excludes the basis $\{1,2,3\}$, and the law of $S\setminus R$
+becomes the uniform measure on the seven proper subsets of $\{1,2,3\}$. Then $\PP(1\in S\mid S\cap
+R\ne\emptyset)=\frac37$ and $\PP(1,2\in S\mid S\cap R\ne\emptyset)=\frac17\le\frac9{49}$,
+as Theorem~\ref{thm:goldman} requires, although the generating polynomial
+$\frac17(1+z_1+z_2+z_3+z_1z_2+z_1z_3+z_2z_3)$ of this measure is not real stable.}
+\label{fig:example}
+\end{figure}
+
+Goldman works with $C=0$ and with the complement of $S$;
+Remark~\ref{rem:goldman} gives the translation. His theorem gives the value of
+the difference of the two sides, as a sum of two nonnegative terms. His proof
+takes about a page. It computes with exterior products, in an orthonormal basis
+adapted to the set $R$ which comes from the CS decomposition of a partitioned
+orthogonal matrix. The theorem also contains the same inequality for the events
+$\{S\cap T_1\ne\emptyset\}$ and $\{S\cap T_2\ne\emptyset\}$ in place of
+$\{i\in S\}$ and $\{j\in S\}$, where $T_1,T_2,R$ are disjoint sets.
+
+The case of a general matrix $C$ follows from the case $C=0$. Write $C$ as a sum
+of matrices $ww^\T$ and add the vectors $w$ to the family. If $S'$ is the random
+set of the larger family, with $C=0$, then the measure with data $(v,C)$ is the
+law of $S'\cap[m]$, and the events in Theorem~\ref{thm:goldman} depend on
+$S'\cap[m]$ only. Goldman also notes in~\cite[Section~5]{Gol20} that his
+inequalities extend to determinantal processes associated with positive
+contractions, which include the measures with data $(v,C)$.
+
+The main part of~\cite{Gol20} concerns two disjoint sets $R_1,R_2$. The
+corresponding statement is~\cite[Theorem~3]{Gol20}, and it is considerably
+harder. For any number of sets the statement is a conjecture from his earlier
+paper~\cite{Gol23}; see Section~\ref{ss:several}.
+
+\subsection{Results}
+This note gives another proof of Theorem~\ref{thm:goldman} and of Goldman's
+formula, in which only the matrices in~\eqref{eq:f} appear. For a symmetric
+matrix $M$ and vectors $a,b\in\R^d$ write
+\[
+  \Gm{M}{a}{b} \;=\; (a^\T M a)(b^\T M b)-(a^\T M b)^2
+\]
+for the determinant of the Gram matrix of $a,b$ with respect to $M$. If $M$ is
+positive semidefinite then $\Gm{M}{a}{b}\ge0$, by the Cauchy--Schwarz inequality
+(Lemma~\ref{lem:gram}).
+
+\begin{theorem}\label{thm:identity}
+Let $B$ be a positive definite and $E$ a positive semidefinite $d\times d$
+matrix, let $A=B+E$ and $c\in\R$, and put
+\[
+  W \;=\; \det(A)\,A^{-1}-c\,\det(B)\,B^{-1}.
+\]
+Then for all $a,b\in\R^d$,
+\begin{multline}\label{eq:identity}
+  (a^\T W a)(b^\T W b)
+  -\bigl(\det A-c\det B\bigr)\bigl(\det A\;\Gm{A^{-1}}{a}{b}-c\det B\;\Gm{B^{-1}}{a}{b}\bigr)\\
+  =\; (a^\T W b)^2 \;+\; c\,\det A\,\det B\;\Gm{B^{-1}-A^{-1}}{a}{b}.
+\end{multline}
+Moreover the matrix $B^{-1}-A^{-1}$ is positive semidefinite, so that
+$\Gm{B^{-1}-A^{-1}}{a}{b}\ge0$. In particular the left-hand side
+of~\eqref{eq:identity} is nonnegative when $c\ge0$.
+\end{theorem}
+
+For the measure with data $(v,C)$, the weights of the events $\{i\in S\}$ and
+$\{i\in S,\ j\in S\}$ are quadratic forms and Gram determinants of this kind
+(Lemma~\ref{lem:weights}), and Theorem~\ref{thm:identity} with $c=1$ becomes a
+formula for the covariance.
+
+\begin{corollary}\label{cor:formula}
+In the setting of Theorem~\ref{thm:goldman}, let
+\[
+  F_0 = C+\sum_{e\notin R} v_ev_e^\T,\qquad
+  E=\sum_{r\in R} v_rv_r^\T,\qquad F=F_0+E.
+\]
+Then $\PP(S\cap R=\emptyset)=\det F_0/\det F$. If $F_0$ is positive definite, put
+$W=\det(F)\,F^{-1}-\det(F_0)\,F_0^{-1}$; then
+\begin{multline}\label{eq:cov}
+  \PP\bigl(i\in S \bigm| S\cap R\ne\emptyset\bigr)\,
+  \PP\bigl(j\in S \bigm| S\cap R\ne\emptyset\bigr)
+  -\PP\bigl(i,j\in S \bigm| S\cap R\ne\emptyset\bigr)\\
+  =\; \frac{(v_i^\T W v_j)^2+\det F\,\det F_0\;\Gm{F_0^{-1}-F^{-1}}{v_i}{v_j}}{(\det F-\det F_0)^2},
+\end{multline}
+and both terms of the numerator are nonnegative. If $F_0$ is singular, then
+$\PP(S\cap R\ne\emptyset)=1$ and the left-hand side of~\eqref{eq:cov} equals
+$(v_i^\T F^{-1}v_j)^2$.
+\end{corollary}
+
+Without conditioning, the covariance of the indicators of $i$ and $j$ is minus a
+square (Remark~\ref{rem:unconditioned}). Formula~\eqref{eq:cov} shows what
+conditioning adds: a second nonnegative term, which measures how far the inverse
+of $F_0$ moves when $E$ is added to it. In the example of
+Figure~\ref{fig:example} the square is zero and the second term is the whole
+covariance (Example~\ref{ex:seven}).
+
+The identity has a parameter $c$. It enters in the following form of the result,
+for matrices of arbitrary rank.
+
+\begin{theorem}\label{thm:blocks}
+Let $A_1,A_2,B,E$ be positive semidefinite $d\times d$ matrices and let $c\ge0$.
+Let $p_{00},p_{10},p_{01},p_{11}$ be the coefficients of $1,x,y,xy$ in the
+polynomial
+\[
+  P(x,y) \;=\; \det(xA_1+yA_2+B+E)\;-\;c\,\det(xA_1+yA_2+B).
+\]
+Then $p_{00}\,p_{11}\le p_{10}\,p_{01}$.
+\end{theorem}
+
+For $A_1=v_iv_i^\T$, $A_2=v_jv_j^\T$, $c=1$ and suitable $B$ and $E$, the
+polynomial $P$ has only these four coefficients, and they are the weights, inside
+the event $\{S\cap R\ne\emptyset\}$, of the four events that say whether $i\in S$
+and whether $j\in S$. The inequality is then Theorem~\ref{thm:goldman}
+(Remark~\ref{rem:coeff}).
+
+\subsection{What is new}
+The results are Goldman's. Theorem~\ref{thm:goldman} is~\cite[Theorem~1]{Gol20},
+and the two terms of formula~\eqref{eq:cov} are the two terms of his formula for
+the same quantity (Remark~\ref{rem:goldman}). Theorem~\ref{thm:blocks} follows
+from his formula as well: the quantity $p_{10}\,p_{01}-p_{00}\,p_{11}$ is linear
+in $A_1$ and in $A_2$, so matrices of higher rank reduce to rank one, and for
+matrices of rank one it is a quadratic polynomial in $c$ which his formula
+determines (Remark~\ref{rem:tilt}).
+
+What is new here, as far as we know, is the proof. It is self-contained, and uses
+neither an adapted basis nor exterior algebra: the whole computation is the
+identity of Theorem~\ref{thm:identity} for two positive definite matrices. The
+identity has been formalized, and so has the deduction of the inequalities from
+it, in the coefficient form of Remark~\ref{rem:coeff}. We do not treat two or
+more sets.
+Section~\ref{sec:limits} shows that the condition $c\ge0$ cannot be relaxed and
+records the failure of stability.
+
+\subsection{Idea of the proof}
+The proof has three ingredients. First, the expansion of a determinant to second
+order (Lemma~\ref{lem:expansion}) expresses the weights of the events $\{i\in
+S\}$ and $\{i\in S,\ j\in S\}$, for the measure and for its restriction to
+$\{S\cap R=\emptyset\}$, through the $2\times2$ Gram matrices $U$ and $V$ of
+$v_i,v_j$ with respect to $F^{-1}$ and $F_0^{-1}$. Second, for $2\times2$
+matrices and scalars $s,t$,
+\[
+  \det(sU-tV) \;=\; (s-t)\,(s\det U-t\det V)\;+\;st\,\det(U-V)
+\]
+(Lemma~\ref{lem:two}); with $s=\det F$ and $t=\det F_0$ this turns the numerator
+of the covariance into a square plus $st\det(U-V)$. Third, $V-U$ is the Gram
+matrix with respect to $F_0^{-1}-F^{-1}$, which is positive semidefinite because
+inversion reverses the order of positive definite matrices
+(Lemma~\ref{lem:inverse}); so $\det(U-V)\ge0$. Figure~\ref{fig:structure} shows
+the structure.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \node[fact] (two) at (0, 0) {Lemma~\ref{lem:two}\\ $2\times2$ determinants};
+  \node[fact] (inv) at (4.4, 0) {Lemmas~\ref{lem:inverse}, \ref{lem:gram}\\ inverses, Gram matrices};
+  \node[fact] (exp) at (8.8, 0) {Lemma~\ref{lem:expansion}\\ expansion of $\det$};
+  \node[fact, line width=1pt] (id) at (2.2, -1.8) {Theorem~\ref{thm:identity}\\ the identity};
+  \node[fact] (bl) at (6.6, -1.8) {Theorem~\ref{thm:blocks}\\ $p_{00}p_{11}\le p_{10}p_{01}$};
+  \node[fact] (cor) at (2.2, -3.75) {Corollary~\ref{cor:formula}\\ covariance formula\\
+    {\scriptsize with Lemmas~\ref{lem:coeff}, \ref{lem:weights}}};
+  \node[quoted] (gol) at (6.6, -3.75) {Theorem~\ref{thm:goldman}\\ Goldman~\cite{Gol20}};
+  \draw[gives] (two) -- (id);
+  \draw[gives] (inv) -- (id);
+  \draw[gives] (id) -- (bl);
+  \draw[gives] (exp) -- (bl);
+  \draw[gives] (inv) -- (bl);
+  \draw[gives] (id) -- (cor);
+  \draw[gives] (cor) -- (gol);
+\end{tikzpicture}
+\caption{The structure of the proofs. An arrow means that the result at its tail
+is used in the proof of the result at its head. Lemma~\ref{lem:weights}, which is
+used for Corollary~\ref{cor:formula}, rests on Lemmas~\ref{lem:expansion}
+and~\ref{lem:coeff}. Theorem~\ref{thm:goldman}, in the dashed box, is quoted
+from the literature and is proved again here.}
+\label{fig:structure}
+\end{figure}
+
+\subsection{Formal verification}
+Theorem~\ref{thm:identity}, the inequalities of Theorems~\ref{thm:goldman}
+and~\ref{thm:blocks}, and Lemmas~\ref{lem:expansion}--\ref{lem:two} have been
+formalized in Lean~4~\cite{Lean4}, on top of the library
+Mathlib~\cite{Mathlib}, and checked by the Lean kernel.
+Appendix~\ref{sec:formal} gives the correspondence, and says in which form each
+statement is formalized and which statements are not. The proofs below are
+complete as written and can be read without it.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} contains the lemmas. Section~\ref{sec:proofs} proves
+Theorems~\ref{thm:identity} and~\ref{thm:blocks}. Section~\ref{sec:measures}
+proves Corollary~\ref{cor:formula} and Theorem~\ref{thm:goldman} and compares
+with Goldman's formulation. Section~\ref{sec:limits} contains the examples, and
+Section~\ref{sec:final} states open problems.
+
+\section{Preliminaries}\label{sec:prelim}
+
+All matrices are real and of size $d\times d$ unless stated otherwise, and
+vectors are columns. The trace of $M$ is $\tr M$.
+
+\begin{lemma}\label{lem:expansion}
+Let $M$ be an invertible matrix and let $A_1,A_2$ be arbitrary matrices. Let
+$q_{00},q_{10},q_{01},q_{11}$ be the coefficients of $1,x,y,xy$ in the polynomial
+$\det(M+xA_1+yA_2)$, and put $N_k=M^{-1}A_k$. Then
+\begin{align*}
+  q_{00}&=\det M, & q_{10}&=\det M\,\tr N_1,\\
+  q_{01}&=\det M\,\tr N_2, & q_{11}&=\det M\,\bigl(\tr N_1\,\tr N_2-\tr(N_1N_2)\bigr).
+\end{align*}
+If $M$ is symmetric and $A_1=aa^\T$, $A_2=bb^\T$ for vectors $a,b$, this reads
+\[
+  q_{10}=\det M\;a^\T M^{-1}a,\qquad q_{01}=\det M\;b^\T M^{-1}b,\qquad
+  q_{11}=\det M\;\Gm{M^{-1}}{a}{b}.
+\]
+\end{lemma}
+
+\begin{proof}
+We have $\det(M+xA_1+yA_2)=\det M\cdot\det(I+N)$ with $N=xN_1+yN_2$. Expanding
+the determinant of $I+N$ by multilinearity in the columns gives the sum of all
+principal minors of $N$:
+\[
+  \det(I+N) \;=\; 1+\sum_{k}N_{kk}+\sum_{k<l}\bigl(N_{kk}N_{ll}-N_{kl}N_{lk}\bigr)+\cdots,
+\]
+where the omitted terms are principal minors of size at least three. A principal
+minor of size $h$ of $N$ is homogeneous of degree $h$ in $(x,y)$. So the
+coefficients of $1$, $x$ and $y$ are $1$, $\tr N_1$ and $\tr N_2$, and the
+coefficient of $xy$ is that of the minors of size two:
+\begin{multline*}
+  \sum_{k<l}\bigl((N_1)_{kk}(N_2)_{ll}+(N_2)_{kk}(N_1)_{ll}
+    -(N_1)_{kl}(N_2)_{lk}-(N_2)_{kl}(N_1)_{lk}\bigr)\\
+  =\;\sum_{k\ne l}\bigl((N_1)_{kk}(N_2)_{ll}-(N_1)_{kl}(N_2)_{lk}\bigr).
+\end{multline*}
+Adding the terms with $k=l$, which vanish, the right-hand side becomes $\tr
+N_1\tr N_2-\tr(N_1N_2)$.
+
+For the second statement, $\tr(M^{-1}aa^\T)=a^\T M^{-1}a$, and
+\[
+  \tr\bigl(M^{-1}aa^\T M^{-1}bb^\T\bigr)=(b^\T M^{-1}a)(a^\T M^{-1}b)=(a^\T M^{-1}b)^2,
+\]
+because $M^{-1}$ is symmetric.
+\end{proof}
+
+\begin{lemma}\label{lem:inverse}
+Let $B$ be positive definite and $E$ positive semidefinite, and let $A=B+E$.
+Then $A$ is positive definite,
+\begin{equation}\label{eq:inverse}
+  B^{-1}-A^{-1} \;=\; A^{-1}\bigl(E+EB^{-1}E\bigr)A^{-1},
+\end{equation}
+and $B^{-1}-A^{-1}$ is positive semidefinite.
+\end{lemma}
+
+\begin{proof}
+For $a\ne0$ we have $a^\T Aa=a^\T Ba+a^\T Ea>0$. A positive definite matrix is
+invertible, and its inverse is symmetric and positive definite, since $a^\T
+B^{-1}a=(B^{-1}a)^\T B(B^{-1}a)$. Now
+\[
+  A\bigl(B^{-1}-A^{-1}\bigr)A \;=\; (B+E)B^{-1}(B+E)-(B+E) \;=\; E+EB^{-1}E,
+\]
+and multiplying by $A^{-1}$ on both sides gives~\eqref{eq:inverse}. For a vector
+$a$ put $u=A^{-1}a$. Since $A^{-1}$ and $E$ are symmetric,
+\[
+  a^\T\bigl(B^{-1}-A^{-1}\bigr)a \;=\; u^\T Eu+(Eu)^\T B^{-1}(Eu)\;\ge\;0. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:gram}
+If $D$ is positive semidefinite, then $\Gm{D}{a}{b}\ge0$ for all vectors $a,b$.
+\end{lemma}
+
+\begin{proof}
+The quadratic polynomial $t\mapsto(a+tb)^\T D(a+tb)=a^\T Da+2t\,a^\T Db+t^2\,b^\T
+Db$ is nonnegative on $\R$. If $b^\T Db>0$, its discriminant is at most zero,
+which is the claim. If $b^\T Db=0$, nonnegativity forces $a^\T Db=0$, and then
+$\Gm{D}{a}{b}=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:two}
+Let $U,V$ be $2\times2$ matrices over a commutative ring and let $s,t$ be
+elements of the ring. Then
+\[
+  \det(sU-tV) \;=\; (s-t)\,\bigl(s\det U-t\det V\bigr)\;+\;st\,\det(U-V).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $\langle U,V\rangle=U_{11}V_{22}+U_{22}V_{11}-U_{12}V_{21}-U_{21}V_{12}$.
+Expanding the $2\times2$ determinants gives
+\[
+  \det(sU-tV)=s^2\det U-st\,\langle U,V\rangle+t^2\det V,
+  \qquad
+  \det(U-V)=\det U-\langle U,V\rangle+\det V .
+\]
+Now substitute the second formula into the right-hand side of the lemma: the
+terms $\pm st\det U$ and $\pm st\det V$ cancel, and the first formula remains.
+\end{proof}
+
+Finally we record the properties of the polynomial $f$ of~\eqref{eq:f} that were
+used in the introduction.
+
+\begin{lemma}\label{lem:coeff}
+Let $C$ be positive semidefinite and $v_1,\dots,v_m\in\R^d$. The polynomial
+$f(z)=\det(C+\sum_e z_ev_ev_e^\T)$ has degree at most one in each variable, and
+its coefficients are nonnegative.
+\end{lemma}
+
+\begin{proof}
+Fix $e$ and the values of the other variables, and let $M$ be the resulting
+matrix, so that $f=\det(M+z_ev_ev_e^\T)$. Every column of $v_ev_e^\T$ is a
+multiple of $v_e$. Expand the determinant by multilinearity in the columns,
+choosing in each column either the column of $M$ or that of $z_ev_ev_e^\T$. A
+term in which the second choice is made twice has two proportional columns and
+vanishes. So $f$ has degree at most one in $z_e$.
+
+Let $S\subseteq[m]$, and set $z_e=t$ for $e\in S$ and $z_e=0$ otherwise. Then
+$f=\sum_{T\subseteq S}a_Tt^{\abs{T}}$, and this is the determinant of a positive
+semidefinite matrix when $t\ge0$, hence nonnegative. If $a_S\ne0$ it is the
+leading coefficient of this polynomial in $t$, so $a_S>0$.
+\end{proof}
+
+For $C=0$ the Cauchy--Binet formula gives
+\[
+  f(z)\;=\;\sum_{\abs{S}=d}\det(V_S)^2\prod_{e\in S}z_e ,
+\]
+as stated in the introduction.
+
+\section{Proofs of Theorems~\ref{thm:identity} and~\ref{thm:blocks}}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:identity}]
+By Lemma~\ref{lem:inverse}, $A$ is positive definite and $B^{-1}-A^{-1}$ is
+positive semidefinite, so $\Gm{B^{-1}-A^{-1}}{a}{b}\ge0$ by Lemma~\ref{lem:gram}.
+For a symmetric matrix $M$ let
+\[
+  G(M) \;=\; \begin{pmatrix} a^\T Ma & a^\T Mb\\ b^\T Ma & b^\T Mb\end{pmatrix},
+  \qquad\text{so that}\quad \det G(M)=\Gm{M}{a}{b}.
+\]
+The map $M\mapsto G(M)$ is linear. Put $U=G(A^{-1})$, $V=G(B^{-1})$, $s=\det A$
+and $t=c\det B$. Then $G(W)=sU-tV$ and $V-U=G(B^{-1}-A^{-1})$. Since
+$\det(U-V)=\det(V-U)$ for $2\times2$ matrices, Lemma~\ref{lem:two} gives
+\begin{multline*}
+  \Gm{W}{a}{b} \;=\; (\det A-c\det B)\bigl(\det A\;\Gm{A^{-1}}{a}{b}-c\det B\;\Gm{B^{-1}}{a}{b}\bigr)\\
+  +c\,\det A\,\det B\;\Gm{B^{-1}-A^{-1}}{a}{b}.
+\end{multline*}
+As $\Gm{W}{a}{b}=(a^\T Wa)(b^\T Wb)-(a^\T Wb)^2$, this is~\eqref{eq:identity}.
+
+The determinants of $A$ and $B$ are positive. So for $c\ge0$ both terms on the
+right-hand side of~\eqref{eq:identity} are nonnegative.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:blocks}]
+\step{Positive definite $B$.}
+Suppose first that $B$ is positive definite, and let $A=B+E$, which is positive
+definite by Lemma~\ref{lem:inverse}, and $W=\det(A)A^{-1}-c\det(B)B^{-1}$. A
+positive semidefinite matrix is a sum of
+matrices of the form $aa^\T$; for instance $A_1=\sum_k\lambda_ku_ku_k^\T$ for an
+orthonormal basis of eigenvectors $u_k$ with eigenvalues $\lambda_k\ge0$. Write
+\[
+  A_1=\sum_{k}a_ka_k^\T,\qquad A_2=\sum_{l}b_lb_l^\T .
+\]
+We apply Lemma~\ref{lem:expansion} twice, with $M=A$ and with $M=B$, and subtract
+$c$ times the second result from the first. Using $\tr(M^{-1}A_1)=\sum_ka_k^\T
+M^{-1}a_k$ and
+\[
+  \tr(M^{-1}A_1)\tr(M^{-1}A_2)-\tr(M^{-1}A_1M^{-1}A_2) \;=\; \sum_{k,l}\Gm{M^{-1}}{a_k}{b_l},
+\]
+we obtain
+\begin{align*}
+  p_{00}&=\det A-c\det B, &
+  p_{10}&=\sum_k a_k^\T Wa_k, \qquad p_{01}=\sum_l b_l^\T Wb_l,\\
+  & & p_{11}&=\sum_{k,l}\bigl(\det A\;\Gm{A^{-1}}{a_k}{b_l}-c\det B\;\Gm{B^{-1}}{a_k}{b_l}\bigr).
+\end{align*}
+Therefore $p_{10}\,p_{01}-p_{00}\,p_{11}$ is the sum over $k,l$ of the left-hand
+side of~\eqref{eq:identity} for $a=a_k$, $b=b_l$, and Theorem~\ref{thm:identity}
+gives
+\begin{equation}\label{eq:gap}
+  p_{10}\,p_{01}-p_{00}\,p_{11}
+  \;=\;\sum_{k,l}\Bigl((a_k^\T Wb_l)^2+c\,\det A\,\det B\;\Gm{B^{-1}-A^{-1}}{a_k}{b_l}\Bigr).
+\end{equation}
+Up to this point the sign of $c$ has not been used: \eqref{eq:gap} holds for
+every real $c$. For $c\ge0$ every term of the sum is nonnegative, by
+Theorem~\ref{thm:identity}.
+
+\step{The general case.}
+Let $B$ be positive semidefinite. For $\varepsilon>0$ the matrix $B+\varepsilon
+I$ is positive definite, so Step~1 applies to it. The coefficients of
+$P$ are polynomials in the entries of $B$, hence continuous, and the inequality
+$p_{00}\,p_{11}\le p_{10}\,p_{01}$ passes to the limit $\varepsilon\to0$.
+\end{proof}
+
+\begin{remark}\label{rem:trace}
+Formula~\eqref{eq:gap} does not depend on the decompositions. With
+$D=B^{-1}-A^{-1}$ it reads
+\[
+  p_{10}\,p_{01}-p_{00}\,p_{11}
+  \;=\;\tr(WA_1WA_2)+c\,\det A\,\det B\,\bigl(\tr(DA_1)\tr(DA_2)-\tr(DA_1DA_2)\bigr),
+\]
+which holds for every real $c$ when $B$ is positive definite and $A_1,A_2,E$
+are positive semidefinite. The trace $\tr(WA_1WA_2)$ and the last bracket are
+both nonnegative, and both sides are linear in $A_1$ and in $A_2$.
+\end{remark}
+
+\section{Measures}\label{sec:measures}
+
+Throughout this section $\mu$ is the determinantal measure with data $(v,C)$, and
+$F=C+\sum_{e}v_ev_e^\T$. The matrix $F$ is positive semidefinite and $\det
+F=f(1,\dots,1)>0$, so $F$ is positive definite.
+
+\begin{lemma}\label{lem:weights}
+For distinct $i,j\in[m]$,
+\[
+  \sum_{S\ni i}a_S\;=\;\det F\;v_i^\T F^{-1}v_i,
+  \qquad
+  \sum_{S\ni i,j}a_S\;=\;\det F\;\Gm{F^{-1}}{v_i}{v_j}.
+\]
+\end{lemma}
+
+\begin{proof}
+In the polynomial $f$ of~\eqref{eq:f} set $z_i=1+x$, $z_j=1+y$ and $z_e=1$ for
+all other $e$. This gives $g(x,y)=\det(F+x\,v_iv_i^\T+y\,v_jv_j^\T)$. By
+Lemma~\ref{lem:coeff}, $f$ has degree at most one in $z_i$ and in $z_j$, so
+\[
+  g(x,y)\;=\;f_{00}+f_{10}\,(1+x)+f_{01}\,(1+y)+f_{11}\,(1+x)(1+y),
+\]
+where $f_{11}$ is the sum of $a_S$ over the sets $S$ that contain $i$ and $j$,
+and $f_{10}$ is the sum over the sets that contain $i$ and not $j$. The
+coefficients of $x$ and of $xy$ in $g$ are therefore $f_{10}+f_{11}=\sum_{S\ni
+i}a_S$ and $f_{11}$. By Lemma~\ref{lem:expansion} with $M=F$ they are $\det
+F\;v_i^\T F^{-1}v_i$ and $\det F\;\Gm{F^{-1}}{v_i}{v_j}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:formula} and of Theorem~\ref{thm:goldman}]
+Let $i,j,R$ be as in Theorem~\ref{thm:goldman}, and define $F_0$ and $E$ as in
+Corollary~\ref{cor:formula}. Setting $z_r=0$ for all $r\in R$ in $f$ gives the
+polynomial~\eqref{eq:f} of the family $(v_e)_{e\notin R}$, with the same matrix
+$C$. Its coefficients are the $a_S$ with $S\cap R=\emptyset$, and its value at
+$(1,\dots,1)$ is $\det F_0$. Hence
+\[
+  \sum_{S\cap R=\emptyset}a_S=\det F_0,
+  \qquad
+  \PP(S\cap R=\emptyset)=\frac{\det F_0}{\det F},
+  \qquad
+  Z:=\sum_{S\cap R\ne\emptyset}a_S=\det F-\det F_0,
+\]
+and $Z>0$ by the hypothesis of Theorem~\ref{thm:goldman}.
+
+Suppose first that $F_0$ is positive definite. Then Lemma~\ref{lem:weights}
+applies to $\mu$ and to the measure of the family $(v_e)_{e\notin R}$, which
+contains $i$ and $j$. Subtracting the two results gives the weights inside the
+event $\{S\cap R\ne\emptyset\}$:
+\begin{align*}
+  w_i&:=\sum_{\substack{S\cap R\ne\emptyset\\ S\ni i}}a_S=v_i^\T Wv_i,
+  \qquad\qquad w_j:=\sum_{\substack{S\cap R\ne\emptyset\\ S\ni j}}a_S=v_j^\T Wv_j,\\
+  w_{ij}&:=\sum_{\substack{S\cap R\ne\emptyset\\ S\ni i,j}}a_S
+  =\det F\;\Gm{F^{-1}}{v_i}{v_j}-\det F_0\;\Gm{F_0^{-1}}{v_i}{v_j}.
+\end{align*}
+The left-hand side of~\eqref{eq:cov} is
+\begin{equation}\label{eq:weights}
+  \frac{w_i}{Z}\cdot\frac{w_j}{Z}-\frac{w_{ij}}{Z}\;=\;\frac{w_i\,w_j-Z\,w_{ij}}{Z^2},
+\end{equation}
+and $w_iw_j-Zw_{ij}$ is the left-hand side of~\eqref{eq:identity} for $A=F$,
+$B=F_0$, $c=1$, $a=v_i$ and $b=v_j$. So Theorem~\ref{thm:identity}
+gives~\eqref{eq:cov}, and both terms of its numerator are nonnegative.
+
+Suppose now that $F_0$ is singular. Then $\PP(S\cap R=\emptyset)=0$, so
+conditioning on $\{S\cap R\ne\emptyset\}$ does not change $\mu$, and by
+Lemma~\ref{lem:weights} the left-hand side of~\eqref{eq:cov} is
+\[
+  (v_i^\T F^{-1}v_i)(v_j^\T F^{-1}v_j)-\Gm{F^{-1}}{v_i}{v_j}\;=\;(v_i^\T F^{-1}v_j)^2 .
+\]
+In both cases the left-hand side of~\eqref{eq:cov} is nonnegative, which is
+Theorem~\ref{thm:goldman}.
+\end{proof}
+
+\begin{remark}[No conditioning]\label{rem:unconditioned}
+The last computation of the proof holds for all $i\ne j$ and every determinantal
+measure with data $(v,C)$: with $K_{ij}=v_i^\T F^{-1}v_j$,
+\[
+  \PP(i\in S)=K_{ii},\qquad
+  \PP(i\in S)\,\PP(j\in S)-\PP(i\in S,\ j\in S)\;=\;K_{ij}^2 .
+\]
+These are the classical formulas for determinantal measures~\cite{Lyo03}. For
+uniform spanning trees $K$ is the transfer current matrix of Burton and
+Pemantle~\cite{BP93}.
+\end{remark}
+
+\begin{remark}[The coefficient form]\label{rem:coeff}
+Let $i,j,R$ be as in Theorem~\ref{thm:goldman}, and let
+\[
+  B=C+\!\!\sum_{e\notin R\cup\{i,j\}}\!\!v_ev_e^\T,\qquad A=B+E,
+\]
+so that $F=A+v_iv_i^\T+v_jv_j^\T$ and $F_0=B+v_iv_i^\T+v_jv_j^\T$. The polynomial
+\[
+  P(x,y)\;=\;\det(xv_iv_i^\T+yv_jv_j^\T+A)-\det(xv_iv_i^\T+yv_jv_j^\T+B)
+\]
+is obtained from $f$ by setting $z_i=x$, $z_j=y$ and the other variables to $1$,
+and subtracting the same expression with $z_r=0$ for $r\in R$. By
+Lemma~\ref{lem:coeff} it has the form $p_{00}+p_{10}x+p_{01}y+p_{11}xy$, and
+\[
+  p_{11}=\!\!\sum_{\substack{S\cap R\ne\emptyset\\ i\in S,\ j\in S}}\!\!a_S,\qquad
+  p_{10}=\!\!\sum_{\substack{S\cap R\ne\emptyset\\ i\in S,\ j\notin S}}\!\!a_S,\qquad
+  p_{01}=\!\!\sum_{\substack{S\cap R\ne\emptyset\\ i\notin S,\ j\in S}}\!\!a_S,\qquad
+  p_{00}=\!\!\sum_{\substack{S\cap R\ne\emptyset\\ i\notin S,\ j\notin S}}\!\!a_S .
+\]
+In the notation of~\eqref{eq:weights} we have $w_i=p_{10}+p_{11}$,
+$w_j=p_{01}+p_{11}$, $w_{ij}=p_{11}$ and $Z=p_{00}+p_{10}+p_{01}+p_{11}$, so
+\begin{equation}\label{eq:four}
+  w_i\,w_j-Z\,w_{ij}\;=\;p_{10}\,p_{01}-p_{00}\,p_{11}.
+\end{equation}
+So Theorem~\ref{thm:goldman} is the inequality $p_{00}\,p_{11}\le p_{10}\,p_{01}$
+of Theorem~\ref{thm:blocks} for $A_1=v_iv_i^\T$, $A_2=v_jv_j^\T$ and $c=1$.
+
+If $B$ is positive definite, formula~\eqref{eq:gap} gives a second expression
+for the numerator of~\eqref{eq:cov}, with $A$ and $B$ in place of $F$ and $F_0$.
+The two expressions agree term by term. Indeed, for a positive definite matrix
+$M$ and a vector $u$ the Sherman--Morrison formula gives
+$\det(M+uu^\T)\,(M+uu^\T)^{-1}u=\det(M)\,M^{-1}u$. Applying this twice, we get
+$\det F\;v_i^\T F^{-1}v_j=\det A\;v_i^\T A^{-1}v_j$, and likewise for $F_0$ and
+$B$. So the squares agree, and then so do the second terms.
+\end{remark}
+
+\begin{remark}[External fields]\label{rem:fields}
+Replacing each $v_e$ by $\sqrt{\lambda_e}\,v_e$ with $\lambda_e>0$ replaces
+$\mu(S)$ by a multiple of $\mu(S)\prod_{e\in S}\lambda_e$. So
+Theorem~\ref{thm:goldman} holds for $\mu$ under every external field. Consider
+the law of $S\setminus R$ given $S\cap R\ne\emptyset$, a measure on subsets of
+$[m]\setminus R$ with generating polynomial $g$. For a polynomial of degree at
+most one in each variable, the quantity $\partial_ig\,\partial_jg-g\,\partial_i\partial_jg$
+at a point $\lambda$ with positive coordinates is a positive multiple of the
+expression $p_{10}\,p_{01}-p_{00}\,p_{11}$ of~\eqref{eq:four} for the measure with
+the external field $\lambda$. Hence
+this law is a \emph{Rayleigh measure} in the sense
+of~\cite[Definition~2.5]{BBL09}; equivalently, it satisfies the condition
+h-NLC+ of Pemantle~\cite{Pem00}, by~\cite[Proposition~2.2]{BBL09}. By
+Example~\ref{ex:seven} it need not be strongly Rayleigh. We do not know whether
+it is negatively associated.
+\end{remark}
+
+\begin{remark}[Goldman's formulation]\label{rem:goldman}
+Let $C=0$ and suppose that the vectors $v_e$ span $\R^d$. Then $\mu$ is the law
+of what Goldman calls a basic determinantal process, and the complement
+$\phi=[m]\setminus S$ is again one, associated with the orthogonal complement of
+the row space of the matrix with columns $v_e$~\cite[Section~1]{Gol20}. (Goldman
+assumes that a basic process has more than one and fewer than $m$ points.) The
+event $\{S\cap R\ne\emptyset\}$ is the event $\{R\not\subset\phi\}$, and the
+covariance of the indicators of $\{i\in S\}$ and $\{j\in S\}$ equals that of the
+indicators of their complements $\{i\in\phi\}$ and $\{j\in\phi\}$. So
+Theorem~\ref{thm:goldman} for $C=0$ is the inequality
+\[
+  \PP(i\in\phi\mid R\not\subset\phi)\,\PP(j\in\phi\mid R\not\subset\phi)
+  -\PP(i\in\phi,\ j\in\phi\mid R\not\subset\phi)\;\ge\;0 .
+\]
+This is contained in~\cite[Theorem~1]{Gol20}. Let $q=\PP(R\subset\phi)$. When
+$q=0$ the conditioning is void and the inequality is~\eqref{eq:nc}. When $0<q<1$,
+that theorem gives the value of the left-hand side as $(1-q)^{-2}$ times the sum
+of a square and of $q$ times the squared norm of an exterior product of two
+vectors.
+
+Corollary~\ref{cor:formula} is this formula in the notation of~\eqref{eq:f}. We
+have $q=\det F_0/\det F$, and for $0<q<1$ formula~\eqref{eq:cov} reads
+\[
+  \frac{1}{(1-q)^{2}}\Bigl(\bigl(v_i^\T(F^{-1}-q\,F_0^{-1})\,v_j\bigr)^2
+  +q\;\Gm{F_0^{-1}-F^{-1}}{v_i}{v_j}\Bigr).
+\]
+The two terms are Goldman's two terms. For the square, let $K=(v_e^\T
+F^{-1}v_{e'})_{e,e'}$ and $L=I-K$; this is the matrix of the inner products of
+the columns of a matrix whose rows are an orthonormal basis of the subspace of
+$\phi$. By a formula stated in~\cite[Theorem~1]{Gol20}, the number that is
+squared there is $L_{ij}$ minus the determinant of the submatrix of $L$ whose
+rows are indexed by $i$ followed by the elements of $R$, and whose columns are
+indexed by $j$ followed by the elements of $R$. (In the first of the two cases of
+that theorem this determinant is zero.) The principal minor of $L$ with rows and
+columns in $R$ is $q$, and by the Schur complement and Woodbury formulas the
+determinant in question is $-q\,v_i^\T F_0^{-1}v_j$. So that number is
+$-v_i^\T(F^{-1}-q\,F_0^{-1})\,v_j$. The squares agree, and then so do the second
+terms. For a general matrix $C$ the same holds, because the reduction to $C=0$
+described after Figure~\ref{fig:example} changes neither $F$ nor $F_0$.
+\end{remark}
+
+\begin{remark}[The parameter $c$]\label{rem:tilt}
+Let $0<c<1$. In the setting of Remark~\ref{rem:coeff}, the polynomial $P$ of
+Theorem~\ref{thm:blocks} gives the weight $1-c$ to the configurations that miss
+$R$. This case follows from the case $c=1$ in dimension $d+1$: for positive
+numbers $\theta,\varepsilon$ with $c=\theta/(\theta+\varepsilon)$, replace $B$
+and $E$ by the block matrices $B\oplus(\theta)$ and $E\oplus(\varepsilon)$, and
+$A_1,A_2$ by $A_1\oplus(0)$ and $A_2\oplus(0)$. Both determinants factor, and the
+new polynomial with $c=1$ is $(\theta+\varepsilon)$ times the old one.
+
+For $c>1$ some coefficients of $P$ may be negative. Still,
+Theorem~\ref{thm:blocks} for every $c\ge0$ follows from Goldman's formula. By
+linearity in $A_1$ and in $A_2$ it is enough to treat $A_1=aa^\T$ and
+$A_2=bb^\T$, and by continuity we may take $B$ positive definite. Each
+coefficient of $P$ is of the form $p-cp'$, so $p_{10}\,p_{01}-p_{00}\,p_{11}$ is a
+polynomial of degree at most two in $c$. Its constant term and its coefficient
+of $c^2$ are the same quantity for the polynomials $\det(xA_1+yA_2+A)$ and
+$\det(xA_1+yA_2+B)$ alone; by Lemma~\ref{lem:expansion} they are $g^2$ and $h^2$,
+where $g=\det A\;a^\T A^{-1}b$ and $h=\det B\;a^\T B^{-1}b$. At $c=1$ we are in
+the situation of Remark~\ref{rem:coeff}, for the measure with $C=B$, with
+$v_i=a$ and $v_j=b$, and with vectors $v_r$, $r\in R$, such that
+$E=\sum_rv_rv_r^\T$. By Goldman's formula, as translated in
+Remarks~\ref{rem:goldman} and~\ref{rem:coeff}, the value at $c=1$ is $(g-h)^2+w$
+with $w\ge0$; for $E=0$ this holds with $w=0$. Hence the polynomial is
+$(g-ch)^2+cw$, which is nonnegative for $c\ge0$.
+\end{remark}
+
+\section{Limits of the results}\label{sec:limits}
+
+\begin{proposition}\label{prop:sharp}
+The condition $c\ge0$ in Theorems~\ref{thm:identity} and~\ref{thm:blocks} cannot
+be relaxed. Let $d\ge2$, let $B=E=I$ be the identity matrix, and let $a=e_1$,
+$b=e_2$ be the first two standard basis vectors. Then for every real $c$ the
+polynomial $P$ of Theorem~\ref{thm:blocks} with $A_1=aa^\T$, $A_2=bb^\T$ satisfies
+\[
+  p_{10}\,p_{01}-p_{00}\,p_{11}\;=\;c\,2^{d-2},
+\]
+which is negative for $c<0$.
+\end{proposition}
+
+\begin{proof}
+Here $A=2I$, so $\det A=2^d$, $\det B=1$ and $W=(2^{d-1}-c)I$. Hence
+$a^\T Wb=0$, and $B^{-1}-A^{-1}=\frac12I$ gives $\Gm{B^{-1}-A^{-1}}{a}{b}=\frac14$.
+By~\eqref{eq:gap}, which holds for every real $c$, the left-hand side is
+$c\cdot2^d\cdot\frac14$. One can also compute
+directly: $P=2^{d-2}(x+2)(y+2)-c(x+1)(y+1)$, so that $p_{00}=2^d-c$,
+$p_{10}=p_{01}=2^{d-1}-c$ and $p_{11}=2^{d-2}-c$.
+\end{proof}
+
+\begin{example}\label{ex:seven}
+Let $d=3$, $C=0$ and $m=6$, with $v_k=v_{k+3}=e_k$ for $k=1,2,3$, and let
+$R=\{4,5,6\}$; in Figure~\ref{fig:example} the elements of $R$ are called
+$r_1,r_2,r_3$. Then
+\[
+  f(z)=(z_1+z_4)(z_2+z_5)(z_3+z_6),
+\]
+so $\mu$ is uniform on the eight sets that contain exactly one of $k$ and $k+3$
+for each $k$. The law of $S\setminus R$ given $S\cap R\ne\emptyset$ has
+generating polynomial
+\[
+  g(z_1,z_2,z_3)=\tfrac17\bigl((z_1+1)(z_2+1)(z_3+1)-z_1z_2z_3\bigr).
+\]
+It is not real stable. Indeed, $7\,g(t,t,t)=(t+1)^3-t^3=3t^2+3t+1$ vanishes at
+$t=-\frac12+\frac{\sqrt3}{6}\,\mathrm{i}$, which has positive imaginary part, so
+$g$ vanishes at a point all of whose coordinates have positive imaginary part.
+For any two of the three elements the left-hand side of~\eqref{eq:cov} is
+$\frac37\cdot\frac37-\frac17=\frac2{49}$.
+
+In Corollary~\ref{cor:formula} we have here $F_0=I$ and $F=2I$, so $W=3I$. The
+square in~\eqref{eq:cov} is zero, the second term of the numerator is
+$8\,\Gm{\frac12I}{e_i}{e_j}=2$, and $\det F-\det F_0=7$. So in this example the
+whole covariance comes from the second term.
+
+Although the conditioned law of $S\setminus R$ is not of the form~\eqref{eq:f},
+it is determinantal in a wider sense: the probability that it contains a set
+$T\subseteq\{1,2,3\}$ is the principal minor, with rows and columns in $T$, of
+the matrix
+\[
+  \frac17\begin{pmatrix} 3&1&-2\\ 2&3&1\\ -1&2&3\end{pmatrix},
+\]
+which is not symmetric.
+\end{example}
+
+The next statement is the same phenomenon for matrices of full rank.
+
+\begin{proposition}\label{prop:unstable}
+Let $A_1=A_2=E=I$ be the $3\times3$ identity matrix and $B=0$. The polynomial
+\[
+  Q(x,y,z)\;=\;\det(xA_1+yA_2+zE)-\det(xA_1+yA_2)\;=\;(x+y+z)^3-(x+y)^3
+\]
+vanishes at the point
+\[
+  x=y=1+\tfrac12\,\mathrm{i},\qquad z=\bigl(1+\tfrac12\,\mathrm{i}\bigr)\bigl(-3+\sqrt3\,\mathrm{i}\bigr),
+\]
+all of whose coordinates have positive imaginary part. In particular $Q$ is not
+stable.
+\end{proposition}
+
+\begin{proof}
+Put $u=1+\frac12\mathrm{i}$ and $r=-3+\sqrt3\,\mathrm{i}$, so that $x=y=u$ and
+$z=ur$. Then
+\[
+  Q(u,u,ur)=u^3\bigl((2+r)^3-8\bigr)=u^3\,r\,(r^2+6r+12),
+\]
+and $r^2+6r+12=(r+3)^2+3=(\sqrt3\,\mathrm{i})^2+3=0$. The imaginary part of $z$
+is $\sqrt3-\frac32$, which is positive because $3>\frac94$.
+\end{proof}
+
+For these matrices and $c=1$ the polynomial of Theorem~\ref{thm:blocks} is
+$P(x,y)=Q(x,y,1)$, and it is not stable either: $P(t,t)=(2t+1)^3-(2t)^3=12t^2+6t+1$
+vanishes at $t=-\frac14+\frac{\sqrt3}{12}\,\mathrm{i}$.
+
+\section{Final remarks and open problems}\label{sec:final}
+
+\subsection{Several sets}\label{ss:several}
+Let $R_1,\dots,R_k$ be disjoint sets and condition on the event that $S$ meets
+each of them. In the notation of Theorem~\ref{thm:blocks}, with positive
+semidefinite matrices $E_1,\dots,E_k$ in place of $E$, the relevant polynomial is
+the alternating sum
+\[
+  P(x,y)\;=\;\sum_{T\subseteq[k]}(-1)^{k-\abs{T}}\det\Bigl(xA_1+yA_2+B+\sum_{t\in T}E_t\Bigr).
+\]
+For $k=2$ and matrices $A_1,A_2$ of rank one, the inequality $p_{00}\,p_{11}\le
+p_{10}\,p_{01}$ is Theorem~3 of Goldman~\cite{Gol20}, in the formulation of
+Remark~\ref{rem:goldman}; it follows for all positive semidefinite $A_1,A_2$,
+because $p_{10}\,p_{01}-p_{00}\,p_{11}$ is again linear in each of them. That
+theorem gives the value of the difference as a
+square plus a second quantity, and the proof that the second quantity is
+nonnegative is much longer than for one set. For $k\ge3$ the inequality is open,
+as far as we know: by~\cite[Sections~1 and~5]{Gol20} it is a case of a
+conjecture made in~\cite{Gol23}, where the conjecture is related to the
+inequality of van~den Berg and Kesten for determinantal processes.
+
+\begin{question}\label{q:two}
+Is there an identity in the style of Theorem~\ref{thm:identity} that exhibits
+$p_{10}\,p_{01}-p_{00}\,p_{11}$ as a sum of squares and of Gram determinants of
+positive semidefinite matrices when $k=2$?
+\end{question}
+
+Lemma~\ref{lem:two} concerns a combination of two matrices. For $k=2$ the Gram
+matrix in question is a combination of four, and we have not found the
+replacement.
+
+\subsection{Counts in blocks}
+Theorem~\ref{thm:blocks} came out of a question about counts. Let
+$A_1,\dots,A_n$ be positive semidefinite $d\times d$ matrices. The coefficients of
+$\det(\sum_jz_jA_j)$ are nonnegative and define a measure on the vectors
+$(\kappa_1,\dots,\kappa_n)$ of nonnegative integers with sum $d$; when each $A_j$
+is the sum of $v_ev_e^\T$ over a block of a partition of $[m]$, this is the law
+of the numbers $\abs{S\cap\text{block}_j}$. For diagonal matrices it is the law
+of the occupancies of $n$ urns into which $d$ balls are dropped independently,
+each ball with its own distribution. This is the model studied by Kahn and
+Neiman~\cite{KN12} and by Chan~\cite{Chan25}. There the range of each count is
+divided into intervals, and~\cite[Question~7.1]{Chan25}, which goes back
+to~\cite[Section~5]{KN12}, asks whether the law of the vector that records, for
+each urn, which interval contains its count is conditionally negatively
+associated.
+
+For the present measures the corresponding question starts with the table
+$M(i,j)$ of the weights of $\{\kappa_1=i,\ \kappa_2=j\}$ inside an event of the
+form $\{\ell_r\le\kappa_r\le h_r\text{ for all }r\ge3\}$.
+Theorem~\ref{thm:blocks} with $c=1$ is the inequality
+\[
+  M(0,0)\,M(1,1)\;\le\;M(1,0)\,M(0,1)
+\]
+for the event $\{\kappa_3\ge1\}$.
+
+\begin{question}\label{q:minors}
+Is $M(i_1,j_1)\,M(i_2,j_2)\le M(i_1,j_2)\,M(i_2,j_1)$ for all $i_1<i_2$ and
+$j_1<j_2$, and for all choices of the bounds $\ell_r\le h_r$?
+\end{question}
+
+For the event $\{\kappa_3\ge1\}$, a positive answer would contain the version of
+Goldman's theorem for sets that was mentioned in Section~\ref{ss:meet}: sum
+the inequalities with $i_1=j_1=0$ over all $i_2,j_2\ge1$.
+
+For $d=3$ the answer is yes, and the conditioned law of the counts is negatively
+associated. This is proved in the formal development that accompanies this note
+(the declarations \lean{det3_interval_rr2} and \lean{det3_interval_cna}); we do
+not reproduce the proof here, and we have not searched the literature for this
+statement.
+
+For $d\ge4$ we know no counterexample. The script described in
+Appendix~\ref{sec:formal} drew random positive semidefinite matrices with integer
+entries, for $(d,n)=(4,4)$, $(5,4)$, $(5,5)$ and $(6,5)$ in $150$, $80$, $60$ and
+$8$ instances respectively. For each instance it tested, in exact arithmetic,
+the inequalities of Question~\ref{q:minors} for all $i_1<i_2$ and $j_1<j_2$ and
+for the following events: $\{\kappa_3\ge1\}$; $\{\kappa_3\ge1,\kappa_4\ge1\}$;
+$\{\kappa_3\ge1,\kappa_4\ge1,\kappa_5\ge1\}$ when $n=5$; and four random choices
+of bounds with $\ell_r\in\{0,1\}$ and $h_r\ge1$. An inequality whose left-hand
+side is zero says nothing. So we count an event of an instance only if an
+inequality with a positive left-hand side occurs for it, and for the first two
+events only if such an inequality occurs other than $M(0,0)\,M(1,1)\le
+M(1,0)\,M(0,1)$, which is known by Theorem~\ref{thm:blocks} and by
+Section~\ref{ss:several}. This leaves all $298$ instances for the first event,
+$148$ for the second (those with $d\ge5$), $68$ for the third (those with $n=5$),
+and $1115$ of the $1192$ choices of bounds. No inequality failed. For the third
+event and $d=5$ the only inequality with a positive left-hand side is
+$M(0,0)\,M(1,1)\le M(1,0)\,M(0,1)$ itself, the first open case of
+Section~\ref{ss:several}.
+
+\subsection{Beyond determinantal measures}
+Does Theorem~\ref{thm:goldman} hold for every strongly Rayleigh measure in place
+of $\mu$? The proof above uses the matrices behind $f$ and has no evident
+counterpart for a general real stable polynomial. We do not know the answer.
+
+\subsection*{Use of AI tools}
+The proofs in this note were found and formalized in Lean, and the text was
+drafted from the formal development, with substantial assistance from large
+language models (Google Gemini, Anthropic Claude and OpenAI Codex), working
+under the direction of the author. The relation to the work of Goldman was found
+in a literature search made with such a tool after the formalization was
+complete. The numbered statements were also tested by exact computation on small
+cases (the script \lean{check_paper.py}, next to the source of this note in the
+repository). The formal statements listed in Appendix~\ref{sec:formal} were
+checked by the Lean kernel. The exposition is written so that every step can be
+verified by a reader without reference to the formalization or to these tools.
+
+\appendix
+\section{The formalization}\label{sec:formal}
+
+The formal development is written in Lean~4~\cite{Lean4} on top of
+Mathlib~\cite{Mathlib}. It is part of the public repository
+\begin{center}
+\url{https://github.com/aviadr1/game-theory-lean}
+\end{center}
+in the directory \lean{docs/research/IntervalUrns}, in the files
+\lean{DetAllDegJacobiDefect.lean} and \lean{DetAllDegApplications.lean}; the two
+declarations quoted in Section~\ref{sec:final} are in
+\lean{DetDeg3IntervalCNA.lean}. The script \lean{tools/mathlib/verify.py} rebuilds the development, replays every
+declaration in the Lean kernel, and checks that no axioms are used beyond the
+three standard axioms of Lean's logic, namely \lean{propext},
+\lean{Classical.choice} and \lean{Quot.sound}. The names in
+Table~\ref{tab:lean} refer to commit \lean{31bbf7d} of the repository, which
+uses Lean~4.36.0 and the matching release of Mathlib.
+
+\begin{table}[ht]
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.6\textwidth}@{}}
+\toprule
+In this note & In the formalization\\
+\midrule
+Lemma~\ref{lem:expansion} & \lean{detBivar_coeffs_of_isUnit}, \lean{trace_mul_transpose_mul_self}, \lean{trace2_gram2_eq}\\
+Lemma~\ref{lem:inverse} & \lean{isSymPD_add_isSymPSD}, \lean{inv_sub_add_inv_eq}, \lean{posDef_inv_sub_inv_psd}\\
+Lemma~\ref{lem:gram} & \lean{det_gram2_nonneg_of_psd}\\
+Lemma~\ref{lem:two} & \lean{det2_jacobi_defect}\\
+Theorem~\ref{thm:identity} & \lean{det_all_deg_basis_free_sos_id}, \lean{det_all_deg_basis_free_sos}\\
+Theorem~\ref{thm:blocks}, Step~1 & \lean{det_all_deg_matrix_rr2}\\
+Theorem~\ref{thm:blocks} & \lean{det_all_deg_lower_cutoff_rr2}\\
+Theorem~\ref{thm:goldman} & \lean{dpp_lower_cutoff_neg_corr}\\
+Proposition~\ref{prop:sharp} & \lean{det_all_deg_phase_transition_exact}, \lean{det_all_deg_phase_transition_counterexample}\\
+Proposition~\ref{prop:unstable} & \lean{non_polya_schur_lower_cutoff_witness}\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Correspondence with the Lean development. The declarations are in the
+namespaces \lean{IntervalUrns.DetAllDegJacobiDefect} and
+\lean{IntervalUrns.DetAllDegApplications}. Another namespace of the repository
+has a declaration with the same short name as that of Theorem~\ref{thm:blocks};
+it states a special case, in another formulation.}
+\label{tab:lean}
+\end{table}
+
+A formal proof establishes the formal statement, so we say how the formal
+statements differ from those above, and which statements have no formal
+counterpart.
+
+First, the formal development writes $\alpha$ for $1-c$, so that the hypothesis
+$c\ge0$ reads $\alpha\le1$. It writes Lemma~\ref{lem:two} with $t=cb$ and with
+$\det(V-U)$, which equals $\det(U-V)$ for $2\times2$ matrices.
+
+Second, positive semidefinite matrices are given as Gram matrices $X^\T X$; every
+positive semidefinite matrix is of this form. The second part of
+Lemma~\ref{lem:expansion} is formalized for $X^\T X$ and $Y^\T Y$ in place of
+$aa^\T$ and $bb^\T$, as a sum over the rows of $X$ and $Y$. Step~1 of the proof
+of Theorem~\ref{thm:blocks} is formalized as the inequality between the trace
+expressions which Lemma~\ref{lem:expansion} gives for the four coefficients. In
+the formal statement of Theorem~\ref{thm:blocks} there are matrices
+$X_1,\dots,X_n$, and $A_1=X_u^\T X_u$, $A_2=X_v^\T X_v$, $E=X_{r_0}^\T X_{r_0}$
+and $B=\sum_{k\in T}X_k^\T X_k$ for indices $u,v,r_0$ and a set $T$ of indices.
+The polynomial $P$ is an element of the ring of polynomials in $x$ whose
+coefficients are polynomials in $y$.
+
+Third, the formal counterpart of Theorem~\ref{thm:goldman} is its coefficient
+form, described in Remark~\ref{rem:coeff}. For vectors $v_e$, elements $i,j$ and
+sets $R,T$ of indices, it considers the polynomial $P$ of that remark, with $B$
+the sum of $v_ev_e^\T$ over $e\in T$ and with a parameter $\alpha\le1$ as in
+Theorem~\ref{thm:blocks}, of which Theorem~\ref{thm:goldman} is the case
+$\alpha=0$. It asserts both $p_{00}\,p_{11}\le p_{10}\,p_{01}$ and
+\[
+  p_{11}\,(p_{00}+p_{10}+p_{01}+p_{11})\;\le\;(p_{10}+p_{11})(p_{01}+p_{11}).
+\]
+The matrix $C$ is covered by this statement, since a positive semidefinite matrix
+is a sum of matrices $vv^\T$ and the corresponding indices can be put in $T$.
+The formal statement does not assume that $i\ne j$ or that $i,j\notin R$; these
+hypotheses matter only for the interpretation. The identification of the
+coefficients with probabilities is not part of the formal statement, and
+Lemmas~\ref{lem:coeff} and~\ref{lem:weights} are not formalized.
+
+Fourth, the formula for the covariance is formalized as
+Theorem~\ref{thm:identity}, that is, for two matrices and one pair of vectors.
+Three formulas derived from it are not separate formal statements:
+formula~\eqref{eq:cov} of Corollary~\ref{cor:formula}, which combines it with
+Lemma~\ref{lem:weights}; the summed formula~\eqref{eq:gap}; and the trace formula
+of Remark~\ref{rem:trace}. The formal development passes from
+Theorem~\ref{thm:identity} directly to the inequalities, by the route of Step~1
+of the proof of Theorem~\ref{thm:blocks} and of Remark~\ref{rem:coeff}.
+
+Fifth, Proposition~\ref{prop:sharp} is formalized in the notation of
+Theorem~\ref{thm:identity}: for $d\ge2$, $B=E=I$, $a=e_1$ and $b=e_2$ the
+left-hand side of~\eqref{eq:identity} equals $c\,2^{d-2}$. The formal counterpart
+of Proposition~\ref{prop:unstable} states that the polynomial
+$(x+y+z)^3-(x+y)^3$ has a zero at which the three variables have positive
+imaginary part; the point given in the proposition is the witness in its formal
+proof, and the determinants do not appear in the formal statement.
+
+The examples, the remarks and the numbers quoted in Section~\ref{sec:final} are
+not formalized. They are checked in exact arithmetic by the script
+\lean{check_paper.py}, which is in the directory
+\lean{docs/research/DeterminantalCutoff} of the repository together with the
+source of this note; \texttt{python3 check\_paper.py -{}-explore} reproduces the
+counts of Section~\ref{sec:final}.
+
+\begin{thebibliography}{Mathlib}
+
+\bibitem[BBL09]{BBL09}
+J.~Borcea, P.~Br\"and\'en and T.~M.~Liggett,
+\emph{Negative dependence and the geometry of polynomials},
+J.~Amer.\ Math.\ Soc.\ \textbf{22} (2009), 521--567,
+\href{https://arxiv.org/abs/0707.2340}{arXiv:0707.2340}. We use the numbering of
+the arXiv version.
+
+\bibitem[BP93]{BP93}
+R.~Burton and R.~Pemantle,
+\emph{Local characteristics, entropy and limit theorems for spanning trees and
+domino tilings via transfer-impedances},
+Ann.\ Probab.\ \textbf{21} (1993), 1329--1371.
+
+\bibitem[Chan25]{Chan25}
+S.~H.~Chan,
+\emph{Normalized matching property for competing urn models},
+preprint (2025), \href{https://arxiv.org/abs/2509.06273}{arXiv:2509.06273}.
+
+\bibitem[Gol20]{Gol20}
+A.~Goldman,
+\emph{The CS decomposition and conditional negative correlation inequalities for
+determinantal processes},
+preprint (2020, revised 2023), \href{https://arxiv.org/abs/2005.12824}{arXiv:2005.12824}.
+
+\bibitem[Gol23]{Gol23}
+A.~Goldman,
+\emph{A note related to the CS decomposition and the BK inequality for discrete
+determinantal processes},
+J.~Appl.\ Probab.\ \textbf{60} (2023), 189--203,
+\href{https://arxiv.org/abs/1905.03579}{arXiv:1905.03579}.
+
+\bibitem[KN12]{KN12}
+J.~Kahn and M.~Neiman,
+\emph{Conditional negative association for competing urns},
+Random Structures Algorithms \textbf{41} (2012), 262--281,
+\href{https://arxiv.org/abs/1001.0610}{arXiv:1001.0610}.
+
+\bibitem[Lean4]{Lean4}
+L.~de~Moura and S.~Ullrich,
+\emph{The Lean 4 theorem prover and programming language},
+in: Automated Deduction -- CADE 28, Lecture Notes in Comput.\ Sci.\ 12699,
+Springer, 2021, pp.~625--635.
+
+\bibitem[Lyo03]{Lyo03}
+R.~Lyons,
+\emph{Determinantal probability measures},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{98} (2003), 167--212.
+
+\bibitem[Mathlib]{Mathlib}
+The mathlib Community,
+\emph{The Lean mathematical library},
+in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified
+Programs and Proofs (CPP 2020), ACM, 2020, pp.~367--381.
+
+\bibitem[Pem00]{Pem00}
+R.~Pemantle,
+\emph{Towards a theory of negative dependence},
+J.~Math.\ Phys.\ \textbf{41} (2000), 1371--1390.
+
+\end{thebibliography}
+
+\end{document}
