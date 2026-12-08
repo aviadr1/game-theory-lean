@@ -25,6 +25,7 @@
 \address{Department of Mathematics, Rutgers University, Piscataway, NJ 08854, USA}
 
 \author{Aviad Rozenhek}
+\address{CTO, tapin.io}
 
 % Set \proposalfalse once both authors have approved the manuscript.
 \newif\ifproposal
@@ -35,7 +36,7 @@
   \thanks{This draft was prepared by the second author and is proposed as a
   joint paper. It has not yet been reviewed or approved by the first author.}
 \else
-  \date{December 7, 2026}
+  \date{December 8, 2026}
 \fi
 
 \subjclass[2020]{Primary 60C05; Secondary 05A20, 05C30, 60E15}
@@ -1982,17 +1983,18 @@ Appendix~\ref{sec:formal} (\lean{BoldAdvances.realStable3_tilted_cna}). We do no
 know the answer for four or more blocks.
 
 \subsection*{Use of AI tools}
-% Before submission: add the authors' own statement that they have verified the
-% proofs and take responsibility for the content.
-The proofs in this paper were found, and formalized in Lean, with substantial
-assistance from large language models (OpenAI Codex), working under the
-direction of the second author. The text of this paper was drafted with
-assistance from a large language model (Anthropic's Claude) from the formal
-development, and checked against it; the numbered statements were also tested
-by exact computation on small cases (the script \lean{check_paper.py}, next to
-the source of this paper in the repository). The formal statements listed in Appendix~\ref{sec:formal} were
-checked by the Lean kernel. The exposition is written so that every step can be
-verified by a reader without reference to the formalization or to these tools.
+The proofs in this paper were found and formalized in Lean, and the text was
+drafted from the formal development, with substantial assistance from large
+language models (Google Gemini, Anthropic Claude and OpenAI Codex), working
+under the direction of the second author. The numbered statements were also
+tested by exact computation on small cases (the script \lean{check_paper.py},
+next to the source of this paper in the repository). The formal statements
+listed in Appendix~\ref{sec:formal} were checked by the Lean kernel. The
+exposition is written so that every step can be verified by a reader without
+reference to the formalization or to these tools.
+\ifproposal
+This manuscript is a draft until it is ratified by the authors.
+\fi
 
 \appendix
 \section{The formalization}\label{sec:formal}
@@ -2107,9 +2109,8 @@ modules.}\label{tab:lean}
 In the formal statements the test functions are defined on $\N^n$, where $B$
 takes its values, and not on $\Z^n$; a nondecreasing function on $\Z^n$
 restricts to one on $\N^n$, so nothing is lost. Likewise the maps $\varphi_j$
-of Theorem~\ref{thm:tilted}(b) take values in $\N$ in the formal statement; a
-nondecreasing $\varphi_j\colon\N\to\Z$ is bounded below by $\varphi_j(0)$, so a
-translation reduces the general case to this one.
+of Theorem~\ref{thm:tilted}(b) take values in $\N$ there; a nondecreasing
+$\varphi_j\colon\N\to\Z$ is bounded below, so a translation reduces to this case.
 Four further differences between the paper and the formalization should be mentioned.
 First, the formalization does not cite~\cite{KN12}: it contains a complete proof
 of Lemma~\ref{lem:KN}, by the splicing induction sketched after that lemma. Second, the
@@ -2122,17 +2123,14 @@ by a limiting argument. Third, the slot measure \eqref{eq:nu} is realized in the
 formalization by choosing, independently of $\sigma$, a uniformly random
 permutation of the slots of each urn, and declaring slot $t$ of urn $j$ to be
 occupied if its image is among the first $B_j$ slots; this gives the same law.
-Fourth, three statements are formalized in an equivalent form or with a
-different witness. The formal counterpart of Theorem~\ref{thm:ulc} concerns the
-marginal of $B_u$ with the factor $w_u$ removed, from which
-Theorem~\ref{thm:ulc} follows by Lemma~\ref{lem:closure}(a). The formal
-counterparts of Theorems~\ref{thm:criterion}(b) and~\ref{thm:monotone} are
-stated in the cross-multiplied form $a(B_u=l)\cdot a[f\,\one\{B_u=k\}]\le
-a(B_u=k)\cdot a[f\,\one\{B_u=l\}]$, which does not require the conditional
-expectations to be defined. In the formal counterpart of the last assertion of
-Proposition~\ref{prop:necessary}, the witnesses are those of the proof above
-with every nonzero $p_{ej}$ replaced by~$1$, which multiplies all weights by a
-common factor.
+Fourth, three statements are formalized in an equivalent form. The formal
+counterpart of Theorem~\ref{thm:ulc} concerns the marginal of $B_u$ with the
+factor $w_u$ removed, from which Theorem~\ref{thm:ulc} follows by
+Lemma~\ref{lem:closure}(a). Theorems~\ref{thm:criterion}(b)
+and~\ref{thm:monotone} are stated in the cross-multiplied form
+$a(B_u=l)\cdot a[f\,\one\{B_u=k\}]\le a(B_u=k)\cdot a[f\,\one\{B_u=l\}]$. For
+the last assertion of Proposition~\ref{prop:necessary}, the witnesses are those
+of the proof above with every nonzero $p_{ej}$ replaced by~$1$.
 
 \begin{thebibliography}{BBL09}
 
