@@ -385,21 +385,22 @@ theorem loewner_two_lower_cutoffs_sos
   rw [hdetW, hWcoeff] at hjac
   linarith
 
-/-- **Simultaneous TWO Non-Pólya–Schur Lower Cutoffs for ALL Strongly Rayleigh Measures
-(Zero Determinantal / Matroidal Assumptions!)**:
-For EVERY `n : ℕ`, EVERY Strongly Rayleigh measure `μ` on `{0, 1}^n`, EVERY pair of disjoint
+/-- Predicate asserting that `μ` gives zero weight to every configuration missing both `R1` and `R2`. -/
+def MissesAtMostOnePair {n : ℕ} (μ : (Fin n → Bool) → ℝ) (R1 R2 : Finset (Fin n)) : Prop :=
+  ∀ ω : Fin n → Bool, (∀ r ∈ R1, ω r = false) → (∀ r ∈ R2, ω r = false) → μ ω = 0
+
+/-- **Simultaneous Two Lower Cutoffs under `MissesAtMostOnePair` (All Strongly Rayleigh Measures)**:
+For EVERY `n : ℕ`, EVERY Strongly Rayleigh measure `μ` on `{0, 1}^n`, EVERY pair of
 subsets `R₁, R₂ : Finset (Fin n)` with `e, f ∉ R₁ ∪ R₂` (`e ≠ f`), if:
-- `μ` vanishes whenever `T ∩ R₁ = ∅ ∧ T ∩ R₂ = ∅` (automatically satisfied by every
-  homogeneous Strongly Rayleigh measure of rank `d ≥ 3` when `R₁ ⊔ R₂ = [n] \ {e, f}`!),
+- `MissesAtMostOnePair μ R1 R2` (`μ` vanishes whenever `T ∩ R₁ = ∅ ∧ T ∩ R₂ = ∅`),
 - `0 < ∑_{ω(e)=0, ω(f)=0, T ∩ R₁ = ∅} μ(ω)` and `0 < ∑_{ω(e)=0, ω(f)=0, T ∩ R₂ = ∅} μ(ω)`,
 then conditioning on **BOTH** `|T ∩ R₁| ≥ 1` **AND** `|T ∩ R₂| ≥ 1` simultaneously preserves
 exact pairwise negative correlation: `Z₀₀ · Z₁₁ ≤ Z₁₀ · Z₀₁`! -/
-theorem stronglyRayleigh_measure_two_lower_cutoffs_neg_corr {n : ℕ}
+theorem stronglyRayleigh_missesAtMostOne_two_lower_cutoffs_neg_corr {n : ℕ}
     {μ : (Fin n → Bool) → ℝ} (hSR : IsStronglyRayleigh n μ)
     (R1 R2 : Finset (Fin n)) (e f : Fin n)
     (he1 : e ∉ R1) (hf1 : f ∉ R1) (he2 : e ∉ R2) (hf2 : f ∉ R2) (hef : e ≠ f)
-    (h00_vanish : ∀ ω : Fin n → Bool,
-      (∀ r ∈ R1, ω r = false) → (∀ r ∈ R2, ω r = false) → μ ω = 0)
+    (h00_vanish : MissesAtMostOnePair μ R1 R2)
     (hpos10 : 0 < ∑ ω : Fin n → Bool,
       if ω e = false ∧ ω f = false ∧ (∀ r ∈ R2, ω r = false) then μ ω else 0)
     (hpos01 : 0 < ∑ ω : Fin n → Bool,
@@ -602,7 +603,7 @@ theorem stronglyRayleigh_measure_two_lower_cutoffs_neg_corr {n : ℕ}
 /-- **Rank `d ≥ 3` Homogeneous Strongly Rayleigh Simultaneous Two Lower Cutoffs**:
 If `μ` is Strongly Rayleigh and supported on subsets of size `≥ 3`, and `{e, f} ∪ R₁ ∪ R₂ = univ`,
 then conditioning on `|T ∩ R₁| ≥ 1 ∧ |T ∩ R₂| ≥ 1` preserves exact pairwise negative correlation! -/
-theorem stronglyRayleigh_homog_two_lower_cutoffs_neg_corr {n : ℕ}
+theorem stronglyRayleigh_homog_missesAtMostOne_two_lower_cutoffs_neg_corr {n : ℕ}
     {μ : (Fin n → Bool) → ℝ} (hSR : IsStronglyRayleigh n μ)
     (hdeg : ∀ ω : Fin n → Bool, (Finset.univ.filter (fun i => ω i = true)).card < 3 → μ ω = 0)
     (R1 R2 : Finset (Fin n)) (e f : Fin n)
@@ -616,7 +617,7 @@ theorem stronglyRayleigh_homog_two_lower_cutoffs_neg_corr {n : ℕ}
       if ω e = be ∧ ω f = bf ∧ (∃ r ∈ R1, ω r = true) ∧ (∃ r ∈ R2, ω r = true)
       then μ ω else 0
     Z false false * Z true true ≤ Z true false * Z false true := by
-  refine stronglyRayleigh_measure_two_lower_cutoffs_neg_corr hSR R1 R2 e f
+  refine stronglyRayleigh_missesAtMostOne_two_lower_cutoffs_neg_corr hSR R1 R2 e f
     he1 hf1 he2 hf2 hef ?_ hpos10 hpos01
   intro ω hR1 hR2
   apply hdeg
@@ -672,7 +673,7 @@ theorem stronglyRayleigh_measure_two_upper_cutoffs_neg_corr {n : ℕ}
     rw [← Equiv.sum_comp eFlip]
     refine Finset.sum_congr rfl fun ω _ => ?_
     simp only [eFlip, μbar, Equiv.coe_fn_mk, Bool.not_not, Bool.not_eq_false']
-  have hbar := stronglyRayleigh_measure_two_lower_cutoffs_neg_corr hSR_bar R1 R2 e f
+  have hbar := stronglyRayleigh_missesAtMostOne_two_lower_cutoffs_neg_corr hSR_bar R1 R2 e f
     he1 hf1 he2 hf2 hef h00_bar (by rw [hpos_flip]; exact hpos10) (by rw [hpos_flip]; exact hpos01)
   dsimp only at hbar
   have hZ_rel : ∀ be bf,
