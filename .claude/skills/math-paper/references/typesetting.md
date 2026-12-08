@@ -97,7 +97,15 @@ differ from the same letters in the text.
   italic head.
 - Optional names: `\begin{theorem}[Two-urn inequality]`.
 - `\step{Reduction to two urns.}` starts a labelled step inside a proof; the counter
-  resets in each proof.
+  resets in each proof, and a proof nested inside a step keeps its own count.
+- `\begin{claim} ... \end{claim}` followed by `\begin{proof}[Proof of the claim]` for
+  an intermediate statement that is used only inside the proof.
+- `\defn{admissible}` marks a term at the place where it is defined, in italic and in
+  the link colour. Use it once per term, at the definition and nowhere else; ordinary
+  emphasis stays `\emph`.
+- A proof that is not directly below its statement gets its own subsection headed
+  "Proof of Theorem 1.4" and opens with `\begin{proof}[Proof of Theorem~\ref{...}]`.
+  Do not end a proof with `\qed` typed by hand.
 - A proof that ends in a display puts `\qedhere` at the end of the display, so the
   square is not stranded on a line of its own.
 - `\begin{proof}[Proof of \cref{thm:main}]` when the proof is not directly below its
@@ -142,6 +150,9 @@ differ from the same letters in the text.
 - A commutative diagram or a diagram of implications is a figure too; `tikz-cd` or
   `positioning` nodes with labelled arrows read better than a displayed chain of
   `\Rightarrow`.
+- The preamble has styles for the recurring kinds: `urn` and `ball` for the model,
+  `\cellrow` for rows of 0/1 cells, `fact`, `quoted` and `gives` for a diagram of which
+  result gives which. `figures.md` shows each in use.
 
 ## 9. Overfull lines and page breaks
 
@@ -153,7 +164,10 @@ preference:
 2. Break a display with `align` or `multline`.
 3. For a long identifier in typewriter type, use `\path{...}` or `\nolinkurl{...}`
    (they allow breaks at dots and underscores), or move it to a table.
-4. Add a discretionary hyphen `\-` in a word TeX cannot hyphenate.
+4. A citation with a location, `\cite[Proposition~2.2]{BH20}`, cannot break. If it
+   sticks out at the end of a sentence, start the sentence with it: "By
+   `\cite[Proposition~2.2]{BH20}`, every ...".
+5. Add a discretionary hyphen `\-` in a word TeX cannot hyphenate.
 
 Not acceptable: `\sloppy`, `\resizebox` on mathematics, `\small` for one formula,
 negative `\hspace`. They remove the warning and leave the defect.

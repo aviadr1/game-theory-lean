@@ -50,6 +50,17 @@
   {.8\baselineskip plus .2\baselineskip}{-.6em}{\normalfont\itshape}}
 \makeatother
 
+% --- Colours and references ----------------------------------------------------------
+% cleveref must be loaded before the theorems are declared: only then does \cref know
+% that a lemma which shares the theorem counter is a lemma.
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{1F3A5F}       % links, defined terms, the ordinary object in figures
+\definecolor{accent}{HTML}{B5472F}    % the one highlighted object in a figure
+\definecolor{quiet}{HTML}{8A8F98}     % secondary strokes in figures
+\usepackage[colorlinks=true, linkcolor=ink, citecolor=ink, urlcolor=ink]{hyperref}
+\usepackage[capitalise, noabbrev, nameinlink]{cleveref}
+\crefname{equation}{}{}             % equations are cited as (2.3), with no word
+
 % --- Theorems: one counter per section; statements italic, definitions upright -----
 \newtheoremstyle{statement}{10pt plus 3pt minus 2pt}{10pt plus 3pt minus 2pt}
   {\itshape}{}{\bfseries}{.}{.5em}{}
@@ -69,23 +80,27 @@
 \newtheorem{example}[theorem]{Example}
 \theoremstyle{aside}
 \newtheorem{remark}[theorem]{Remark}
+\newtheorem*{claim}{Claim}        % inside a proof; prove it with \begin{proof}[Proof of the claim]
 \numberwithin{equation}{section}
 
 % A step of a long proof: \step{Reduction to two urns.} starts a labelled paragraph.
+% The counter restarts in each proof, and a proof nested in a step (of a claim, say)
+% does not disturb the numbering of the proof around it.
 \newcounter{proofstep}
-\AtBeginEnvironment{proof}{\setcounter{proofstep}{0}}
+\AtBeginEnvironment{proof}{\edef\outerproofstep{\the\value{proofstep}}\setcounter{proofstep}{0}}
+\AtEndEnvironment{proof}{\setcounter{proofstep}{\outerproofstep}}
 \newcommand{\step}[1]{\par\medskip\refstepcounter{proofstep}%
   \noindent\textbf{Step \theproofstep.}\ \textit{#1}\ }
+
+% A term at the place where it is defined: \defn{admissible}. Italic and in the link
+% colour, so that a reader looking for the definition finds it by scanning the page.
+\newcommand{\defn}[1]{\textcolor{ink}{\emph{#1}}}
 
 % --- Lists, tables, figures --------------------------------------------------------
 \usepackage{enumitem}
 \setlist{leftmargin=*, itemsep=2pt, topsep=5pt}
 \setlist[enumerate,1]{label=\textup{(\roman*)}}
 \usepackage{booktabs}
-\usepackage{xcolor}
-\definecolor{ink}{HTML}{1F3A5F}       % links and the accent in figures
-\definecolor{accent}{HTML}{B5472F}    % the one highlighted object in a figure
-\definecolor{quiet}{HTML}{8A8F98}     % secondary strokes in figures
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, positioning, calc}
 \tikzset{
@@ -93,10 +108,17 @@
   every node/.style={font=\small},
   ball/.style={circle, fill=ink, inner sep=0pt, minimum size=5pt},
   urn/.style={draw=black, rounded corners=1.5pt, minimum width=22pt, minimum height=30pt},
+  % A diagram of which result gives which: a box for a result of the paper, a dashed
+  % box for a result quoted from the literature, an arrow for "is used to prove".
+  % Break the lines of a box by hand with \\, so that no word is hyphenated.
+  fact/.style={draw=black, rounded corners=2pt, align=center, inner sep=4pt,
+    text width=3.3cm, font=\footnotesize},
+  quoted/.style={fact, draw=quiet, densely dashed},
+  gives/.style={->, shorten >=1.5pt, shorten <=1.5pt},
 }
+% A row of 0/1 cells, for encodings by indicators:
+%   \cellrow{y}{number of cells}{comma list of the filled cells}
+\newcommand{\cellrow}[3]{%
+  \foreach \t in {1,...,#2} { \draw[quiet] (0.42*\t, #1) rectangle ++(0.34, 0.34); }
+  \foreach \t in {#3} { \fill[ink] (0.42*\t, #1) rectangle ++(0.34, 0.34); }}
 \usepackage[font=small, labelfont=bf, labelsep=period, margin=1.5em]{caption}
-
-% --- References --------------------------------------------------------------------
-\usepackage[colorlinks=true, linkcolor=ink, citecolor=ink, urlcolor=ink]{hyperref}
-\usepackage[capitalise, noabbrev, nameinlink]{cleveref}
-\crefname{equation}{}{}             % equations are cited as (2.3), with no word
