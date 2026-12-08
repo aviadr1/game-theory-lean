@@ -1,18 +1,6 @@
 \documentclass[11pt,reqno]{amsart}
 \input{preamble}
 
-% Styles for the figures of this paper.
-\tikzset{
-  fact/.style={draw=black, rounded corners=2pt, align=center, inner sep=4pt,
-    text width=3.3cm, font=\footnotesize},
-  quoted/.style={fact, draw=quiet, densely dashed},
-  gives/.style={->, shorten >=1.5pt, shorten <=1.5pt},
-}
-% A row of cells: \cellrow{y}{number of cells}{list of filled cells}
-\newcommand{\cellrow}[3]{%
-  \foreach \t in {1,...,#2} { \draw[quiet] (0.42*\t, #1) rectangle ++(0.34, 0.34); }
-  \foreach \t in {#3} { \fill[ink] (0.42*\t, #1) rectangle ++(0.34, 0.34); }}
-
 \newcommand{\N}{\mathbb{Z}_{\ge 0}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\R}{\mathbb{R}}
@@ -42,7 +30,7 @@
 \proposaltrue
 \ifdefined\finalversion\proposalfalse\fi
 \ifproposal
-  \date{Draft of December 7, 2026}
+  \date{Draft of December 8, 2026}
   \thanks{This draft was prepared by the second author and is proposed as a
   joint paper. It has not yet been reviewed or approved by the first author.}
 \else
@@ -71,7 +59,7 @@ from that inequality without assuming identical distributions, by a version of
 the Feder--Mihail argument for blocks of threshold indicators. We also
 give a second proof, in which each urn is represented by exchangeable slots; it
 relies on ultra-log-concavity of the occupancy marginals, which we derive from the
-theory of Lorentzian polynomials. The main results have been formalized in Lean~4.
+theory of Lorentzian polynomials. All results have been formalized in Lean~4.
 \end{abstract}
 
 \maketitle
@@ -80,10 +68,10 @@ theory of Lorentzian polynomials. The main results have been formalized in Lean~
 
 \subsection{Competing urns}
 Throughout, $m\ge 0$ and $n\ge 1$ are integers, $[m]=\{1,\dots,m\}$ is a set of
-\emph{balls} and $[n]$ a set of \emph{urns}. Let $\sigma\colon[m]\to[n]$ be a
+\defn{balls} and $[n]$ a set of \defn{urns}. Let $\sigma\colon[m]\to[n]$ be a
 random map whose values $\sigma(1),\dots,\sigma(m)$ are independent, with
 $\PP(\sigma(e)=j)=p_{ej}$. The balls need not be identically distributed, and
-some of the $p_{ej}$ may vanish. The \emph{occupancy} of urn $j$ is
+some of the $p_{ej}$ may vanish. The \defn{occupancy} of urn $j$ is
 \[
   B_j=B_j(\sigma)=\#\{e\in[m]:\sigma(e)=j\};
 \]
@@ -94,17 +82,17 @@ concerns us is the following.
 
 \begin{definition}\label{def:NA}
 Let $Z=(Z_1,\dots,Z_n)$ be a random vector with values in a finite subset of
-$\Z^n$. For $I\subseteq[n]$, a function $f\colon\Z^n\to\R$ \emph{depends only on
+$\Z^n$. For $I\subseteq[n]$, a function $f\colon\Z^n\to\R$ \defn{depends only on
 $I$} if $f(x)=f(y)$ whenever $x_j=y_j$ for all $j\in I$; it is
-\emph{nondecreasing} if $f(x)\le f(y)$ whenever $x_j\le y_j$ for all $j\in[n]$.
+\defn{nondecreasing} if $f(x)\le f(y)$ whenever $x_j\le y_j$ for all $j\in[n]$.
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item $Z$ is \emph{negatively associated} (NA) if
+\item $Z$ is \defn{negatively associated} (NA) if
 \[
    \EE\bigl[f(Z)\,g(Z)\bigr]\;\le\;\EE\bigl[f(Z)\bigr]\,\EE\bigl[g(Z)\bigr]
 \]
 for all disjoint $I,J\subseteq[n]$ and all nondecreasing
 $f,g\colon\Z^n\to\R$ such that $f$ depends only on $I$ and $g$ depends only on $J$.
-\item $Z$ is \emph{conditionally negatively associated} (CNA) if, for every
+\item $Z$ is \defn{conditionally negatively associated} (CNA) if, for every
 $C\subseteq[n]$ and every $v\in\Z^C$ with $\PP(Z_j=v_j \text{ for all } j\in C)>0$,
 the vector $Z$ is NA under the conditional law given $\{Z_j=v_j \text{ for all } j\in C\}$.
 \end{enumerate}
@@ -159,9 +147,9 @@ occupancy $B_j$. The second urn has a single threshold. Here $x=(1,0,2)$.}
 \label{fig:model}
 \end{figure}
 
-The law of $(x_1,\dots,x_n)$ is a \emph{generalized interval urn measure}; when
+The law of $(x_1,\dots,x_n)$ is a \defn{generalized interval urn measure}; when
 $k_j=2$ for all $j$, so that $x_j=\one\{B_j\ge c_1(j)\}$, it is a
-\emph{generalized threshold urn measure}. The adjective ``generalized'' refers to
+\defn{generalized threshold urn measure}. The adjective ``generalized'' refers to
 the fact that the balls need not be identically distributed; here $k_j\ge1$ is
 arbitrary. Kahn and Neiman proved that threshold and interval urn measures are
 CNA when the balls are identically distributed~\cite[Theorems~1 and~2]{KN12},
@@ -225,7 +213,7 @@ interval-conditioned urn models. No sequence outside this class can be added
 to it when there are at least three urns (Proposition~\ref{prop:necessary}).
 
 \begin{definition}\label{def:admissible-intro}
-A sequence $w\colon\N\to[0,\infty)$ is \emph{admissible} if it is log-concave,
+A sequence $w\colon\N\to[0,\infty)$ is \defn{admissible} if it is log-concave,
 \[
   w(k)^2\ge w(k-1)\,w(k+1)\qquad(k\ge1),
 \]
@@ -362,7 +350,7 @@ allowed$)$ and let $u\in[n]$. Then the sequence
 is admissible.
 \end{theorem}
 
-When the $w_j$ are indicators of intervals, this is contained in~\cite[(15)]{KN12}, which is proved there by a different method. For the last statement, replace each urn by $m$ labelled \emph{slots}: given
+When the $w_j$ are indicators of intervals, this is contained in~\cite[(15)]{KN12}, which is proved there by a different method. For the last statement, replace each urn by $m$ labelled \defn{slots}: given
 $\sigma$, choose independently for each urn $j$ a uniformly random set of $B_j$ of
 its slots, and let $Y_{j,t}\in\{0,1\}$ indicate that slot $t$ of urn $j$ was
 chosen. Thus $B_j=\sum_{t}Y_{j,t}$.
@@ -379,7 +367,7 @@ Theorem~\ref{thm:slots} gives a second proof of Theorem~\ref{thm:tilted}(a).
 The standard route to negative association is the Feder--Mihail
 argument~\cite{FM92} (see~\cite[Theorem~4.8]{BBL09}): if a class of measures on
 $\{0,1\}^E$ is closed under conditioning on coordinates, each of its members is
-\emph{homogeneous} (the number of ones is constant), and each of its members has
+\defn{homogeneous} (the number of ones is constant), and each of its members has
 pairwise negatively correlated coordinates, then all its members are NA. Two
 obstacles prevent a direct application to interval reports. First, the reports are
 not $\{0,1\}$-valued, and even for thresholds the number of urns above their
@@ -524,7 +512,7 @@ It is convenient to work with unnormalized measures, so that conditioning on an
 event of probability zero causes no difficulty: it produces the zero measure, for
 which both sides of all our inequalities vanish.
 
-Let $\Omega$ be a finite set. A \emph{weight} on $\Omega$ is a function
+Let $\Omega$ be a finite set. A \defn{weight} on $\Omega$ is a function
 $a\colon\Omega\to[0,\infty)$. For a weight $a$, a function $f\colon\Omega\to\R$
 and a subset $A\subseteq\Omega$ we write
 \begin{gather*}
@@ -558,9 +546,9 @@ $|b|\cdot a[f]=\sum_{k,l}|b_l|\,a_k[f]\le\sum_{k,l}|a_k|\,b_l[f]=|a|\cdot b[f]$.
 
 \begin{definition}\label{def:NAweights}
 Let $a$ be a weight on $\Omega$ and $Z=(Z_1,\dots,Z_n)\colon\Omega\to\Z^n$. We say
-that \emph{$Z$ is NA under $a$} if $C_a(f\circ Z,\,g\circ Z)\le0$ for all disjoint
+that \defn{$Z$ is NA under $a$} if $C_a(f\circ Z,\,g\circ Z)\le0$ for all disjoint
 $I,J\subseteq[n]$ and all nondecreasing $f,g\colon\Z^n\to\R$ depending only on $I$
-and $J$ respectively. We say that \emph{$Z$ is CNA under $a$} if for all
+and $J$ respectively. We say that \defn{$Z$ is CNA under $a$} if for all
 $C\subseteq[n]$ and $v\in\Z^C$, $Z$ is NA under $a|_{\{Z_j=v_j\,\forall j\in C\}}$.
 \end{definition}
 
@@ -655,7 +643,7 @@ $\Omega=[n]^{[m]}$. For $\sigma\in\Omega$ put
   \pi(\sigma)=\prod_{e\in[m]}p_{e,\sigma(e)},\qquad
   B(\sigma)=\bigl(B_1(\sigma),\dots,B_n(\sigma)\bigr),
 \]
-so that $0\le B_j\le m$ and $\sum_jB_j=m$. A \emph{tilt} is a tuple
+so that $0\le B_j\le m$ and $\sum_jB_j=m$. A \defn{tilt} is a tuple
 $w=(w_1,\dots,w_n)$ of admissible sequences, and $\mu_w$ is the weight on
 $\Omega$ defined by \eqref{eq:muw}, that is, $\mu_w(\sigma)=\pi(\sigma)\prod_j
 w_j(B_j(\sigma))$. Only the values of $w_j$ on $\{0,\dots,m\}$ matter. If $w$ and
@@ -720,11 +708,11 @@ In this section we prove Theorem~\ref{thm:rr2} and record two consequences.
 
 \subsection{Orientations}
 Let $G$ be a finite multigraph on a vertex set $V$, with labelled edges, parallel
-edges allowed and no loops. An \emph{orientation} of $G$ designates one endpoint
-of each edge as its \emph{tail} and the other as its \emph{head}; thus $G$ has
+edges allowed and no loops. An \defn{orientation} of $G$ designates one endpoint
+of each edge as its \defn{tail} and the other as its \defn{head}; thus $G$ has
 $2^{|E(G)|}$ orientations. For an orientation and a vertex $z$, the
-\emph{out-degree} $d^+(z)$ is the number of edges with tail $z$ and the
-\emph{in-degree} $d^-(z)$ is the number of edges with head $z$, so that
+\defn{out-degree} $d^+(z)$ is the number of edges with tail $z$ and the
+\defn{in-degree} $d^-(z)$ is the number of edges with head $z$, so that
 $d^+(z)+d^-(z)$ is the degree $d_G(z)$ of $z$. For $a,b\in\N^V$ let
 \[
   N_G(a,b)=\#\bigl\{\text{orientations of } G:\ d^+(z)\ge a_z \text{ and } d^-(z)\ge b_z
@@ -789,7 +777,7 @@ Then
 and we must show that the sum for $(i,j;k,l)$ is at most the sum for $(i,l;k,j)$.
 
 \step{Grouping by patterns.}
-The \emph{pattern} of a pair $(\sigma,\tau)\in\Omega^2$ is the sequence
+The \defn{pattern} of a pair $(\sigma,\tau)\in\Omega^2$ is the sequence
 $\varepsilon=(\varepsilon_e)_{e\in[m]}$, where $\varepsilon_e$ is the multiset
 $\{\sigma(e),\tau(e)\}$. For a pattern $\varepsilon$ let $\Phi(\varepsilon)$ be
 the set of pairs with pattern $\varepsilon$. The sets $\Phi(\varepsilon)$
@@ -990,8 +978,8 @@ which is nonpositive by Theorem~\ref{thm:rr2}.
 
 This section is independent of the urn model. Let $\Omega$ be a finite set, let
 $\iota$ be a finite index set, and let $X_i\colon\Omega\to\{0,1\}$, $i\in\iota$,
-be given functions, which we call \emph{bits}. For a weight $a$ on $\Omega$,
-$i\in\iota$ and $t\in\{0,1\}$, the \emph{pinned} weight is
+be given functions, which we call \defn{bits}. For a weight $a$ on $\Omega$,
+$i\in\iota$ and $t\in\{0,1\}$, the \defn{pinned} weight is
 \[
   a^{i,t}=a\big|_{\{X_i=t\}},\qquad\text{so that}\qquad a=a^{i,0}+a^{i,1}.
 \]
@@ -1000,11 +988,11 @@ Pins commute: $(a^{i,t})^{j,s}=(a^{j,s})^{i,t}$.
 \begin{definition}\label{def:hom-mono}
 Let $S\subseteq\iota$ and let $a,b$ be weights on $\Omega$.
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item $a$ is \emph{homogeneous on $S$} if $\sum_{i\in S}X_i$ is constant on
+\item $a$ is \defn{homogeneous on $S$} if $\sum_{i\in S}X_i$ is constant on
 $\supp a$.
-\item A function $f\colon\Omega\to\R$ is \emph{$S$-monotone from $a$ to $b$} if
+\item A function $f\colon\Omega\to\R$ is \defn{$S$-monotone from $a$ to $b$} if
 $f(\omega)\le f(\omega')$ for all $\omega\in\supp a$ and $\omega'\in\supp b$ such
-that $X_i(\omega)\le X_i(\omega')$ for all $i\in S$. It is \emph{$S$-monotone on
+that $X_i(\omega)\le X_i(\omega')$ for all $i\in S$. It is \defn{$S$-monotone on
 $a$} if it is $S$-monotone from $a$ to $a$.
 \end{enumerate}
 \end{definition}
@@ -1023,7 +1011,7 @@ $b^{i,t}$. Indeed, if $\omega\in\supp a^{i,t}$ and $\omega'\in\supp b^{i,t}$,
 then $X_i(\omega)=t=X_i(\omega')$.
 \end{enumerate}
 
-For a weight $a$, a bit $i$ and a function $f$, define the \emph{influence}
+For a weight $a$, a bit $i$ and a function $f$, define the \defn{influence}
 \begin{equation}\label{eq:influence}
   D^a_i(f)=|a^{i,0}|\cdot a^{i,1}[f]-|a^{i,1}|\cdot a^{i,0}[f]
           =|a|\cdot a^{i,1}[f]-|a^{i,1}|\cdot a[f],
@@ -1474,7 +1462,7 @@ is log-concave with no internal zeros~\cite[Example~2.26]{BH20}.
 polynomials in $z_1,\dots,z_n$ of degree at most $\kappa_j$ in $z_j$, and let
 $T\colon\R_\kappa[z]\to\R_\kappa[z]$ be a linear operator which maps every
 monomial to a multiple of itself; in the terminology of~\cite{BH20}, $T$ is
-homogeneous of degree~$0$. If the \emph{symbol}
+homogeneous of degree~$0$. If the \defn{symbol}
 \[
   \operatorname{sym}_T(z,y)=\sum_{0\le\alpha\le\kappa}\binom{\kappa}{\alpha}\,
   T(z^\alpha)\,y^{\kappa-\alpha},\qquad
@@ -1518,7 +1506,7 @@ extended by zero.
 The polynomial $T(f)$ of the preceding proof is the generating polynomial of the
 occupancy vector under $\mu_w$. The generating polynomial of the weight
 introduced next is its
-\emph{polarization} in the sense of~\cite[Section~3.1]{BH20}: each variable
+\defn{polarization} in the sense of~\cite[Section~3.1]{BH20}: each variable
 $z_j$ is replaced by $m$ variables, one for each slot of urn~$j$, in the
 symmetric way.
 
@@ -1540,7 +1528,7 @@ indicators $(Y_{j,t})$ described before Theorem~\ref{thm:slots}. As
 $\mu_w(B=k)=0$ unless $\sum_jk_j=m$, the weight $\nu_w$ is homogeneous on
 $[n]\times[m]$.
 
-A \emph{pinning} is a pair $(A,\eta)$ with $A\subseteq[n]\times[m]$ and
+A \defn{pinning} is a pair $(A,\eta)$ with $A\subseteq[n]\times[m]$ and
 $\eta\in\{0,1\}^A$. We write
 \[
   \nu_w^\eta=\nu_w\big|_{\{y\,:\,y_i=\eta_i \text{ for all } i\in A\}},
@@ -1825,7 +1813,7 @@ Theorem~\ref{thm:tilted} also applies to a classical model in which no urns are
 visible at first sight. Let $\rho\in\N^R$ and $h\in\N^n$ have the same sum, let
 $c=(c_{sj})$ be a nonnegative $R\times n$ matrix, and let $\cT$ be the set of
 $R\times n$ matrices $N=(N_{sj})$ with entries in $\N$, row sums $\rho$ and
-column sums $h$. The \emph{weighted Fisher--Yates weight} on $\cT$ is
+column sums $h$. The \defn{weighted Fisher--Yates weight} on $\cT$ is
 \[
   \lambda_c(N)=\prod_{s,j}\frac{c_{sj}^{N_{sj}}}{N_{sj}!},
 \]
