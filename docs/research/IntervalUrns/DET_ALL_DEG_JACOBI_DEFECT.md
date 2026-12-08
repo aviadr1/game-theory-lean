@@ -2,13 +2,18 @@
 
 Companion note to [`DetAllDegJacobiDefect.lean`](DetAllDegJacobiDefect.lean).
 
-## 1. Motivation: Unifying Degree 3 and All Degrees Without Spectral Diagonalization
+## 1. Motivation & Prior Art
 
 In [`DetDeg3IntervalCNA.lean`](DetDeg3IntervalCNA.lean), we proved two separate lower-cutoff Sum-of-Squares results for PSD determinantal polynomials $\det(\sum_{j=1}^n z_j A_j)$ ($A_j = X_j^\top X_j \succeq 0$):
 1. At degree $d = 3$ (arbitrary $3 \times 3$ PSD matrices, basis-free), via the $3 \times 3$ adjugate identity $\mathrm{adj}((1 + \mathrm{tr}\,D)I_3 - D) = (1 + \mathrm{tr}\,D + e_2(D))I_3 + D + D^2$;
 2. At all degrees $d \ge 2$ (diagonal $D = \mathrm{diag}(d_1, \dots, d_d)$), via $w_i(\alpha) w_j(\alpha) - M_\alpha(0,0)\,w_{ij}(\alpha) = (1 - \alpha)\prod_{k \ne i,j} d_k(1 + d_k) \ge 0$.
 
-Here we unify and generalize **both** into a single **basis-free, all-degree ($d \ge 1$), all-$n$ ($n \ge 3$) theorem** whose proof uses **no spectral theorem and no eigenbasis diagonalization** — only a 3-line $2 \times 2$ determinant identity, a 3-line noncommutative matrix-inversion identity, and the exact bivariate determinant expansion of $\det(M + x A_u + y A_v)$.
+**Prior art (Goldman 2020/2023):** In its single-element probabilistic form ($\alpha = 0$, rank-1 $A_e, A_f$), the conditioned negative correlation inequality proved here is due to **André Goldman**, *The CS decomposition and conditional negative correlation inequalities for determinantal processes*, [arXiv:2005.12824](https://arxiv.org/abs/2005.12824) (v1 May 2020, v3 December 2023; *J. Theor. Probab.*):
+- **Goldman Theorem 1** proves that for a basic determinantal process $\phi$ and a subset $A$, the conditional process $(\phi \mid A \not\subset \phi)$ satisfies pairwise negative correlation for $i, j \notin A$; by complementation ($\Omega \setminus \phi$ is again determinantal, and $A \not\subset \phi \iff |(\Omega \setminus \phi) \cap A| \ge 1$), this is equivalent to `dpp_lower_cutoff_neg_corr` at $\alpha = 0$.
+- **Goldman Theorem 3** proves the corresponding pairwise negative correlation for **two** disjoint conditioning sets $A_1, A_2$, while three or more sets remain an open conjecture.
+- For measures, the weighted case $0 < \alpha < 1$ reduces to $\alpha = 0$ one dimension up (by adding one coordinate carrying one free element and one element of $R$).
+
+**What this module adds:** a short, basis-free proof (replacing principal angles and the CS decomposition with a 3-line $2 \times 2$ determinant identity and a 3-line matrix-inversion identity), the closed-form gap formula $(x^\top W_\alpha y)^2 + (1-\alpha)(\det A)(\det B)\det G(B^{-1} - A^{-1}; x, y)$, the arbitrary-rank block-count $\mathrm{RR}_2$ form, and a Lean 4 kernel-verified formalization.
 
 ## 2. Main Results Proved in `DetAllDegJacobiDefect.lean`
 
@@ -49,18 +54,19 @@ $$[x^0 y^0] P_\alpha \cdot [x^1 y^1] P_\alpha \le [x^1 y^0] P_\alpha \cdot [x^0 
 
 All results below are formalized in [`DetAllDegApplications.lean`](DetAllDegApplications.lean) (86 kernel-replayed declarations across both modules, zero `sorry`, zero custom axioms).
 
-### 3.1. Recovery of Burton–Pemantle (1993) Transfer-Current Theorem (`burton_pemantle_transfer_current`)
+### 3.1. $2 \times 2$ Inverse-Gram Determinant Identity (`gram2_inv_det_eq_sq` / `burton_pemantle_transfer_current`)
 
-Setting $\alpha = 1$ ($c = 0$) kills the Loewner-defect term and recovers the classical transfer-current identity for symmetric PD $B \succ 0$:
+Setting $\alpha = 1$ ($c = 0$) kills the Loewner-defect term and yields the $2 \times 2$ Gram determinant expansion for symmetric PD $B \succ 0$:
 $$(x^\top B^{-1} x)(y^\top B^{-1} y) - \det G(B^{-1}; x, y) = (x^\top B^{-1} y)^2 \ge 0.$$
+(Combined with the Burton–Pemantle (1993) transfer-current theorem — which identifies the spanning-tree measure as determinantal with kernel $B^{-1}$ — this is the algebraic step behind unconditioned negative correlation.)
 
 ### 3.2. Non-Pólya–Schur Subset-Conditioned Negative Correlation for Linear Matroids, Spanning Trees & DPPs (`dpp_lower_cutoff_neg_corr`)
 
 Let $v_1, \dots, v_m \in \mathbb{R}^d$ be any representation of a linear matroid $\mathcal{M}$ (in particular, weighted edge-incidence vectors $\sqrt{w_e}\,b_e$ of any connected graph $G$ on $d + 1$ vertices via Kirchhoff's Matrix-Tree Theorem, or feature vectors of any $L$-ensemble determinantal point process). Fix any two elements $e, f$, any conditioning subset $R$ (e.g., an arbitrary cutset or edge-block), and any $\alpha \le 1$.
 
-At $\alpha = 0$, the conditioned measure weights random bases / spanning trees $T$ on the **non-Pólya–Schur event $|T \cap R| \ge 1$**. Because $A_e = v_e v_e^\top$ and $A_f = v_f v_f^\top$ have rank $1$, the four coefficients $p_{00}, p_{10}, p_{01}, p_{11}$ of $P_\alpha(x, y)$ are the **complete** $2 \times 2$ unnormalized joint law of $(\mathbf{1}_{e \in T}, \mathbf{1}_{f \in T})$, and `dpp_lower_cutoff_neg_corr` proves both $\mathrm{RR}_2$ ($p_{00} p_{11} \le p_{10} p_{01}$) and **exact pairwise negative correlation**:
+At $\alpha = 0$, the conditioned measure weights random bases / spanning trees $T$ on the **non-Pólya–Schur event $|T \cap R| \ge 1$** (which by complementation is Goldman's Theorem 1, [arXiv:2005.12824](https://arxiv.org/abs/2005.12824); for measures, $0 < \alpha < 1$ reduces to $\alpha = 0$ one dimension up). Because $A_e = v_e v_e^\top$ and $A_f = v_f v_f^\top$ have rank $1$, the four coefficients $p_{00}, p_{10}, p_{01}, p_{11}$ of $P_\alpha(x, y)$ are the **complete** $2 \times 2$ unnormalized joint law of $(\mathbf{1}_{e \in T}, \mathbf{1}_{f \in T})$, and `dpp_lower_cutoff_neg_corr` gives a new basis-free proof of both $\mathrm{RR}_2$ ($p_{00} p_{11} \le p_{10} p_{01}$) and **exact pairwise negative correlation**:
 $$\mathbb{P}\bigl(e \in T,\; f \in T \;\big|\; |T \cap R| \ge 1\bigr) \le \mathbb{P}\bigl(e \in T \;\big|\; |T \cap R| \ge 1\bigr)\,\mathbb{P}\bigl(f \in T \;\big|\; |T \cap R| \ge 1\bigr),$$
-with an explicit transfer-current + Loewner-defect gap formula generalizing Burton–Pemantle (1993) to the non-real-stable conditioned measure.
+with an explicit closed-form gap $(x^\top W_\alpha y)^2 + (1-\alpha)(\det A)(\det B)\det G(B^{-1} - A^{-1}; x, y)$.
 
 ### 3.3. Sharp Phase Transition at $\alpha = 1$ in Every Dimension $d \ge 2$ (`det_all_deg_phase_transition_exact`, `det_all_deg_phase_transition_counterexample`)
 
@@ -81,7 +87,7 @@ $$\Lambda^2_{i_1, i_2; j_1, j_2}\bigl(\mathrm{adj}(A) - c\,\mathrm{adj}(B)\bigr)
 
 ## 4. Connections to Open Problems
 
-1. **Swee Hong Chan's Question 7.1 ($n \ge 4$ blocks, general degree $d \ge 4$)**: `DetDeg3IntervalCNA.lean` settles full all-$n$ interval-report CNA for all $3 \times 3$ PSD determinantal polynomials; `DetAllDegJacobiDefect.lean` resolves the $(0,0),(1,1) \le (1,0),(0,1)$ non-Pólya–Schur lower-cutoff barrier for **all** $d \ge 2$ and **all** $n \ge 3$. Extending to arbitrary pairs $(i_1, j_1) < (i_2, j_2)$ (e.g., $M_\alpha(0,0) M_\alpha(2,1) \le M_\alpha(2,0) M_\alpha(0,1)$ at $d \ge 4$, which shows 0/30 random violations) via a higher-rank block Fischer–Jacobi defect identity is a natural next target.
-2. **Simultaneous Multiple Non-Pólya–Schur Cutoffs**: Conditioning a spanning tree or linear matroid basis on $|T \cap R_1| \ge 1 \land |T \cap R_2| \ge 1$ simultaneously (at $d \ge 4$) leads to a 4-term inclusion-exclusion determinant $\det(B + E_1 + E_2) - \det(B + E_1) - \det(B + E_2) + \det(B)$; whether an iterated Jacobi-defect SOS identity controls this 4-term difference remains open.
-3. **Beyond Linear Matroids / Determinantal Polynomials**: Does $|B \cap R| \ge 1$-conditioned pairwise negative correlation hold for **non-representable** Strongly Rayleigh / half-plane-property matroids (Brändén 2007), or for general non-determinantal homogeneous real-stable polynomials of degree $d \ge 3$?
+1. **Swee Hong Chan's Question 7.1 ($n \ge 4$ blocks, general degree $d \ge 4$)**: `DetDeg3IntervalCNA.lean` settles full all-$n$ interval-report CNA for all $3 \times 3$ PSD determinantal polynomials; `DetAllDegJacobiDefect.lean` resolves the $(0,0),(1,1) \le (1,0),(0,1)$ non-Pólya–Schur lower-cutoff minor for **all** $d \ge 2$ and **all** $n \ge 3$. Higher minors $(i_1, j_1) < (i_2, j_2)$ for blocks of rank $> 1$ (e.g., $M_\alpha(0,0) M_\alpha(2,1) \le M_\alpha(2,0) M_\alpha(0,1)$ at $d \ge 4$) remain open.
+2. **Simultaneous Multiple Non-Pólya–Schur Cutoffs**: For **two** disjoint conditioning sets $R_1, R_2$ and single-element probes $e, f$, pairwise negative correlation is **already proved** by Goldman's Theorem 3 ([arXiv:2005.12824](https://arxiv.org/abs/2005.12824)). What remains open is **three or more** simultaneous conditioning sets $R_1, \dots, R_k$ ($k \ge 3$, Goldman's conjecture) as well as arbitrary-rank block-count $\mathrm{RR}_2$ with nonzero background $B$ for $k \ge 2$ sets. (Note that for $k \ge 2$ and $d \ge k + 2$, the $\binom{d}{2} \times \binom{d}{2}$ compound matrix $\mathcal{J}_k$ is no longer globally PSD on $\Lambda^2 \mathbb{R}^d$, though numerical evidence strongly supports $(x \wedge y)^\top \mathcal{J}_k (x \wedge y) \ge 0$ on decomposable 2-vectors.)
+3. **Beyond Linear Matroids / Determinantal Polynomials**: Resolved for 1-set lower-cutoff $\mathrm{RR}_2$ in [`StronglyRayleighLowerCutoff.lean`](StronglyRayleighLowerCutoff.lean), which extends `det_all_deg_lower_cutoff_rr2` and `dpp_lower_cutoff_neg_corr` from determinantal polynomials to **all homogeneous Strongly Rayleigh / real-stable polynomials** of every degree $d \ge 1$ and every $n \ge 3$ (including non-determinantal Strongly Rayleigh measures such as symmetric exclusion processes, weighted $e_d$, and non-representable HPP matroids).
 

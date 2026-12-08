@@ -6,15 +6,16 @@ import research.IntervalUrns.DetAllDegJacobiDefect
 This module derives concrete mathematical corollaries, sharp counterexamples, and applications
 to classical determinantal/combinatorial models from `DetAllDegJacobiDefect.lean`:
 
-1. **`burton_pemantle_transfer_current`**: Recovers the classical Burton–Pemantle (1993)
-   transfer-current negative correlation identity as the `α = 1` specialization of
-   `det_all_deg_basis_free_sos_id`.
-2. **`dpp_lower_cutoff_neg_corr`**: **Non-Pólya–Schur Subset-Conditioned Negative Correlation
-   for All Linear Matroids, Spanning Trees (via Kirchhoff's Matrix-Tree Theorem), and
-   Determinantal Point Processes**: conditioning a random linear-matroid basis / spanning tree `B`
-   on the non-Pólya–Schur event `|B ∩ R| ≥ 1` (or reweighting `|B ∩ R| = 0` by any `α ≤ 1`)
-   preserves pairwise negative correlation `P(e, f) ≤ P(e) P(f)` for every pair of elements `e, f ∉ R`,
-   with an exact transfer-current + Loewner-defect gap formula.
+1. **`gram2_inv_det_eq_sq`** (aliased as `burton_pemantle_transfer_current` for backward compatibility):
+   The `2 × 2` Gram determinant expansion `(xᵀ B⁻¹ x)(yᵀ B⁻¹ y) - det G(B⁻¹; x, y) = (xᵀ B⁻¹ y)²`
+   for symmetric PD `B ≻ 0` (the algebraic step that, combined with the Burton–Pemantle (1993)
+   transfer-current theorem, yields unconditioned negative correlation).
+2. **`dpp_lower_cutoff_neg_corr`**: New basis-free proof (with explicit closed-form gap) of
+   **Goldman's Theorem 1** (André Goldman, arXiv:2005.12824, 2020/2023) on non-Pólya–Schur
+   subset-conditioned pairwise negative correlation for linear matroids, spanning trees, and DPPs:
+   conditioning a random basis / spanning tree `B` on `|B ∩ R| ≥ 1` (by complementation,
+   `R ⊄ Bᶜ`; note `0 < α < 1` reduces to `α = 0` one dimension up for measures) preserves
+   pairwise negative correlation `P(e, f) ≤ P(e) P(f)` for every pair of elements `e, f ∉ R`.
 3. **`det_all_deg_phase_transition_exact`** & **`det_all_deg_phase_transition_counterexample`**:
    Sharp phase transition at `α = 1` in **every** dimension `d ≥ 2`: for `B = E = I_d` and
    orthogonal rank-1 probes `e₀, e₁`, the SOS defect is identically `(1 - α) * 2^(d - 2)`,
@@ -31,12 +32,14 @@ namespace IntervalUrns.DetAllDegApplications
 open scoped Matrix BigOperators
 open IntervalUrns.DetAllDegJacobiDefect
 
-/-! ## 1. Burton–Pemantle Transfer-Current Theorem (`α = 1` Specialization) -/
+/-! ## 1. `2 × 2` Inverse-Gram Determinant Identity (`α = 1` Specialization) -/
 
-/-- **Burton–Pemantle (1993) Transfer-Current Identity (`α = 1` specialization)**:
+/-- **`2 × 2` Inverse-Gram Determinant Identity (`α = 1` specialization)**:
 For any symmetric positive definite `B ≻ 0` and any vectors `x, y ∈ ℝ^d`,
-`(xᵀ B⁻¹ x)(yᵀ B⁻¹ y) - det G(B⁻¹; x, y) = (xᵀ B⁻¹ y)² ≥ 0`. -/
-theorem burton_pemantle_transfer_current {d : ℕ} {B : Matrix (Fin d) (Fin d) ℝ}
+`(xᵀ B⁻¹ x)(yᵀ B⁻¹ y) - det G(B⁻¹; x, y) = (xᵀ B⁻¹ y)² ≥ 0`.
+(Combined with the Burton–Pemantle (1993) transfer-current theorem identifying the spanning-tree
+measure as determinantal with kernel `B⁻¹`, this gives unconditioned negative correlation.) -/
+theorem gram2_inv_det_eq_sq {d : ℕ} {B : Matrix (Fin d) (Fin d) ℝ}
     (hB : IsSymPD B) (x y : Fin d → ℝ) :
     (x ⬝ᵥ (B⁻¹ *ᵥ x)) * (y ⬝ᵥ (B⁻¹ *ᵥ y)) - (gram2 B⁻¹ x y).det =
       (x ⬝ᵥ (B⁻¹ *ᵥ y)) ^ 2 := by
@@ -45,6 +48,13 @@ theorem burton_pemantle_transfer_current {d : ℕ} {B : Matrix (Fin d) (Fin d) �
     rw [Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose, hsym, dotProduct_comm]
   rw [gram2_det, ← hxy]
   ring
+
+/-- Backward-compatible alias for `gram2_inv_det_eq_sq`. -/
+theorem burton_pemantle_transfer_current {d : ℕ} {B : Matrix (Fin d) (Fin d) ℝ}
+    (hB : IsSymPD B) (x y : Fin d → ℝ) :
+    (x ⬝ᵥ (B⁻¹ *ᵥ x)) * (y ⬝ᵥ (B⁻¹ *ᵥ y)) - (gram2 B⁻¹ x y).det =
+      (x ⬝ᵥ (B⁻¹ *ᵥ y)) ^ 2 :=
+  gram2_inv_det_eq_sq hB x y
 
 /-! ## 2. Linear Matroids, Spanning Trees & DPPs: Non-Pólya–Schur Lower-Cutoff Negative Correlation -/
 
