@@ -49,42 +49,12 @@ This module proves four main results with zero `sorry` and zero custom axioms:
    (`negCovCounts`) across arbitrary other players.
 -/
 
-/-! ## Part 1: Symmetric Tensors, Real Stability, and Lorentzianity -/
+/-! ## Part 1: Symmetric Tensors, Real Stability, and Lorentzianity
+Re-exported directly from `IntervalUrns.LorentzianULC` so there is a single canonical
+`SymTensor` / `evalC` / `RealStable` stack across the entire `IntervalUrns` library. -/
 
-@[ext]
-structure SymTensor (d n : ℕ) where
-  coeff : (Fin d → Fin n) → ℝ
-  symm : ∀ (a : Fin d → Fin n) (σ : Equiv.Perm (Fin d)), coeff (a ∘ σ) = coeff a
-
-def evalC {d n : ℕ} (T : SymTensor d n) (z : Fin n → ℂ) : ℂ :=
-  ∑ a : Fin d → Fin n, (T.coeff a : ℂ) * ∏ r : Fin d, z (a r)
-
-def RealStable {d n : ℕ} (T : SymTensor d n) : Prop :=
-  ∀ z : Fin n → ℂ, (∀ j, 0 < (z j).im) → evalC T z ≠ 0
-
-def permCons {d : ℕ} (σ : Equiv.Perm (Fin d)) : Equiv.Perm (Fin (d + 1)) where
-  toFun := Fin.cases 0 (fun r => (σ r).succ)
-  invFun := Fin.cases 0 (fun r => (σ.symm r).succ)
-  left_inv i := by refine Fin.cases ?_ ?_ i <;> simp
-  right_inv i := by refine Fin.cases ?_ ?_ i <;> simp
-
-lemma fin_cons_comp_perm {d n : ℕ} (k : Fin n) (a : Fin d → Fin n) (σ : Equiv.Perm (Fin d)) :
-    Fin.cons (α := fun _ => Fin n) k (a ∘ σ) = (Fin.cons (α := fun _ => Fin n) k a) ∘ permCons σ := by
-  funext i
-  refine Fin.cases ?_ ?_ i <;> simp [permCons]
-
-def deriv {d n : ℕ} (k : Fin n) (T : SymTensor (d + 1) n) : SymTensor d n where
-  coeff a := T.coeff (Fin.cons k a)
-  symm a σ := by rw [fin_cons_comp_perm, T.symm]
-
-def hessian {n : ℕ} (T : SymTensor 2 n) : Fin n → Fin n → ℝ :=
-  fun i j => T.coeff ![i, j]
-
-def qf {n : ℕ} (H : Fin n → Fin n → ℝ) (x : Fin n → ℝ) : ℝ :=
-  ∑ i : Fin n, ∑ j : Fin n, x i * H i j * x j
-
-def AtMostOnePosEig {n : ℕ} (H : Fin n → Fin n → ℝ) : Prop :=
-  ∃ w : Fin n → ℝ, ∀ x : Fin n → ℝ, (∑ i : Fin n, w i * x i = 0) → qf H x ≤ 0
+export BrandenHuhULC (SymTensor evalC RealStable permCons fin_cons_comp_perm
+  deriv hessian qf AtMostOnePosEig)
 
 /-- The count law of a homogeneous symmetric tensor: monomial coefficient of `∏_j z_j^{x_j}`. -/
 def tensorCountLaw {d n : ℕ} (T : SymTensor d n) (x : Counts n) : ℝ :=
@@ -1491,7 +1461,7 @@ theorem lorentzian_not_rr2_and_pos_cov :
       change 0 * x 0 + 1 * x 1 + 1 * x 2 = 0 at hx
       have hqf : qf (hessian (deriv 0 lorentzianSepTensor)) x =
           2 * x 1 * x 2 + x 2 * x 2 := by
-        simp only [qf, Fin.sum_univ_three, hessian, deriv, lorentzianSep_val]
+        simp only [qf, BrandenHuhULC.bilin, Fin.sum_univ_three, hessian, deriv, lorentzianSep_val]
         have h00 : lorentzianSepCoeffNat ![0, 0, 0] = 0 := by decide
         have h01 : lorentzianSepCoeffNat ![0, 0, 1] = 0 := by decide
         have h02 : lorentzianSepCoeffNat ![0, 0, 2] = 0 := by decide
@@ -1511,7 +1481,7 @@ theorem lorentzian_not_rr2_and_pos_cov :
       change 1 * x 0 + 0 * x 1 + 1 * x 2 = 0 at hx
       have hqf : qf (hessian (deriv 1 lorentzianSepTensor)) x =
           2 * x 0 * x 2 + x 2 * x 2 := by
-        simp only [qf, Fin.sum_univ_three, hessian, deriv, lorentzianSep_val]
+        simp only [qf, BrandenHuhULC.bilin, Fin.sum_univ_three, hessian, deriv, lorentzianSep_val]
         have h00 : lorentzianSepCoeffNat ![1, 0, 0] = 0 := by decide
         have h01 : lorentzianSepCoeffNat ![1, 0, 1] = 0 := by decide
         have h02 : lorentzianSepCoeffNat ![1, 0, 2] = 1 := by decide
@@ -1531,7 +1501,7 @@ theorem lorentzian_not_rr2_and_pos_cov :
       change 1 * x 0 + 1 * x 1 + 2 * x 2 = 0 at hx
       have hqf : qf (hessian (deriv 2 lorentzianSepTensor)) x =
           2 * x 0 * x 1 + 2 * x 0 * x 2 + 2 * x 1 * x 2 + 2 * x 2 * x 2 := by
-        simp only [qf, Fin.sum_univ_three, hessian, deriv, lorentzianSep_val]
+        simp only [qf, BrandenHuhULC.bilin, Fin.sum_univ_three, hessian, deriv, lorentzianSep_val]
         have h00 : lorentzianSepCoeffNat ![2, 0, 0] = 0 := by decide
         have h01 : lorentzianSepCoeffNat ![2, 0, 1] = 1 := by decide
         have h02 : lorentzianSepCoeffNat ![2, 0, 2] = 1 := by decide
