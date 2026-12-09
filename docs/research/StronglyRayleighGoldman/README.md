@@ -64,7 +64,7 @@ python3 .claude/skills/math-paper/scripts/build.py docs/research/StronglyRayleig
 Appendix A of the paper maps each numbered statement to its Lean declaration
 under [`../IntervalUrns`](../IntervalUrns) and says where the formal statement
 differs. Goldman's own forms of the conjecture are in
-[`../IntervalUrns/GoldmanConjectureForms.lean`](../IntervalUrns/GoldmanConjectureForms.lean).
+`docs/research/IntervalUrns/GoldmanConjectureForms.lean`.
 The proofs in the paper are complete without the formalization.
 
 ## Status
