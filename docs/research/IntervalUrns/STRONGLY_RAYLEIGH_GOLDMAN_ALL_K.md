@@ -4,8 +4,11 @@ This note summarizes the Lean 4 / Mathlib formalization in
 `StronglyRayleighGoldmanAllK.lean` proving **Goldman's Conjecture for every
 number of conditioning blocks $k \in \mathbb{N}$ and every Strongly Rayleigh
 measure** $\mu$ on $\{0, 1\}^n$ (homogeneous or non-homogeneous, determinantal
-or non-determinantal), across the full $k$-dimensional `PF₂` lower-cutoff cube
+or non-determinantal), across the full $k$-dimensional soft lower-cutoff cube
 $\alpha \in [0, 1]^k$ with arbitrary background elements.
+(Here $\alpha_i \in [0, 1]$ is the 2-level soft lower-cutoff weight assigning
+weight $1$ when $|\omega \cap R_i| \ge 1$ and $\alpha_i$ when $|\omega \cap R_i| = 0$,
+not an arbitrary log-concave / `PF₂` weight sequence on $|\omega \cap R_i|$.)
 
 ## Main Theorems
 
@@ -13,7 +16,7 @@ All theorems are in namespace `IntervalUrns.StronglyRayleighGoldmanAllK`,
 kernel-verified with zero `sorry`, zero custom `axiom`, and zero
 `native_decide` (axioms: `[propext, Classical.choice, Quot.sound]`):
 
-- **`stronglyRayleigh_all_k_pf2_rr2`**: For every $n, k \in \mathbb{N}$, every
+- **`stronglyRayleigh_all_k_soft_lower_cutoff_rr2`**: For every $n, k \in \mathbb{N}$, every
   Strongly Rayleigh measure `μ : (Fin n → Bool) → ℝ` (`IsStronglyRayleigh n μ`),
   every distinct probe pair $e \neq f$, every $k$ pairwise-disjoint blocks
   $R_0, \dots, R_{k-1} \subseteq \mathrm{Fin}\, n \setminus \{e, f\}$, and every
@@ -101,12 +104,12 @@ multiaffine real-stable polynomials** (`IsRealStableMA μ`):
    $\varepsilon \to 0^+$. Applying `all_k_sr_induction k` to
    $(\mu_\varepsilon, \alpha_\varepsilon)$ with
    $\alpha_\varepsilon = (1 - \varepsilon)\alpha + \varepsilon/2 \in (0, 1)^k$
-   and taking $\varepsilon \to 0^+$ proves `stronglyRayleigh_all_k_pf2_rr2`.
+   and taking $\varepsilon \to 0^+$ proves `stronglyRayleigh_all_k_soft_lower_cutoff_rr2`.
 
 ## Verification
 
 - Built with `cd tools/mathlib && lake build +research.IntervalUrns.StronglyRayleighGoldmanAllK` (4709 jobs, exit code 0).
-- `#print axioms` on `all_k_sr_induction`, `stronglyRayleigh_all_k_pf2_rr2`, and
+- `#print axioms` on `all_k_sr_induction`, `stronglyRayleigh_all_k_soft_lower_cutoff_rr2`, and
   `stronglyRayleigh_goldman_conjecture_all_k` reports only
   `[propext, Classical.choice, Quot.sound]`.
 - Zero occurrences of `sorry`, `axiom`, `native_decide`, or `skipKernelTC`.

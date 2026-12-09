@@ -25,9 +25,14 @@ restriction of PRs #187, #192, #195):
    disjoint from `{e, f, r₁}`, ANY arbitrary background `univ \ ({e, f, r₁} ∪ R₂)`, and ANY `PF₂` /
    interval weight on `R₂`, conditioning on `r₁ ∈ T` and weighting by `wr(|T ∩ R₂|)` preserves exact
    pairwise negative correlation `Z₀₀ * Z₁₁ ≤ Z₁₀ * Z₀₁`.
-3. **All Non-Commuting `d ≤ 3` Measures with Arbitrary Background (`homog_deg_le3_two_disjoint_lower_cutoffs_rr2`)**:
-   For `d ≤ 3` and any two disjoint blocks `R₁, R₂` avoiding `{e, f}`, `Z₁₁ = 0` identically, so
-   `Z₀₀ * Z₁₁ ≤ Z₁₀ * Z₀₁` holds unconditionally with arbitrary background.
+3. **Trivial Cardinality-Pigeonhole Boundary Remark for `d ≤ 3`
+   (`homog_deg_le3_two_disjoint_lower_cutoffs_rr2`)**:
+   When `d ≤ 3` and `R₁, R₂` are disjoint from each other and from `{e, f}`, no `d`-element set
+   `T` can contain `e`, `f`, an element of `R₁`, and an element of `R₂` simultaneously, so
+   `Z₁₁ = 0` identically for *any* nonnegative function `μ` (no determinantal or Strongly Rayleigh
+   hypothesis is used). This is purely a trivial pigeonhole boundary check, not a substantive
+   rank-3 theorem; the genuine all-degree proofs for `k = 2` and all `k` are in
+   `DetGoldmanTwoBlocks.lean` and `StronglyRayleighGoldmanAllK.lean`.
 
 ### Honest Scope
 The general **non-commuting** `detGramMeasure B` case with `d ≥ 4`, `|R₁| ≥ 2`, `|R₂| ≥ 2`, and
@@ -565,12 +570,14 @@ theorem detGram_singleton_and_interval_rr2 {d N : ℕ}
       simp [hempty]
     rw [hZ0 0 0, hZ0 1 1, hZ0 0 1, hZ0 1 0]
 
-/-! ### Part 3: All Non-Commuting Rank `d ≤ 3` Measures with Arbitrary Background -/
+/-! ### Part 3: Trivial Cardinality-Pigeonhole Boundary Remark (`d ≤ 3`, `Z₁₁ = 0` identically) -/
 
-/-- **THEOREM 3 (All Non-Commuting `d ≤ 3` Measures with Arbitrary Background)**:
-For ANY nonnegative rank-`d` measure `μ` with `d ≤ 3`, ANY distinct `e, f`, and ANY two disjoint
-blocks `R₁, R₂` avoiding `{e, f}` (with arbitrary background!), `Z₁₁ = 0` identically, so
-`Z₀₀ * Z₁₁ ≤ Z₁₀ * Z₀₁` holds unconditionally! -/
+/-- **Trivial Cardinality-Pigeonhole Remark (`d ≤ 3`)**:
+For ANY nonnegative rank-`d` function `μ` with `d ≤ 3`, ANY distinct `e, f`, and ANY two disjoint
+blocks `R₁, R₂` avoiding `{e, f}`, no `d`-element set can contain `e`, `f`, a member of `R₁`, and
+a member of `R₂` simultaneously (`4 > d`), so `Z₁₁ = 0` identically and `Z₀₀ * Z₁₁ = 0 ≤ Z₁₀ * Z₀₁`
+trivially (without using any determinantal or Strongly Rayleigh structure).
+For the genuine all-degree, all-`k` theorem, see `StronglyRayleighGoldmanAllK.lean`. -/
 theorem homog_deg_le3_two_disjoint_lower_cutoffs_rr2 {N d : ℕ} (hd : d ≤ 3)
     (μ : Finset (Fin N) → ℝ) (hnn : ∀ T ∈ (Finset.univ : Finset (Fin N)).powersetCard d, 0 ≤ μ T)
     (e f : Fin N) (hef : e ≠ f)
