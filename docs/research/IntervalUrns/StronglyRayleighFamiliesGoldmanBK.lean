@@ -13,14 +13,16 @@ probabilistic families from the literature:
    Removes the `MissesAtMostOne` / `FillsAtMostOne` and positivity hypotheses of the older
    `RayleighKCutoffs.lean` theorems for any pairwise-disjoint family `{R i}_{i ∈ S}` avoiding
    `{e, f}`.
-2. **Uniform Spanning Trees (UST) of Finite Graphs (`reducedIncidence`, `ustMeasure`)**:
+2. **Uniform Spanning Trees (UST) of Finite Graphs (`reducedIncidence`, `IsSpanningTree`, `ustMeasure`)**:
    Formalizes the reduced vertex–edge incidence matrix of an arbitrary finite graph on `v + 1`
    vertices with `m` edges, proves **total unimodularity** (`isIncidenceCol_det_mem`: every
-   square incidence submatrix has determinant in `{-1, 0, 1}`), proves that `ustMeasure` is
-   literally the **uniform `{0, 1}`-valued measure on spanning trees** (`ustMeasure_eq_zero_or_one`,
-   vanishing on disconnected edge sets `ustMeasure_eq_zero_of_cut`), proves `ust_isStronglyRayleigh`,
-   and instantiates unconditional `k`-cutoffs, unbounded Goldman's Conjecture, and the unbounded
-   disjoint-set BK inequality (`ust_k_lower_cutoffs_neg_corr`, `ust_goldman_conjecture_all_k`,
+   square incidence submatrix has determinant in `{-1, 0, 1}`), proves **both directions of the
+   spanning-tree characterization** (`ustMeasure_eq_one_iff_isSpanningTree`,
+   `ustMeasure_eq_ite_isSpanningTree`: `ustMeasure edges ω = if IsSpanningTree edges (supportOfBool ω) then 1 else 0`,
+   giving weight `1` to every spanning tree and `0` to every non-tree), proves `ust_isStronglyRayleigh`
+   from the pure graph-theoretic hypothesis `∃ T₀, IsSpanningTree edges T₀`, and instantiates
+   unconditional `k`-cutoffs, unbounded Goldman's Conjecture, and the unbounded disjoint-set BK
+   inequality (`ust_k_lower_cutoffs_neg_corr`, `ust_goldman_conjecture_all_k`,
    `ust_bk_disjoint_sets_all_k`).
 3. **Representable (Linear) and Regular Matroids (`IsLinearMatroidBasis`, `IsTotallyUnimodular`,
    `linearMatroidMeasure`)**:
@@ -366,19 +368,143 @@ theorem ustMeasure_eq_zero_of_cut {v m : ℕ} (edges : Fin m → Fin (v + 1) × 
     rw [hdetT]; norm_num
   · rfl
 
-/-- Every finite graph with at least one spanning tree (equivalently, full row-rank reduced
-incidence matrix) has a **Strongly Rayleigh** uniform spanning tree measure `ustMeasure edges`. -/
+/-- An edge subset `T` is **connected** on `Fin (v + 1)` (relative to the root vertex `v`) iff
+every nonempty vertex cut `C ⊆ Fin v` (avoiding the root `v`) is crossed by at least one edge
+`e ∈ T`. -/
+def IsConnectedOn {v m : ℕ} (edges : Fin m → Fin (v + 1) × Fin (v + 1)) (T : Finset (Fin m)) : Prop :=
+  ∀ C : Finset (Fin v), C.Nonempty →
+    ∃ e ∈ T, ¬((∃ r ∈ C, (edges e).1.val = r.val) ↔ (∃ r ∈ C, (edges e).2.val = r.val))
+
+/-- A subset `T` of edges of a graph on `v + 1` vertices is a **spanning tree** iff it has
+`v` edges and is connected (`IsConnectedOn edges T`). -/
+def IsSpanningTree {v m : ℕ} (edges : Fin m → Fin (v + 1) × Fin (v + 1)) (T : Finset (Fin m)) : Prop :=
+  T.card = v ∧ IsConnectedOn edges T
+
+/-- **Matrix-Tree Nonsingularity (Spanning Trees Have `det = ±1`)**:
+If `T` is a spanning tree (`T.card = v` and `IsConnectedOn edges T`), then the `v × v` reduced
+incidence submatrix indexed by `T` is nonsingular (`det ≠ 0`). -/
+theorem reducedIncidence_det_ne_zero_of_isSpanningTree {v m : ℕ}
+    (edges : Fin m → Fin (v + 1) × Fin (v + 1)) {T : Finset (Fin m)}
+    (hT : IsSpanningTree edges T) :
+    ((reducedIncidence edges).submatrix id (fun r => T.orderEmbOfFin hT.1 r)).det ≠ 0 := by
+  classical
+  set M := (reducedIncidence edges).submatrix id (fun r => T.orderEmbOfFin hT.1 r)
+  intro hdet0
+  have hdetT0 : Mᵀ.det = 0 := by rw [Matrix.det_transpose]; exact hdet0
+  obtain ⟨w, hw_ne, hMT⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hdetT0
+  -- Let `C := { r : Fin v | w r ≠ 0 }`: nonempty because `w ≠ 0`, and no edge in `T` crosses `C`!
+  let C : Finset (Fin v) := Finset.univ.filter fun r => w r ≠ 0
+  have hCne : C.Nonempty := by
+    by_contra hemp
+    apply hw_ne; ext r
+    by_contra hwr
+    exact hemp ⟨r, Finset.mem_filter.mpr ⟨Finset.mem_univ r, hwr⟩⟩
+  obtain ⟨e, heT, hcross⟩ := hT.2 C hCne
+  -- Locate the column index `j : Fin v` corresponding to `e ∈ T`:
+  obtain ⟨j, hj⟩ : ∃ j : Fin v, T.orderEmbOfFin hT.1 j = e := by
+    have hmem : e ∈ Set.range (T.orderEmbOfFin hT.1) := by
+      rw [Finset.range_orderEmbOfFin]; exact heT
+    exact hmem
+  have hrow0 : (Mᵀ.mulVec w) j = 0 := congr_fun hMT j
+  -- Compute `(Mᵀ *ᵥ w) j = w̃((edges e).1) - w̃((edges e).2)` where `w̃(v) = 0`:
+  let wExt : Fin (v + 1) → ℝ := fun u => if h : u.val < v then w ⟨u.val, h⟩ else 0
+  have hdot : (Mᵀ.mulVec w) j = wExt (edges e).1 - wExt (edges e).2 := by
+    have h1 : (Mᵀ.mulVec w) j = ∑ r : Fin v, reducedIncidence edges r e * w r := by
+      simp only [Matrix.mulVec, dotProduct, Matrix.transpose_apply, M, Matrix.submatrix_apply,
+        id_eq, hj]
+    rw [h1]
+    dsimp only [reducedIncidence]
+    simp_rw [sub_mul, Finset.sum_sub_distrib]
+    have hsum_pt : ∀ u : Fin (v + 1),
+        (∑ r : Fin v, (if u.val = r.val then (1 : ℝ) else 0) * w r) = wExt u := by
+      intro u
+      by_cases hu : u.val < v
+      · dsimp only [wExt]; simp only [hu, ↓reduceDIte]
+        rw [Finset.sum_eq_single (⟨u.val, hu⟩ : Fin v)]
+        · simp
+        · intro r _ hru
+          have hne : u.val ≠ r.val := fun h => hru (Fin.ext h.symm)
+          simp [hne]
+        · intro h; exact absurd (Finset.mem_univ _) h
+      · dsimp only [wExt]; simp only [hu, ↓reduceDIte]
+        refine Finset.sum_eq_zero fun r _ => ?_
+        have hne : u.val ≠ r.val := by omega
+        simp [hne]
+    rw [hsum_pt (edges e).1, hsum_pt (edges e).2]
+  have heq_w : wExt (edges e).1 = wExt (edges e).2 := sub_eq_zero.mp (hdot.symm.trans hrow0)
+  have hmem_iff : ∀ u : Fin (v + 1), (∃ r ∈ C, u.val = r.val) ↔ wExt u ≠ 0 := by
+    intro u; constructor
+    · rintro ⟨r, hrC, hur⟩
+      have hu : u.val < v := by omega
+      dsimp only [wExt]; simp only [hu, ↓reduceDIte]
+      have hr : (⟨u.val, hu⟩ : Fin v) = r := Fin.ext hur
+      rw [hr]; exact (Finset.mem_filter.mp hrC).2
+    · intro hne
+      by_cases hu : u.val < v
+      · dsimp only [wExt] at hne; simp only [hu, ↓reduceDIte] at hne
+        exact ⟨⟨u.val, hu⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hne⟩, rfl⟩
+      · dsimp only [wExt] at hne; simp only [hu, ↓reduceDIte] at hne; exact absurd rfl hne
+  apply hcross
+  rw [hmem_iff (edges e).1, hmem_iff (edges e).2, heq_w]
+
+/-- **Exact Spanning-Tree Weight Characterization**:
+`ustMeasure edges (boolOfFinset T) = 1 ↔ IsSpanningTree edges T`. -/
+theorem ustMeasure_eq_one_iff_isSpanningTree {v m : ℕ}
+    (edges : Fin m → Fin (v + 1) × Fin (v + 1)) (T : Finset (Fin m)) :
+    ustMeasure edges (boolOfFinset T) = 1 ↔ IsSpanningTree edges T := by
+  constructor
+  · intro h1
+    have hcard : T.card = v := by
+      by_contra hne
+      dsimp only [ustMeasure, toBoolMeasure] at h1
+      rw [supportOfBool_boolOfFinset] at h1
+      simp only [hne, ↓reduceIte] at h1
+      norm_num at h1
+    refine ⟨hcard, fun C hC => ?_⟩
+    by_contra hall; push Not at hall
+    have h0 := ustMeasure_eq_zero_of_cut edges T C hC hall
+    linarith
+  · intro hT
+    dsimp only [ustMeasure, toBoolMeasure, detGramMeasure]
+    rw [supportOfBool_boolOfFinset]
+    simp only [hT.1, ↓reduceIte, ↓reduceDIte]
+    have hne := reducedIncidence_det_ne_zero_of_isSpanningTree edges hT
+    have hmem := isIncidenceCol_det_mem
+      ((reducedIncidence edges).submatrix id (fun r => T.orderEmbOfFin hT.1 r))
+      (fun c => reducedIncidence_isIncidenceCol edges _)
+    rcases hmem with h | h | h
+    · simp [h]
+    · exact absurd h hne
+    · simp [h]
+
+open Classical in
+/-- **Uniform Spanning Tree Indicator Identity**:
+`ustMeasure edges ω = if IsSpanningTree edges (supportOfBool ω) then 1 else 0`. -/
+theorem ustMeasure_eq_ite_isSpanningTree {v m : ℕ}
+    (edges : Fin m → Fin (v + 1) × Fin (v + 1)) (ω : Fin m → Bool) :
+    ustMeasure edges ω = if IsSpanningTree edges (supportOfBool ω) then 1 else 0 := by
+  have hiff : ustMeasure edges ω = 1 ↔ IsSpanningTree edges (supportOfBool ω) := by
+    have := ustMeasure_eq_one_iff_isSpanningTree edges (supportOfBool ω)
+    rwa [boolOfFinset_supportOfBool] at this
+  rcases ustMeasure_eq_zero_or_one edges ω with h0 | h1
+  · have hnot : ¬IsSpanningTree edges (supportOfBool ω) := fun h => by
+      have := hiff.mpr h; linarith
+    simp [h0, hnot]
+  · simp [h1, hiff.mp h1]
+
+/-- Every connected finite graph (having at least one spanning tree `∃ T₀, IsSpanningTree edges T₀`)
+has a **Strongly Rayleigh** uniform spanning tree measure `ustMeasure edges`. -/
 theorem ust_isStronglyRayleigh {v m : ℕ} (edges : Fin m → Fin (v + 1) × Fin (v + 1))
-    (hconn : ∃ (T₀ : Finset (Fin m)) (hT₀ : T₀.card = v),
-      ((reducedIncidence edges).submatrix id (fun r => (T₀.orderIsoOfFin hT₀ r : Fin m))).det ≠ 0) :
-    IsStronglyRayleigh m (ustMeasure edges) :=
-  detGram_isStronglyRayleigh (reducedIncidence edges) hconn
+    (hconn : ∃ T₀ : Finset (Fin m), IsSpanningTree edges T₀) :
+    IsStronglyRayleigh m (ustMeasure edges) := by
+  obtain ⟨T₀, hT₀⟩ := hconn
+  exact detGram_isStronglyRayleigh (reducedIncidence edges)
+    ⟨T₀, hT₀.1, reducedIncidence_det_ne_zero_of_isSpanningTree edges hT₀⟩
 
 /-- **Unconditional `k`-Cutoff Negative Correlation for Uniform Spanning Trees (UST)**. -/
 theorem ust_k_lower_cutoffs_neg_corr {v m : ℕ} {ι : Type*} [DecidableEq ι]
     (edges : Fin m → Fin (v + 1) × Fin (v + 1))
-    (hconn : ∃ (T₀ : Finset (Fin m)) (hT₀ : T₀.card = v),
-      ((reducedIncidence edges).submatrix id (fun r => (T₀.orderIsoOfFin hT₀ r : Fin m))).det ≠ 0)
+    (hconn : ∃ T₀ : Finset (Fin m), IsSpanningTree edges T₀)
     (S : Finset ι) (R : ι → Finset (Fin m)) (e f : Fin m) (hef : e ≠ f)
     (hdisj : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → Disjoint (R i) (R j))
     (heR : ∀ i ∈ S, e ∉ R i) (hfR : ∀ i ∈ S, f ∉ R i) :
@@ -391,8 +517,7 @@ theorem ust_k_lower_cutoffs_neg_corr {v m : ℕ} {ι : Type*} [DecidableEq ι]
 /-- **Full Unbounded Goldman's Conjecture for Uniform Spanning Trees (UST)**. -/
 theorem ust_goldman_conjecture_all_k {v m : ℕ}
     (edges : Fin m → Fin (v + 1) × Fin (v + 1))
-    (hconn : ∃ (T₀ : Finset (Fin m)) (hT₀ : T₀.card = v),
-      ((reducedIncidence edges).submatrix id (fun r => (T₀.orderIsoOfFin hT₀ r : Fin m))).det ≠ 0)
+    (hconn : ∃ T₀ : Finset (Fin m), IsSpanningTree edges T₀)
     {B₁ B₂ : Finset (Fin m)} (hB₁B₂ : Disjoint B₁ B₂)
     {ℱ : Finset (Finset (Fin m))} (hdisj : PairwiseDisjointFam ℱ)
     (hne : ∀ A ∈ ℱ, A.Nonempty)
@@ -405,8 +530,7 @@ open Classical in
 /-- **Unbounded van den Berg–Kesten (BK) Inequality for Uniform Spanning Trees (UST)**. -/
 theorem ust_bk_disjoint_sets_all_k {v m : ℕ}
     (edges : Fin m → Fin (v + 1) × Fin (v + 1))
-    (hconn : ∃ (T₀ : Finset (Fin m)) (hT₀ : T₀.card = v),
-      ((reducedIncidence edges).submatrix id (fun r => (T₀.orderIsoOfFin hT₀ r : Fin m))).det ≠ 0)
+    (hconn : ∃ T₀ : Finset (Fin m), IsSpanningTree edges T₀)
     {S₁ S₂ S : Finset (Finset (Fin m))}
     (h12 : Disjoint S₁ S₂) (h1S : Disjoint S₁ S) (h2S : Disjoint S₂ S)
     (hdisj : PairwiseDisjointFam (S₁ ∪ S₂ ∪ S))
