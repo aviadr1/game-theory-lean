@@ -51,11 +51,14 @@ of `p₁₁`:
      and satisfies `PosCond k` on every intermediate `S`, so `IH(k).1` telescopes over `R_{k+1}`
      and letting `u → u_*⁺` gives `F_{k+1}^*(u_*; insert v B) ≤ 0`, hence
      `u_* ≤ u₂^{(k+1)}(insert v B)`.
-5. **Regularization & Main Theorems (`stronglyRayleigh_all_k_pf2_rr2`,
+5. **Regularization & Main Theorems (`stronglyRayleigh_all_k_soft_lower_cutoff_rr2`,
    `stronglyRayleigh_goldman_conjecture_all_k`)**:
    Applying the shift + all-variable Möbius shear regularization (`ε → 0⁺`) to any Strongly
    Rayleigh measure `μ ≥ 0` makes every coefficient strictly positive, discharges `PosCond k`
-   for all `k`, and yields Goldman's Conjecture for all `k : ℕ` and all Strongly Rayleigh measures.
+   for all `k`, and yields the all-`k` soft lower-cutoff `RR₂` cube (`α ∈ [0, 1]^k`) and
+   Goldman's Conjecture for all `k : ℕ` and all Strongly Rayleigh measures.
+   (Note: `α i ∈ [0, 1]` weights `|ω ∩ R i| = 0` by `α i` and `|ω ∩ R i| ≥ 1` by `1` — i.e. the
+   2-level soft lower-cutoff weight, not an arbitrary log-concave / `PF₂` weight sequence.)
 -/
 
 namespace IntervalUrns.StronglyRayleighGoldmanAllK
@@ -2579,13 +2582,15 @@ private lemma continuous_finset_prod' {α β ι : Type*} [TopologicalSpace α] [
     simp_rw [Finset.prod_insert ha]
     exact (hf a (Finset.mem_insert_self a s)).mul (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
 
-/-- **MAIN THEOREM — All-`k` `PF₂` / Lower-Cutoff `RR₂` Cube for ALL Strongly Rayleigh Measures**:
+/-- **MAIN THEOREM — All-`k` Soft Lower-Cutoff `RR₂` Cube for ALL Strongly Rayleigh Measures**:
 For EVERY `n k : ℕ`, EVERY Strongly Rayleigh measure `μ : (Fin n → Bool) → ℝ` (homogeneous or
 non-homogeneous, determinantal or non-determinantal), EVERY distinct probe pair `e ≠ f`, EVERY
 family of `k` pairwise-disjoint blocks `R : Fin k → Finset (Fin n)` disjoint from `{e, f}`, and
-EVERY parameter vector `α : Fin k → ℝ` in the `k`-dimensional cube `[0, 1]^k`:
+EVERY soft lower-cutoff parameter vector `α : Fin k → ℝ` in `[0, 1]^k` (weighting `|ω ∩ R i| = 0`
+by `α i` and `|ω ∩ R i| ≥ 1` by `1`, i.e., a 2-level soft lower-cutoff weight rather than an
+arbitrary log-concave weight sequence on `|ω ∩ R i|`):
 `allKEntry μ e f R α false false * allKEntry μ e f R α true true ≤ allKEntry μ e f R α true false * allKEntry μ e f R α false true`. -/
-theorem stronglyRayleigh_all_k_pf2_rr2 {n k : ℕ} {μ : (Fin n → Bool) → ℝ}
+theorem stronglyRayleigh_all_k_soft_lower_cutoff_rr2 {n k : ℕ} {μ : (Fin n → Bool) → ℝ}
     (hSR : IsStronglyRayleigh n μ) {e f : Fin n} (hef : e ≠ f)
     {R : Fin k → Finset (Fin n)}
     (hdisjR : ∀ i j : Fin k, i ≠ j → Disjoint (R i) (R j))
@@ -2883,6 +2888,6 @@ theorem stronglyRayleigh_goldman_conjecture_all_k {n k : ℕ} {μ : (Fin n → B
     (hefR : ∀ i : Fin k, e ∉ R i ∧ f ∉ R i) :
     allKEntry μ e f R (fun _ => 0) false false * allKEntry μ e f R (fun _ => 0) true true ≤
       allKEntry μ e f R (fun _ => 0) true false * allKEntry μ e f R (fun _ => 0) false true :=
-  stronglyRayleigh_all_k_pf2_rr2 hSR hef hdisjR hefR (fun _ => ⟨le_rfl, zero_le_one⟩)
+  stronglyRayleigh_all_k_soft_lower_cutoff_rr2 hSR hef hdisjR hefR (fun _ => ⟨le_rfl, zero_le_one⟩)
 
 end IntervalUrns.StronglyRayleighGoldmanAllK

@@ -426,6 +426,11 @@ def FillsAtMostOne {n : ℕ} {ι : Type*} (μ : (Fin n → Bool) → ℝ)
     (∀ r ∈ R i, ω r = true) → (∀ r ∈ R j, ω r = true) → μ ω = 0
 
 /-- **Simultaneous $k$ Lower Cutoffs under `MissesAtMostOne` (All Strongly Rayleigh Measures)**:
+*(Note: this earlier result assumes `MissesAtMostOne μ R S`, i.e. the measure never misses two
+distinct blocks. That assumption is completely removed for pairwise-disjoint blocks in
+`StronglyRayleighGoldmanAllK.stronglyRayleigh_goldman_conjecture_all_k` and
+`StronglyRayleighFamiliesGoldmanBK.stronglyRayleigh_k_lower_cutoffs_neg_corr`.)*
+
 For EVERY `n : ℕ`, EVERY Strongly Rayleigh measure `μ` on `{0, 1}^n`, EVERY distinct `e, f : Fin n`,
 and ANY finite family of blocks `R : ι → Finset (Fin n)` (`i ∈ S`, `S.Nonempty`) avoiding `{e, f}`:
 - If `MissesAtMostOne μ R S` (`μ(ω) = 0` whenever `ω` misses two distinct blocks `R i` and `R j`),
