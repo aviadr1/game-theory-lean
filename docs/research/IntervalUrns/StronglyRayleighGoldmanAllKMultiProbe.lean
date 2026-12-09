@@ -133,7 +133,7 @@ lemma allKEntry_pin_rr2 {n k : ℕ} {μ : (Fin n → Bool) → ℝ}
     ((htend true false).mul (htend false true))
     (Filter.Eventually.of_forall fun m => ?_)
   have hε : 0 < (1 : ℝ) / ((m : ℝ) + 1) := by positivity
-  exact stronglyRayleigh_all_k_pf2_rr2 (isStronglyRayleigh_pinField hSR hε hPdisj)
+  exact stronglyRayleigh_all_k_soft_lower_cutoff_rr2 (isStronglyRayleigh_pinField hSR hε hPdisj)
     hef hdisjR hefR hα
 
 /-! ### Part 2: Multi-Probe All-Minor All-$k$ `PF₂` `RR₂` -/
