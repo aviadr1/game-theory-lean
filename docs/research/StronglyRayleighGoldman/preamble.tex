@@ -1,0 +1,124 @@
+% Preamble for a mathematics research paper (amsart).
+% Copy this file next to the paper and load it with \input{preamble}, or paste it in.
+% It compiles with XeLaTeX, LuaLaTeX and Tectonic (OpenType branch) and with pdfLaTeX
+% (Type 1 branch). Tested in this repository with Tectonic only.
+%
+%   \documentclass[11pt,reqno]{amsart}
+%   \input{preamble}
+%
+% Everything here is layout. Notation macros belong in the paper itself.
+
+\usepackage{iftex}
+\usepackage{mathtools}            % amsmath fixes, \coloneqq, \mathclap, paired delimiters
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{amssymb}
+  \usepackage{newtxtext}          % Times-like text
+  \usepackage[varbb]{newtxmath}   % matching mathematics
+\else
+  % STIX Two: a Times-like face designed for mathematics, with complete symbol coverage.
+  % Fonts are named by file so that Tectonic, which has no system fonts, finds them.
+  \usepackage[warnings-off={mathtools-colon,mathtools-overbracket}]{unicode-math}
+  \setmainfont{STIXTwoText}[Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold,
+    ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+  \setmathfont{STIXTwoMath-Regular.otf}
+  \setmathfont{STIXTwoMath-Regular.otf}[range={cal,bfcal}, StylisticSet=1]
+\fi
+\usepackage{microtype}
+
+% --- Page: a measure of about 75 characters, with room between the lines -----------
+\usepackage[textwidth=5.5in, textheight=8.6in, centering, headsep=18pt]{geometry}
+\linespread{1.06}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{9pt plus 3pt minus 4pt}
+\setlength{\belowdisplayskip}{9pt plus 3pt minus 4pt}
+\allowdisplaybreaks[1]            % long aligned computations may break across pages
+
+% --- Headings: left-aligned, upright bold; subsections are displayed, not run in ---
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@settitle}{\uppercasenonmath\@title}{\LARGE}{}{}
+\patchcmd{\@setauthors}{\MakeUppercase}{\large}{}{}
+\renewcommand{\@secnumfont}{\bfseries}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {1.6\baselineskip plus .4\baselineskip minus .2\baselineskip}{.7\baselineskip}%
+  {\normalfont\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {1.1\baselineskip plus .3\baselineskip minus .1\baselineskip}{.4\baselineskip}%
+  {\normalfont\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{\z@}%
+  {.8\baselineskip plus .2\baselineskip}{-.6em}{\normalfont\itshape}}
+\makeatother
+
+% --- Colours and references ----------------------------------------------------------
+% cleveref must be loaded before the theorems are declared: only then does \cref know
+% that a lemma which shares the theorem counter is a lemma.
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{1F3A5F}       % links, defined terms, the ordinary object in figures
+\definecolor{accent}{HTML}{B5472F}    % the one highlighted object in a figure
+\definecolor{quiet}{HTML}{8A8F98}     % secondary strokes in figures
+\usepackage[colorlinks=true, linkcolor=ink, citecolor=ink, urlcolor=ink]{hyperref}
+\usepackage[capitalise, noabbrev, nameinlink]{cleveref}
+\crefname{equation}{}{}             % equations are cited as (2.3), with no word
+
+% --- Theorems: one counter per section; statements italic, definitions upright -----
+\newtheoremstyle{statement}{10pt plus 3pt minus 2pt}{10pt plus 3pt minus 2pt}
+  {\itshape}{}{\bfseries}{.}{.5em}{}
+\newtheoremstyle{upright}{10pt plus 3pt minus 2pt}{10pt plus 3pt minus 2pt}
+  {\normalfont}{}{\bfseries}{.}{.5em}{}
+\newtheoremstyle{aside}{8pt plus 3pt minus 2pt}{8pt plus 3pt minus 2pt}
+  {\normalfont}{}{\itshape}{.}{.5em}{}
+\theoremstyle{statement}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{upright}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{aside}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{claim}{Claim}        % inside a proof; prove it with \begin{proof}[Proof of the claim]
+\numberwithin{equation}{section}
+
+% A step of a long proof: \step{Reduction to two urns.} starts a labelled paragraph.
+% The counter restarts in each proof, and a proof nested in a step (of a claim, say)
+% does not disturb the numbering of the proof around it.
+\newcounter{proofstep}
+\AtBeginEnvironment{proof}{\edef\outerproofstep{\the\value{proofstep}}\setcounter{proofstep}{0}}
+\AtEndEnvironment{proof}{\setcounter{proofstep}{\outerproofstep}}
+\newcommand{\step}[1]{\par\medskip\refstepcounter{proofstep}%
+  \noindent\textbf{Step \theproofstep.}\ \textit{#1}\ }
+
+% A term at the place where it is defined: \defn{admissible}. Italic and in the link
+% colour, so that a reader looking for the definition finds it by scanning the page.
+\newcommand{\defn}[1]{\textcolor{ink}{\emph{#1}}}
+
+% --- Lists, tables, figures --------------------------------------------------------
+\usepackage{enumitem}
+\setlist{leftmargin=*, itemsep=2pt, topsep=5pt}
+\setlist[enumerate,1]{label=\textup{(\roman*)}}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\tikzset{
+  every picture/.style={line width=0.6pt, >={Stealth[length=5pt]}},
+  every node/.style={font=\small},
+  ball/.style={circle, fill=ink, inner sep=0pt, minimum size=5pt},
+  urn/.style={draw=black, rounded corners=1.5pt, minimum width=22pt, minimum height=30pt},
+  % A diagram of which result gives which: a box for a result of the paper, a dashed
+  % box for a result quoted from the literature, an arrow for "is used to prove".
+  % Break the lines of a box by hand with \\, so that no word is hyphenated.
+  fact/.style={draw=black, rounded corners=2pt, align=center, inner sep=4pt,
+    text width=3.3cm, font=\footnotesize},
+  quoted/.style={fact, draw=quiet, densely dashed},
+  gives/.style={->, shorten >=1.5pt, shorten <=1.5pt},
+}
+% A row of 0/1 cells, for encodings by indicators:
+%   \cellrow{y}{number of cells}{comma list of the filled cells}
+\newcommand{\cellrow}[3]{%
+  \foreach \t in {1,...,#2} { \draw[quiet] (0.42*\t, #1) rectangle ++(0.34, 0.34); }
+  \foreach \t in {#3} { \fill[ink] (0.42*\t, #1) rectangle ++(0.34, 0.34); }}
+\usepackage[font=small, labelfont=bf, labelsep=period, margin=1.5em]{caption}

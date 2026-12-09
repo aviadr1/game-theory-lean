@@ -1,5 +1,10 @@
 # Negative correlation in determinantal measures conditioned to meet a set
 
+> **Superseded.** This note is now Section 6 of the paper in
+> [`../StronglyRayleighGoldman`](../StronglyRayleighGoldman), which proves the
+> inequality for any number of conditioning sets and every strongly Rayleigh
+> measure. The note is kept for reference.
+
 A short note, [`paper.pdf`](paper.pdf), built from [`paper.tex`](paper.tex).
 
 ## What it says
