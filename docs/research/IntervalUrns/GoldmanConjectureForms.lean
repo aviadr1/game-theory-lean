@@ -126,11 +126,11 @@ theorem detGram_goldman_containment_form {d N : ℕ} (B : Matrix (Fin d) (Fin N)
   sr_goldman_containment_form (detGram_isStronglyRayleigh B hfull) hAA' hdisj hne hAF hA'F
 
 /-- **Goldman's conjecture for uniform spanning trees**, in Goldman's form: for the uniform
-measure on the spanning trees of a finite connected graph (`ustMeasure`, defined through the
-reduced incidence matrix), conditioning on `Aₙ ⊄ T` makes `A ⊄ T` less likely. -/
+measure on the spanning trees of a finite connected graph (`ustMeasure`, which is the indicator
+of `IsSpanningTree` by `ustMeasure_eq_ite_isSpanningTree`), conditioning on `Aₙ ⊄ T` makes
+`A ⊄ T` less likely. -/
 theorem ust_goldman_conjecture {v m : ℕ} (edges : Fin m → Fin (v + 1) × Fin (v + 1))
-    (hconn : ∃ (T₀ : Finset (Fin m)) (hT₀ : T₀.card = v),
-      ((reducedIncidence edges).submatrix id (fun r => (T₀.orderIsoOfFin hT₀ r : Fin m))).det ≠ 0)
+    (hconn : ∃ T₀ : Finset (Fin m), IsSpanningTree edges T₀)
     {A Aₙ : Finset (Fin m)} (hAAₙ : Disjoint A Aₙ)
     {ℱ : Finset (Finset (Fin m))} (hdisj : PairwiseDisjointFam ℱ) (hne : ∀ C ∈ ℱ, C.Nonempty)
     (hAF : ∀ C ∈ ℱ, Disjoint A C) (hAₙF : ∀ C ∈ ℱ, Disjoint Aₙ C)
