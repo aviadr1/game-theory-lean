@@ -1114,7 +1114,7 @@ def check_section7():
     m = soft_entries(mu, 0, 1, [frozenset([2]), frozenset([3, 4, 5])], [F(-2), F(-1)])
     assert (m[1, 1], m[1, 0], m[0, 1], m[0, 0]) == (-3, -1, -1, -1)
     assert m[0, 0] * m[1, 1] == 3 > 1 == m[1, 0] * m[0, 1]
-    # Example 7.2.
+    # Example 7.3.
     sets = [frozenset(s) for s in ({0, 1}, {0, 2}, {3, 1}, {3, 2})]
     R = {2, 3}
     cond = [s for s in sets if s & R]
@@ -1123,7 +1123,7 @@ def check_section7():
     p2 = F(sum(2 in s for s in cond), 3)
     p02 = F(sum(0 in s and 2 in s for s in cond), 3)
     assert (p0, p2, p02) == (F(1, 3), F(2, 3), F(1, 3)) and p02 > p0 * p2 == F(2, 9)
-    # Example 7.3: binomial coefficients 1 4 6 4 1; 2 + 3t + 2t^2 and t^2 + 2t + 2 have no real root.
+    # Example 7.4: binomial coefficients 1 4 6 4 1; 2 + 3t + 2t^2 and t^2 + 2t + 2 have no real root.
     from math import comb
     assert [comb(4, j) for j in range(5)] == [1, 4, 6, 4, 1]
     assert 3 * 3 - 4 * 2 * 2 < 0 and 2 * 2 - 4 * 2 < 0
@@ -1132,6 +1132,44 @@ def check_section7():
         assert (1 + t) ** 4 - 1 == t * (t + 2) * (t * t + 2 * t + 2)
         assert 4 * t + 6 * t ** 2 + 4 * t ** 3 == 2 * t * (2 + 3 * t + 2 * t * t)
     print("Example 5.3 and Section 7: ok")
+
+
+def check_twovalues(rng, trials=300):
+    """Proposition 7.2: weights supported on two consecutive values keep the strongly Rayleigh
+    property. Tested with Branden's criterion (BBL09, Theorem 4.1): the Rayleigh difference of
+    the multiaffine generating polynomial is nonnegative at every real point."""
+    tested = 0
+    for _ in range(trials):
+        N, mu = sr_random(rng)
+        blocks = random_blocks(rng, N, frozenset(), kmax=2)
+        R = frozenset().union(*blocks)
+        rest = [v for v in range(N) if v not in R]
+        if len(rest) < 2:
+            continue
+        ws = []
+        for Rb in blocks:
+            l = rng.randint(0, len(Rb))
+            w = {l: F(rng.randint(0, 4), rng.randint(1, 3)), l + 1: F(rng.randint(0, 4), rng.randint(1, 3))}
+            ws.append(w)
+        nu = {}
+        for T, m in mu.items():
+            wt = prod(w.get(len(T & Rb), F(0)) for Rb, w in zip(blocks, ws))
+            if wt:
+                U = T - R
+                nu[U] = nu.get(U, F(0)) + m * wt
+        if not any(nu.values()):
+            continue
+        tested += 1
+        for _ in range(6):
+            i, j = rng.sample(rest, 2)
+            xi = {v: F(rng.randint(-6, 6), rng.randint(1, 3)) for v in rest}
+
+            def ev(req):
+                return sum(w * prod(xi[l] for l in S - req) for S, w in nu.items() if req <= S)
+            P, Pi, Pj, Pij = ev(frozenset()), ev(frozenset([i])), ev(frozenset([j])), ev(frozenset([i, j]))
+            assert Pi * Pj >= P * Pij
+    assert tested > 100
+    print("Proposition 7.2: ok (%d measures)" % tested)
 
 
 if __name__ == "__main__":
@@ -1151,4 +1189,5 @@ if __name__ == "__main__":
     check_examples()
     check_detk(rng)
     check_section7()
+    check_twovalues(rng)
     print("all checks passed")

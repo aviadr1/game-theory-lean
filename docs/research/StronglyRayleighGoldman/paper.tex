@@ -393,7 +393,10 @@ matrices (Theorem~\ref{thm:identity} and Corollary~\ref{cor:formula}).
 Section~\ref{sec:intervals} discusses what happens when the events
 $\{S\cap R_i\ne\emptyset\}$ are replaced by $\{\ell_i\le\abs{S\cap R_i}\le
 h_i\}$. This is the form in which the problem arises for competing urns, in a
-question of Kahn and Neiman~\cite{KN12} and of Chan~\cite{Chan25}.
+question of Kahn and Neiman~\cite{KN12} and of Chan~\cite{Chan25}. When every
+interval has at most two elements the conditioned measure is again strongly
+Rayleigh (Proposition~\ref{prop:twovalues}); for longer intervals the section
+collects what is proved and the obstacles.
 
 \subsection{Formal verification}
 Theorems~\ref{thm:main}, \ref{thm:bk}, \ref{thm:soft} and~\ref{thm:counts},
@@ -1229,6 +1232,11 @@ Let $\cS=\{C_1,\dots,C_m\}$, with $m\ge1$, and $\cD$ be disjoint families. Then
   M(\cS\cup\cD)^{m-1}\;M(\cD)\;\le\;\prod_{i=1}^m M\bigl((\cS\setminus\{C_i\})\cup\cD\bigr).
 \]
 \end{lemma}
+
+The inequality has the shape of the Loomis--Whitney inequality: the mass of
+the event that all $m$ sets are avoided plays the part of the volume of a body,
+and the $m$ masses with one set dropped play the part of its projections. The
+formal statement carries that name.
 
 \begin{proof}
 By induction on $m$; for $m=1$ the two sides are equal. Let $m\ge2$, and write
@@ -2326,12 +2334,81 @@ to~\cite[Section~5]{KN12}, asks whether the law of the vector that records, for
 each urn, which interval contains its count is conditionally negatively
 associated. A positive answer to Question~\ref{q:intervals}, in the version for
 counts $\abs{S\cap A}$ and $\abs{S\cap B}$ in place of $e$ and $f$, would give
-that for all strongly Rayleigh measures.
+that for all strongly Rayleigh measures. For urns the answer is known: a
+companion manuscript on generalized interval urn measures, in the repository of
+Appendix~\ref{sec:formal}, proves that the vector of interval reports is
+conditionally negatively associated, for balls with arbitrary distributions.
+Its proof uses the product structure of urn measures.
 
 \subsection{What is proved}
 Theorem~\ref{thm:soft} is the case of the sequences $(\alpha_i,1,1,\dots)$,
 which contains the intervals $\{1,2,\dots\}$, and Theorem~\ref{thm:counts} extends
-it to counts in two sets. The following further cases have
+it to counts in two sets. Sequences supported on two consecutive values are
+handled by the operations of Section~\ref{sec:tools}.
+
+\begin{proposition}\label{prop:twovalues}
+Let $\mu$ be a strongly Rayleigh measure on $2^{[N]}$, let $R_1,\dots,R_k$ be
+pairwise disjoint subsets of $[N]$ with union $R$, and for each $i$ let $w_i$ be
+a sequence of nonnegative numbers that vanishes outside $\{\ell_i,\ell_i+1\}$
+for some integer $\ell_i\ge0$. Then the measure
+\[
+  \nu(U)\;=\;\sum_{T\,:\,T\setminus R=U}\mu(T)\prod_{i=1}^kw_i(\abs{T\cap R_i})
+  \qquad(U\subseteq[N]\setminus R)
+\]
+is zero or strongly Rayleigh. In particular, if it is not zero, it is
+negatively associated, and the answer to Question~\ref{q:intervals} is positive
+for these sequences.
+\end{proposition}
+
+\begin{proof}
+The weights of the sets $R_i$ can be applied one set at a time. The measure
+for $R_1,\dots,R_k$ arises from the measure for $R_1,\dots,R_{k-1}$ by the case
+$k=1$, applied with the set $R_k$. So it suffices to treat $k=1$. Write $R=R_1$, $a=\abs R$, $w=w_1$ and
+$\ell=\ell_1$, and let $z'$ stand for the variables $z_v$, $v\notin R$. Setting
+$z_v=x$ for all $v\in R$ in $g_\mu$ gives
+\[
+  h(x,z')\;=\;\sum_{i=0}^ab_i(z')\,x^i,\qquad
+  b_i(z')\;=\sum_{T\,:\,\abs{T\cap R}=i}\mu(T)\prod_{v\in T\setminus R}z_v ,
+\]
+which is real stable by Lemma~\ref{lem:ops}\ref{op:scale}, and
+$g_\nu=w(\ell)\,b_\ell+w(\ell+1)\,b_{\ell+1}$, where $b_i=0$ for $i>a$. A partial
+derivative of a real stable polynomial is real stable or
+zero~\cite[Proposition~3.1]{BBL09}, so
+\[
+  h_\ell\;=\;\frac{\partial^\ell h}{\partial x^\ell}
+  \;=\;\sum_{j=0}^{D}\frac{(\ell+j)!}{j!}\,b_{\ell+j}\,x^j,\qquad D=a-\ell,
+\]
+is real stable or zero (if $\ell>a$ then $\nu=0$). If $w(\ell+1)=0$ or $D=0$,
+then $g_\nu=w(\ell)\,h_\ell(0,z')/\ell!$, and if $w(\ell)=0$, then
+$g_\nu=w(\ell+1)\,(\partial h_\ell/\partial x)(0,z')/(\ell+1)!$; in both cases
+$g_\nu$ is real stable or zero by Lemma~\ref{lem:ops}\ref{op:spec}. Otherwise
+$w(\ell),w(\ell+1)>0$ and $D\ge1$. By Lemma~\ref{lem:ops}\ref{op:inv} the
+polynomial
+\[
+  x^D\,h_\ell(-1/x,z')\;=\;\sum_{j=0}^{D}(-1)^j\,\frac{(\ell+j)!}{j!}\,b_{\ell+j}\,x^{D-j}
+\]
+is real stable, and differentiating it $D-1$ times in $x$ removes every term
+except those with $j\le1$:
+\[
+  D!\,\ell!\;b_\ell\,x\;-\;(D-1)!\,(\ell+1)!\;b_{\ell+1}
+\]
+is real stable or zero. Set $x=-t$ with $t=(\ell+1)\,w(\ell)/(D\,w(\ell+1))>0$.
+The result is $-(D-1)!\,(\ell+1)!\,g_\nu/w(\ell+1)$, so $g_\nu$ is real stable or
+zero by Lemma~\ref{lem:ops}\ref{op:spec}. Its coefficients are nonnegative, so
+$\nu$ is zero or strongly Rayleigh, and strongly Rayleigh measures are
+negatively associated~\cite[Theorem~4.9]{BBL09}.
+\end{proof}
+
+Borcea, Br\"and\'en and Liggett proved the corresponding statement for the size
+of the whole set, without summing out: truncating a strongly Rayleigh measure to
+the sets whose size lies in an interval of length one keeps the
+property~\cite[Corollary~4.18]{BBL09}. A related statement at the level of
+block counts, for weights given by products of linear factors, is formalized as
+\lean{realStable_polyaSchur_rr2}. For urns, intervals with at most two elements
+are the case to which Chan remarks that his argument
+adapts~\cite{Chan25}.
+
+The following further cases have
 formal proofs in the repository of Appendix~\ref{sec:formal}. The proofs are
 long and use methods different from those of this paper, and we do not
 reproduce them; the names are those of the Lean declarations.
@@ -2364,6 +2441,29 @@ reproduce them; the names are those of the Lean declarations.
   the strongly Rayleigh measure obtained by polarizing the block counts, then
   gives $M_{00}M_{11}\le M_{10}M_{01}$; a separate argument for measures on sets
   of three elements gives the other minors.
+\item \emph{Determinantal measures, two sets, any sequences.} Consider the
+  measures of Section~\ref{ss:detmeasures} that choose $d$ of the vectors $v_e$
+  with probability proportional to $\det(V_S)^2$, and suppose that every element
+  lies in one of four disjoint sets $A$, $B$, $R_1$, $R_2$. For all P\'olya
+  frequency sequences $w_1,w_2$ of order two, the masses $M_{ij}$ of
+  $\{\abs{S\cap A}=i,\ \abs{S\cap B}=j\}$ under the weight
+  $w_1(\abs{S\cap R_1})\,w_2(\abs{S\cap R_2})$ satisfy $M_{00}M_{11}\le
+  M_{10}M_{01}$, in every dimension $d$
+  (\lean{det_4block_allDeg_pf2_minor0011}). With $A=\{e\}$ and $B=\{f\}$ this
+  answers Question~\ref{q:intervals} for these measures and $k=2$. The proof
+  diagonalizes the two matrices $\sum_{r\in R_t}v_rv_r^\T$ simultaneously and uses
+  an identity of Lagrange type.
+\item \emph{Determinantal measures with commuting sets.} For the same measures,
+  let $e,f$ be two elements and partition the others into sets $R_0,\dots,R_k$
+  such that the matrices $E_t=\sum_{r\in R_t}v_rv_r^\T$ are diagonal in one
+  orthonormal basis. Then the answer to Question~\ref{q:intervals} is positive
+  for every $k$ and all P\'olya frequency sequences of order two on all the
+  counts $\abs{S\cap R_t}$ at once; the vectors $v_e$ and $v_f$ are arbitrary
+  (\lean{commuting_allK_ordered_rayleigh_nonneg}, and
+  \lean{commuting_allK_intervals_rayleigh_nonneg} for intervals). With the
+  matrices $E_t$ diagonal, the counts behave like those of competing urns, and
+  the proof applies the negative association of weighted urn occupancies from
+  the companion manuscript on urns.
 \end{itemize}
 
 \subsection{Three obstacles}
@@ -2633,8 +2733,8 @@ of the matrix-tree theorem. The formal statements for spanning trees assume that
 the graph has a spanning tree. The same file treats the bases of regular matroids and the symmetric exclusion
 process in the same way. Complex matrices, and determinantal processes
 with a general matrix $K$, are covered by the text through~\cite[Proposition~3.5]{BBL09}
-and have no formal counterpart. Corollary~\ref{cor:rayleigh} has no formal
-counterpart.
+and have no formal counterpart. Corollary~\ref{cor:rayleigh} and
+Proposition~\ref{prop:twovalues} have no formal counterpart.
 
 In Theorem~\ref{thm:contraction}, the formal statement contains the two
 monotonicity assertions and inequality~\eqref{eq:contraction}; the upper bound
