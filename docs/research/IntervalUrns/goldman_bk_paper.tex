@@ -27,6 +27,19 @@
 \thanks{All theorems in this paper have been formally verified in Lean~4 / Mathlib with zero \lean{sorry}, zero custom axioms, and zero \lean{native\_decide}; see Section~\ref{sec:formal}. Parts of the proof exploration and Lean~4 formalization were assisted by AI tools.}
 
 \begin{document}
+\begin{center}
+\fbox{\parbox{0.9\textwidth}{\small\textbf{Superseded.} This draft is superseded by the
+paper in \lean{docs/research/StronglyRayleighGoldman}, which contains all of its results,
+with complete proofs except for the degree-three theorem, which it describes. Three points
+here are inaccurate. The weights of Theorem~\ref{thm:allk} are called $\PF$ weights, but
+only the two-level weights $\alpha\in[0,1]^k$ of its statement are proved, not general
+P\'olya frequency sequences. The Lean name \lean{stronglyRayleigh\_all\_k\_pf2\_rr2} in
+Table~\ref{tab:lean} is now \lean{stronglyRayleigh\_all\_k\_soft\_lower\_cutoff\_rr2}. The
+title given for~\cite{Cha25} is not that of arXiv:2509.06273. The draft is kept for
+reference.}}
+\end{center}
+\bigskip
+
 
 \begin{abstract}
 We prove \emph{Goldman's conjecture} (Goldman, \emph{J.\ Appl.\ Probab.}\ 2023; \emph{J.\ Theor.\ Probab.}\ 2025) for every number $k \in \N$ of pairwise disjoint conditioning sets and extend it from discrete determinantal point processes to \emph{all Strongly Rayleigh probability measures} on $\{0,1\}^n$ (homogeneous or non-homogeneous, determinantal or non-determinantal). Specifically, for every Strongly Rayleigh measure $\mu$, every pair of disjoint probe blocks $A, B \subseteq [n]$, every $k$ pairwise disjoint subsets $R_0, \dots, R_{k-1} \subseteq [n] \setminus (A \cup B)$ with arbitrary unconstrained background elements, and every parameter vector $\alpha \in [0,1]^k$, the $(A,B)$ count-marginal table under the lower-cutoff $\PF$ weights $\prod_{r=0}^{k-1}(\one_{|\omega \cap R_r|\ge 1} + \alpha_r \one_{|\omega \cap R_r|=0})$ is reverse-regular of order~$2$ ($\RR$) across all minors, yielding monotone negative covariance $\Cov_{\mu_\alpha}(f(|\omega \cap A|), g(|\omega \cap B|)) \le 0$.
@@ -37,6 +50,7 @@ The core analytic obstacle to iterating real-stability arguments past $k=2$ or $
 \end{abstract}
 
 \maketitle
+
 
 % =============================================================================
 \section{Introduction and main results}\label{sec:intro}
