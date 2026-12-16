@@ -1,12 +1,12 @@
 title = "Bachet's game: removing 1..m stones, second player wins iff (m+1) ∣ n"
 category = "forced-lines"
 tier = 0
-status = "formalized"
+status = "solved"
 literature = "known"
 references = ["C. G. Bachet, Problèmes plaisans et délectables, 1612."]
 needs = []
-solved_by = []
-ai_assisted = ""
+solved_by = ["skishore23"]
+ai_assisted = "Oli Research (Codex for proof and tests, Antigravity for independent review)"
 purpose = "Derive the target pile size as the move limit changes and supply the reply restoring it."
 description = """
 Generalise the worked example `SubtractionGame/Mod4` from `{1,2,3}` to `{1,…,m}`.
