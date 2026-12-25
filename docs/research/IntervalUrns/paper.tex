@@ -58,13 +58,13 @@ generally, the independent model may be reweighted by any product of log-concave
 functions, with no internal zeros, of the individual loads, and with three or
 more bins this condition is also necessary. We draw consequences for randomized
 algorithms: Lipschitz functions of the loads are concentrated, whatever the
-capacities; lowering a capacity stochastically increases all other loads; and,
+capacities; the indicators of the balls in any one bin are negatively associated; lowering a capacity stochastically increases all other loads; and,
 among the random assignments that respect given integer capacities and have
 prescribed marginals, the one of maximum entropy has conditionally negatively
 associated loads. The
 new step in the main theorem is a version of the Feder--Mihail argument for
 blocks of threshold indicators, which starts from a two-bin inequality of Kahn
-and Neiman. The main theorem has been formalized in Lean~4.
+and Neiman. All numbered results have been formalized in Lean~4.
 \end{abstract}
 
 \maketitle
@@ -432,7 +432,7 @@ two values, the number of balls can be replaced by a smaller number:
 \begin{corollary}[Two possible loads]\label{cor:two}
 Let $u_j-\ell_j\le1$ for all $j$, let the event \eqref{eq:caps} have positive
 probability, and suppose that $r=m-\sum_j\ell_j\ge1$. Then, conditionally on \eqref{eq:caps},
-Theorem~\ref{thm:conc} holds with $r$ in place of $m$.
+the two bounds of Theorem~\ref{thm:conc} hold with $r$ in place of $m$, for the same functions $f$.
 \end{corollary}
 
 Here $r\le n$, so the bound does not grow with the number of balls.
@@ -440,13 +440,37 @@ Here $r\le n$, so the bound does not grow with the number of balls.
 \begin{theorem}[Changing a capacity]\label{thm:shift}
 Let $p$ and $w$ be as in Theorem~\ref{thm:tilted}, let $U\subseteq[n]$, and let
 $w'_j=\theta_jw_j$ for $j\in U$, with nonincreasing $\theta_j\colon\N\to[0,\infty)$, and
-$w'_j=w_j$ for $j\notin U$. Suppose that the $w'_j$ are admissible and
+$w'_j=w_j$ for $j\notin U$. Suppose that
 $|\mu_{w'}|>0$. Then $\EE_{w'}f(B)\ge\EE_wf(B)$ for every nondecreasing $f$ which
 depends only on $[n]\setminus U$.
 \end{theorem}
 
 So if the capacities of some bins are lowered, the joint law of the loads of all other
-bins increases stochastically.
+bins increases stochastically. The $w'_j$ need not be admissible.
+
+The loads do not say which balls share a bin. For independent balls this is a trivial question for one bin,
+as the events $\{\sigma(e)=u\}$, $e\in[m]$, are independent. Capacities make these events dependent, and by
+Example~\ref{ex:eight} the events for different bins can be positively correlated. For one bin they cannot:
+
+\begin{theorem}[Balls in one bin]\label{thm:share}
+Let $p$ and $w$ be as in Theorem~\ref{thm:tilted}, let $u$ be a bin, and let $X_e=\one\{\sigma(e)=u\}$. Then,
+under $\PP_w$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item the family $(X_e)_{e\in[m]}$ is CNA;
+\item given $B_u=k$, the law of the set $\{e:\sigma(e)=u\}$ is stochastically increasing in $k$, over all $k$ with
+$\PP_w(B_u=k)>0$;
+\item if $w_u(k)=a\,c^k$ for all $k$, with constants $a,c\ge0$, and in particular if the bin $u$ has no capacity, then the
+family consisting of all $X_e$, $e\in[m]$, and all $B_v$, $v\ne u$, is NA.
+\end{enumerate}
+In \textup{(c)} the condition on $w_u$ is necessary: for every other admissible $w_u$ there are $m$, $p$ and
+two further bins of weight one such that some $X_e$ and some $B_v$ are positively correlated.
+\end{theorem}
+
+For intervals, (b) is the normalized matching property of~\cite[Question~17]{KN12}, first proved by
+Hiphex~\cite{Hip26}. Two ideas of the proof of (a) and (b) come from there: marking a random ball of a bin whose load is
+fixed, and a transport argument (Lemma~\ref{lem:transport}). By (a), Chernoff bounds hold for the total size
+of the balls in one bin, for arbitrary sizes in $[0,1]$, although by Example~\ref{ex:eight} the total sizes in
+different bins can be positively correlated.
 
 The conclusions survive \emph{adaptive} inspection. Suppose that an algorithm
 asks questions of the form ``is $B_j>t$?'', each depending on the earlier
@@ -496,7 +520,7 @@ choose independently and each bin accepts the first $u_j$ of them, then the load
 $\min(B_j,u_j)$, hence negatively associated, but marginals are lost. Is there an online
 scheme for bins with capacities which has negatively associated loads and a better rounding ratio?
 
-The proofs are in Section~\ref{sec:cap}.
+The proofs are in Sections~\ref{sec:cap} and~\ref{sec:share}.
 
 \subsection{Marginals and slots}
 The remaining results concern a second proof, which does use more general
@@ -648,10 +672,9 @@ gives a second proof of Theorem~\ref{thm:tilted}(a), drawn as a dashed arrow.}
 \end{figure}
 
 \subsection{Formal verification}
-Every theorem, proposition and corollary of this paper outside
-Sections~\ref{sec:intro-cap} and~\ref{sec:cap}, and both counterexamples
-of Section~\ref{sec:remarks}, have been formalized in the Lean~4 proof assistant~\cite{Lean4} on top of the Mathlib library~\cite{Mathlib}, and checked by the
-Lean kernel. The formal development is self-contained: it includes proofs of the
+Every numbered theorem, proposition, corollary, lemma and example of this paper has been
+formalized in the Lean~4 proof assistant~\cite{Lean4} on top of the Mathlib
+library~\cite{Mathlib}, and checked by the Lean kernel. The formal development is self-contained: it includes proofs of the
 orientation inequality of Kahn and Neiman and of the instance of the
 Br\"and\'en--Huh theory needed for Theorem~\ref{thm:ulc}, and both proofs of
 Theorem~\ref{thm:tilted}. Appendix~\ref{sec:formal} says precisely what the
@@ -668,7 +691,8 @@ Theorem~\ref{thm:rr2}. Section~\ref{sec:pivot} contains the abstract
 Feder--Mihail-type arguments, and Section~\ref{sec:thresholds} applies them to
 prove Theorems~\ref{thm:criterion}, \ref{thm:tilted}(a) and~\ref{thm:monotone}.
 Section~\ref{sec:slots} proves Theorems~\ref{thm:ulc} and~\ref{thm:slots}.
-Section~\ref{sec:cap} proves the results on capacities, rounding and concentration.
+Section~\ref{sec:cap} proves the results on capacities, rounding and concentration, and
+Section~\ref{sec:share} those on the balls in one bin.
 Section~\ref{sec:remarks} shows that the hypotheses cannot be weakened and
 gives an application to contingency tables. Section~\ref{sec:final} contains
 remarks on related classes of measures and open problems, and
@@ -2010,20 +2034,11 @@ move. Finally $r\le\sum_j(u_j-\ell_j)\le n$.
 
 \subsection{Changing a capacity}
 \begin{proof}[Proof of Theorem~\ref{thm:shift}]
-It suffices to change the weight of one bin $u\in U$ at a time: the function $f$
-depends on no bin of $U$, the intermediate weights are admissible, and they have
-positive total mass, because every assignment of positive weight under $\mu_{w'}$ has
-positive weight under each of them. So let
-$w'_u=\theta w_u$ with $\theta$ nonincreasing. Then
-\[
-  \EE_{w'}f(B)=\frac{\EE_w[f(B)\,\theta(B_u)]}{\EE_w[\theta(B_u)]}
-  =\frac{\EE_w[g(B_u)\,\theta(B_u)]}{\EE_w[\theta(B_u)]},\qquad
-  g(k)=\EE_w[f(B)\mid B_u=k].
-\]
-By Theorem~\ref{thm:monotone}, $g$ is nonincreasing on the support of $B_u$. Since
-$\theta$ is nonincreasing too, Chebyshev's inequality gives
-$\EE_w[g(B_u)\theta(B_u)]\ge\EE_w[g(B_u)]\,\EE_w[\theta(B_u)]$, and
-$\EE_w[g(B_u)]=\EE_wf(B)$.
+Let $\Theta=\prod_{j\in U}\theta_j(B_j)$. Then $\mu_{w'}=\Theta\,\mu_w$, and hence
+$\EE_w\Theta=|\mu_{w'}|/|\mu_w|$ is positive. The
+factors are nonnegative and nonincreasing, so $-\Theta$ is a nondecreasing function of the loads of the bins in
+$U$, and $f$ depends only on the other bins. By Theorem~\ref{thm:tilted}(a),
+$\EE_w[f(B)\,\Theta]\ge\EE_wf(B)\,\EE_w\Theta$. Divide by $\EE_w\Theta$.
 \end{proof}
 
 \subsection{Rounding with maximum entropy}
@@ -2085,11 +2100,251 @@ so negative association does not extend to loads of balls with sizes. Without
 capacities it does, since the indicators $\one\{\sigma(e)=j\}$ are then NA.
 \end{example}
 
+\section{Which balls are in a given bin}\label{sec:share}
+
+We prove Theorem~\ref{thm:share}. Fix a bin $u$, and let
+$X_e=\one\{\sigma(e)=u\}$ for $e\in[m]$, so that $\sum_eX_e=B_u$. In this section the
+matrix $p$ varies too: fixing $X_e=0$ replaces $p_{eu}$ by $0$, and fixing $X_e=1$
+replaces $p_{ej}$ by $0$ for all $j\ne u$. So the class of all weights $\mu_w$, for all
+nonnegative $p$ and all tilts $w$, is closed under fixing values of the $X_e$, and by
+\eqref{eq:interval-restriction} under restricting loads to intervals.
+
+For a tilt $w$ and a bin $j$ let $w^{+j}$ be the tilt in which $w_j$ is replaced by
+$k\mapsto w_j(k+1)$ (Lemma~\ref{lem:closure}(b)). For a ball $g$ let $\mu^{(g)}_w$ be the
+weight \eqref{eq:muw} for the set of balls $[m]\setminus\{g\}$. Splitting according to the
+bin of $g$ gives, for every event $E$ which does not involve $g$,
+\begin{equation}\label{eq:split-ball}
+  \mu_w(E)=\sum_{b\in[n]}p_{gb}\;\mu^{(g)}_{w^{+b}}(E).
+\end{equation}
+Fix a ball $f$ and put $Z(w)=|\mu_w|$ and $\Psi(w)=\mu_w(X_f=1)$. We write $Z^{(g)}$ and
+$\Psi^{(g)}$ for the same quantities without the ball $g\ne f$.
+
+\subsection{One ball and the load of its bin}
+\begin{lemma}\label{lem:one-ball}
+For every tilt $w$ and all integers $l\le k$,
+\[
+  \mu_w(X_f=1,\,B_u=l)\;\mu_w(B_u=k)\;\le\;\mu_w(X_f=1,\,B_u=k)\;\mu_w(B_u=l).
+\]
+\end{lemma}
+
+\begin{proof}
+\step{Exact loads of the other bins.}
+For $c\in\N^{[n]\setminus\{u\}}$ let $z(c)$ be the sum of $\pi(\sigma)$ over all $\sigma$ with
+$B_v(\sigma)=c_v$ for all $v\ne u$, and let $\psi(c)$ be the part of this sum with
+$\sigma(f)=u$. We claim that for $v\ne u$, with $\mathbf 1_v$ the unit vector,
+\begin{equation}\label{eq:exact-loads}
+  \psi(c+\mathbf 1_v)\,z(c)\le\psi(c)\,z(c+\mathbf 1_v).
+\end{equation}
+We use induction on $m$. Marking one of the $c_v+1$ balls in bin $v$ gives
+\[
+  (c_v+1)\,\psi(c+\mathbf 1_v)=\sum_{g\ne f}p_{gv}\,\psi^{(g)}(c),\qquad
+  (c_v+1)\,z(c+\mathbf 1_v)\ge\sum_{g\ne f}p_{gv}\,z^{(g)}(c),
+\]
+since $f$ is not in $v$ if $\sigma(f)=u$. So $c_v+1$ times the difference of the two
+sides of \eqref{eq:exact-loads} is at least
+$\sum_{g\ne f}p_{gv}\bigl[\psi(c)z^{(g)}(c)-\psi^{(g)}(c)z(c)\bigr]$. Split $\psi(c)$ and
+$z(c)$ according to the bin $b$ of $g$. The terms with $b=u$ cancel. A bin $b\ne u$ with
+$c_b\ge1$ contributes
+\[
+  p_{gb}\bigl[\psi^{(g)}(c-\mathbf 1_b)\,z^{(g)}(c)-\psi^{(g)}(c)\,z^{(g)}(c-\mathbf 1_b)\bigr],
+\]
+which is nonnegative by the induction hypothesis.
+
+\step{Averaging.}
+Both sides of the lemma are polynomials in the entries of $p$, so we may assume that all
+$p_{ej}$ are positive. Then $z(c)>0$ if and only if $\sum_vc_v\le m$. Let
+$E(c)=\psi(c)/z(c)$ if $z(c)>0$ and $E(c)=0$ otherwise; by \eqref{eq:exact-loads}, $E$ is
+nonincreasing. All loads are determined by $c=(B_v)_{v\ne u}$, so the factor
+$\prod_jw_j(B_j)$ is constant on each class of assignments with given $c$, and
+\[
+  \mu_w(X_f=1,\,B_u=k)=\mu_w\bigl[E\bigl((B_v)_{v\ne u}\bigr)\,\one\{B_u=k\}\bigr].
+\]
+Now apply the inequality of Theorem~\ref{thm:criterion}(b) to the nondecreasing function~$-E$.
+\end{proof}
+
+\begin{corollary}\label{cor:shift-u}
+$\Psi(w^{+u})\,Z(w)\le\Psi(w)\,Z(w^{+u})$ for every tilt $w$.
+\end{corollary}
+
+\begin{proof}
+Let $z_k$ and $\psi_k$ be the masses of $\{B_u=k\}$ and $\{B_u=k,\,X_f=1\}$ when $w_u$ is
+replaced by $1$. The right side minus the left side is
+\[
+  \sum_{k<l}\bigl[w_u(k+1)w_u(l)-w_u(k)w_u(l+1)\bigr]\bigl[\psi_l\,z_k-\psi_k\,z_l\bigr],
+\]
+and both factors are nonnegative, by \eqref{eq:ordered} and Lemma~\ref{lem:one-ball}.
+\end{proof}
+
+\subsection{Two balls}
+\begin{lemma}[Transport]\label{lem:transport}
+Let $a_1,a_2,s_1,s_2\colon\N\to[0,\infty)$ have finite support, with $s_i\le a_i$ and
+$a_2(0)=0$, and suppose that for all $t\le r$
+\begin{align*}
+ \textup{(a)}\;&s_1(t)\,a_2(t)\le s_2(t)\,a_1(t), &
+ \textup{(b)}\;&s_1(t)\,a_2(t+1)\le s_2(t+1)\,a_1(t),\\
+ \textup{(c)}\;&a_1(r)\,a_2(t)\le a_1(t)\,a_2(r), &
+ \textup{(d)}\;&a_1(t)\,a_2(r+1)\le a_1(r)\,a_2(t+1).
+\end{align*}
+Then $\sum s_1\cdot\sum a_2\le\sum s_2\cdot\sum a_1$.
+\end{lemma}
+
+\begin{proof}
+Let $P=\sum a_1$, $Q=\sum a_2$ and $A_i(k)=\sum_{t\le k}a_i(t)$. Summing (c) and (d) over
+$t\le k<r$ gives
+\[
+  y_k:=Q\,A_1(k)-P\,A_2(k)\ge0,\qquad x_k:=P\,A_2(k+1)-Q\,A_1(k)\ge0 ;
+\]
+for the second, use $a_2(0)=0$. With $x_{-1}=y_{-1}=0$ we have
+$Q\,a_1(k)=x_{k-1}+y_k$ and $P\,a_2(k)=x_{k-1}+y_{k-1}$. Let $\varphi_i(k)=s_i(k)/a_i(k)$, or $0$ if
+$a_i(k)=0$. If $x_{k-1}>0$, then $a_1(k),a_2(k)>0$, and $\varphi_1(k)\le\varphi_2(k)$ by (a). If
+$y_k>0$, then $a_1(k),a_2(k+1)>0$, and $\varphi_1(k)\le\varphi_2(k+1)$ by (b). Hence
+\[
+  Q\sum_ks_1(k)=\sum_k(x_{k-1}+y_k)\,\varphi_1(k)
+  \le\sum_k\bigl(x_{k-1}\,\varphi_2(k)+y_k\,\varphi_2(k+1)\bigr)=P\sum_ks_2(k).\qedhere
+\]
+\end{proof}
+
+The next statement compares two ways of adding a ball to the model: if it is put into $u$,
+then $f$ is less likely to be in $u$ than if it is put into another bin $z$.
+
+\begin{proposition}\label{prop:two-balls}
+For every tilt $w$ and every bin $z\ne u$,
+\[
+  \Psi(w^{+u})\,Z(w^{+z})\le\Psi(w^{+z})\,Z(w^{+u}).
+\]
+\end{proposition}
+
+\begin{proof}
+By induction on the number of balls, for all $p$, $w$ and $z$.
+
+\step{The case $w_z=\one_{\{t\}}$.}
+If $t=0$, then $w^{+z}_z=0$ and both sides vanish. Let $t\ge1$. Under $\mu_{w^{+u}}$ the bin $z$
+contains exactly $t$ balls. Let $w'=w^{+z}$. Marking one of these balls gives
+\[
+  t\,\Psi(w^{+u})=\sum_{g\ne f}p_{gz}\,\Psi^{(g)}(w'^{+u}),\qquad
+  t\,Z(w^{+u})\ge\sum_{g\ne f}p_{gz}\,Z^{(g)}(w'^{+u}).
+\]
+So $t$ times the difference of the two sides of the proposition is at least
+\[
+  \sum_{g\ne f}p_{gz}\bigl[\Psi(w')\,Z^{(g)}(w'^{+u})-\Psi^{(g)}(w'^{+u})\,Z(w')\bigr].
+\]
+Split $\Psi(w')$
+and $Z(w')$ by \eqref{eq:split-ball}. The bin $b$ of $g$ contributes
+\[
+  p_{gb}\bigl[\Psi^{(g)}(w'^{+b})\,Z^{(g)}(w'^{+u})-\Psi^{(g)}(w'^{+u})\,Z^{(g)}(w'^{+b})\bigr],
+\]
+which is $0$ for $b=u$, and nonnegative for $b\ne u$ by the induction hypothesis.
+
+\step{The general case.}
+We count the added ball as a member of its bin and apply Lemma~\ref{lem:transport} to
+\[
+  a_1(t)=\mu_{w^{+u}}(B_z=t),\qquad a_2(t)=\mu_{w^{+z}}(B_z=t-1),
+\]
+and to the masses $s_1,s_2$ of the same events intersected with $\{X_f=1\}$. Its conclusion is
+the proposition. Hypothesis (a) is the first step, applied to $w$ with $w_z$ replaced by
+$w_z(t)\one_{\{t\}}$. For (b), let $v$ be $w$ with $w_z$ replaced by $\one_{\{t\}}$; then
+$a_1(t)=w_z(t)Z(v^{+u})$ and $a_2(t+1)=w_z(t+1)Z(v)$, and similarly for $s_1$ and $s_2$, so (b)
+follows from Corollary~\ref{cor:shift-u} for $v$. For (c), consider the model with one more ball
+$e$, for which $p_{eu}=p_{ez}=1$ and the other $p_{ej}$ vanish. In it,
+$\{\sigma(e)=z,\,B_z=t\}$ has mass $a_2(t)$ and $\{B_z=t\}$ has mass $a_1(t)+a_2(t)$, so (c) is
+Lemma~\ref{lem:one-ball} for the ball $e$ and the bin $z$. For (d), let $M(i,t)$ be the mass of
+$\{B_u=i,\,B_z=t\}$ when $w_u$ and $w_z$ are replaced by $1$. Then
+$a_1(t)=w_z(t)\sum_iw_u(i+1)M(i,t)$ and $a_2(t+1)=w_z(t+1)\sum_iw_u(i)M(i,t)$. By
+\eqref{eq:ordered}, $w_z(t)w_z(r+1)\le w_z(t+1)w_z(r)$, and
+\begin{multline*}
+  \sum_{i,j}w_u(i+1)w_u(j)\bigl[M(i,t)M(j,r)-M(i,r)M(j,t)\bigr]\\
+  =\sum_{i<j}\bigl[w_u(i+1)w_u(j)-w_u(i)w_u(j+1)\bigr]\bigl[M(i,t)M(j,r)-M(i,r)M(j,t)\bigr]\le0,
+\end{multline*}
+because the first factor is nonnegative by \eqref{eq:ordered} and the second is nonpositive by
+Theorem~\ref{thm:rr2}. This gives (d).
+\end{proof}
+
+\begin{corollary}\label{cor:two-balls}
+$C_{\mu_w}(X_e,X_f)\le0$ for all balls $e\ne f$ and every tilt $w$.
+\end{corollary}
+
+\begin{proof}
+The claim is $\mu_w(X_e=X_f=1)\,\mu_w(X_e=0)\le\mu_w(X_e=1)\,\mu_w(X_e=0,X_f=1)$. By
+\eqref{eq:split-ball} for the ball $e$, the left side minus the right side is
+\[
+  \sum_{z\ne u}p_{eu}\,p_{ez}\bigl[\Psi^{(e)}(w^{+u})\,Z^{(e)}(w^{+z})
+  -\Psi^{(e)}(w^{+z})\,Z^{(e)}(w^{+u})\bigr]\le0. \qedhere
+\]
+\end{proof}
+
+\subsection{All balls}
+\begin{proof}[Proof of Theorem~\ref{thm:share}\textup{(b)}]
+Apply Proposition~\ref{prop:compare} to the bits $X_e$ and the triples
+\[
+  \bigl(S,\ \mu_w|_{\{B_u=l\}},\ \mu_w|_{\{B_u=k\}}\bigr),
+\]
+where $l\le k$, $p$ and $w$ are arbitrary, and the $X_e$ with $e\notin S$ are fixed to the same values in both weights.
+The first weight is homogeneous on $S$, hypothesis (ii) is Lemma~\ref{lem:one-ball}, and (iii)
+holds because the class of weights is closed under fixing bits.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:share}\textup{(a)}]
+We use the bits $X_e$, each of which is a block, and the bits
+$Y_t=\one\{m-B_u>t\}$, $0\le t<m$, which together form one more block. The sum of all of them is
+$B_u+(m-B_u)=m$. Fixing $Y_t$ restricts $B_u$ to an interval. So
+Proposition~\ref{prop:grouped} applies to the weights of our class, once its hypothesis (iii)
+is checked.
+
+Let the pinned bit be $X_e$. By Proposition~\ref{prop:compare} it suffices to compare single
+bits. For $X_f$ this is Corollary~\ref{cor:two-balls}, by \eqref{eq:pair-nc}. For $Y_t$ we need
+$C_{\mu_w}(X_e,\one\{B_u\ge m-t\})\ge0$, which follows from Lemma~\ref{lem:one-ball} by summation
+over $l<m-t\le k$.
+
+Let the pinned bit be $Y_t$. Then $f$ is monotone in the bits $X_e$ alone. The event $\{Y_t=1\}$ is
+the union of the slices $\{B_u=l\}$ with $l<m-t$, and $\{Y_t=0\}$ is the union of the slices
+$\{B_u=k\}$ with $k\ge m-t$. By the proof of part (b) and Lemma~\ref{lem:mixture},
+$\mu_w|_{\{Y_t=1\}}\below{f}\mu_w|_{\{Y_t=0\}}$.
+
+So the $X_e$ are NA under every weight of the class, and since the class is closed under fixing some
+of them, they are CNA.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:share}\textup{(c)}]
+Replacing $p_{eu}$ by $c\,p_{eu}$ for all $e$, we may assume $w_u\equiv1$, so that $w^{+u}=w$. We first show
+that for $v\ne u$ and $l\le k$
+\begin{equation}\label{eq:ball-other-load}
+  \mu_w(X_e=1,\,B_v=k)\,\mu_w(B_v=l)\le\mu_w(X_e=1,\,B_v=l)\,\mu_w(B_v=k).
+\end{equation}
+By \eqref{eq:split-ball} for $e$ it is enough that, for the model without $e$, for every $z\ne u$, and with
+$d=\one\{z=v\}$,
+\[
+  \mu_w(B_v=k)\,\mu_{w^{+z}}(B_v=l-d)\le\mu_w(B_v=l)\,\mu_{w^{+z}}(B_v=k-d).
+\]
+If $z\ne v$, let $M(i,k)$ be the mass of $\{B_z=i,\,B_v=k\}$ when $w_z$ is replaced by $1$. The left side
+minus the right side is
+\[
+  \sum_{i<j}\bigl[w_z(i)w_z(j+1)-w_z(j)w_z(i+1)\bigr]\bigl[M(i,k)M(j,l)-M(i,l)M(j,k)\bigr]\le0
+\]
+by \eqref{eq:ordered} and Theorem~\ref{thm:rr2}. If $z=v$, let $N(k)$ be the mass of $\{B_v=k\}$ when $w_v$ is
+replaced by $1$. The claim is $w_v(k)w_v(l)$ times $N(k)N(l-1)\le N(l)N(k-1)$, which holds because $N$ is
+admissible by Theorem~\ref{thm:ulc}.
+
+Now apply Proposition~\ref{prop:grouped} to the bits $X_e$, each a block, and
+$\one\{B_v>t\}$, $v\ne u$, $0\le t<m$, with one block for each $v$. Their sum is $B_u+\sum_{v\ne u}B_v=m$, and the
+class of weights with $w_u\equiv1$ is closed under fixing them. If the pinned bit is $X_e$, use
+Proposition~\ref{prop:compare}; the comparisons of single bits are Corollary~\ref{cor:two-balls} and
+\eqref{eq:ball-other-load}, summed over $l\le t<k$. If the pinned bit is $\one\{B_v>t\}$, compare the slices
+$\{B_v=k\}$ and $\{B_v=l\}$, $l\le k$, by Proposition~\ref{prop:compare}; the remaining bits are homogeneous on
+each slice, and the comparisons of single bits are Corollary~\ref{cor:threshold-bit} and
+\eqref{eq:ball-other-load}. Then use Lemma~\ref{lem:mixture}.
+
+For the last assertion let $k\ge1$ with $w_u(k)^2>w_u(k-1)w_u(k+1)$; such $k$ exists if $w_u$ is not of the
+form $a\,c^k$. Take three bins $u,z,v$ with $w_z=w_v=1$ and $k+1$ balls: $k-1$ balls which can only go to $u$, a
+ball $e$ with $p_{eu}=p_{ez}=1$, and a ball $f$ with $p_{fu}=p_{fv}=1$, all other entries being $0$. The masses of
+$(X_e,B_v)=(1,1),(1,0),(0,1),(0,0)$ are $w_u(k),w_u(k+1),w_u(k-1),w_u(k)$, so
+$C_{\mu_w}(X_e,B_v)=w_u(k)^2-w_u(k-1)w_u(k+1)>0$.
+\end{proof}
+
 \section{Sharpness and an application}\label{sec:remarks}
 
-We show that neither intervals nor admissibility can be relaxed
-(Examples~\ref{ex:noninterval} and~\ref{ex:sums},
-Proposition~\ref{prop:necessary}), and give two consequences of
+We show that intervals and admissibility cannot be relaxed, in
+Examples~\ref{ex:noninterval} and~\ref{ex:sums} and
+Proposition~\ref{prop:necessary}, and give two consequences of
 Theorem~\ref{thm:tilted}: for external fields (Corollary~\ref{cor:fields}) and
 for contingency tables (Corollary~\ref{cor:tables}).
 
@@ -2368,12 +2623,10 @@ Joag-Dev and Proschan. We do not know whether Theorem~\ref{thm:tilted} for
 balls with different distributions can be derived from the classical theorems.
 
 \subsection{Normalized matching}
-Does the normalized matching property hold for generalized urn models
-conditioned on intervals~\cite[Question~17]{KN12}? The proofs above do not
-decide this. A positive answer, with a proof in Lean by the GitHub user Hiphex, was
-accepted by the site Left to Solve on December~24, 2026~\cite{Hip26}. We have not
-checked the argument beyond its verification there, and we do not know whether the
-property holds for all admissible tilts.
+Kahn and Neiman asked whether the normalized matching property holds for generalized urn models
+conditioned on intervals~\cite[Question~17]{KN12}. A positive answer, with a proof in Lean by the GitHub user Hiphex,
+was accepted by the site Left to Solve on December~24, 2026~\cite{Hip26}. Theorem~\ref{thm:share}(b) extends
+it to all admissible tilts.
 
 \subsection{External fields}
 Which external fields on the slot indicators preserve negative
@@ -2432,13 +2685,13 @@ Mathlib~\cite{Mathlib}. It is part of the public repository
 \end{center}
 The statements of Theorems~\ref{thm:interval} and~\ref{thm:tilted} and their
 proofs are in the directory \lean{tools/mathlib}; the rest of the development,
-including the other statements of Table~\ref{tab:lean}, is in
+including the other statements of Tables~\ref{tab:lean} and~\ref{tab:lean2}, is in
 \lean{docs/research/IntervalUrns}. The script
 \lean{tools/mathlib/verify.py} rebuilds the development, replays every
 declaration in the Lean kernel, and checks that no axioms are used beyond the
-three standard axioms of Lean's logic, namely \lean{propext},
-\lean{Classical.choice} and \lean{Quot.sound}. The names below refer to commit
-\lean{029fc31} of the repository, which uses Lean~4.36.0 and the matching
+three standard axioms of Lean's logic (\lean{propext}, \lean{Quot.sound} and
+\lean{Classical.choice}). The names below refer to the version of the
+repository that contains this paper; it uses Lean~4.36.0 and the matching
 release of Mathlib.
 
 A formal proof establishes the formal statement, so we describe the latter
@@ -2474,8 +2727,8 @@ Theorem~\ref{thm:tilted}(b) is
 \lean{MathlibProblems.CompetingUrns.IntervalReportsCNA.statement},
 \end{center}
 and Theorem~\ref{thm:interval}, its specialization to $w\equiv1$, is the
-declaration \lean{IntervalUrns.chan_interval_reports}. Table~\ref{tab:lean}
-lists the formal counterparts of the other statements.
+declaration \lean{IntervalUrns.chan_interval_reports}. Tables~\ref{tab:lean} and~\ref{tab:lean2}
+list the formal counterparts of the other statements.
 
 \begin{table}[!htbp]
 \small
@@ -2483,10 +2736,16 @@ lists the formal counterparts of the other statements.
 \toprule
 In this paper & In the formalization\\
 \midrule
-Lemma~\ref{lem:closure}(e), (b) & \lean{ordered_delete}, \lean{ordered_shift}\\
+Theorem~\ref{thm:lead} & \lean{Capacity.lead}\\
+Lemma~\ref{lem:mixture} & \lean{PaperLemmas.mixture}\\
+Lemma~\ref{lem:local-monotone} & \lean{PaperLemmas.local_monotone}\\
+Lemma~\ref{lem:ordered} & \lean{PaperLemmas.admissible_iff_ordered}\\
+Lemma~\ref{lem:closure}(a)--(c) & \lean{PaperLemmas.closure_mul}, \lean{closure_shift}, \lean{closure_indicator}\\
+Lemma~\ref{lem:closure}(d) & \lean{PaperLemmas.closure_ramp_up}, \lean{closure_ramp_down}\\
+Lemma~\ref{lem:closure}(e) & \lean{PaperLemmas.closure_add_succ}\\
 Section~\ref{sec:reduction} & \lean{IntervalReportsFromTiltedCounts.proof}\\
 Lemma~\ref{lem:KN} & \lean{StarContraction.graph_comparison}, \lean{orientation_bound}\\
-Lemma~\ref{lem:layers}$^\ast$ & \lean{centered_product}, \lean{weighted_count_comparison}\\
+Lemma~\ref{lem:layers} & \lean{PaperLemmas.layers}\\
 Theorem~\ref{thm:rr2}, Steps 1--2 & \lean{OrientationComparison.proof}\\
 Theorem~\ref{thm:rr2} & \lean{PaperStatements.two_urn_rr2}\\
 Corollary~\ref{cor:threshold-bit} & \lean{pair_of_cells}, \lean{pair_of_minors}\\
@@ -2494,6 +2753,7 @@ Corollary~\ref{cor:cov-counts} & \lean{PaperStatements.two_urn_cov_nonpos}\\
 Lemma~\ref{lem:pivot} & \lean{FederMihail.find_pivot}\\
 Lemma~\ref{lem:mixing} & \lean{FederMihail.mix_below}\\
 Proposition~\ref{prop:compare} & \lean{FederMihail.compare_family}\\
+Lemma~\ref{lem:total-cov} & \lean{PaperLemmas.total_cov}\\
 Proposition~\ref{prop:grouped} & \lean{FederMihail.grouped_association}\\
 Corollary~\ref{cor:FM} & \lean{FederMihail.homogeneous_CNA}\\
 Proposition~\ref{prop:slices} & \lean{PaperStatements.criterion_slice_compare_bits}\\
@@ -2503,11 +2763,48 @@ Theorem~\ref{thm:criterion}(b) & \lean{PaperStatements.criterion_slice_compare}\
 Theorem~\ref{thm:monotone} & \lean{PaperStatements.tilted_slice_compare}\\
 Theorem~\ref{thm:tilted}(a), first proof & \lean{tilted_NA_of_orientation_bounds}\\
 Theorem~\ref{thm:ulc} & \lean{tilted_marginal_ulc}\\
-Lemma~\ref{lem:pin-tilt}$^\ast$ & \lean{pinned_assignment_law}\\
+Lemma~\ref{lem:pin-tilt} & \lean{PaperLemmas.pin_tilt_lemma}\\
 Lemma~\ref{lem:cross} & \lean{cross_urn_slot_nc}\\
 Lemma~\ref{lem:same} & \lean{same_urn_slot_nc}\\
 Theorem~\ref{thm:slots} & \lean{tilted_slot_CNA}\\
 Theorem~\ref{thm:tilted}(a), second proof & \lean{tilted_count_NA_via_slots}\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Correspondence with the Lean development, Sections~\ref{sec:prelim}--\ref{sec:slots}.
+The statement of the listed declaration is
+the statement of the paper, up to the translation described in the text. The prefix of a
+name is not repeated within a row. The entry for the first proof of Theorem~\ref{thm:tilted}(a) takes
+the orientation inequality as a hypothesis, which \lean{orientation_bound}
+supplies. Some declarations for lemmas are private to their
+modules.}\label{tab:lean}
+\end{table}
+
+\begin{table}[!htbp]
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.6\textwidth}@{}}
+\toprule
+In this paper & In the formalization\\
+\midrule
+Corollary~\ref{cor:chernoff}, \eqref{eq:mgf} & \lean{Capacity.mgf_le_prod}\\
+Corollary~\ref{cor:chernoff}, tails & \lean{Capacity.chernoff_upper}, \lean{chernoff_lower}, \lean{hoeffding}\\
+Theorem~\ref{thm:conc} & \lean{Capacity.concentration}\\
+Corollary~\ref{cor:two} & \lean{Capacity.two_loads_concentration}, \lean{two_loads_rank_le}\\
+Theorem~\ref{thm:shift} & \lean{Capacity.shift_of_old_admissible}\\
+Adaptive inspection & \lean{Capacity.adaptive}\\
+Theorem~\ref{thm:round}, existence & \lean{Capacity.rounding_existsUnique}\\
+Theorem~\ref{thm:round}, form of the law & \lean{Capacity.rounding_product_form}\\
+Theorem~\ref{thm:round}, conclusions & \lean{Capacity.rounding_CNA}, \lean{rounding_concentration}\\
+Example~\ref{ex:eight} & \lean{Capacity.Eight.edges_positive_cov}, \lean{sized_loads_positive_cov}\\
+Example~\ref{ex:eight}, last sentence & \lean{PaperLemmas.edge_indicators_NA}, \lean{sized_loads_NA}\\
+Lemma~\ref{lem:one-ball} & \lean{SameBin.matching_one_ball}\\
+Corollary~\ref{cor:shift-u} & \lean{SameBin.psi_shift}\\
+Lemma~\ref{lem:transport} & \lean{SameBin.transport}\\
+Proposition~\ref{prop:two-balls} & \lean{SameBin.pair_all}\\
+Corollary~\ref{cor:two-balls} & \lean{SameBin.same_bin_cov_nonpos}\\
+Theorem~\ref{thm:share}(a) & \lean{SameBin.same_bin_CNA}\\
+Theorem~\ref{thm:share}(b) & \lean{SameBin.matching}\\
+Theorem~\ref{thm:share}(c), necessity & \lean{SameBin.marks_and_loads_NA}, \lean{marks_and_loads_NA_iff}\\
 Example~\ref{ex:noninterval} & \lean{PaperStatements.internal_zero_positive_cov}\\
 Example~\ref{ex:sums} & \lean{Extensions.laminar_nonidentical_counterexample}\\
 Proposition~\ref{prop:necessary}, (i) and (ii) & \lean{CoupConjectures.ordered_iff_preserves_competing_urn_na}\\
@@ -2521,15 +2818,8 @@ Corollary~\ref{cor:tables}, column reports & \lean{ContingencyRowNA.fisher_yates
 \bottomrule
 \end{tabular}
 \medskip
-\caption{Correspondence with the Lean development. For each theorem,
-proposition, corollary and example, the statement of the listed declaration is
-the statement of the paper, up to the translation described in the text. For
-the two lemmas marked with an asterisk the formal proof does not contain a
-single statement of the lemma; the listed declarations are those which carry
-its content. The entry for the first proof of Theorem~\ref{thm:tilted}(a) takes
-the orientation inequality as a hypothesis, which \lean{orientation_bound}
-supplies. Some declarations for lemmas are private to their
-modules.}\label{tab:lean}
+\caption{Correspondence with the Lean development,
+Sections~\ref{sec:cap}--\ref{sec:remarks}.}\label{tab:lean2}
 \end{table}
 
 In the formal statements the test functions are defined on $\N^n$, where $B$
@@ -2537,7 +2827,7 @@ takes its values, and not on $\Z^n$; a nondecreasing function on $\Z^n$
 restricts to one on $\N^n$, so nothing is lost. Likewise the maps $\varphi_j$
 of Theorem~\ref{thm:tilted}(b) take values in $\N$ there; a nondecreasing
 $\varphi_j\colon\N\to\Z$ is bounded below, so a translation reduces to this case.
-Four further differences between the paper and the formalization should be mentioned.
+Six further differences between the paper and the formalization should be mentioned.
 First, the formalization does not cite~\cite{KN12}: it contains a complete proof
 of Lemma~\ref{lem:KN}, by the splicing induction sketched after that lemma. Second, the
 theory of Lorentzian polynomials is not available in Mathlib. The formal proof of
@@ -2557,6 +2847,14 @@ and~\ref{thm:monotone} are stated in the cross-multiplied form
 $a(B_u=l)\cdot a[f\,\one\{B_u=k\}]\le a(B_u=k)\cdot a[f\,\one\{B_u=l\}]$. For
 the last assertion of Proposition~\ref{prop:necessary}, the witnesses are those
 of the proof above with every nonzero $p_{ej}$ replaced by~$1$.
+Fifth, some formal proofs in Section~\ref{sec:cap} differ from the written ones. The formal proof of
+Theorem~\ref{thm:conc} avoids Strassen's theorem: it applies negative association to
+$F+D(1-Y_s)$, which is nondecreasing in the other slots because exactly $m$ slots are occupied, and it
+replaces the martingale by an induction on the number of slots not yet revealed. For
+Theorem~\ref{thm:round}, feasibility is derived from Birkhoff's theorem by splitting the bins into slots and
+adding balls, and no faces are used. Sixth, probabilities and means under $\PP_w$ are quotients of sums, and in the
+formal version of adaptive inspection the questions are a deterministic function of the earlier answers;
+independent randomness is covered by fixing its value.
 
 \begin{thebibliography}{BBL09}
 

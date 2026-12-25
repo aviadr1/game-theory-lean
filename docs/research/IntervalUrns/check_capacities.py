@@ -1,4 +1,4 @@
-"""Exact checks of the statements on capacities in paper.tex (Sections 1.3 and 8).
+"""Exact checks of the statements on capacities in paper.tex (Sections 1.3, 8 and 9).
 
 Loads of independent, nonidentical balls under random log-concave weights or random
 capacities are enumerated with fractions. A failed statement raises AssertionError.
@@ -115,6 +115,55 @@ for _ in range(150):
         for a in range(1, m + 1):
             assert float(mean(law, lambda b: f(b) - mu >= a)) <= exp(-a * a / (2 * r)) + 1e-12
         count["two loads"] += 1
+
+# balls in one bin u: the X_e are NA, their law increases with the load of u, and if bin u
+# has weight 1 the X_e and the loads of the other bins are NA together
+def na(law, k, tries):
+    """cov <= 0 for random increasing events on disjoint sets of the k coordinates"""
+    for _ in range(tries):
+        I = set(rng.sample(range(k), rng.randint(1, k - 1)))
+        proj = [lambda b, S=S: tuple(b[i] for i in S) for S in (sorted(I), sorted(set(range(k)) - I))]
+        ev = []
+        for q in proj:
+            gens = rng.sample(sorted({q(b) for b in law}), 1)
+            ev.append(lambda b, q=q, gens=gens: any(all(x >= y for x, y in zip(q(b), g)) for g in gens))
+        A, B = ev
+        assert mean(law, lambda b: A(b) and B(b)) <= mean(law, A) * mean(law, B)
+        count["one bin, event pairs"] += 1
+
+
+for _ in range(150):
+    m, n = rng.randint(2, 5), rng.randint(2, 4)
+    p = [[Fr(rng.choice([0, 1, 1, 2, 5, 9])) for _ in range(n)] for _ in range(m)]
+    for free in (False, True):
+        w = [weight(m) for _ in range(n)]
+        if free:
+            w[0] = [Fr(1)] * (m + 1)
+        law = defaultdict(Fr)
+        for s in product(range(n), repeat=m):
+            q = Fr(1)
+            for e, j in enumerate(s):
+                q *= p[e][j]
+            for j in range(n):
+                q *= w[j][s.count(j)]
+            if q:
+                x = tuple(int(j == 0) for j in s)
+                law[x + tuple(s.count(j) for j in range(1, n)) if free else x] += q
+        z = sum(law.values())
+        if not z:
+            continue
+        law = {b: q / z for b, q in law.items()}
+        na(law, m + (n - 1 if free else 0), 25)
+        if not free:
+            slices = [{b: q for b, q in law.items() if sum(b) == k} for k in range(m + 1)]
+            slices = [{b: q / sum(d.values()) for b, q in d.items()} for d in slices if d]
+            for lo, hi in zip(slices, slices[1:]):
+                for A in rng.sample(upsets(set(lo) | set(hi)), 1):
+                    assert mean(lo, lambda b: b in A) <= mean(hi, lambda b: b in A)
+                    count["one bin, given its load"] += 1
+# necessity: two balls, capacity one in the common bin
+good = [s for s in product((0, 1), (0, 2)) if s.count(0) <= 1]
+assert Fr(sum(s == (0, 2) for s in good), 3) > Fr(sum(s[0] == 0 for s in good), 3) * Fr(sum(s[1] == 2 for s in good), 3)
 
 # the example with four balls and four bins of capacity one
 choices = [(1, 3), (1, 4), (2, 4), (2, 3)]
