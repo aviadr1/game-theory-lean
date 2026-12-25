@@ -1,0 +1,1845 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble}
+\usepackage{array}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cW}{\mathcal{W}}
+
+\title{Negative dependence under block constraints}
+\author{Aviad Rozenhek}
+\date{Draft of December 25, 2026}
+\subjclass[2020]{Primary 60C05; Secondary 05A20, 05B35, 26C10}
+\keywords{Negative association, strongly Rayleigh measures, stable polynomials, stochastic covering,
+log-concave sequences, laminar families, formal verification}
+
+\begin{document}
+
+\begin{abstract}
+Take a random subset of a finite set with a strongly Rayleigh law, for example a uniform spanning
+tree, and condition on how many elements it has in each of several disjoint blocks. Which
+negative dependence survives outside? For upper bounds the
+elements outside stay conditionally negatively associated (verified in Lean), and Lipschitz functions of them are
+concentrated. For other constraints we prove negative correlation when two log-concave weights act on
+blocks that cover the rest of a homogeneous law, and when one block must not be empty and another
+must not be full. A five-element example shows that G\aa rding polynomials do not suffice
+for lower bounds. We also give a four-element law that is conditionally negatively associated under all
+external fields but has no stochastic covering, and we reduce nested constraints to a statement
+about two elements.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+Let $S$ be a random subset of a finite set $[N]=\{1,\dots,N\}$. If the law of $S$ is strongly
+Rayleigh, then the
+events $\{i\in S\}$ are negatively dependent in a strong sense: Borcea, Br\"and\'en and
+Liggett~\cite{BBL09} proved that the law is negatively associated, also after conditioning on
+single elements and after external fields. Uniform spanning trees, determinantal processes and
+independent choices are examples.
+
+Many questions condition on more than single elements. Let $F_1,\dots,F_p$ be disjoint subsets
+of $[N]$, the \defn{blocks}, and suppose that we only learn something about the counts
+$\abs{S\cap F_k}$: each is at most some number, or at least some number, or in some interval. This is
+what a capacity constraint does, and what a report on the occupancy of an urn does. The
+conditioned law is in general no longer strongly Rayleigh, and inside the blocks negative dependence can
+fail (Example~\ref{ex:inside}). This paper is about the elements outside the blocks
+(Figure~\ref{fig:model}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[rounded corners=3pt, accent] (0,0) rectangle (3.1,1.5);
+  \draw[rounded corners=3pt, accent] (3.6,0) rectangle (6.2,1.5);
+  \foreach \x/\y in {0.4/1.05,1.2/1.05,2.0/0.45,2.7/0.45} \fill[ink] (\x,\y) circle (2.6pt);
+  \foreach \x/\y in {2.0/1.05,2.7/1.05,0.4/0.45,1.2/0.45} \draw[quiet] (\x,\y) circle (2.6pt);
+  \foreach \x/\y in {4.1/1.05,5.6/0.45} \fill[ink] (\x,\y) circle (2.6pt);
+  \foreach \x/\y in {4.9/1.05,5.6/1.05,4.1/0.45,4.9/0.45} \draw[quiet] (\x,\y) circle (2.6pt);
+  \node[text=accent] at (1.55,-0.35) {$\abs{S\cap F_1}\le 5$};
+  \node[text=accent] at (4.9,-0.35) {$\abs{S\cap F_2}\le 2$};
+  \foreach \x in {7.4,9.0,9.8} \fill[ink] (\x,0.75) circle (2.6pt);
+  \foreach \x in {8.2,10.6} \draw[quiet] (\x,0.75) circle (2.6pt);
+  \node at (9.0,-0.35) {elements outside the blocks};
+  \node[above=2pt] at (8.2,0.8) {$e$};
+  \node[above=2pt] at (10.6,0.8) {$f$};
+\end{tikzpicture}
+\caption{A random set $S$ (filled points) and two blocks. We learn only that the counts in the blocks satisfy
+the bounds, and ask about the points outside. Theorem~\ref{thm:caps} says that given such upper bounds
+the points outside are negatively associated.}
+\label{fig:model}
+\end{figure}
+
+\subsection{Results for upper bounds}
+A \defn{measure} on $2^{[N]}$ is a function $\mu\colon2^{[N]}\to[0,\infty)$ that is not identically
+zero. Its \defn{generating polynomial} is $g_\mu(z)=\sum_{T}\mu(T)\prod_{i\in T}z_i$, and $\mu$ is
+\defn{strongly Rayleigh} if $g_\mu$ is stable, that is, if $g_\mu(z)\ne0$ whenever all $z_i$ have positive imaginary
+part. A law is \defn{negatively associated} if $\EE[fg]\le\EE[f]\,\EE[g]$ for all
+increasing functions $f$ and $g$ of disjoint sets of coordinates, and \defn{conditionally
+negatively associated} (CNA) if this holds given any values of any coordinates.
+
+\begin{theorem}[Upper bounds]\label{thm:caps}
+Let the law of $S$ be strongly Rayleigh on $2^{[N]}$, let $F_1,\dots,F_p$ be disjoint subsets of
+$[N]$ with union $F$, and let $h_1,\dots,h_p\ge0$ be integers. Condition on the event
+\[
+  \abs{S\cap F_k}\le h_k\qquad\text{for all }k,
+\]
+and suppose that it has positive probability.
+\begin{enumerate}
+\item\label{caps:na} The law of $S\setminus F$ is CNA.
+\item\label{caps:reg} Let $A\subseteq[N]\setminus F$, and let $f$ be an increasing function of
+$S\setminus(F\cup A)$. Then the conditional mean of $f$ given $\abs{S\cap A}=c$ does not increase with $c$, on the values
+$c$ of positive probability.
+\item\label{caps:low} Part~\ref{caps:na} also holds for the event $\{\abs{S\cap F_k}\ge h_k\text{ for all }k\}$.
+\end{enumerate}
+\end{theorem}
+
+Part~\ref{caps:reg} for blocks of equal size, with $f$ a function of the counts in the
+other blocks, is the form in which the question was posed~\cite{LTS}. This form and
+part~\ref{caps:na} are verified in Lean; see Appendix~\ref{sec:formal}. From the homogeneous form of part~\ref{caps:na} (Proposition~\ref{prop:lift}), an argument of Pemantle and Peres~\cite{PP14} and the concentration inequality of Garbe and
+Vondr\'ak~\cite{GV18} give the following (Corollary~\ref{cor:capcover}). Under the conditions of Theorem~\ref{thm:caps}, the law
+outside the blocks has the stochastic covering property, and a function of the $n$ elements outside that
+changes by at most $1$ when one element is added or removed deviates from its mean by $t$ or more with probability at most $2e^{-t^2/(2n)}$.
+
+\subsection{Results for other constraints}
+Let $e$ and $f$ be two elements outside the blocks. For a weight $w(T)\ge0$ on the
+subsets of $[N]$ let $m_{ab}$ be the sum of $\mu(T)\,w(T)$ over all $T$ with $\one[e\in T]=a$ and
+$\one[f\in T]=b$. Negative correlation of $e$ and $f$ under the weighted measure is
+\begin{equation}\label{eq:soft}
+  m_{00}\,m_{11}\;\le\;m_{10}\,m_{01}.
+\end{equation}
+A sequence $w(0),w(1),\dots$ of nonnegative numbers is a \defn{P\'olya frequency sequence of order
+two}, or PF$_2$, if it is log-concave and its support is an interval. The indicator of an interval
+is an example.
+
+\begin{question}\label{q:intervals}
+Let $\mu$ be a strongly Rayleigh measure, let $R_1,\dots,R_k$ be disjoint, and let
+$w_1,\dots,w_k$ be \textup{PF}$_2$ sequences. Does~\eqref{eq:soft} hold with the weight
+$w(T)=\prod_iw_i(\abs{T\cap R_i})$ for all distinct $e,f\notin R_1\cup\dots\cup R_k$?
+\end{question}
+
+The question is taken from the companion paper~\cite[Question~7.1]{Comp}, where it is related to a question
+of Kahn and Neiman~\cite{KN12} and Chan~\cite{Chan25} about urns. We prove the following cases. The first three have paper proofs only.
+\begin{itemize}
+\item \emph{Two blocks that cover the rest.} The answer is yes for $k=2$ if $\mu$ is homogeneous
+and every element other than $e,f$ lies in $R_1\cup R_2$ (Theorem~\ref{thm:twopf2}).
+\item \emph{One block not empty, one block not full.} The answer is yes for the condition that $S$
+meets $R$ and does not contain $B$ (Theorem~\ref{thm:mixed}, with an extension in Corollary~\ref{cor:extreme}).
+\item \emph{Sets with at most four elements.} The answer is yes for all $k$ and all intervals
+(Proposition~\ref{prop:four}).
+\item \emph{One block.} The answer is yes for $k=1$. This was known as a formal theorem. We give a short proof,
+and we show that no weight outside the class PF$_2$ has the property (Corollary~\ref{cor:onepf2} and
+Proposition~\ref{prop:pf2necessary}).
+\end{itemize}
+
+\subsection{Results for G\aa rding polynomials and nested blocks}
+G\aa rding polynomials, introduced by Fang and Ma~\cite{FM26}, form a class between stable
+and Rayleigh polynomials that is closed under upper bounds on blocks. Three examples show what the class does not give.
+\begin{itemize}
+\item There is a law on four elements with G\aa rding generating polynomial that is CNA under all
+external fields and has no stochastic covering (Theorem~\ref{thm:fourlaw}). It is a
+counterexample to a conjecture of Pemantle, which Kahn and Neiman had disproved with eight elements, and four is the
+least possible number.
+\item There is a law on five elements with G\aa rding generating polynomial for which two elements are
+positively correlated given that one of the other three is present (Proposition~\ref{prop:gardingfails}).
+So lower bounds cannot be treated by the same theory.
+\item For $m\ge11$ there are random forests in the complete bipartite graph $K_{3,m}$ with G\aa rding generating polynomial for which the pivot step of the Feder--Mihail induction fails. The
+failure was found by Li~\cite{Li26}. We prove that the polynomials are G\aa rding (Theorem~\ref{thm:k3m}), a partial answer to a problem of Fang and Ma.
+\end{itemize}
+Finally we consider constraints on nested blocks. We show that negative association
+of the elements outside, together with the counts in the largest blocks, is equivalent to
+negative correlation of two elements outside (Theorem~\ref{thm:laminar}). We do not know whether that holds.
+
+\subsection{What was known}\label{ss:known}
+For the upper bounds, the key step also follows from Fang and Ma, \href{https://arxiv.org/abs/2604.27755}{arXiv:2604.27755}, Theorem~7.2 and
+Example~13.4. With the reduction in the notebook~\cite{LTS} (its file \lean{TwoIndicatorReduction.md})
+this gives the full statement on paper. We give a different, direct proof of the key step and a complete Lean
+proof. We have not found the full statement stated in the literature.
+
+The reduction to two sites is from that research notebook, dated 5 December 2026 and
+written with AI assistance. The mathematics behind the proof is due to Borcea, Br\"and\'en and Liggett (strongly
+Rayleigh measures), Feder and Mihail (negative association by induction), Goldman (the case of
+forbidden full blocks), and Grace, Walsh and Szeg\H{o} (symmetrization).
+
+For two elements outside and $h_k=\abs{F_k}-1$, Theorem~\ref{thm:caps} is contained in the companion paper's theorem on
+Goldman's conjecture~\cite[Theorem~1.5]{Comp}, by passing to complements. Theorem~\ref{thm:caps}\ref{caps:low} with
+$h_k=1$ answers a question at the end of that paper: the law of $S$ outside
+$R_1\cup\dots\cup R_k$, given that $S$ meets every $R_i$, is negatively associated. The formal development behind~\cite{Comp} contains
+the case $k=1$ of Question~\ref{q:intervals}, with full negative association (the declaration
+\lean{generalSR_pf2_full_NA}), and the case of two blocks for determinantal
+measures. For nested blocks and product measures, negative dependence is a theorem of
+Pemantle~\cite[Theorem~3.1]{Pem00}. The results on stochastic covering rest on Pemantle and
+Peres~\cite{PP14}, on Kahn and Neiman~\cite{KN10}, and on~\cite{BBL09}. Where we know of no earlier statement of a result we say so at the
+result. This records the outcome of a search and does not claim priority.
+
+\subsection{Idea of the proof for upper bounds}
+Symmetrize the law in every block. This keeps the law outside and the counts, and it keeps the strongly Rayleigh
+property. An upper bound on one block then keeps the terms of low degree of a polynomial. That
+destroys stability: $(1+t)^4$ becomes $1+4t+6t^2$, which has no real root. We therefore carry a weaker
+property. Call a polynomial with positive coefficients \emph{good} if a partial derivative cannot reach zero
+at a real point while the polynomial and all its other derivatives are still
+nonnegative and the polynomial itself is positive. Stable polynomials are good, good polynomials satisfy the
+Rayleigh inequality, and an upper bound on a symmetric block preserves goodness
+(Theorem~\ref{thm:key}). So the bounds can be applied one after another, and
+two elements outside are negatively correlated. An induction in the manner of Feder and Mihail
+then gives all increasing functions.
+
+\subsection{What is verified in Lean}\label{ss:status}
+Table~\ref{tab:status} says for each main result whether it has a formal proof. Results marked ``paper''
+have only the proofs in this text. No referee has read
+them. The proofs in the paper do not depend on the formalization.
+
+\begin{table}[ht]
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.5\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}@{}}
+\toprule
+Result & Proof\\
+\midrule
+Theorem~\ref{thm:caps}\ref{caps:na}: upper bounds, negative association outside & Lean and paper\\
+Theorem~\ref{thm:caps}\ref{caps:reg}: regression on a count & Lean for blocks of equal size; paper\\
+Theorem~\ref{thm:caps}\ref{caps:low}: lower bounds & paper (from~\ref{caps:na})\\
+Theorem~\ref{thm:key}: the key step & Lean and paper\\
+Corollary~\ref{cor:capcover}: covering and concentration & paper\\
+Theorem~\ref{thm:fourlaw}: the four-element law & paper\\
+Lemma~\ref{lem:five}: at most five elements & paper\\
+Proposition~\ref{prop:threelaw}: at most three elements & paper\\
+Theorem~\ref{thm:twopf2}: two blocks & paper; Lean for determinantal measures\\
+Corollary~\ref{cor:onepf2}: one block & Lean for $v=1$; paper\\
+Proposition~\ref{prop:pf2necessary}: necessity of PF$_2$ & paper\\
+Proposition~\ref{prop:hyperbolicform}: form for polynomials & paper\\
+Theorem~\ref{thm:mixed}, Corollary~\ref{cor:extreme}: not empty, not full & paper\\
+Proposition~\ref{prop:four}: at most four elements & paper\\
+Proposition~\ref{prop:gardingfails}: the five-element law & paper\\
+Theorem~\ref{thm:laminar}: reduction for nested blocks & paper; Lean for Lemma~\ref{lem:counts}\\
+Propositions~\ref{prop:short} and~\ref{prop:thirteen}: nested blocks & paper\\
+Theorem~\ref{thm:k3m}, Corollary~\ref{cor:pivotfails}: forests in $K_{3,m}$ & paper\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Formal and paper proofs. Appendix~\ref{sec:formal} names the declarations.}
+\label{tab:status}
+\end{table}
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects tools. Section~\ref{sec:caps} proves Theorem~\ref{thm:caps}.
+Section~\ref{sec:covering} is about stochastic covering, outside blocks and for small laws. Section~\ref{sec:two}
+treats two log-concave weights and Section~\ref{sec:mixed} lower against upper bounds.
+Section~\ref{sec:laminar} is about nested blocks, and Section~\ref{sec:forests} about random forests. The sections after Section~\ref{sec:prelim} can be read
+mostly independently. Sections~\ref{sec:covering} and~\ref{sec:mixed} use Theorem~\ref{thm:caps}, and Section~\ref{sec:forests} uses definitions from Sections~\ref{ss:fourlaw} and~\ref{ss:gfails}. Open problems are in Section~\ref{sec:final}.
+
+\section{Preliminaries}\label{sec:prelim}
+A polynomial with real coefficients is \defn{stable} if it is not zero at any point whose
+coordinates all lie in the open upper half-plane $\HH$. The following facts are
+standard~\cite{BBL09,Wag11}.
+
+\begin{lemma}\label{lem:ops}
+Let $P\in\R[z_1,\dots,z_n]$ be stable, and let $i\ne j$.
+\begin{enumerate}
+\item\label{op:scale} For $\lambda>0$ and $a\in\R$, the polynomials obtained from $P$ by replacing $z_i$ with
+$\lambda z_i$, with $z_i+a$, or with $z_j$ are stable.
+\item\label{op:spec} For $a\in\R$, setting $z_i=a$ gives a stable polynomial or zero.
+\item\label{op:inv} If $P$ has degree at most $d$ in $z_i$, then $z_i^{\,d}P(\dots,-1/z_i,\dots)$ is stable.
+\item\label{op:shear} If $P=P_0+z_iP_1$ with $P_0,P_1$ free of $z_i$, then
+$P_0+z_i(P_1+\alpha P_0)$ is stable for every $\alpha\in\R$, and $P_1$ is stable or zero.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The maps $z\mapsto\lambda z$, $z+a$, $-1/z$ and $z/(1+\alpha z)$ send $\HH$ to itself. This gives~\ref{op:scale},
+\ref{op:inv} and the first part of~\ref{op:shear}. For~\ref{op:spec} let $z_i$ tend to $a$ from $\HH$, for the
+second part of~\ref{op:shear} divide by $z_i$ and let $z_i\to\mathrm i\infty$, and use
+Hurwitz's theorem.
+\end{proof}
+
+\begin{lemma}[Br\"and\'en~{\cite{Bra07}}]\label{lem:rayleigh}
+Let $P$ be stable and of degree at most one in each variable. Then
+$\partial_iP\,\partial_jP\ge P\,\partial_i\partial_jP$ at every real point, for $i\ne j$. In particular,
+if $p_{00}+p_{10}x+p_{01}y+p_{11}xy$ is stable, then $p_{00}\,p_{11}\le p_{10}\,p_{01}$.
+\end{lemma}
+
+We also use the following operations on strongly Rayleigh measures. External fields, projections,
+conditioning on single elements, and passing from $S$ to $[N]\setminus S$ keep the
+property~\cite{BBL09}. \defn{Symmetrization} in a set $F$ averages the measure over all permutations of
+$F$. It keeps the property, because it is the composition of setting all $z_i$, $i\in F$, equal to one
+variable and polarizing in $\abs F$ variables~\cite[Corollary~4.7]{BBL09}. Every strongly Rayleigh law on $2^{[N]}$ is the projection of a
+strongly Rayleigh law on $2^{[2N]}$ that is supported on sets of size $N$, its \defn{symmetric
+homogenization}~\cite[Theorem~4.2]{BBL09}. A measure is \defn{homogeneous} of degree $d$ if it is supported on sets with $d$ elements.
+
+\begin{lemma}\label{lem:regular}
+Every strongly Rayleigh measure $\mu$ is a limit of strongly Rayleigh measures that are positive on every
+set. If $\mu$ is symmetric in some disjoint sets, so are the approximating measures.
+\end{lemma}
+
+\begin{proof}
+For $\varepsilon>0$ replace every $z_i$ in $g_\mu$ by $z_i+\varepsilon$, and then replace the result $g$ by
+$\prod_i(1+\varepsilon z_i)\,g\bigl(z_1/(1+\varepsilon z_1),\dots\bigr)$, which is stable by
+Lemma~\ref{lem:ops}\ref{op:shear}. The first step makes the constant term positive and keeps the
+other coefficients nonnegative. The second makes all coefficients positive.
+\end{proof}
+
+The following two results are quoted from the companion paper.
+
+\begin{theorem}[{\cite[Theorem~1.5]{Comp}}]\label{thm:soft}
+Let $\mu$ be a strongly Rayleigh measure, let $R_1,\dots,R_k$ be disjoint and let $\alpha_1,\dots,\alpha_k\in[0,1]$.
+Then~\eqref{eq:soft} holds for the weight $\prod_i\alpha_i^{\one[T\cap R_i=\emptyset]}$, where
+$0^0=1$, and all distinct $e,f\notin R_1\cup\dots\cup R_k$.
+\end{theorem}
+
+\begin{proposition}[{\cite[Proposition~7.2]{Comp}}]\label{prop:twovalues}
+Let $\mu$ be a strongly Rayleigh measure, let $R_1,\dots,R_k$ be disjoint with union $R$, and let $w_i$ be a sequence
+of nonnegative numbers that vanishes outside two consecutive integers, for each $i$. Then the measure
+\[
+  \nu(U)\;=\;\sum_{T\setminus R=U}\mu(T)\prod_iw_i(\abs{T\cap R_i})\qquad(U\subseteq[N]\setminus R)
+\]
+is zero or strongly Rayleigh.
+\end{proposition}
+
+For the size of the whole set this is due to Borcea, Br\"and\'en and Liggett~\cite[Corollary~4.18]{BBL09}. We also use that the termwise product and the convolution of two PF$_2$ sequences
+are PF$_2$~\cite[Proposition~2]{Sta89}.
+
+\section{Upper bounds}\label{sec:caps}
+
+\subsection{Good polynomials}
+Let $f=\sum_{S\subseteq N}a_S\prod_{i\in S}y_i$ be a multiaffine polynomial on a finite set $N$ of
+variables, with all $a_S>0$. For $S\subseteq N$ let $\partial_Sf$ be its partial derivative in the variables of $S$. It does not depend on
+these variables, and it has positive coefficients.
+
+\begin{definition}\label{def:good}
+The polynomial $f$ is \defn{good} if the following holds for all $W\subseteq N$ and all $y\in\R^N$. If
+$\partial_Wf(y)>0$ and $\partial_Sf(y)\ge0$ for all $S\supseteq W$, then $\partial_Sf(y)>0$ for all $S\supseteq W$.
+\end{definition}
+
+It is enough to check the conclusion for $S=W\cup\{v\}$ with $v\notin W$, because the elements of $S\setminus W$ can be added one
+at a time.
+
+\begin{lemma}\label{lem:stablegood}
+A stable multiaffine polynomial with positive coefficients is good.
+\end{lemma}
+
+\begin{proof}
+Let $W$ and $y$ be as in the definition, put $g=\partial_Wf$, and suppose that
+$\partial_vg(y)=0$ for some $v\notin W$. The polynomial $g$ is stable by
+Lemma~\ref{lem:ops}\ref{op:shear}. For $u\notin W\cup\{v\}$, Lemma~\ref{lem:rayleigh} gives
+\[
+  0\;=\;\partial_ug(y)\,\partial_vg(y)\;\ge\;g(y)\,\partial_u\partial_vg(y).
+\]
+As $g(y)>0$ and $\partial_u\partial_vg(y)\ge0$, we get $\partial_u\partial_vg(y)=0$. So
+$\partial_vg$ stays $0$ when $y_u$ is increased. All $\partial_Sf$ with $S\supseteq W$ stay
+nonnegative and $g$ stays positive, since their derivatives are nonnegative. Repeating this for
+all coordinates in turn gives $\partial_vg=0$ at a point with positive coordinates. This is
+impossible, because $\partial_vg$ has positive coefficients.
+\end{proof}
+
+\begin{lemma}\label{lem:goodrayleigh}
+Let $f$ be good, let $u\ne v$, and let $y$ be a point at which all $\partial_Sf$ are positive. Then
+$f\,\partial_u\partial_vf\le\partial_uf\,\partial_vf$ at $y$.
+\end{lemma}
+
+\begin{proof}
+Let $a,b,c,d>0$ be the values of $f$, $\partial_uf$, $\partial_vf$ and $\partial_u\partial_vf$ at $y$, and suppose that $ad>bc$. For
+$0\le t\le1$ decrease $y_u$ by $tc/d$ and $y_v$ by $tb/d$. At this point the value of $f$ is
+\[
+  a-\frac{2tbc}d+\frac{t^2bc}d\;=\;\Bigl(a-\frac{bc}d\Bigr)+\frac{bc}d\,(1-t)^2\;>\;0 .
+\]
+All $\partial_Sf$ are positive at $t=0$. If some of them vanished for some $t\le1$, then at the first such $t$ all of them would be nonnegative and
+$f$ positive. Since $f$ is good, all would be positive, a contradiction. So all are positive at $t=1$. But there
+$\partial_uf=b-(b/d)\,d=0$.
+\end{proof}
+
+\subsection{The key step}
+\begin{theorem}\label{thm:key}
+Let $f$ be good on $N$, and let its coefficients be symmetric in a set $T\subseteq N$ with $n$ elements. For $0\le\tau\le n$ let
+\[
+  f_\tau\;=\;\sum_{Q\subseteq T,\ \abs Q\le\tau}[y^Q]f ,
+\]
+where $[y^Q]f$ is the coefficient of $\prod_{i\in Q}y_i$ and no other variable of $T$, a polynomial in the variables of $N\setminus T$. Then $f_\tau$ is good. Its
+coefficients are positive, and they are symmetric in every set disjoint from $T$ in which those of $f$ are.
+\end{theorem}
+
+The second sentence of the conclusion is clear. It allows us to apply the theorem to several blocks in turn. The rest of this
+subsection is the proof of the first.
+
+Fix $W\subseteq N\setminus T$. For $y\in\R^{N\setminus T}$ and real $z$ write $(z,y)$ for the point at
+which all variables of $T$ are $z$. Put
+\[
+  g_l(y)\;=\;\partial_Wf_l(y)\qquad(0\le l\le n),
+\]
+and note that $g_n(y)=\partial_Wf(1,y)$.
+
+\begin{lemma}\label{lem:closed}
+Let $y$ be a point with $g_\tau(y)>0$, with $g_l(y)\ge0$ for all $l\ge\tau$, and with
+$\partial_Sf(1,y)\ge0$ for all $S$ with $W\subseteq S\subseteq N$. Then all these numbers are positive.
+\end{lemma}
+
+\begin{proof}
+Let $A_k$ be a subset of $T$ with $k$ elements and let $v_k(z)=\partial_{W\cup A_k}f(z,y)$. By symmetry this does
+not depend on the choice of $A_k$. Moreover
+\begin{equation}\label{eq:vk}
+  v_k'=(n-k)\,v_{k+1},\qquad g_l=\sum_{k\le l}\binom nk v_k(0),\qquad g_n=v_0(1).
+\end{equation}
+
+\step{The derivatives at $(1,y)$ are positive.} Since $f$ is good, it is enough to show $v_0(1)>0$. Suppose that
+$g_n=v_0(1)=0$, and let $d$ be the largest $k$ with $v_k(0)\ne0$. It exists because $g_\tau>0$. By~\eqref{eq:vk}
+the function $v_d$ is constant, so $v_d(0)=v_d(1)\ge0$, hence $v_d(0)>0$. Also $g_l=g_n=0$ for $l\ge d$. So $d>\tau$, since
+$g_\tau>0$. Therefore $\binom nd v_d(0)=g_d-g_{d-1}=-g_{d-1}\le0$, a contradiction.
+
+\step{The last sign changes.} Let $(\mathrm P_k)$ be the statement that $\partial_Sf(z,y)>0$ for all $0<z\le1$ and
+all $S\supseteq W\cup A_k$. It implies $(\mathrm P_{k+1})$, and $(\mathrm P_n)$ holds by Step~1, because for
+$S\supseteq W\cup T$ the value does not depend on $z$. If $(\mathrm P_k)$ fails, let $r_k$ be the largest $z\in(0,1]$ at
+which some $\partial_Sf(z,y)$ with $S\supseteq W\cup A_k$ is not positive. Then $r_k<1$ by Step~1. At $r_k$ all these
+derivatives are nonnegative and one is zero. Since $f$ is good, $v_k(r_k)=0$. If $(\mathrm P_{k+1})$ fails too, then $r_{k+1}\le r_k$.
+
+\step{The case that $(\mathrm P_0)$ holds.} Then $v_k(0)\ge0$ for all $k$, so $g_l$ increases with $l$, and $g_l\ge g_\tau>0$ for $l\ge\tau$.
+
+\step{The other case.} Let $m$ be the largest $k$ for which $(\mathrm P_k)$ fails; $m<n$. We claim that $g_m<0$. Put
+$U_k=\frac{n!}{(n-k)!}v_k$, so that $U_k'=U_{k+1}$. For $k\le m$ let $P_k$ be the Taylor polynomial of $U_k$ at $0$ of degree
+$m-k$, and let $R_k=U_k-P_k$. Then $R_m'=U_{m+1}>0$ on $(0,1]$ by $(\mathrm P_{m+1})$, further $R_k'=R_{k+1}$ for $k<m$, and
+$R_k(0)=0$. Hence $R_k>0$ on $(0,1]$ for all $k\le m$.
+
+We show that $P_k<0$ on $[r_k,1]$, by induction from $k=m$ down to $0$. The polynomial $P_m$ is the constant $U_m(0)$. It is negative,
+because $U_m$ increases strictly on $[0,1]$ and vanishes at $r_m>0$. Let $k<m$ and suppose that $P_{k+1}<0$ on $[r_{k+1},1]$. We have
+$P_k(r_k)=U_k(r_k)-R_k(r_k)=-R_k(r_k)<0$, and $P_k'=P_{k+1}<0$ on $[r_k,1]\subseteq[r_{k+1},1]$. So $P_k<0$ on $[r_k,1]$. For $k=0$ this gives
+\[
+  0\;>\;P_0(1)\;=\;\sum_{k\le m}\frac{U_k(0)}{k!}\;=\;\sum_{k\le m}\binom nk v_k(0)\;=\;g_m .
+\]
+As $g_l\ge0$ for $l\ge\tau$, we have $m<\tau$. For $k>m$ the statement $(\mathrm P_k)$ gives $v_k(0)\ge0$. So $g_l$ increases with $l$ for
+$l\ge m$, and $g_l\ge g_\tau>0$ for $l\ge\tau$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:key}]
+Let $y$ be a point with $\partial_Wf_\tau(y)>0$ and $\partial_Sf_\tau(y)\ge0$ for all $S\supseteq W$ in $N\setminus T$. Suppose that
+$\partial_{W\cup\{v\}}f_\tau(y)=0$ for some $v\in N\setminus(T\cup W)$. Let $\mathcal U$ be the set of all points
+at which all the numbers in Lemma~\ref{lem:closed} are positive. The lemma says that a continuous path that starts in
+$\mathcal U$ stays in $\mathcal U$ as long as $g_\tau>0$ on it: at the first exit all the numbers would be nonnegative.
+
+For large $s$ the point $y+s(1,\dots,1)$ has positive coordinates and lies in $\mathcal U$. Decrease $s$ to $0$. On this path $g_\tau\ge g_\tau(y)>0$,
+because all $\partial_Sf_\tau(y)$ with $S\supseteq W$ are nonnegative. So $y\in\mathcal U$. Now decrease the coordinate $y_v$ without
+bound. The value of $g_\tau$ does not change, because $\partial_vg_\tau(y)=0$. So the whole ray lies in $\mathcal U$. But on the ray
+$\partial_{W\cup\{v\}}f(1,\cdot)$ is a positive constant, so $\partial_Wf(1,\cdot)$ is eventually negative, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:pair}
+Let $\mu$ be a strongly Rayleigh measure, let $F_1,\dots,F_p$ be disjoint, and let $h_k\ge0$. Then~\eqref{eq:soft} holds for the
+indicator of $\{\abs{T\cap F_k}\le h_k\text{ for all }k\}$ and all distinct $e,f$ outside the sets $F_k$.
+\end{corollary}
+
+\begin{proof}
+The four numbers $m_{ab}$ do not change if we symmetrize $\mu$ in the sets $F_k$. By
+Lemma~\ref{lem:regular} we may assume that $\mu$ is also positive on every set. Then $g_\mu$ is good by Lemma~\ref{lem:stablegood}. Apply
+Theorem~\ref{thm:key} with $T=F_k$ and $\tau=\min(h_k,\abs{F_k})$ for each $k$ in turn. The result is a good polynomial. At the point with $y_e=y_f=0$ and all
+other coordinates $1$, all its derivatives are positive, and Lemma~\ref{lem:goodrayleigh} is~\eqref{eq:soft}.
+\end{proof}
+
+\subsection{From two elements to negative association}
+\begin{proposition}\label{prop:lift}
+Let $\mu$ be a homogeneous strongly Rayleigh law that is symmetric in each of the disjoint sets $F_1,\dots,F_p$. Then the law $\mu$
+conditioned on $\{\abs{S\cap F_k}\le h_k\text{ for all }k\}$, if this has positive probability, is CNA, on all elements including those of the sets $F_k$.
+\end{proposition}
+
+\begin{proof}
+Fixing the values of some elements turns $\mu$ into a law of the same kind, with smaller sets $F_k$ and smaller numbers $h_k$. By the
+theorem of Feder and Mihail, in the form of~\cite[Theorem~4.8]{BBL09}, a class of homogeneous laws that is closed under conditioning on single
+elements and has pairwise negative correlations consists of CNA laws. So it is enough to show that two elements $u\ne v$ are
+negatively correlated under the conditioned law. For this
+inequality, which survives limits, we no longer need homogeneity, and by Lemma~\ref{lem:regular} we may assume that $\mu$ is
+positive on every set. The \emph{group} of an element is the set $F_k$ that contains it, or the element
+alone.
+
+\step{Different groups.} Let $G$ and $H$ be the groups of $u$ and $v$, with $m$ and $n$ elements. Let $a_{ij}$ be the
+mass of all sets that satisfy the bounds on the other blocks and intersect $G$ and $H$ in one given set of size $i$ and one of size $j$. Let $i<m$ and
+$j<n$. Fix all elements of $G$ but one, with $i$ of them present, and all elements of $H$ but one, with $j$ present. The two remaining elements lie
+outside all other blocks, so Corollary~\ref{cor:pair} gives
+$a_{ij}\,a_{i+1,j+1}\le a_{i+1,j}\,a_{i,j+1}$. All $a_{ij}$ are positive. Multiplying such inequalities we get $a_{ij}\,a_{i'j'}\le a_{i'j}\,a_{ij'}$ for all
+$i<i'$ and $j<j'$. This remains true after multiplying $a_{ij}$ by $\binom mi\binom nj$ and by the indicators of the bounds on $G$
+and $H$. The result is the joint law of the counts in $G$ and $H$, up to a factor, so these counts have covariance at most $0$. By symmetry, the
+covariance of $u$ and $v$ is the covariance of the counts divided by $mn$.
+
+\step{The same group.} Let $G=F_k$ have $n$ elements, and let $a_i$ be the mass of the sets that satisfy the other bounds and intersect $G$ in a given set of
+size $i$. Fixing all but two elements of $G$, Corollary~\ref{cor:pair} gives $a_i\,a_{i+2}\le a_{i+1}^2$. Let
+$a_i'=a_i$ for $i\le h_k$ and $a'_i=0$ for $i>h_k$; this is a PF$_2$ sequence. The mass of the sets that satisfy all bounds and contain exactly $t$ given elements among $u,v$ is
+\[
+  c_t\;=\;\sum_j\binom{n-2}j\,a'_{t+j}\qquad(t=0,1,2).
+\]
+These are three consecutive terms of the convolution of $a'$ with a reversed sequence of binomial coefficients, which is again PF$_2$. So $c_0c_2\le c_1^2$, which is the
+claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:caps}]
+Let $\mu$ be the law of $S$. Take its symmetric homogenization, and symmetrize it in every $F_k$ and also in the set $A$ of part~\ref{caps:reg}. This gives a homogeneous strongly
+Rayleigh law $\tilde\mu$. Let $\tilde\nu$ be $\tilde\mu$ conditioned on the bounds. By Proposition~\ref{prop:lift} it is CNA.
+
+\ref{caps:na} Without the symmetrization in $A$, the law of $S\setminus F$ given the bounds is a projection of $\tilde\nu$, and projections of CNA laws are CNA.
+
+\ref{caps:reg} The symmetrization in $A$ does not change the joint law of $\abs{S\cap A}$ and $S\setminus(F\cup A)$ given the bounds. By symmetry, conditioning
+$\tilde\nu$ on $\abs{S\cap A}=c$ or on $S\cap A=C$ for one set $C$ of size $c$ gives the same law of $S\setminus(F\cup A)$. Let $c<c'$ have positive
+probability, and take $C\subset C'$ of these sizes. Condition $\tilde\nu$ on $C\subseteq S$ and $S\cap(A\setminus C')=\emptyset$. Under this law, let $D_1$ be the
+event that $S$ contains $C'\setminus C$ and $D_0$ the event that it does not meet $C'\setminus C$. The first is increasing and the second is decreasing. By negative association $\EE[f\mid D_1]\le\EE[f]\le\EE[f\mid D_0]$. The two outer terms are the means
+for $c'$ and for $c$.
+
+\ref{caps:low} The complement $S'=[N]\setminus S$ is strongly Rayleigh, and the event is $\{\abs{S'\cap F_k}\le\abs{F_k}-h_k\}$. By~\ref{caps:na} the law of $S'\setminus F$ is
+CNA. Taking complements turns increasing functions into decreasing ones and keeps the property.
+\end{proof}
+
+Since external fields keep the strongly Rayleigh property and act on the elements outside $F$ in the same way before and after conditioning, the law in
+part~\ref{caps:na} is also CNA under every external field. Inside the blocks this fails.
+
+\begin{example}\label{ex:inside}
+Let $X_1$ and $X_2$ be independent fair bits and let $X_3=1-X_2$. The generating polynomial is
+$\frac14(1+z_1)(z_2+z_3)$, so the law is strongly Rayleigh. Condition on $X_1+X_2\le1$, an upper bound on the block $\{1,2\}$. The conditioned law is uniform on three points, and
+\[
+  \PP(X_1=X_3=1)=\tfrac13\;>\;\tfrac29=\PP(X_1=1)\,\PP(X_3=1).
+\]
+\end{example}
+
+\section{Stochastic covering}\label{sec:covering}
+Negative association compares averages. Stochastic covering, introduced by Pemantle and
+Peres~\cite{PP14}, says more: changing one coordinate of the condition changes at most
+one other element. We show that it holds outside blocks with upper bounds, and that it
+fails for a law on four elements that is CNA under all external fields.
+
+\subsection{Definitions}
+We identify subsets of $[n]$ with points of $\{0,1\}^n$ and write $X=(X_1,\dots,X_n)$ for the
+random point. For $x,y\in\{0,1\}^n$ we say that $x$ \defn{covers} $y$ if $x=y$, or if $x$ is $y$ with
+one $0$ replaced by $1$. A law $\nu_0$ \defn{covers} a law $\nu_1$ if there are random points $Y$ with
+law $\nu_0$ and $Z$ with law $\nu_1$, on one probability space, such that $Y$ always covers $Z$.
+
+A law $\mu$ on $\{0,1\}^n$ has the \defn{stochastic covering property} if the following holds
+for all $J\subseteq[n]$ and all $x,y\in\{0,1\}^J$ such that $x$ is $y$ with one $0$ replaced by
+$1$, whenever both conditions have positive probability: the law of the other coordinates
+given $X_J=y$ covers their law given $X_J=x$~\cite[Definition~2.1]{PP14}.
+
+A law is \defn{CNA+} if it is CNA after every external field and every
+projection~\cite[Definition~2.7]{BBL09}. It is \defn{Rayleigh} if its generating
+polynomial $g$ satisfies $\partial_ig\,\partial_jg\ge g\,\partial_i\partial_jg$ for $i\ne j$ at all points
+with positive coordinates, that is, if any two coordinates are negatively correlated
+under every external field. Every CNA+ law is Rayleigh.
+
+Pemantle conjectured~\cite[Conjecture~9]{Pem00} that for every CNA+ law the law given
+$X_n=0$ covers the law given $X_n=1$. Kahn and Neiman disproved this with a law on eight
+elements~\cite[Theorem~28 and Proposition~29]{KN10}. Borcea, Br\"and\'en and Liggett
+gave Rayleigh laws that are not projections of homogeneous Rayleigh
+laws~\cite[Counterexample~3]{BBL09}.
+
+\subsection{Outside blocks with upper bounds}
+Theorem~\ref{thm:caps} has two consequences, which need only published theorems in addition.
+
+\begin{corollary}\label{cor:capcover}
+Let $\mu$ be a strongly Rayleigh law on $\{0,1\}^N$, let $F_1,\dots,F_p$ be disjoint subsets of
+$[N]$, let $h_1,\dots,h_p\ge0$ be integers, and suppose that the event
+$\{\abs{S\cap F_k}\le h_k\text{ for all }k\}$ has positive probability. Let
+$E=[N]\setminus(F_1\cup\dots\cup F_p)$, and let $\nu$ be the law of $S\cap E$ given this event.
+\begin{enumerate}
+\item\label{cc:s} $\nu$ has the stochastic covering property.
+\item\label{cc:c} Let $n=\abs E\ge1$, let $f\colon\{0,1\}^E\to\R$ change by at most $1$ when one
+  coordinate is changed, and let $t>0$. Then
+  \[
+    \nu\bigl(f\ge\EE_\nu f+t\bigr)\le e^{-t^2/(2n)},\qquad
+    \nu\bigl(f\le\EE_\nu f-t\bigr)\le e^{-t^2/(2n)} .
+  \]
+  If $f$ is monotone, both bounds improve to $e^{-2t^2/n}$. If $\mu$ is homogeneous of
+  degree $d\ge1$, then also $\nu(f\ge\EE_\nu f+t)\le e^{-t^2/(8d)}$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Let $\tilde\mu$ be the symmetric homogenization of $\mu$, or $\mu$ itself if $\mu$ is homogeneous, symmetrized in every $F_k$. This is a homogeneous strongly Rayleigh
+law, and the joint law of $S\cap E$ and the numbers $\abs{S\cap F_k}$ has not changed. Let
+$\tilde\nu$ be $\tilde\mu$ given the upper bounds. It is homogeneous, $\nu$ is a projection of it, and it is CNA by Proposition~\ref{prop:lift}.
+
+\ref{cc:s} We repeat the argument of Pemantle and Peres~\cite[Proposition~2.2]{PP14}. Fix the values of some coordinates in $E$, and let $i\in E$ be another
+coordinate. Under $\tilde\nu$ and this condition, every increasing event in the
+remaining coordinates is at least as likely given $X_i=0$ as given $X_i=1$, since the law is CNA. By Strassen's
+theorem there is a coupling with $Y\ge Z$. As $\tilde\nu$ is homogeneous, $Y$ has exactly
+one element more than $Z$. So the restriction of $Y$ to $E$ covers that of $Z$.
+
+\ref{cc:c} As a projection of $\tilde\nu$, the law $\nu$ is CNA. This implies negative regression:
+if $F$ is an increasing function of coordinates outside $J$, and $x\le y$ in $\{0,1\}^J$, then
+$\EE_\nu[F\mid X_J=x]\ge\EE_\nu[F\mid X_J=y]$. Indeed, fix the coordinates in which $x$ and $y$ agree. The other
+coordinates of $J$ are all $0$ in $x$ and all $1$ in $y$, and by negative association the
+average of $F$ without a condition on them lies between the two sides. The first three bounds are the theorem of Garbe and
+Vondr\'ak~\cite[Theorem~1]{GV18} for laws with this property. The law $\tilde\nu$ has the
+stochastic covering property, by the same argument as for $\nu$, and if $\mu$ is
+homogeneous, so is $\tilde\nu$, of the same degree. The last bound is the theorem of
+Pemantle and Peres~\cite[Theorem~3.1]{PP14} for $\tilde\nu$ and the function $S\mapsto f(S\cap E)$.
+\end{proof}
+
+\subsection{At most five elements}
+We first show that for small laws pairs are enough. Kahn and
+Neiman~\cite[Theorem~13]{KN10} derive CNA from pairwise negative correlation
+and the Feder--Mihail property. The next lemma is this property for four elements, where it
+holds for every law. The rest is their argument, which goes back to Feder and
+Mihail~\cite{FM92}.
+
+\begin{lemma}\label{lem:pivot}
+Let $1\le m\le4$, let $X$ be any random point of $\{0,1\}^m$, and let $A\subseteq\{0,1\}^m$ be
+increasing. Then $\Cov(X_i,\one[X\in A])\ge0$ for some $i$.
+\end{lemma}
+
+\begin{proof}
+We may assume that $A$ is neither empty nor everything. Let $\mathbf e_i$ be the point with a single $1$, in
+coordinate $i$, and $\bar{\mathbf e}_i$ the point with a single $0$, in coordinate $i$.
+If $\mathbf e_i\in A$ for some $i$, then $X_i=1$ implies $X\in A$. If $\bar{\mathbf e}_i\notin A$ for some
+$i$, then $X\in A$ implies $X_i=1$. In both cases the covariance is at least $0$.
+
+Otherwise all points with at most one $1$ are outside $A$, and all points with at most one
+$0$ are in $A$. Since $m\le4$, this gives $\abs x\ge m/2$ for $x\in A$ and $\abs x\le m/2$ for
+$x\notin A$, where $\abs x$ is the number of ones. Hence
+$\sum_i\Cov(X_i,\one[X\in A])=\Cov(\abs X-m/2,\one[X\in A])\ge0$.
+\end{proof}
+
+\begin{lemma}\label{lem:five}
+Let $n\le5$, and let $\mu$ be a law on $\{0,1\}^n$ such that any two coordinates are
+negatively correlated given any values of any other coordinates. Then $\mu$ is CNA. In
+particular, every Rayleigh law on at most five elements is CNA+.
+\end{lemma}
+
+\begin{proof}
+The hypothesis passes to conditional laws and to projections. So it is enough to
+show that $\mu$ is negatively associated, by induction on $n$. Increasing functions are, up to constants, combinations
+of indicators of increasing sets with positive coefficients. Let $A$ and $C$ be
+increasing events that depend on disjoint sets $S$ and $T$ of coordinates. We may remove
+coordinates that are constant under $\mu$. If $S$ or $T$ is now empty, the covariance is $0$. If both have one element, the claim is
+the hypothesis. Otherwise let $\abs T\ge2$, by symmetry. As $\abs T\le4$,
+Lemma~\ref{lem:pivot} gives $j\in T$ with $\Cov(X_j,\one_C)\ge0$, and
+\[
+  \Cov(\one_A,\one_C)\;=\;\EE\bigl[\Cov(\one_A,\one_C\mid X_j)\bigr]
+  +\frac{\Cov(\one_A,X_j)\,\Cov(\one_C,X_j)}{\operatorname{Var}(X_j)} .
+\]
+The conditional laws have $n-1$ coordinates, so the first term is at most $0$ by
+induction. The same holds for $\Cov(\one_A,X_j)$, because $S\cup\{j\}$ has fewer
+than $n$ elements.
+
+A Rayleigh law satisfies the hypothesis, by letting external fields tend to $0$ or
+to infinity. Its projections and its changes by external fields are Rayleigh.
+\end{proof}
+
+\subsection{Four elements}\label{ss:fourlaw}
+Fang and Ma~\cite[Definitions~4.8 and~4.9]{FM26} call a nonzero multiaffine polynomial $f$
+\defn{G\aa rding} if some connected component $\mathcal C$ of the set $\{f>0\}$ satisfies
+$\mathcal C+[0,\infty)^n\subseteq\mathcal C$. A law is \defn{G\aa rding--Rayleigh} if its generating polynomial is
+G\aa rding. This class contains the strongly Rayleigh laws, and its members are
+Rayleigh~\cite[Lemma~5.21]{FM26}. Fang and Ma leave it open whether they are negatively
+associated, and they ask which other properties of negative dependence they
+have~\cite[Section~15]{FM26}.
+
+\begin{theorem}\label{thm:fourlaw}
+Let $\mu$ be the law on $\{0,1\}^4$ with generating polynomial $\frac1{28}P$, where
+\[
+  P(x,y_1,y_2,y_3)\;=\;x\,(e_2+2e_1+2)+5e_3+3e_2+e_1
+\]
+and $e_k$ is the elementary symmetric polynomial of degree $k$ in $y_1,y_2,y_3$.
+\begin{enumerate}
+\item\label{fl:g} $\mu$ is G\aa rding--Rayleigh, and it is CNA+.
+\item\label{fl:c} The law of $(Y_1,Y_2,Y_3)$ given $X=0$ does not cover its law given $X=1$.
+\item\label{fl:h} $\mu$ is not a projection of a homogeneous Rayleigh law.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\ref{fl:g} Put $v_i=y_i+1$, and let $\varepsilon_k$ be the elementary symmetric
+polynomial of degree $k$ in $v_1,v_2,v_3$. Expanding gives $P=xg+h$ with
+\[
+  g=\varepsilon_2-1,\qquad h=5\varepsilon_3-2\varepsilon_2+1 .
+\]
+Let $D$ be the set of all $v\in\R^3$ with $v_i+v_j>0$ for $i\ne j$ and $g>0$. Since
+$\partial g/\partial v_1=v_2+v_3$, and similarly for the other variables, we have
+$D+[0,\infty)^3\subseteq D$. If $v$ is a boundary point of $D$, then $v_i+v_j>0$ for all $i\ne j$
+and $g(v)=0$: if, say, $v_2+v_3=0$, then $\varepsilon_2=-v_2^2\le0$, but
+$\varepsilon_2\ge1$ on the closure of $D$.
+
+\emph{The quotient $h/g$ increases on $D$ in every variable.} By symmetry it is enough to
+consider $v_1$. With $a=v_2+v_3$ and $q=v_2v_3$ we have
+\begin{equation}\label{eq:wron}
+  g\,\frac{\partial h}{\partial v_1}-h\,\frac{\partial g}{\partial v_1}
+  \;=\;(q-1)(5q-2a)-(1-2q)\,a\;=\;5q^2-5q+a .
+\end{equation}
+Here $a>0$ and $q\le a^2/4$. If $a>\frac54$, then~\eqref{eq:wron} is positive because
+$5q(1-q)\le\frac54$. If $a\le\frac54$, then $q\le a^2/4<\frac12$, and $5q^2-5q$ decreases
+for $q<\frac12$, so~\eqref{eq:wron} is at least
+\[
+  \frac{5a^4}{16}-\frac{5a^2}4+a\;=\;\frac a{16}\,\bigl(5a^3-20a+16\bigr).
+\]
+For $a>0$ the bracket is smallest at $a=2/\sqrt3$, where it equals $16-\frac{80}{3\sqrt3}$. This is positive, because
+$16^2\cdot27=6912>6400=80^2$.
+
+\emph{The component.} Let $\mathcal C$ be the set of all $(x,v)$ with $v\in D$ and $P>0$, that is, $x>-h(v)/g(v)$. It
+is open and not empty, and $\mathcal C+[0,\infty)^4\subseteq\mathcal C$ because $h/g$ increases. It
+is connected: two points $p,p'$ of $\mathcal C$ can both be joined by segments in $\mathcal C$ to the
+point whose coordinates are the larger ones of $p$ and $p'$. It
+remains to show that $P\le0$ at every boundary point $(x,v)$ of $\mathcal C$. If $v\in D$, then $P=0$ there by
+continuity. Otherwise $v$ is a boundary point of $D$, so $g(v)=0$ and $P(x,v)=h(v)$. For
+$0<t\le1$ the point $v+t(1,1,1)$ lies in $D$, and since $h/g$ increases, $h\le c\,g$ at this
+point, where $c$ is the value of $h/g$ at $v+(1,1,1)$. Letting $t\to0$ gives $h(v)\le c\,g(v)=0$. So
+$\mathcal C$ is a connected component of $\{P>0\}$, and $P$ is G\aa rding. A translation of the variables does not matter for this. By Lemma~5.21 of~\cite{FM26} the law $\mu$ is Rayleigh, and
+by Lemma~\ref{lem:five} it is CNA+.
+
+\ref{fl:c} At $y=(1,1,1)$ the factor of $x$ is $11$ and the rest is $17$. Counting ones,
+\[
+  \EE[\abs Y\mid X=0]-\EE[\abs Y\mid X=1]
+  \;=\;\frac{3+2\cdot9+3\cdot5}{17}-\frac{6+2\cdot3}{11}
+  \;=\;\frac{36}{17}-\frac{12}{11}\;=\;\frac{192}{187}\;>\;1 .
+\]
+If the first law covered the second, this difference would be at most $1$.
+
+\ref{fl:h} Suppose that $\mu$ is the law of the first four coordinates of a homogeneous
+Rayleigh law with further coordinates $W_1,\dots,W_r$. The sum of all coordinates is
+constant, and $\Cov(X,W_j)\le0$ for all $j$. So $\Cov(X,X+\abs Y)\ge0$. But
+\[
+  \Cov(X,X+\abs Y)\;=\;\frac{11}{28}\cdot\frac{17}{28}\Bigl(1-\frac{192}{187}\Bigr)
+  \;=\;-\frac5{784}.\qedhere
+\]
+\end{proof}
+
+So $\mu$ is a counterexample with four elements to the conjecture of Pemantle quoted
+above. Four is the least possible number, by the next proposition, because CNA+ laws are
+Rayleigh.
+
+\begin{proposition}\label{prop:threelaw}
+Every Rayleigh law on at most three elements has the stochastic covering property.
+\end{proposition}
+
+\begin{proof}
+Conditional laws of Rayleigh laws are Rayleigh, so it is enough to condition on one
+coordinate. The conditions $X_1=1$ and $X_1=0$ have positive probability, and by Lemma~\ref{lem:five} every
+increasing event is at least as likely given $X_1=0$ as given $X_1=1$. By Strassen's
+theorem~\cite{Str65} (see~\cite[Theorem~2]{GV18}) we can couple the two conditional laws so that $Y\ge Z$. For $n\le2$ this is
+a covering. Let $n=3$ and write the
+generating polynomial as $z_1G+H$ with
+\[
+  G=g_0+g_2z_2+g_3z_3+g_{23}z_2z_3,\qquad H=h_0+h_2z_2+h_3z_3+h_{23}z_2z_3 .
+\]
+Let $\abs G=G(1,1)$ and $\abs H=H(1,1)$. By Hall's theorem for couplings, a covering
+exists if, for every set $U$ of points, the probability of $U$ given $X_1=1$ is
+at most the probability given $X_1=0$ of the set of points that cover a point of $U$. For
+$U=\{\emptyset\}$ this is the condition
+\begin{equation}\label{eq:hall}
+  \frac{g_0}{\abs G}\;\le\;1-\frac{h_{23}}{\abs H}.
+\end{equation}
+For every other nonempty $U$, the points that cover a point of $U$ form an increasing set
+that contains $U$, and the condition follows from the comparison of increasing
+events. Now~\eqref{eq:hall} says that $g_0h_{23}\le(g_2+g_3+g_{23})(h_0+h_2+h_3)$. The Rayleigh
+inequality for the second and third coordinates at the point $(z_1,0,0)$ says
+\[
+  (g_2z_1+h_2)(g_3z_1+h_3)-(g_0z_1+h_0)(g_{23}z_1+h_{23})\;\ge\;0\qquad(z_1>0).
+\]
+Write the left side as $\alpha z_1^2+\beta z_1+\gamma$. Then
+$\alpha=g_2g_3-g_0g_{23}\ge0$, $\gamma=h_2h_3-h_0h_{23}\ge0$ and $\beta\ge-2\sqrt{\alpha\gamma}$. Hence
+\[
+  g_0h_{23}+h_0g_{23}\;\le\;g_2h_3+g_3h_2+2\sqrt{g_2g_3h_2h_3}
+  \;\le\;(g_2+g_3)(h_2+h_3),
+\]
+and~\eqref{eq:hall} follows.
+\end{proof}
+
+We have not found Theorem~\ref{thm:fourlaw} or Proposition~\ref{prop:threelaw} stated in
+the literature. The theorem shows that negative association of all G\aa rding--Rayleigh
+laws, if it is true, cannot be proved by a homogeneous Rayleigh lift, which is the way it
+is proved for strongly Rayleigh laws in~\cite{BBL09}.
+
+\section{Two log-concave weights}\label{sec:two}
+This section is about Question~\ref{q:intervals} for $k\le2$ and arbitrary PF$_2$ sequences.
+
+\subsection{Two blocks that cover the rest}\label{ss:twocover}
+The answer to the question is yes for $k=2$ if the measure is homogeneous and
+every element other than $e,f$ lies in $R_1\cup R_2$. For determinantal measures
+this is known as a formal theorem (see~\cite[Section~7.2]{Comp} and Appendix~\ref{sec:formal}). The next theorem has the same conclusion
+for all homogeneous strongly Rayleigh measures, and it allows two sets $A$ and $B$ in place of $e$ and $f$.
+
+\begin{theorem}\label{thm:twopf2}
+Let $\mu$ be a homogeneous strongly Rayleigh measure on $2^{[N]}$, let $[N]$ be the
+disjoint union of $A$, $B$, $R_1$ and $R_2$, and let $p$ and $q$ be PF$_2$ sequences. Let $M_{ij}$ be the sum of
+$\mu(T)\,p(\abs{T\cap R_1})\,q(\abs{T\cap R_2})$ over the sets $T$ with
+$\abs{T\cap A}=i$ and $\abs{T\cap B}=j$. Then
+\[
+  M_{00}\,M_{11}\;\le\;M_{10}\,M_{01}.
+\]
+\end{theorem}
+
+The proof puts the variables of $e$ and $f$ on one line. This leaves a polynomial in
+three variables, and in three variables stable homogeneous polynomials are
+determinants.
+
+\begin{theorem}[Helton and Vinnikov~{\cite{HV07}}; see~{\cite{LPR05}}]\label{thm:HV}
+Let $P\in\R[z_1,z_2,s]$ be homogeneous of degree $d\ge1$, stable, with nonnegative
+coefficients. Then $P(1,1,1)>0$, and there are positive semidefinite real symmetric
+$d\times d$ matrices $A_1,A_2,B$ with $A_1+A_2+B=I$ and
+\[
+  P(z_1,z_2,s)\;=\;P(1,1,1)\,\det(z_1A_1+z_2A_2+sB).
+\]
+\end{theorem}
+
+\begin{proof}
+A stable polynomial is not zero, so $P(1,1,1)>0$. For $v\in\R^3$ the polynomial
+$t\mapsto P(v+t(1,1,1))$ has only real roots, since $P$ is stable. So $P$ is
+hyperbolic with respect to $(1,1,1)$, and the theorem of Helton and Vinnikov, in the
+form given in~\cite{LPR05}, provides real symmetric matrices with the two displayed
+properties. For $t>0$ we have $\det(A_1+tI)=P(1+t,t,t)/P(1,1,1)>0$. Hence $A_1$ has
+no negative eigenvalue, and the same holds for $A_2$ and $B$.
+\end{proof}
+
+The second ingredient is an inequality for sequences. For nonnegative numbers
+$u_1,\dots,u_d$ and $K\subseteq[d]$ let $G_K$ be the image of the polynomial
+$\prod_{l\in[d]\setminus K}(z_1+u_lz_2)$ under the linear map
+$z_1^az_2^b\mapsto p(a)\,q(b)$. We write $G$, $G_i$ and $G_{ij}$ for
+$K=\emptyset$, $\{i\}$ and $\{i,j\}$.
+
+\begin{lemma}\label{lem:urnstep}
+$G\,G_{ij}\le G_i\,G_j$ for all $i\ne j$.
+\end{lemma}
+
+\begin{proof}
+Put $n=d-2$ and write
+$\prod_{l\ne i,j}(z_1+u_lz_2)=\sum_{m=0}^{n}E_m\,z_1^{n-m}z_2^{m}$. This polynomial
+has only real zeros, and $E_m\ge0$, so $(E_m)$ is a PF$_2$ sequence by Newton's inequalities. For $a,b\ge0$ let
+\[
+  X_{ab}\;=\;\sum_{m=0}^{n}E_m\,p(n-m+a)\,q(m+b).
+\]
+Multiplying out the factors with index $i$ and $j$ gives
+\begin{gather*}
+  G_{ij}=X_{00},\qquad G_i=X_{10}+u_jX_{01},\qquad G_j=X_{10}+u_iX_{01},\\
+  G=X_{20}+(u_i+u_j)X_{11}+u_iu_jX_{02}.
+\end{gather*}
+So it suffices to prove
+\[
+  X_{00}X_{20}\le X_{10}^2,\qquad X_{00}X_{02}\le X_{01}^2,\qquad
+  X_{00}X_{11}\le X_{10}X_{01}.
+\]
+Termwise products and convolutions of PF$_2$ sequences are PF$_2$, as noted in Section~\ref{sec:prelim}. The numbers $X_{00},X_{10},X_{20}$ are
+consecutive terms of the convolution of $(E_mq(m))_m$ with $p$, and
+$X_{00},X_{01},X_{02}$ are consecutive terms of the convolution of $(E_{n-r}\,p(r))_r$
+with $q$. This gives the first two inequalities. For the third, exchanging the names
+of the summation indices $m$ and $l$ and taking the average shows that
+$X_{00}X_{11}-X_{10}X_{01}$ equals
+\[
+  \sum_{m<l}E_mE_l\,
+  \bigl[p(n-m)\,p(n-l+1)-p(n-m+1)\,p(n-l)\bigr]
+  \bigl[q(m)\,q(l+1)-q(l)\,q(m+1)\bigr].
+\]
+Let $m<l$. Then $n-l<n-l+1\le n-m<n-m+1$, so the first bracket is nonnegative, and
+$m<m+1\le l<l+1$, so the second is not positive.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:twopf2}]
+\step{Reduction to two elements.} For $e\in A$ and $f\in B$ let
+$m^{ef}_{00},\dots,m^{ef}_{11}$ be the weighted sums over the sets that contain no
+element of $(A\cup B)\setminus\{e,f\}$, sorted by whether they contain $e$ and $f$.
+Then $m^{ef}_{00}=M_{00}$ for all $e,f$. Moreover $m^{ef}_{10}$ does not depend on
+$f$ and has the sum $M_{10}$ over $e\in A$, $m^{ef}_{01}$ does not depend on $e$ and
+has the sum $M_{01}$ over $f\in B$, and the sum of $m^{ef}_{11}$ over all pairs is
+$M_{11}$. So it suffices to prove
+$m^{ef}_{00}\,m^{ef}_{11}\le m^{ef}_{10}\,m^{ef}_{01}$ for each pair and to add up.
+Setting the variables of the other elements of $A\cup B$ to $0$ keeps the generating
+polynomial homogeneous, and stable or zero, by
+Lemma~\ref{lem:ops}\ref{op:spec}. Therefore we may assume that $A=\{e\}$ and
+$B=\{f\}$, and that $\mu\ne0$.
+
+\step{Three variables.} Let $\lambda,\kappa>0$. In $g_\mu$ replace the variables of
+$R_1$ by $z_1$, those of $R_2$ by $z_2$, and set $z_e=\lambda s$, $z_f=\kappa s$. The
+result $P(z_1,z_2,s)$ is homogeneous and stable by
+Lemma~\ref{lem:ops}\ref{op:scale}, its coefficients are nonnegative, and its degree
+in $s$ is at most two. Let $L$ be the linear map that sends
+$z_1^az_2^bs^c$ to $p(a)\,q(b)\,s^c$. Then
+\[
+  L(P)\;=\;M_{00}+s\,(\lambda M_{10}+\kappa M_{01})+s^2\,\lambda\kappa M_{11}.
+\]
+We claim that
+\begin{equation}\label{eq:linedisc}
+  4\,\lambda\kappa\,M_{00}\,M_{11}\;\le\;(\lambda M_{10}+\kappa M_{01})^2 .
+\end{equation}
+This proves the theorem. If $M_{10}$ and $M_{01}$ are positive, take
+$\lambda=M_{01}$ and $\kappa=M_{10}$. If $M_{10}=0$, divide by $\lambda$ and let
+$\lambda\to\infty$; this gives $M_{00}M_{11}=0$. The case $M_{01}=0$ is the same.
+
+\step{Diagonalization.} Take $A_1,A_2,B$ from Theorem~\ref{thm:HV}. Since
+$P(1,1,s)$ is a positive multiple of $\det(I+(s-1)B)$, its degree is the rank of $B$, so $B$ has rank at
+most two. For $\varepsilon>0$ let $P_\varepsilon$ be the polynomial obtained by
+replacing $A_1$ with $A_1+\varepsilon I$. Its coefficients converge to those of $P$ as
+$\varepsilon\to0$. So it suffices to prove for $L(P_\varepsilon)$ that the square of
+the coefficient of $s$ is at least four times the product of the other two. The
+matrix $A_1+\varepsilon I$ is positive definite. After a congruence that turns it
+into $I$ and an orthogonal change of basis,
+\[
+  P_\varepsilon\;=\;c\,\det\bigl(z_1I+z_2\operatorname{diag}(u)+s\,(xx^\T+yy^\T)\bigr)
+\]
+with $c>0$, $u\in[0,\infty)^d$ and $x,y\in\R^d$. Expanding in $s$ and applying $L$,
+\[
+  \tfrac1c\,L(P_\varepsilon)\;=\;G+s\sum_i(x_i^2+y_i^2)\,G_i
+  +s^2\sum_{i<j}(x_iy_j-x_jy_i)^2\,G_{ij}.
+\]
+
+\step{Lagrange's identity.} Put $Q(v)=\sum_iv_i^2\,G_i$. By
+Lemma~\ref{lem:urnstep},
+\begin{align*}
+  G\,\sum_{i<j}(x_iy_j-x_jy_i)^2\,G_{ij}
+  &\;\le\;\sum_{i<j}(x_iy_j-x_jy_i)^2\,G_iG_j
+  \;=\;Q(x)\,Q(y)-\Bigl(\sum_ix_iy_iG_i\Bigr)^2\\
+  &\;\le\;Q(x)\,Q(y)\;\le\;\tfrac14\bigl(Q(x)+Q(y)\bigr)^2 .
+\end{align*}
+Since $Q(x)+Q(y)$ is the coefficient of $s$, this is the required inequality.
+\end{proof}
+
+\subsection{One block}
+A measure that is not homogeneous can be made homogeneous by adding elements. This
+gives two weights at once: one for the count in a set $R$, and one for the size of $S$.
+
+\begin{corollary}\label{cor:onepf2}
+Let $\mu$ be a strongly Rayleigh measure on $2^{[N]}$, let $R\subseteq[N]$, let
+$e,f\in[N]\setminus R$ be distinct, and put $R^+=R\cup\{e,f\}$. Let $w$ and $v$ be
+PF$_2$ sequences. Then~\eqref{eq:soft} holds for the weight
+$w(\abs{T\cap R})\,v(\abs{T\cap R^+})$. For $v=1$ this is the case $k=1$ of
+Question~\ref{q:intervals}.
+\end{corollary}
+
+\begin{proof}
+Set the variables of the elements outside $R^+$ equal to $1$. This replaces $\mu$ by
+the law of $S\cap R^+$, up to a factor, so we may assume that $[N]=R^+$. The
+symmetric homogenization of $\mu$ has $N$ further elements. Its mass on the sets
+$T\cup D$, where $D$ is a set of $N-\abs T$ further elements, is $\mu(T)$ in
+total. It is homogeneous of degree $N$ and strongly
+Rayleigh~\cite[Theorem~4.2]{BBL09}. Apply Theorem~\ref{thm:twopf2} with $A=\{e\}$,
+$B=\{f\}$, $R_1=R$, the set of further elements as $R_2$, $p=w$ and $q(j)=v(N-j)$ for
+$0\le j\le N$, $q(j)=0$ for $j>N$. The sequence $q$ is again a PF$_2$ sequence.
+\end{proof}
+
+For $v=1$ the corollary is contained in the formal theorem
+\lean{generalSR_pf2_full_NA}, which gives negative association of all of
+$S\setminus R$ and not only of pairs. The proof above is short, and it is independent of
+the formal one. For one set the hypothesis on the weight cannot be weakened.
+
+\begin{proposition}\label{prop:pf2necessary}
+Let $n\ge0$ and let $w(0),\dots,w(n)$ be nonnegative numbers, extended by $0$. Suppose
+that~\eqref{eq:soft} holds with the weight $w(\abs{T\cap R})$ for every strongly Rayleigh
+measure, every set $R$ with $n$ elements and all distinct $e,f\notin R$. Then $w$ is a PF$_2$ sequence.
+\end{proposition}
+
+\begin{proof}
+Let $R=\{r_1,\dots,r_n\}$ and take $n$ further elements $r_1',\dots,r_n'$. Let $S$
+contain exactly one element of each pair $\{r_i,r_i'\}$, independently for different
+$i$. For any choice of the probabilities the law of $S$ is strongly Rayleigh, since
+its generating polynomial is a product of linear forms with nonnegative coefficients.
+For $n\le1$ there is nothing to prove. Let $n\ge2$, $e=r_1'$ and $f=r_2'$, and choose $r_1$ and $r_2$ with probability
+$\frac12$.
+
+Let $1\le a\le n-1$. Choose $r_i$ with probability one for $a-1$ of the indices
+$i\ge3$ and with probability zero for the others. Then $m_{11}$, $m_{10}=m_{01}$ and
+$m_{00}$ are $\frac14w(a-1)$, $\frac14w(a)$ and $\frac14w(a+1)$, and~\eqref{eq:soft}
+gives $w(a-1)\,w(a+1)\le w(a)^2$.
+
+It remains to show that the support of $w$ is an interval. Suppose that $w(a)>0$,
+$w(b)>0$, $b\ge a+2$ and $w(i)=0$ for $a<i<b$. Choose $r_i$ with probability one for
+$a$ of the indices $i\ge3$, with probability $\frac12$ for $b-a-2$ of them, and with
+probability zero for the others. The count $\abs{S\cap R}$ takes the values
+$a,\dots,b-2$ if $S$ contains both $e$ and $f$, the values $a+1,\dots,b-1$ if it
+contains one of them, and the values $a+2,\dots,b$ if it contains neither. So
+$m_{11}>0$, $m_{00}>0$ and $m_{10}=m_{01}=0$, which contradicts~\eqref{eq:soft}.
+\end{proof}
+
+\subsection{The general case as a statement about polynomials}\label{ss:hyperbolic}
+For $k=2$ and general sequences we do not know the answer to Question~\ref{q:intervals} when there are elements outside
+$R_1\cup R_2\cup\{e,f\}$, or when the measure is not homogeneous. In both situations the substitution in the proof of
+Theorem~\ref{thm:twopf2} gives a polynomial in four variables instead of three. This
+is the whole difficulty, in the following sense.
+
+\begin{proposition}\label{prop:hyperbolicform}
+Let $k\ge1$ and let $w_1,\dots,w_k$ be sequences of nonnegative numbers. The following
+are equivalent.
+\begin{enumerate}
+\item\label{hf:sr} Inequality~\eqref{eq:soft} holds with the weight
+  $\prod_iw_i(\abs{T\cap R_i})$, for every strongly Rayleigh measure, all
+  pairwise disjoint sets $R_1,\dots,R_k$ and all distinct $e,f$ outside them.
+\item\label{hf:poly} For every homogeneous stable polynomial $P(z_0,\dots,z_k,s)$ with
+  nonnegative coefficients and degree at most two in $s$, the image
+  $h_0+h_1s+h_2s^2$ of $P$ under the linear map
+  $z_0^{a_0}\cdots z_k^{a_k}s^c\mapsto w_1(a_1)\cdots w_k(a_k)\,s^c$ satisfies
+  $h_1^2\ge4\,h_0h_2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Assume~\ref{hf:poly}, and let $\mu$, $R_i$, $e$, $f$ be as in~\ref{hf:sr}. In the
+generating polynomial of the symmetric homogenization of $\mu$ replace the variables
+of $R_i$ by $z_i$, set $z_e=\lambda s$ and $z_f=\kappa s$, and replace all other
+variables by $z_0$. Then~\ref{hf:poly} is inequality~\eqref{eq:linedisc} with
+$m_{ab}$ in place of $M_{ab}$, for all $\lambda,\kappa>0$, and~\eqref{eq:soft}
+follows as in the proof of Theorem~\ref{thm:twopf2}.
+
+Assume~\ref{hf:sr}, and let $P=P_0+sP_1+s^2P_2$ be as in~\ref{hf:poly}. If $P_2=0$
+there is nothing to prove. The
+polarization of $P$ replaces, for $0\le i\le k$, each power $z_i^{a}$ by the normalized
+elementary symmetric polynomial of degree $a$ in a set $R_i$ of new variables, and the
+powers of $s$, which has degree two, by those in a pair $e,f$. The set $R_0$ carries no weight. It is stable~\cite[Corollary~4.7]{BBL09}, multiaffine and has nonnegative
+coefficients, so it is a multiple of the generating polynomial of a strongly Rayleigh
+measure. The pair enters as $P_0+\frac12(z_e+z_f)P_1+z_ez_fP_2$. So~\eqref{eq:soft}
+says that $h_0h_2\le\frac14h_1^2$.
+\end{proof}
+
+For $k=1$ the polynomial in~\ref{hf:poly} has three variables. For $k=2$ it has four,
+and stable polynomials in four variables need not be determinants~\cite{LPR05}: the forms of
+degree $d$ in four variables have $\binom{d+3}3$ coefficients, a determinant of this
+kind has only $2d(d+1)$ parameters, and the second number is smaller for $d\ge7$. The question is
+open even for determinants $\det(z_0E_0+z_1E_1+z_2E_2+sB)$: the proof of
+Theorem~\ref{thm:twopf2} diagonalizes two matrices at the same time, and three
+positive semidefinite matrices cannot be diagonalized together in general. For
+$k\ge3$ the same is true without the matrix $E_0$.
+
+The weights cannot simply be applied one after the other. Let
+$P=(z_1+s)^2(z_1+z_2)$ and apply the sequence $(1,1,1,0,\dots)$ to $z_1$. This gives
+\[
+  h_0+h_1s+h_2s^2\;=\;z_2+2(1+z_2)\,s+(1+z_2)\,s^2,\qquad
+  h_1^2-4h_0h_2\;=\;4\,(1+z_2).
+\]
+Before the weight is applied, the discriminant in $s$ is nonnegative for all real
+values of the other variables. Afterwards it is negative for $z_2<-1$. Nonnegativity for all real $z_2$ would not suffice for a second weight either: for
+\[
+  h_0=h_2=1+z_2+z_2^2,\qquad h_1=3\,(1+z_2^2)
+\]
+we have $h_1-2h_0=(1-z_2)^2\ge0$, but the sequence $(0,1,0,\dots)$ applied to $z_2$ gives
+$h_0=h_2=1$ and $h_1=0$.
+
+\section{Lower bounds against upper bounds}\label{sec:mixed}
+
+\subsection{One block not empty and one block not full}\label{ss:mixed}
+Theorem~\ref{thm:soft} is about blocks that $S$ must meet, and complements turn it into a
+theorem about blocks that $S$ must not contain. The two kinds of condition can be
+combined, for one block of each kind.
+
+\begin{theorem}\label{thm:mixed}
+Let $\mu$ be a strongly Rayleigh measure on $2^{[N]}$, let $R$ and $B$ be disjoint
+nonempty subsets of $[N]$, and let $\alpha,\beta\in[0,1]$. Let the weight of a set $T$ be
+$w(T)=w_1(T)\,w_2(T)$, where
+\[
+  w_1(T)=\begin{cases}\alpha&\text{if }T\cap R=\emptyset,\\1&\text{otherwise,}\end{cases}
+  \qquad
+  w_2(T)=\begin{cases}\beta&\text{if }B\subseteq T,\\1&\text{otherwise.}\end{cases}
+\]
+Then~\eqref{eq:soft} holds for all distinct $e,f\notin R\cup B$.
+\end{theorem}
+
+For $\alpha=\beta=0$ this is negative correlation given that $S\cap R\ne\emptyset$ and
+$\abs{S\cap B}\le\abs B-1$. The proof compares the roots of quadratic polynomials. For a
+quadratic $q$ with positive leading coefficient and real roots, let
+$\sigma(q)\le\rho(q)$ be its roots.
+
+\begin{lemma}\label{lem:bothroots}
+Let $F_0$ and $F_1$ be real quadratics with positive leading coefficients. Suppose that
+$F_0(u)+sF_1(u)\ne0$ whenever $\im u<0$ and $\im s>0$. Then $F_0$, $F_0+F_1$ and $F_1$
+have real roots, and
+\[
+  \sigma(F_0)\le\sigma(F_0+F_1)\le\sigma(F_1),\qquad
+  \rho(F_0)\le\rho(F_0+F_1)\le\rho(F_1).
+\]
+\end{lemma}
+
+\begin{proof}
+Letting $s$ tend to $0$, to $1$, or to infinity and using Hurwitz's theorem shows that the
+three
+quadratics have no roots in the lower half-plane, so their roots are real. If $\im u<0$, then $s=-F_0(u)/F_1(u)$ is a zero of $F_0(u)+sF_1(u)$, so $\im s\le0$. Hence
+$F_0/F_1$ has nonnegative imaginary part
+at $u-\mathrm i\varepsilon$ for real $u$ with $F_1(u)\ne0$ and small $\varepsilon>0$. So its derivative on
+the real line is not positive, that is, $F_0F_1'-F_0'F_1\ge0$ on $\R$. This expression is the same
+for the pairs $(F_0,F_0+F_1)$ and $(F_0+F_1,F_1)$. So it is enough to show: if $G$ and $K$ are
+quadratics with positive leading coefficients, real roots and $GK'-G'K\ge0$ on $\R$, then
+$\sigma(G)\le\sigma(K)$ and $\rho(G)\le\rho(K)$.
+
+Suppose first that $\sigma(G)<\rho(G)$. At $u=\rho(G)$ we have $G'>0$, so $K(\rho(G))\le0$ and
+$\rho(G)\le\rho(K)$. At $u=\sigma(G)$ we have $G'<0$, so $K(\sigma(G))\ge0$. Hence
+$\sigma(G)\le\sigma(K)$ or $\sigma(G)\ge\rho(K)$, and the second is impossible because
+$\sigma(G)<\rho(G)\le\rho(K)$. Now let $G=a(u-\tau)^2$. Then
+$a(u-\tau)\bigl((u-\tau)K'-2K\bigr)\ge0$ for all $u$, and the behaviour at $\tau$ shows that
+$K(\tau)=0$. Write $K=b(u-\tau)(u-\tau')$. The expression equals
+$ab(u-\tau)^2(\tau'-\tau)$, so $\tau'\ge\tau$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mixed}]
+\step{Preparation.} Both sides of~\eqref{eq:soft} are continuous in $\mu$, $\alpha$ and
+$\beta$, so we may assume $0<\alpha,\beta<1$. By Lemma~\ref{lem:regular} we may also assume that $\mu(T)>0$ for all $T$.
+Put $c=1-\alpha$ and $c'=1-\beta$. For $D\subseteq R$ and
+$E\subseteq B$ let $q_{D,E}(u)=p_{00}u^2+(p_{10}+p_{01})u+p_{11}$, where $p_{ab}$ is the sum of
+$\mu(T)$ over the sets $T$ with
+\[
+  T\cap R\subseteq D,\qquad E\subseteq T,\qquad \one[e\in T]=a,\qquad\one[f\in T]=b .
+\]
+Since $w(T)=(1-c\,\one[T\cap R=\emptyset])(1-c'\,\one[B\subseteq T])$,
+\begin{equation}\label{eq:fourq}
+  m_{00}u^2+(m_{10}+m_{01})u+m_{11}\;=\;
+  q_{R,\emptyset}-c\,q_{\emptyset,\emptyset}-c'\,q_{R,B}+cc'\,q_{\emptyset,B}.
+\end{equation}
+We show that~\eqref{eq:fourq} is at most $0$ at some real $u$. As $m_{00}>0$, this gives
+$(m_{10}+m_{01})^2\ge4m_{00}m_{11}$. Applying it after replacing $z_e$ and $z_f$ by $\lambda z_e$
+and $\kappa z_f$, we get $(\lambda m_{10}+\kappa m_{01})^2\ge4\lambda\kappa\,m_{00}m_{11}$ for all
+$\lambda,\kappa>0$, and $\lambda=m_{01}$, $\kappa=m_{10}$ gives~\eqref{eq:soft}.
+
+\step{The roots increase.} Let $j\in R\setminus D$. Then
+$q_{D\cup\{j\},E}=q_{D,E}+F_1$, where $F_1$ collects the sets that contain $j$. Let
+$b\in B\setminus E$. Then $q_{D,E}=F_0+q_{D,E\cup\{b\}}$, where $F_0$ collects the sets
+that do not contain $b$. In both cases Lemma~\ref{lem:bothroots} applies: put $z_e=z_f=1/u$, use the variable
+of $j$ or $b$ as $s$, and extract the coefficient of the variables of $E$, which keeps stability by
+Lemma~\ref{lem:ops}\ref{op:shear}. So all $q_{D,E}$ have real roots, and
+\begin{equation}\label{eq:rootorder}
+  \sigma(q_{D,E})\le\sigma(q_{D',E'}),\quad\rho(q_{D,E})\le\rho(q_{D',E'})
+  \qquad\text{if }D\subseteq D',\ E\subseteq E'.
+\end{equation}
+Moreover $\sigma(F_1)\ge\sigma(q_{D,E})$ and $\rho(F_0)\le\rho(q_{D,E\cup\{b\}})$.
+
+\step{A product inequality.} For $j\in R\setminus D$, $b\in B\setminus E$ and every real $u$,
+\begin{equation}\label{eq:square}
+  q_{D,E}(u)\,q_{D\cup\{j\},E\cup\{b\}}(u)\;\le\;q_{D\cup\{j\},E}(u)\,q_{D,E\cup\{b\}}(u).
+\end{equation}
+Indeed, write $g_\mu=P_{00}+P_{10}z_e+P_{01}z_f+P_{11}z_ez_f$ and put
+\[
+  \widetilde P\;=\;P_{00}\,u^2+(P_{10}+P_{01})\,u+P_{11}.
+\]
+Setting $z_e=z_f=z$ in $g_\mu$, applying Lemma~\ref{lem:ops}\ref{op:inv} with $d=2$ and then setting $z=-u$ shows that $\widetilde P$ is stable or zero. Extract the coefficient of the
+variables of $E$. Set the variables of $D$ to $1$, those of $R\setminus(D\cup\{j\})$ to $0$, and
+those of all elements outside $R\cup E\cup\{b\}$ to $1$.
+This leaves a stable or zero polynomial $p_{00}+p_{10}z_j+p_{01}z_b+p_{11}z_jz_b$, and
+\begin{gather*}
+  q_{D,E}=p_{00}+p_{01},\qquad q_{D\cup\{j\},E}=p_{00}+p_{10}+p_{01}+p_{11},\\
+  q_{D,E\cup\{b\}}=p_{01},\qquad q_{D\cup\{j\},E\cup\{b\}}=p_{01}+p_{11}.
+\end{gather*}
+The right side of~\eqref{eq:square} minus the left side is $p_{10}p_{01}-p_{00}p_{11}$, which is
+nonnegative by Lemma~\ref{lem:rayleigh}.
+
+\step{The choice of $u$.} Write $Q_1=q_{\emptyset,\emptyset}$, $Q_2=q_{R,\emptyset}$,
+$Q_3=q_{\emptyset,B}$, $Q_4=q_{R,B}$, with roots $\sigma_i\le\rho_i$. By~\eqref{eq:rootorder}
+the roots of $Q_1$ are the smallest and those of $Q_4$ the largest. We need a real $u$ with
+\begin{equation}\label{eq:goal}
+  Q_2(u)+cc'\,Q_3(u)\;\le\;c\,Q_1(u)+c'\,Q_4(u).
+\end{equation}
+
+\emph{Case 1: $\sigma_4<\rho_1$.} On the interval $(\sigma_4,\rho_1)$ all $q_{D,E}$ are negative,
+by~\eqref{eq:rootorder}. So~\eqref{eq:square} says that the ratio
+$q_{D,E\cup\{b\}}/q_{D,E}$ does not increase when $j$ is added to $D$. Multiplying over the
+elements of $B$ and adding the elements of $R$ one at a time, we get
+$Q_1Q_4\le Q_2Q_3$ on this interval, and on its closure by continuity. At $\sigma_4$ we have
+$c\abs{Q_1}\ge0=c'\abs{Q_4}$, and at $\rho_1$ we have $c\abs{Q_1}=0\le c'\abs{Q_4}$. So
+$c\abs{Q_1}=c'\abs{Q_4}$ at some $u$ in the closed interval, and there
+\[
+  c\,\abs{Q_1}+c'\,\abs{Q_4}\;=\;2\sqrt{cc'\,Q_1Q_4}\;\le\;2\sqrt{cc'\,Q_2Q_3}
+  \;\le\;\abs{Q_2}+cc'\,\abs{Q_3}.
+\]
+All four values are at most $0$, so this is~\eqref{eq:goal}.
+
+\emph{Case 2: $\rho_1\le\sigma_4$, and $[\sigma_2,\rho_2]$ meets $[\sigma_3,\rho_3]$.} Both intervals
+meet $[\rho_1,\sigma_4]$, by~\eqref{eq:rootorder}. Three intervals that meet pairwise have a
+common point $u$. There $Q_1,Q_4\ge0$ and $Q_2,Q_3\le0$.
+
+\emph{Case 3: $\rho_1\le\sigma_4$ and $\rho_2<\sigma_3$.} Take $u=\rho_2$. Then $Q_2=0$, and $Q_1\ge0$
+because $u\ge\rho_1$. The difference $Q_4-Q_3$ is a sum of quadratics $F_1$ as above, with
+$E=B$, and $\sigma(F_1)\ge\sigma_3>u$ for each of them. So $Q_4\ge Q_3$ at $u$. Also
+$Q_4\ge0$, because $u<\sigma_3\le\sigma_4$. As $u<\sigma_3$, we have $Q_3\ge0$, and hence $cc'Q_3\le c'Q_3\le c'Q_4$.
+
+\emph{Case 4: $\rho_1\le\sigma_4$ and $\rho_3<\sigma_2$.} Take $u=\sigma_2$. Then $Q_2=0$, and $Q_4\ge0$
+because $u\le\sigma_4$. The difference $Q_1-Q_3$ is a sum of quadratics $F_0$ as above, with
+$D=\emptyset$, and $\rho(F_0)\le\rho_3<u$ for each of them. So $Q_1\ge Q_3$ at $u$. Also $Q_1\ge0$, because
+$u>\rho_3\ge\rho_1$. As $u>\rho_3$, we have $Q_3\ge0$, and hence $cc'Q_3\le cQ_3\le cQ_1$.
+\end{proof}
+
+\begin{corollary}\label{cor:extreme}
+Let $\mu$ be a strongly Rayleigh measure, let $R$ and $B$ be disjoint, and let $l$ be the smallest
+value of $\abs{T\cap R}$ and $m$ the largest value of $\abs{T\cap B}$ on the support of $\mu$. Then~\eqref{eq:soft} holds for the
+indicator of $\{\abs{T\cap R}\ge l+1,\ \abs{T\cap B}\le m-1\}$ and all distinct $e,f\notin R\cup B$.
+\end{corollary}
+
+\begin{proof}
+If $m=0$ or if $\abs{T\cap R}=l$ on the whole support, all $m_{ab}$ are zero. Otherwise replace the variables of $R$ by one variable $r$ and those of
+$B$ by one variable $y$ in $g_\mu$. The result is $r^lP$, where $P$ is stable, has degree $m$ in $y$ and some
+degree $n\ge1$ in $r$. Polarize $P$ in $n$ new variables for $r$ and $m$ new variables for $y$. This
+gives a strongly Rayleigh measure~\cite[Corollary~4.7]{BBL09}, and Theorem~\ref{thm:mixed}
+with $\alpha=\beta=0$ applies to it.
+\end{proof}
+
+The proof compares four quadratics, and we do not know how to extend it to more sets, or
+to the condition $\abs{S\cap B}\le h$ with $h<\abs B-1$. One difficulty is that conditions of
+the two kinds move different roots. Under conditions $S\cap R_i\ne\emptyset$ the larger root does not decrease when the variable of a further element is changed from $0$
+to $1$; this is part~(d) of~\cite[Theorem~3.3]{Comp}. For the smaller root this is false: for the
+stable polynomial $(r+s)^2(r+v+1)$ (after polarization in $r$ and $s$) the terms of positive degree in $r$ give, at $r=1$ and $s=1/u$ and after multiplication by $u^2$, the quadratic
+$2u^2+4u+1$ for $v=0$ and $3u^2+6u+1$ for $v=1$, with smaller roots $-1-\frac12\sqrt2$ and
+$-1-\frac13\sqrt6$.
+
+\subsection{Sets with at most four elements}\label{ss:open}
+Theorem~\ref{thm:caps} settles upper bounds for every $k$, and lower bounds for every $k$. It does not cover intervals with two finite ends, or upper
+bounds for some blocks together with lower bounds for others. For small sets these cases can be reduced to the theorem.
+
+\begin{proposition}\label{prop:four}
+Let $\mu$ be a strongly Rayleigh measure such that $\mu(T)=0$ whenever $\abs T>4$. Then
+the answer to Question~\ref{q:intervals} is positive for this measure, for every $k$ and
+all indicators of intervals.
+\end{proposition}
+
+\begin{proof}
+We may intersect the intervals with $\{0,\dots,4\}$. If one becomes empty, all $m_{ab}$ are zero.
+Intervals with at most two elements can be removed all at once by Proposition~\ref{prop:twovalues}: the measure
+$\nu$ there is zero or a multiple of a strongly Rayleigh measure, and it is again
+supported on sets with at most four elements. So assume that every interval has at
+least three elements. Then its lower end is at most $2$.
+
+In $m_{00}$, $m_{10}$ and $m_{01}$, and $m_{11}$ the sets $T\setminus\{e,f\}$ have at most
+four, three and two elements. If an interval ends at $3$, let it end at $4$ instead. This only
+adds sets with $\abs{T\cap R_i}=4$, so it can only increase $m_{00}$ and does not change the
+other three numbers. Now every interval is $\{0,1,2\}$ or contains $4$. If all lower ends
+are $0$, only upper bounds are left, and Theorem~\ref{thm:caps} applies. Otherwise some
+lower end is at least $1$, say that of $R_1$. Then any other set $R_i$ contains at most one
+element of $T$ in the sets that contribute to $m_{11}$, and at most two in those that contribute to $m_{10}$ and
+$m_{01}$. So removing the condition $\abs{T\cap R_i}\le2$ for the intervals $\{0,1,2\}$ again
+only increases $m_{00}$. Only lower bounds are left, and Theorem~\ref{thm:caps} applies.
+\end{proof}
+
+For sets with five elements and $k=2$, the argument reduces every pair of intervals to
+a known case except $\{0,1,2\}$ for $R_2$ together with $\{1,2,3\}$ or $\{1,2,\dots\}$ for $R_1$.
+If $\abs{R_2}\le2$, the first condition is empty. If $\abs{R_2}=3$, it says that $R_2$ is not full, and
+Theorem~\ref{thm:mixed} settles the pair with $\{1,2,\dots\}$, and the pair with $\{1,2,3\}$ if
+$\abs{R_1}\le3$. The first open cases are therefore ``$\abs{T\cap R_1}\ge1$ and
+$\abs{T\cap R_2}\le2$'' with $\abs{R_2}\ge4$, and ``$1\le\abs{T\cap R_1}\le3$ and
+$\abs{T\cap R_2}\le2$'' with $\abs{R_1}\ge4$ or $\abs{R_2}\ge4$. In general the following is missing for intervals: an upper
+bound $h<\abs{R_i}-1$ for one set together with a lower bound for another; upper and lower
+bounds together for three or more sets; and, for two or more sets, intervals with at least three elements
+that are bounded on both sides. For other PF$_2$ sequences we do not
+know the answer for four elements.
+
+\subsection{A G\aa rding polynomial is not enough}\label{ss:gfails}
+One might hope to apply the upper bounds first and then to use only that the result is a
+G\aa rding polynomial, which it is by~\cite[Theorem~7.2 and Example~13.4]{FM26}. This does not work. We use the definition
+in~\cite[Theorem~1.1]{FM26}: a polynomial is G\aa rding if, for each of its nonzero partial derivatives
+$g$ of any order, including itself, the set $\{g>0\}$ has a component $\mathcal C_g$ with
+$\mathcal C_g+[0,\infty)^n\subseteq\mathcal C_g$, and $\mathcal C_g\subseteq\mathcal C_{g'}$ for every nonzero
+partial derivative $g'$ of $g$. There is at most one such component~\cite[Lemma~2.5]{FM26}. For multiaffine polynomials it is enough to
+ask for $\mathcal C_f$ itself~\cite[Definition~4.9]{FM26}, as we did in Section~\ref{ss:fourlaw}.
+
+\begin{proposition}\label{prop:gardingfails}
+There is a probability measure on the subsets of $\{e,f,1,2,3\}$ whose generating polynomial is G\aa rding, and
+for which $e$ and $f$ are positively correlated given $T\cap\{1,2,3\}\ne\emptyset$.
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  F(s,x)\;=\;\frac{x^3s^2}3-x^2s+x-\frac{x^2}{100}-\frac{25}{16}.
+\]
+We first show that $F$ is G\aa rding. Put $\varrho=\sqrt{x/50}$. The derivative $F_{ssxxx}$ is a positive constant. For the other derivatives
+$g$ we take the sets $\mathcal C_g$ in the table below. They are subsets of $\{x>0\}$, except in the last line. Each function in the table is
+positive on its set and zero on the boundary of it, and each set is mapped into itself when $s$ or $x$ increases.
+\[
+\begin{array}{ll@{\qquad}ll}
+  g & \mathcal C_g & g & \mathcal C_g\\[2pt]
+  F_x=(xs-1)^2-\varrho^2 & xs>1+\varrho & F_s=\frac23x^3s-x^2 & xs>\frac32\\[2pt]
+  F_{xx}=2xs^2-2s-\frac1{50} & xs>\frac12\bigl(1+\sqrt{1+2\varrho^2}\bigr) & F_{sx}=2x^2s-2x & xs>1\\[2pt]
+  F_{ss},\,F_{ssx},\,F_{ssxx} & x>0 & F_{sxx}=4xs-2 & xs>\frac12\\[2pt]
+  F_{xxx}=2s^2 & s>0 & F_{sxxx}=4s & s>0
+\end{array}
+\]
+The inclusions are clear except $\mathcal C_{F_x}\subseteq\mathcal C_{F_{xx}}$, which
+follows from $\sqrt{1+2\varrho^2}\le1+2\varrho$. For $F$ itself, the curve $xs=1+\varrho$ gives
+\[
+  F\;=\;\frac{25}3\,\varrho^2\,(2-2\varrho-\varrho^2)-\frac{25}{16}\;\le\;0,
+\]
+because the first term is largest at $\varrho=\frac12$, where it equals $\frac{25}{16}$. So for every $x>0$ the
+quadratic $F(\cdot,x)$ has a largest real root $t(x)$, and it is at least $(1+\varrho)/x$ and at least $3/(2x)$,
+the point where the quadratic is smallest. Let $\mathcal C_F=\{x>0,\ s>t(x)\}$. It is contained in
+$\mathcal C_{F_x}$ and $\mathcal C_{F_s}$. So $F$ increases in $s$ and in $x$ on it, which shows that
+$\mathcal C_F+[0,\infty)^2\subseteq\mathcal C_F$. Since $t(x)\ge1/x$, no boundary point has $x=0$, and $F=0$ on the
+boundary.
+
+Substituting $s=4+S$ and $x=1+z$ in $F$ gives
+\[
+  \Bigl(\tfrac{913}{1200}+\tfrac{449}{50}z+\tfrac{1199}{100}z^2+\tfrac{16}3z^3\Bigr)
+  +\Bigl(\tfrac53+6z+7z^2+\tfrac83z^3\Bigr)S+\Bigl(\tfrac13+z+z^2+\tfrac13z^3\Bigr)S^2 .
+\]
+All coefficients are positive. Polarize $S$ in two variables $z_e,z_f$ and $z$ in $z_1,z_2,z_3$, and divide by the
+sum of the coefficients. The result is the generating polynomial of a probability measure, and it is
+G\aa rding~\cite[Theorem~1.1]{FM26}. Up to that common factor, the
+condition $T\cap\{1,2,3\}\ne\emptyset$ gives
+\[
+  m_{00}=\tfrac{7891}{300},\qquad m_{10}=m_{01}=\tfrac{47}6,\qquad m_{11}=\tfrac73,
+\]
+and $m_{00}m_{11}=\frac{55237}{900}>\frac{55225}{900}=m_{10}m_{01}$.
+\end{proof}
+
+By Lemma~\ref{lem:five} this measure is CNA+. So conditioning on the values of single elements keeps
+the negative dependence of $e$ and $f$, and only the condition on the whole set $\{1,2,3\}$ destroys it.
+We do not know whether this measure, or one like it, arises from a strongly Rayleigh measure by upper bounds.
+
+\section{Nested blocks}\label{sec:laminar}
+
+\subsection{The question}
+A family $\cF$ of subsets of $[N]$ is \defn{laminar} if any two of its members are disjoint or nested. Give each
+$F\in\cF$ an interval of integers $[a_F,b_F]$, and let
+\[
+  \cW(\cF)\;=\;\bigl\{T\subseteq[N]:a_F\le\abs{T\cap F}\le b_F\text{ for all }F\in\cF\bigr\}.
+\]
+
+\begin{conjecture}\label{conj:laminar}
+Let $S$ have a strongly Rayleigh law, and let $\cF$ be a laminar family with intervals such that $S\in\cW(\cF)$ has positive
+probability. Then any two distinct elements outside $\bigcup\cF$ are negatively correlated given $S\in\cW(\cF)$.
+\end{conjecture}
+
+For disjoint sets this is Question~\ref{q:intervals} for intervals. We looked for counterexamples numerically, among determinantal measures, spanning trees of small graphs and
+products, and found none. The word laminar cannot be dropped.
+
+\begin{example}[Two crossing blocks]\label{ex:crossing}
+Let $X_1,X_2,X_3$ be independent fair bits, let $e$ be present exactly when $1$ is absent, and $f$ exactly when $3$ is absent. The generating polynomial is
+$\frac18(z_1+z_e)(1+z_2)(z_3+z_f)$, so the law is strongly Rayleigh. Condition on
+\[
+  \abs{S\cap\{1,2\}}\le1\qquad\text{and}\qquad\abs{S\cap\{2,3\}}\le1 .
+\]
+Five of the eight outcomes remain: the four with $2\notin S$, and the one with $2\in S$ and $1,3\notin S$. So $\PP(e,f\in S)=\frac25$, which is larger than
+$\PP(e\in S)\,\PP(f\in S)=\frac9{25}$.
+\end{example}
+
+\subsection{Reduction to two elements}
+\begin{theorem}\label{thm:laminar}
+Suppose that Conjecture~\ref{conj:laminar} is true. Let $S$ and $\cF$ satisfy its assumptions,
+let $R_1,\dots,R_s$ be the maximal members of $\cF$, and let $O=[N]\setminus\bigcup\cF$. Then, given $S\in\cW(\cF)$, the family of numbers
+\[
+  \bigl(\one[i\in S]\bigr)_{i\in O},\quad\abs{S\cap R_1},\ \dots,\ \abs{S\cap R_s}
+\]
+is negatively associated.
+\end{theorem}
+
+The converse is trivial. So the two statements are equivalent, if each is taken for all laws and all laminar families. In
+Section~\ref{sec:caps} we looked at single elements of a symmetrized block. This is not possible here: symmetrizing a maximal block
+destroys the constraints inside it. The proof therefore works with counts, and it uses the following form of the Feder--Mihail
+argument.
+
+\begin{lemma}\label{lem:counts}
+Let $\cC$ be a class of nonzero measures on $\{x\in\mathbb Z_{\ge0}^n:x_1+\dots+x_n=d\}$ with two properties. It is closed under restriction
+to $\{x_j>t\}$ and to $\{x_j\le t\}$, if the result is not zero. For every $\nu\in\cC$ and $u\ne v$, the numbers
+$M_{ij}=\nu(x_u=i,x_v=j)$ satisfy $M_{ij}M_{i'j'}\le M_{i'j}M_{ij'}$ for $i<i'$ and $j<j'$. Then $x_1,\dots,x_n$ are negatively associated under
+every $\nu\in\cC$.
+\end{lemma}
+
+\begin{proof}
+We write $\nu$ also for the normalized measure, and use induction on the size of its support. A \emph{threshold} at $j$ is an event
+$\{x_j>t\}$. The hypothesis on $M$ says in particular that thresholds at different coordinates are negatively correlated.
+
+\step{A threshold and a function.} Let $Y$ be a threshold at $u$ and let $g$ be an increasing function of coordinates other than $x_u$. We show
+$\EE[g\mid Y]\le\EE[g\mid Y^c]$ if both events have positive probability. Let $\nu'$ be $\nu$ given $Y$. Suppose first that some coordinate other than $x_u$ is not constant under $\nu'$. The sum of all $x_j$ is constant, so
+$\sum_{j\ne u}\Cov_{\nu'}(x_j,g)=-\Cov_{\nu'}(x_u,g)$, and this is at least $0$ by induction, since $x_u-t-1$ is a sum of indicators of thresholds
+at $u$ under $\nu'$. So there is a threshold $Z$ at some $j\ne u$ that has probability strictly between $0$ and $1$ under $\nu'$ and satisfies $\Cov_{\nu'}(\one_Z,g)\ge0$. Hence
+\begin{align*}
+  \EE[g\mid Y]
+  &=\PP(Z\mid Y)\,\EE[g\mid Y,Z]+\PP(Z^c\mid Y)\,\EE[g\mid Y,Z^c]\\
+  &\le\PP(Z\mid Y^c)\,\EE[g\mid Y,Z]+\PP(Z^c\mid Y^c)\,\EE[g\mid Y,Z^c]\\
+  &\le\PP(Z\mid Y^c)\,\EE[g\mid Y^c,Z]+\PP(Z^c\mid Y^c)\,\EE[g\mid Y^c,Z^c]\;=\;\EE[g\mid Y^c].
+\end{align*}
+The first inequality holds because $\EE[g\mid Y,Z]\ge\EE[g\mid Y,Z^c]$ and $\PP(Z\mid Y)\le\PP(Z\mid Y^c)$. The second is the induction hypothesis for $\nu$ given $Z$ and
+given $Z^c$; terms with the factor $0$ are left out. If instead some coordinate other than $x_u$ is not constant under $\nu$ given $Y^c$, the same argument with the roles of $Y$ and $Y^c$
+exchanged gives the claim. In the remaining case $\nu$ is supported on two points, $p$ in $Y$ and $q$ in $Y^c$. The correlation of thresholds gives
+$p_j\le q_j$ for $j\ne u$, so $g(p)\le g(q)$.
+
+\step{Two functions.} Let $g_1$ and $g_2$ be increasing functions of disjoint sets $I$ and $J$ of coordinates. We may assume that not all $x_j$, $j\in J$, are constant. By Step~1,
+$\Cov(x_j,g_2)\le0$ for $j\notin J$. The covariances of $g_2$ with all $x_j$ add up to $0$, so there is a threshold $Z$ at some $j\in J$, of probability
+strictly between $0$ and $1$, with $\Cov(\one_Z,g_2)\ge0$. By Step~1, $\Cov(g_1,\one_Z)\le0$. In
+\[
+  \Cov(g_1,g_2)\;=\;\EE\bigl[\Cov(g_1,g_2\mid\one_Z)\bigr]+\frac{\Cov(g_1,\one_Z)\,\Cov(g_2,\one_Z)}{\Var(\one_Z)}
+\]
+the first term is at most $0$ by induction and the second by the choice of $Z$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:laminar}]
+Let $\tilde\mu$ be the symmetric homogenization of the law of $S$, and let $R_0$ be the set of the added elements. The sets
+$R_0,R_1,\dots,R_s$ and $\{i\}$, $i\in O$, form a partition of the ground set $U$ of $\tilde\mu$. Call them $U_1,\dots,U_n$. Let $\cC$ be the class of
+all laws of the vector $(\abs{S\cap U_1},\dots,\abs{S\cap U_n})$ under $\tilde\mu$ restricted to $\cW(\cG)$, for all laminar families $\cG$ with intervals such that every
+member of $\cG$ is contained in one of the sets $U_r$, as far as these measures are not zero. Restricting to $\abs{S\cap U_r}>t$ or to $\abs{S\cap U_r}\le t$ adds the set $U_r$ to $\cG$ or
+shortens its interval. This keeps the family laminar, so $\cC$ has the first property in Lemma~\ref{lem:counts}. We prove the second. The theorem then follows, because negative
+association passes to subfamilies.
+
+\step{The values of a count form an interval.} Let $\cG$ be a laminar family of subsets of a set $V$. The numbers $\abs T$, for $T\subseteq V$ with $T\in\cW(\cG)$, form an
+interval of integers or the empty set. This follows by induction on the number of members. The possible values for the disjoint maximal members
+of $\cG$ are intervals, and so is their sum with the interval $\{0,\dots,m\}$ for the $m$ other elements. If $V$ is itself a member, treat the family without it first and intersect with its interval.
+
+\step{Positive masses.} Fix $\cG$ and two sets $U_u$ and $U_v$, and let $M_{ij}$ be the $\tilde\mu$-mass of the sets in $\cW(\cG)$ that have $i$ elements in $U_u$ and $j$ in $U_v$. The inequality to be proved
+survives limits. So by Lemma~\ref{lem:regular} we may replace $\tilde\mu$ by a strongly Rayleigh measure that is positive on all subsets of $U$, which need not be homogeneous. Since every member of $\cG$ lies in one
+of the sets $U_r$, Step~1 gives two intervals $I_u$ and $I_v$ such that $M_{ij}>0$ exactly for $i\in I_u$ and $j\in I_v$, unless all $M_{ij}$ are zero.
+So it suffices to show $M_{ij}M_{i+1,j+1}\le M_{i+1,j}M_{i,j+1}$ for $i,i+1\in I_u$ and $j,j+1\in I_v$; the general case
+follows by multiplying such inequalities.
+
+\step{Two new pairs.} Take four new elements $u_1,e_1,u_2,e_2$. Let $S$ contain exactly one of $u_1,e_1$ and exactly one of $u_2,e_2$, each with probability $\frac12$ and independently of each other and
+of the rest. The new measure has the generating polynomial $g\cdot\frac12(z_{u_1}+z_{e_1})\cdot\frac12(z_{u_2}+z_{e_2})$, where $g$ is the old one, and it is strongly Rayleigh. Add to $\cG$ the sets and conditions
+\[
+  \abs{S\cap(U_u\cup\{u_1\})}=i+1,\qquad\abs{S\cap(U_v\cup\{u_2\})}=j+1 .
+\]
+The family stays laminar, and $e_1,e_2$ lie outside it (Figure~\ref{fig:lift}). If $e_1\notin S$, then $u_1\in S$, and $S$ has $i$ elements in $U_u$. If $e_1\in S$, it has $i+1$. The same holds for
+$e_2$ and $j$. So the four masses for $e_1,e_2$ are $\frac14$ times $M_{ij}$, $M_{i+1,j}$, $M_{i,j+1}$ and $M_{i+1,j+1}$, and Conjecture~\ref{conj:laminar} for $e_1,e_2$ is the inequality.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \s/\n/\k in {0/u/1,6.2/v/2} {
+    \begin{scope}[xshift=\s cm]
+      \draw[rounded corners=4pt, accent] (-0.2,-0.25) rectangle (3.85,1.75);
+      \draw[rounded corners=3pt, ink] (0,0) rectangle (2.7,1.5);
+      \draw[rounded corners=3pt, quiet] (0.2,0.2) rectangle (1.2,1.0);
+      \draw[rounded corners=3pt, quiet] (1.45,0.2) rectangle (2.45,1.0);
+      \node[text=ink] at (1.35,1.24) {$U_\n$};
+      \node[text=accent] (a\k) at (3.25,0.6) {$u_\k$};
+      \node (b\k) at (4.75,0.6) {$e_\k$};
+      \draw[densely dashed] (a\k) -- (b\k);
+    \end{scope}}
+  \node[text=accent] at (1.8,-0.6) {exactly $i+1$ elements};
+  \node[text=accent] at (8.0,-0.6) {exactly $j+1$ elements};
+\end{tikzpicture}
+\caption{The two new pairs. Exactly one element of each dashed pair is present. The outer condition then makes $e_1$ a
+record of the count in $U_u$: it is present if the count is $i+1$ and absent if the count is $i$. The inner constraints are not
+changed, and the enlarged family is still laminar.}
+\label{fig:lift}
+\end{figure}
+
+\subsection{What is known}
+For product measures much more is true. Pemantle~\cite[Theorem~3.1]{Pem00} considers the smallest class of measures that contains the laws of
+single bits and is closed under products, external fields and multiplication of $\mu(T)$ by $q(\abs T)$ for log-concave $q$. He
+proves for them a property that implies the Rayleigh property. Building up a laminar family from its smallest members, one obtains every measure of the form
+\[
+  \mu(T)\;=\;\prod_{F\in\cF}w_F(\abs{T\cap F})\prod_{i\in T}\lambda_i
+\]
+with $\cF$ laminar, $w_F$ log-concave without internal zeros, and $\lambda_i>0$. So these measures are Rayleigh. For $w_F=\one_{[0,c_F]}$ they live on the independent sets of a
+laminar matroid. Hence no counterexample to Conjecture~\ref{conj:laminar} can be found with a product measure to which we add for each element a partner that is present exactly when the element is not.
+
+For general strongly Rayleigh laws and disjoint sets with upper bounds, Theorem~\ref{thm:caps} gives the conjecture. Short inner intervals can be
+removed.
+
+\begin{proposition}\label{prop:short}
+Suppose that every member of $\cF$ that is not maximal has an interval with at most two elements, and that the constraints for these members hold with positive probability. Then there is a strongly Rayleigh law under which $S\setminus\bigcup\cF$ and the
+counts in the maximal members of $\cF$ have the same joint law as under the given law conditioned on these constraints.
+\end{proposition}
+
+\begin{proof}
+Let $B$ be a minimal member of $\cF$ that is not maximal. Intersect its interval with $\{0,\dots,\abs B\}$, which does not change the
+constraint. The interval is now $\{a,a+1\}$ or $\{a\}$ with $a\ge0$. In the generating polynomial replace all variables of $B$ by
+one variable $t$, and write the result as $\sum_{j=0}^mt^jP_j$. It is stable. We claim that $t^aP_a+t^{a+1}P_{a+1}$ and $t^aP_a$ are stable or zero. This is clear if $a\ge m$. Otherwise
+differentiate $a$ times with respect to $t$, which keeps stability~\cite[Proposition~3.1]{BBL09}, apply
+Lemma~\ref{lem:ops}\ref{op:inv} with $d=m-a$, differentiate $m-a-1$ times, and apply Lemma~\ref{lem:ops}\ref{op:inv} with $d=1$. The result is a multiple of
+$(m-a)P_a+(a+1)\,t\,P_{a+1}$. Scale $t$, multiply by $t^a$, and for the second polynomial set $t=0$ before multiplying. This proves the claim. Polarize the polynomial in $\abs B$ variables. The result belongs to a strongly Rayleigh law with the same joint law of $\abs{S\cap B}$ and $S\setminus B$ as
+the old one given the constraint on $B$. The constraints on the sets that contain $B$ depend on $\abs{S\cap B}$ and $S\setminus B$ only. So we can remove $B$ from $\cF$ and repeat.
+\end{proof}
+
+This leaves the case of disjoint blocks. The elements of $B$ themselves cannot be kept in this argument, as Example~\ref{ex:inside} shows. In general the theory of G\aa rding polynomials does not apply.
+
+\begin{proposition}\label{prop:thirteen}
+Let $E$ have $13$ elements, let $B\subset E$ have $8$, and let $\mathcal I$ consist of all $T\subseteq E$ with $\abs{T\cap B}\le5$ and $\abs T\le8$, the independent sets of a laminar
+matroid. The polynomial $C=\sum_{T\in\mathcal I}\prod_{i\in E\setminus T}y_i$ is not G\aa rding.
+\end{proposition}
+
+The polynomial $C$ is the symbol of the operation ``condition on $S\cap E\in\mathcal I$ and forget $E$'', and the theorem of Fang and Ma~\cite[Theorem~7.2]{FM26} that settles disjoint
+upper bounds requires the symbol to be G\aa rding. The theorem gives a sufficient condition, so this does not say
+that the operation fails to preserve the class. The definition of the class is recalled in Section~\ref{ss:gfails}.
+
+\begin{proof}
+Suppose that $C$ is G\aa rding. Then so is its part of lowest degree~\cite[Proposition~5.22]{FM26}. This part has degree $5$ and comes from the sets $T$ with $8$ elements, of which $3$, $4$ or $5$ lie in
+$B$. Set the variables of $B$ to $t$ and the others to $s$. By the definition of the class~\cite[Definition~4.9]{FM26} the result is again G\aa rding. It is
+\[
+  G(t,s)\;=\;56\,t^5+350\,t^4s+560\,t^3s^2\;=\;14\,t^3\,(4t^2+25ts+40s^2).
+\]
+The last factor is positive for $(t,s)\ne(0,0)$, since $25^2-4\cdot4\cdot40=-15$. So $\mathcal C_G=\{t>0\}$, in the notation of Section~\ref{ss:gfails}, and this set must be contained in the corresponding
+set for the derivative
+\[
+  \frac{\partial G}{\partial t}\;=\;280\,t^2\,(t+2s)(t+3s).
+\]
+But this is negative at $(t,s)=(5,-2)$.
+\end{proof}
+
+\section{Forests in complete bipartite graphs}\label{sec:forests}
+Lemma~\ref{lem:pivot} says that for at most four elements every increasing event is nonnegatively correlated with some element. For strongly Rayleigh laws this
+\defn{pivot property} holds for any number of elements, and it is the step that gives negative association in the argument of Feder and
+Mihail. This section shows that it fails for laws with G\aa rding generating polynomials. The example comes from random forests in the complete bipartite graph $K_{3,m}$. The
+event and the computation of its covariances are due to Siyuan Li~\cite{Li26}. What we add is that the
+polynomials are G\aa rding.
+
+\subsection{The polynomial of forests}
+For a graph $K$ with edge set $E$ let
+\[
+  C_K(y)\;=\;\sum_{F}\ \prod_{i\in E\setminus F}y_i ,
+\]
+where $F$ runs over the forests in $K$, that is, the sets of edges without cycles. Fang and Ma ask whether $C_K$ is G\aa rding for every graph
+$K$~\cite[Problem~14.17]{FM26}. They prove it for series-parallel graphs and for graphs with at most six edges. The following is a partial answer.
+
+\begin{theorem}\label{thm:k3m}
+Let $m\ge1$. The polynomial $C_K$ is G\aa rding for $K=K_{3,m}$, and also for $K_{3,m}$ with one more edge between two of the three vertices on the left side.
+\end{theorem}
+
+We build the graph edge by edge. Fang and Ma~\cite[Proposition~13.9]{FM26} give a criterion for adding an edge. The direction that we need is
+the following lemma. We include a proof, because the theorem they refer to is stated for the other direction only. In the notation of Section~\ref{ss:gfails},
+$\mathcal C_f$ is the component of $\{f>0\}$ with $\mathcal C_f+[0,\infty)^n\subseteq\mathcal C_f$.
+
+\begin{lemma}\label{lem:addedge}
+Let $f$ be a multiaffine G\aa rding polynomial in $x$, and let $\xi$ be a multiaffine polynomial in $x$ that is zero or positive on $\mathcal C_f$. Then
+$h(x,w)=w f(x)-\xi(x)$ is G\aa rding, and $\mathcal C_h=\{(x,w):x\in\mathcal C_f,\ h(x,w)>0\}$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal D$ be the set on the right side. It consists of the points with $x\in\mathcal C_f$ and $w>\xi(x)/f(x)$, so it is open and connected. At a boundary point of
+$\mathcal D$ with $x\in\mathcal C_f$ we have $h=0$. At the other boundary points $x$ lies on the boundary of $\mathcal C_f$, so $f(x)=0$ and $h=-\xi(x)\le0$ by continuity. So $\mathcal D$ is
+a component of $\{h>0\}$. It remains to show that $\xi/f$ does not increase on $\mathcal C_f$ when a coordinate $x_i$ increases.
+
+Fix the other coordinates. Then $f$ and $\xi$ are affine functions of $x_i$. If $f$ is constant, it is positive on the whole line, the line lies in $\mathcal C_f$, and $\xi$
+is zero or positive on it, hence constant. Otherwise $\partial_if>0$, and the line meets $\mathcal C_f$ in a half-line $(r,\infty)$ with $f=0$ and $\xi\ge0$ at $r$. The number $f\,\partial_i\xi-\xi\,\partial_if$
+does not depend on $x_i$. At $r$ it equals $-\xi\,\partial_if\le0$, and it is the numerator of the derivative of $\xi/f$.
+\end{proof}
+
+\begin{lemma}\label{lem:psd}
+Let $M$ be a positive semidefinite Hermitian $3\times3$ matrix with rows and columns numbered $0,1,2$, let $a,b,c\in\mathbb C$, and let
+\[
+  H\;=\;\begin{pmatrix}0&a&b\\ \bar a&0&c\\ \bar b&\bar c&0\end{pmatrix}.
+\]
+Then
+\[
+  (M_{00}+\abs c^2)(M_{11}+\abs b^2)(M_{22}+\abs a^2)\;\ge\;
+  \Bigl(\operatorname{Re}(ac\bar b)-\tfrac12\operatorname{tr}(HM)+\sqrt{\det M}\Bigr)^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+By continuity we may assume that $M$ is positive definite. Then there are $s,p,t>0$ and $q,x_0,x_1\in\mathbb C$ with $M_{22}=s^2$, $M_{02}=sx_0$, $M_{12}=sx_1$ and
+\[
+  M_{00}=p^2+\abs{x_0}^2,\qquad M_{11}=\abs q^2+t^2+\abs{x_1}^2,\qquad M_{01}=pq+x_0\bar x_1 .
+\]
+This is the Cholesky decomposition, and $\sqrt{\det M}=spt$. Put
+\[
+  \alpha\;=\;c\bar b-M_{10},\qquad\beta\;=\;pt-b\bar x_0-c\bar x_1 .
+\]
+Since $\frac12\operatorname{tr}(HM)=\operatorname{Re}(aM_{10}+bM_{20}+cM_{21})$, the expression in the large brackets is $\operatorname{Re}(a\alpha+s\beta)$. By the inequality of Cauchy and
+Schwarz its square is at most $(\abs a^2+M_{22})(\abs\alpha^2+\abs\beta^2)$. Finally, expanding both sides shows that
+\begin{multline*}
+  (M_{00}+\abs c^2)(M_{11}+\abs b^2)-\abs\alpha^2-\abs\beta^2\\
+  =\;\abs{pb+qc+tx_0}^2+\abs{tc+px_1-\bar qx_0}^2\;\ge\;0 .\qedhere
+\end{multline*}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:k3m}]
+Let $0,1,2$ be the vertices on the left side of $K_{3,m}$, and let $C=C_{K_{3,m}}$. Write $C=S_0+S_1+S_2+S_3+S_4$, where the forests are sorted by the
+way in which they connect the vertices $0,1,2$: not at all for $S_0$, only $0$ with $1$ for $S_1$, only $0$ with $2$ for $S_2$, only $1$ with $2$ for $S_3$, and all three for $S_4$. Let $P_i=S_i+S_4$ for
+$i=1,2,3$. We show by induction on $m$ that $C$ is G\aa rding and that on $\mathcal C_C$
+\begin{equation}\label{eq:invariant}
+  P_1,P_2,P_3>0\qquad\text{and}\qquad P_1P_2P_3\;\ge\;S_4^2\,C .
+\end{equation}
+
+\step{One vertex on the right.} For $m=1$ all sets of edges are forests, so $C=u_0u_1u_2$ with $u_i=y_i+1$, and $\mathcal C_C=\{u_0,u_1,u_2>0\}$. Moreover $S_4=1$, $P_1=u_2$, $P_2=u_1$ and
+$P_3=u_0$. So~\eqref{eq:invariant} holds, with equality.
+
+\step{The recursion.} Suppose that the claim holds for $m$. Add a vertex on the right side, with edges to $0,1,2$ and variables $y_0,y_1,y_2$. We mark the new polynomials
+by a prime. Let $\eta=y_0y_1y_2+y_0y_1+y_0y_2+y_1y_2$, the sum over the sets of at most one new edge. Then
+\begin{gather*}
+  S_0'=\eta S_0,\qquad S_1'=\eta S_1+y_2S_0,\qquad S_2'=\eta S_2+y_1S_0,\qquad S_3'=\eta S_3+y_0S_0,\\
+  S_4'=\eta S_4+S_0+(y_0+y_1)S_1+(y_0+y_2)S_2+(y_1+y_2)S_3 .
+\end{gather*}
+Put $u_i=y_i+1$. We may use the $u_i$ as variables, because a translation of the variables does not affect the
+G\aa rding property. Adding up gives
+\begin{equation}\label{eq:forestrec}
+  C'\;=\;u_0u_1u_2\,C-u_0P_3-u_1P_2-u_2P_1+2S_4 .
+\end{equation}
+
+\step{The new polynomial is G\aa rding.} We apply Lemma~\ref{lem:addedge} three times. First, $u_0C$ is G\aa rding, with $\xi=0$. Second, $u_1(u_0C)-P_1$ is G\aa rding, since $P_1>0$ on
+$\mathcal C_C$. Third, by~\eqref{eq:forestrec},
+\[
+  C'\;=\;u_2\,(u_0u_1C-P_1)-\xi,\qquad\xi=u_0P_3+u_1P_2-2S_4 .
+\]
+On the component for $u_0u_1C-P_1$ we have $u_0,u_1>0$ and $u_0u_1C>P_1$, so by~\eqref{eq:invariant}
+\[
+  u_0P_3+u_1P_2\;\ge\;2\sqrt{u_0u_1P_2P_3}\;>\;2\sqrt{P_1P_2P_3/C}\;\ge\;2\abs{S_4}.
+\]
+Hence $\xi>0$ there, and $C'$ is G\aa rding. The lemma also describes $\mathcal C_{C'}$: it consists of the points whose old coordinates lie in $\mathcal C_C$ and for which
+\begin{equation}\label{eq:minors}
+  u_0>0,\qquad u_0u_1C>P_1,\qquad C'>0 .
+\end{equation}
+
+\step{The inequality for the new polynomials.} Fix a point of $\mathcal C_{C'}$. By~\eqref{eq:invariant} there are complex numbers $a,b,c$ with
+\[
+  \abs a^2=\frac{P_1}C,\qquad\abs b^2=\frac{P_2}C,\qquad\abs c^2=\frac{P_3}C,\qquad\operatorname{Re}(ac\bar b)=\frac{S_4}C .
+\]
+Take $a,c>0$ and choose the argument of $b$. Let $H$ be the matrix of Lemma~\ref{lem:psd} and let $U=\operatorname{diag}(u_0,u_1,u_2)+H$. By~\eqref{eq:forestrec} we have $\det U=C'/C$. So the
+conditions~\eqref{eq:minors} say that the three leading principal minors of $U$ are positive, and $U$ is positive definite. Let $A$ be the adjugate matrix of $I+H$, let $d=\det(I+H)$, and let
+\[
+  M\;=\;\frac1{\det U}\,AUA .
+\]
+Then $M$ is positive semidefinite, and $\det M=d^4/(\det U)^2$, because $\det A=d^2$. We claim that
+\begin{gather*}
+  \frac{P_3'}{C'}=M_{00}+\abs c^2,\qquad\frac{P_2'}{C'}=M_{11}+\abs b^2,\qquad\frac{P_1'}{C'}=M_{22}+\abs a^2,\\
+  \frac{S_4'}{C'}=\operatorname{Re}(ac\bar b)-\tfrac12\operatorname{tr}(HM)+\sqrt{\det M}.
+\end{gather*}
+After multiplication by $\det U$ these are identities between polynomials in $u_0,u_1,u_2$ and the real and imaginary parts of $a,b,c$. They follow by expanding both sides, with $P_i$ and $S_4$ expressed by $a,b,c$ and with
+$S_0=C-P_1-P_2-P_3+2S_4$. The first three show that $P_i'>0$. Together with Lemma~\ref{lem:psd} they give $P_1'P_2'P_3'\ge(S_4')^2C'$. This completes the induction.
+
+\step{One more edge.} Let $K$ be $K_{3,m}$ with an edge between $0$ and $1$ and let $w$ be its variable. A forest in $K$ that contains this edge arises from a forest in
+$K_{3,m}$ that does not connect $0$ with $1$. So $C_K=wC+(C-P_1)=(w+1)\,C-P_1$, and Lemma~\ref{lem:addedge} applies.
+\end{proof}
+
+\subsection{The pivot property fails}
+Let $F$ be a random forest in $K_{3,m}$ with probability proportional to $y^{-\abs F}$, where $y>0$, and let $X_i=\one[i\notin F]$ for the $3m$ edges $i$. The generating polynomial of $X$ is
+$C(yz)$ up to a factor. So by Theorem~\ref{thm:k3m} the law of $X$ is G\aa rding--Rayleigh. Let
+\[
+  A\;=\;\{\text{every vertex on the right side has at least one edge outside }F\},
+\]
+an increasing event for $X$.
+
+\begin{proposition}[Li~\cite{Li26}]\label{prop:li}
+The covariance $\Cov(X_i,\one_A)$ is the same for all edges $i$. It has the sign of
+\[
+  (y+3)^2\,(m+2y+y^2)-m(m-1).
+\]
+So it is negative for some $y>0$ if and only if $m\ge11$. For $y=1$ it is negative if and only if $m\ge20$, and for $m=20$ it is $-1/181548$.
+\end{proposition}
+
+\begin{proof}
+We include the computation. The covariance does not depend on $i$, because the automorphisms of $K_{3,m}$ act transitively on the edges and preserve $A$. As $X_i=1-\one[i\in F]$, it equals
+\[
+  \frac1{3m}\,\Cov(\abs F,\one_{A^c})\;=\;\frac{\PP(A)\,\PP(A^c)}{3m}\,\bigl(\EE[\abs F\mid A^c]-\EE[\abs F\mid A]\bigr).
+\]
+A forest in $A^c$ has exactly one vertex of degree $3$ on the right side, and the others have degree at most $1$. A forest in $A$ has zero, one or two vertices of degree $2$ on the right side, and if
+there are two, they are joined to different pairs. There are $1$, $3m$ and $3m(m-1)$ choices for these vertices and pairs. The other vertices have degree at most $1$, and each of them has on average $\kappa=3/(y+3)$ edges. So the
+three kinds of forests in $A$ have total weights proportional to
+\[
+  w_0=y^2(y+3)^2,\qquad w_1=3m\,y(y+3),\qquad w_2=3m(m-1),
+\]
+and mean sizes $m\kappa+j(2-\kappa)$ for $j=0,1,2$. The mean size in $A^c$ is $m\kappa+3-\kappa$. Therefore
+\[
+  \EE[\abs F\mid A^c]-\EE[\abs F\mid A]\;=\;\frac{(3y+6)\,w_0+(y+3)\,w_1-y\,w_2}{(y+3)(w_0+w_1+w_2)},
+\]
+and the numerator is $3y$ times the expression in the proposition.
+
+If $m\le10$, then $m(m-1)\le9m$, and the expression is positive. If $m\ge11$, it is negative for small $y$. For $y=1$ it is $48+17m-m^2$, which is positive for $m\le19$ and negative for $m\ge20$. For $m=20$ and $y=1$ the
+difference of the means is $-9/1396$ and $\PP(A^c)=20/369$, which gives the value stated.
+\end{proof}
+
+The numbers $11$ and $20$ belong to this event and to equal weights. We do not know the least number of elements for which the pivot property fails.
+
+\begin{corollary}\label{cor:pivotfails}
+Let $m$ and $y$ be such that the covariances in Proposition~\ref{prop:li} are negative, for example $m=20$ and $y=1$. The law of $X$ is G\aa rding--Rayleigh, and
+\[
+  \sum_iv_i\,\Cov(X_i,\one_A)\;<\;0\qquad\text{for all }v\in[0,\infty)^{3m}\setminus\{0\}.
+\]
+Moreover it is not a projection of a homogeneous Rayleigh law.
+\end{corollary}
+
+\begin{proof}
+Only the last statement needs a proof. Suppose that $X$ consists of some of the coordinates of a homogeneous Rayleigh law with further coordinates $W_1,\dots,W_r$. This law is negatively
+associated~\cite[Theorem~4.8]{BBL09}, so $\Cov(W_j,\one_A)\le0$ for all $j$. As the sum of all coordinates is constant, $\sum_i\Cov(X_i,\one_A)=-\sum_j\Cov(W_j,\one_A)\ge0$, a contradiction.
+\end{proof}
+
+Kahn and Neiman conjectured that Rayleigh laws have the pivot property, and in particular the laws of random forests in graphs~\cite[Conjecture~15]{KN10}. Li disproved this for forests
+with the event above. That the law is Rayleigh is deduced in~\cite{Li26} from a theorem in a preprint of Schubr, which we have not read. Theorem~\ref{thm:k3m} gives this property without that source, by~\cite[Lemma~5.21]{FM26}, and
+it places the example in the smaller class. We have not found Theorem~\ref{thm:k3m} in the literature, but we have not searched widely for it. The example does not show that negative association
+fails. It shows that neither the induction on single elements nor a homogeneous Rayleigh law on a larger set can prove it for all G\aa rding--Rayleigh laws.
+
+\section{Final remarks and open problems}\label{sec:final}
+
+\subsection{Two log-concave weights}
+Question~\ref{q:intervals} is open for $k=2$. By Proposition~\ref{prop:hyperbolicform} the first case is a statement about stable
+homogeneous polynomials in four variables. A positive answer for $k=2$ and homogeneous measures without the hypothesis that
+$R_1\cup R_2\cup\{e,f\}$ is everything would already give it for all measures, by symmetric homogenization.
+
+\begin{conjecture}\label{conj:two}
+For $k=2$ the answer to Question~\ref{q:intervals} is yes.
+\end{conjecture}
+
+This is known in the cases of Theorems~\ref{thm:caps}, \ref{thm:twopf2} and~\ref{thm:mixed}, for sequences supported on two consecutive
+integers (Proposition~\ref{prop:twovalues}), and for determinantal measures when $R_1\cup R_2$ contains all elements but $e$ and $f$. We searched for counterexamples among
+determinantal measures and products of linear forms and found none. This is weak evidence, because the inequality can be close to an equality.
+
+\subsection{An upper and a lower bound}
+The simplest open case has indicators of half-lines.
+
+\begin{question}\label{q:mixed}
+Let $S$ have a strongly Rayleigh law, let $R$ and $B$ be disjoint, and let $h\le\abs B-2$. Are two elements outside $R\cup B$ negatively
+correlated given $\abs{S\cap R}\ge1$ and $\abs{S\cap B}\le h$?
+\end{question}
+
+Theorem~\ref{thm:mixed} is the case $h=\abs B-1$. The upper bound alone gives a G\aa rding polynomial, and by Proposition~\ref{prop:gardingfails} this is not
+enough for the lower bound. So a proof has to use more about the strongly Rayleigh law. In the other direction, a law like that in
+Proposition~\ref{prop:gardingfails} that comes from a strongly Rayleigh law by one upper bound would answer the question in the negative.
+
+\subsection{Nested blocks}
+Conjecture~\ref{conj:laminar} is open already for two nested sets with upper bounds. By Theorem~\ref{thm:laminar} it would give negative
+association. Proposition~\ref{prop:thirteen} says that the class of G\aa rding polynomials does not lead to a proof through its theorem on linear
+operators.
+
+\subsection{G\aa rding--Rayleigh laws}
+Fang and Ma leave the following open~\cite[Section~15]{FM26}.
+
+\begin{question}\label{q:garding}
+Is every law with G\aa rding generating polynomial negatively associated?
+\end{question}
+
+For at most five elements the answer is yes, by Lemma~\ref{lem:five}. Theorem~\ref{thm:fourlaw}\ref{fl:h} says that a proof cannot go through a homogeneous
+Rayleigh law on a larger set, and Corollary~\ref{cor:pivotfails} that it cannot use the pivot property. For homogeneous laws the answer is yes~\cite[Theorem~1.2]{FM26}.
+
+\subsection*{Use of AI tools}
+The results in this paper were found, and the text was drafted, with substantial assistance from large language models, working
+under the direction of Aviad Rozenhek. The proofs were also checked, and the literature was searched, with such tools. The formal
+statements listed in Appendix~\ref{sec:formal} were checked by the Lean kernel. The results marked ``paper'' in Table~\ref{tab:status} have not
+been formalized, and no mathematician has refereed them. The examples and many of the identities and inequalities are tested in exact arithmetic
+by the script \lean{check_paper.py}, next to the source of this paper in the repository. The tests are not proofs.
+
+\appendix
+\section{The formalization}\label{sec:formal}
+The formal development is written in Lean~4~\cite{Lean4} on top of Mathlib~\cite{Mathlib}. It is part of the repository
+\begin{center}
+\url{https://github.com/aviadr1/game-theory-lean}
+\end{center}
+in the directories \lean{docs/research/SequentialTruncation} (abbreviated ST in Table~\ref{tab:lean}) and
+\lean{docs/research/IntervalUrns} (abbreviated IU). The proofs use no axioms beyond the three standard axioms of Lean's logic,
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+
+\begin{table}[ht]
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.4\textwidth}l@{}}
+\toprule
+Statement & Declaration and file\\
+\midrule
+Lemma~\ref{lem:stablegood} & \lean{good_stable}, ST/\lean{StableCone}\\
+Lemma~\ref{lem:goodrayleigh} & \lean{Good.rayleigh}, ST/\lean{ConeProperty}\\
+Theorem~\ref{thm:key} & \lean{Good.cap}, ST/\lean{CapStep}\\
+Proposition~\ref{prop:lift} & \lean{law_na_caps}, ST/\lean{ManyCapAssociation}\\
+Theorem~\ref{thm:caps}\ref{caps:na} & \lean{word_na_caps}, ST/\lean{ManyCapAssociation}\\
+Theorem~\ref{thm:caps}\ref{caps:reg}, equal blocks & \lean{main_full}, ST/\lean{MainTheorem}\\
+Corollary~\ref{cor:onepf2}, $v=1$ & \lean{generalSR_pf2_full_NA},\\
+ & \quad IU/\lean{StronglyRayleighGeneral}\\
+Theorem~\ref{thm:twopf2}, determinantal & \lean{det_4block_allDeg_pf2_minor0011},\\
+ & \quad IU/\lean{DetAllDegTwoBlockPF2}\\
+Lemma~\ref{lem:counts} & \lean{count_law_NA_of_rr2}, IU/\lean{CoupConjectures}\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Statements of the paper and their formal counterparts.}
+\label{tab:lean}
+\end{table}
+
+The formal statements differ from the text in the following points. The declaration \lean{word_na_caps} is about test functions of the numbers of elements in the
+classes of a partition, under upper bounds on the sets $F_k$ and conditions that restrict each count to at most two consecutive values. The sets $F_k$ can have any
+sizes. For the partition into single elements this is Theorem~\ref{thm:caps}\ref{caps:na}, where the
+extra conditions fix the values of single elements. The declaration \lean{main_full} is about $m+1$ blocks of $h$ elements each, with $m,h\ge2$. The first $r$ of
+them have upper bounds, where $1\le r\le m-1$. For another block it states that the conditional mean of an increasing function of the counts in the remaining blocks does not
+increase with the count in that block. The declaration \lean{generalSR_pf2_full_NA} gives negative association of all elements outside one set, for every
+PF$_2$ weight on the count in this set. Theorem~\ref{thm:caps}\ref{caps:low}, the corollaries on stochastic covering and concentration, Theorem~\ref{thm:laminar}, and all
+statements that are not in Table~\ref{tab:lean} have no formal counterpart.
+
+\begin{thebibliography}{Mathlib}
+
+\bibitem[BBL09]{BBL09}
+J.~Borcea, P.~Br\"and\'en and T.~M.~Liggett,
+\emph{Negative dependence and the geometry of polynomials},
+J.~Amer.\ Math.\ Soc.\ \textbf{22} (2009), 521--567,
+\href{https://arxiv.org/abs/0707.2340}{arXiv:0707.2340}. We use the numbering of
+the arXiv version.
+
+\bibitem[Br\"a07]{Bra07}
+P.~Br\"and\'en,
+\emph{Polynomials with the half-plane property and matroid theory},
+Adv.\ Math.\ \textbf{216} (2007), 302--320,
+\href{https://arxiv.org/abs/math/0605678}{arXiv:math/0605678}.
+
+\bibitem[Chan25]{Chan25}
+S.~H.~Chan,
+\emph{Normalized matching property for competing urn models},
+preprint (2025), \href{https://arxiv.org/abs/2509.06273}{arXiv:2509.06273}.
+
+\bibitem[FM92]{FM92}
+T.~Feder and M.~Mihail,
+\emph{Balanced matroids},
+in: Proceedings of the 24th Annual ACM Symposium on Theory of Computing (STOC),
+ACM, 1992, pp.~26--38.
+
+\bibitem[FM26]{FM26}
+H.~Fang and B.~Ma,
+\emph{G{\aa}rding polynomials},
+preprint (2026), \href{https://arxiv.org/abs/2604.27755}{arXiv:2604.27755}.
+
+\bibitem[GV18]{GV18}
+K.~Garbe and J.~Vondr\'ak,
+\emph{Concentration of Lipschitz functions of negatively dependent variables},
+preprint (2018), \href{https://arxiv.org/abs/1804.10084}{arXiv:1804.10084}.
+
+\bibitem[HV07]{HV07}
+J.~W.~Helton and V.~Vinnikov,
+\emph{Linear matrix inequality representation of sets},
+Comm.\ Pure Appl.\ Math.\ \textbf{60} (2007), 654--674.
+
+\bibitem[KN10]{KN10}
+J.~Kahn and M.~Neiman,
+\emph{Negative correlation and log-concavity},
+Random Structures Algorithms \textbf{37} (2010), 367--388,
+\href{https://arxiv.org/abs/0712.3507}{arXiv:0712.3507}. We use the numbering of the arXiv version.
+
+\bibitem[KN12]{KN12}
+J.~Kahn and M.~Neiman,
+\emph{Conditional negative association for competing urns},
+Random Structures Algorithms \textbf{41} (2012), 262--281,
+\href{https://arxiv.org/abs/1001.0610}{arXiv:1001.0610}.
+
+\bibitem[Lean4]{Lean4}
+L.~de~Moura and S.~Ullrich,
+\emph{The Lean 4 theorem prover and programming language},
+in: Automated Deduction -- CADE 28, Lecture Notes in Comput.\ Sci.\ 12699,
+Springer, 2021, pp.~625--635.
+
+\bibitem[Li26]{Li26}
+S.~Li,
+\emph{The Feder--Mihail property fails for uniform forests of complete bipartite graphs},
+note (2026), \href{https://github.com/SatoriYoukai/feder-mihail-uniform-forests}{github.com/SatoriYoukai/feder-mihail-uniform-forests}.
+
+\bibitem[LPR05]{LPR05}
+A.~S.~Lewis, P.~A.~Parrilo and M.~V.~Ramana,
+\emph{The Lax conjecture is true},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{133} (2005), 2495--2499.
+
+\bibitem[Mathlib]{Mathlib}
+The mathlib Community,
+\emph{The Lean mathematical library},
+in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified
+Programs and Proofs (CPP 2020), ACM, 2020, pp.~367--381.
+
+\bibitem[Note26]{LTS}
+\emph{Strongly Rayleigh sequential truncation monotonicity},
+research notebook, written with AI assistance, 2026,
+\href{https://github.com/aviadr1/open-math-agents/blob/853e2d11745658f3ee821bf37ba67f3b4df78060/research/strongly-rayleigh-sequential-truncation-monotonicity/TwoIndicatorReduction.md}{github.com/aviadr1/open-math-agents}.
+
+\bibitem[Pem00]{Pem00}
+R.~Pemantle,
+\emph{Towards a theory of negative dependence},
+J.~Math.\ Phys.\ \textbf{41} (2000), 1371--1390,
+\href{https://arxiv.org/abs/math/0404095}{arXiv:math/0404095}. We use the numbering of the arXiv version.
+
+\bibitem[PP14]{PP14}
+R.~Pemantle and Y.~Peres,
+\emph{Concentration of Lipschitz functionals of determinantal and other strong Rayleigh measures},
+Combin.\ Probab.\ Comput.\ \textbf{23} (2014), 140--160,
+\href{https://arxiv.org/abs/1108.0687}{arXiv:1108.0687}. We use the numbering of the arXiv version.
+
+\bibitem[Roz26]{Comp}
+Lead Authors and A.~Rozenhek,
+\emph{Goldman's conjecture on conditional negative correlation, for strongly Rayleigh measures},
+draft (2026), in the repository of Appendix~\ref{sec:formal}, directory
+\lean{docs/research/StronglyRayleighGoldman}.
+
+\bibitem[Sta89]{Sta89}
+R.~P.~Stanley,
+\emph{Log-concave and unimodal sequences in algebra, combinatorics, and geometry},
+Ann.\ New York Acad.\ Sci.\ \textbf{576} (1989), 500--535.
+
+\bibitem[Str65]{Str65}
+V.~Strassen,
+\emph{The existence of probability measures with given marginals},
+Ann.\ Math.\ Statist.\ \textbf{36} (1965), 423--439.
+
+\bibitem[Wag11]{Wag11}
+D.~G.~Wagner,
+\emph{Multivariate stable polynomials: theory and applications},
+Bull.\ Amer.\ Math.\ Soc.\ \textbf{48} (2011), 53--84,
+\href{https://arxiv.org/abs/0911.3569}{arXiv:0911.3569}.
+
+\end{thebibliography}
+
+\end{document}
