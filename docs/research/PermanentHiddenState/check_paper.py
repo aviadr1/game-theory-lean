@@ -3,7 +3,8 @@
 Run: python3 check_paper.py            (a few seconds, standard library only)
 
 These are tests of matrices, constants, figures and algebraic identities, the latter on random rational
-data. They are not proofs, and they do not test the limit arguments of the paper.
+data; the pinning lemma of Section 7 is tested over finite fields. They are not proofs, and they do
+not test the limit arguments of the paper.
 """
 from fractions import Fraction as F
 from itertools import product
@@ -170,19 +171,6 @@ def check_noise_algebra():
         r, e = rng.randint(2, 6), F(1, rng.randint(13, 100))
         g = 2 * r * e
         assert F(1, r) - (1 - g) * (F(1, r) + 2 * e) == 2 * g * e
-    # G n(a) = det(G) n(Ga) + rho Ga in dimension two
-    n = lambda a: [-a[1] / dot(a, a), a[0] / dot(a, a)]
-    det = lambda a, b: a[0] * b[1] - a[1] * b[0]
-    done = 0
-    while done < 50:
-        G, a = [[rat(), rat()], [rat(), rat()]], [rat(), rat()]
-        if det(*G) == 0 or not any(a):
-            continue
-        Ga, rest = vec(G, a), vec(G, n(a))
-        assert det(a, n(a)) == 1 and dot(a, n(a)) == 0
-        rest = [x - det(*G) * y for x, y in zip(rest, n(Ga))]
-        assert det(Ga, rest) == 0
-        done += 1
     # Q and P respect the splitting, and P = D_d^{-1} Q^T D_c
     for _ in range(50):
         q = [[F(rng.randint(0, 5)) for _ in range(2)] for _ in range(4)]
@@ -197,7 +185,7 @@ def check_noise_algebra():
         assert vec(tr(Q), mu) == nu and vec(tr(P), nu) == mu
         assert P == [[mu[a] * Q[a][b] / nu[b] for a in range(4)] for b in range(2)]
         assert dot(mu, vec(Q, [nu[1], -nu[0]])) == 0
-    print("identities of Sections 5 to 7: ok")
+    print("identities of Sections 5 and 6: ok")
 
 
 def check_figures_and_examples():
@@ -207,13 +195,118 @@ def check_figures_and_examples():
         law = {F(1, 2 ** k): F(1, N) for k in range(1, N + 1)}
         double = {2 * x: m for x, m in law.items()}
         assert sum(abs(law.get(x, 0) - double.get(x, 0)) for x in set(law) | set(double)) == F(2, N)
-    # Example 1.4: the expected action probability given a
+    # Example 1.5: the expected action probability given a
     for c, a in product((F(1, 2), F(1, 4)), (0, 1)):
         m, d = rat(), rat()
         cond = [(1 + c * (-1) ** (a + b)) / 2 for b in (0, 1)]
         assert sum(cond) == 1 and sum(p * (m + (-1) ** b * d) for b, p in enumerate(cond)) == m + (-1) ** a * c * d
     assert F(1, 2) - F(1, 2) * F(1, 2) == F(1, 4) and 1 - F(1, 2) * F(9, 10) == F(11, 20)
     print("figures and small examples: ok")
+
+
+# ---- The pinning lemma of Section 7. It holds over every field. Over a finite field the closure of the
+# lists A_d, B_c is finite, so the lemma can be tested on every subspace S of every source space.
+# For random edge maps T of rank <= 2:  pinned edge: T K = T S, dim <= 1;  other edge: T K = im T, dim 2;
+# in both cases T K = hat(T S), computed from T S and the target vertex only.
+
+def rref(rows, p):
+    rows = [list(r) for r in rows]; out = []; n = len(rows[0]) if rows else 0
+    for c in range(n):
+        i = next((i for i, r in enumerate(rows) if r[c] % p), None)
+        if i is None: continue
+        r = rows.pop(i); inv = pow(r[c], -1, p); r = [x * inv % p for x in r]
+        rows = [[(x - s[c] * y) % p for x, y in zip(s, r)] for s in rows]
+        out = [[(x - s[c] * y) % p for x, y in zip(s, r)] for s in out] + [r]
+    return tuple(map(tuple, out))
+
+def null(rows, n, p):
+    R = rref(rows, p) if rows else ()
+    piv = [next(i for i, x in enumerate(r) if x) for r in R]; B = []
+    for f in (i for i in range(n) if i not in piv):
+        v = [0] * n; v[f] = 1
+        for r, c in zip(R, piv): v[c] = -r[f] % p
+        B.append(v)
+    return rref(B, p) if B else ()
+
+def span(B, p): return rref(B, p) if B else ()
+
+def image(T, K, p): return span([[sum(a * b for a, b in zip(r, k)) % p for r in T] for k in K], p)
+
+def ann(L, n, p): return null(L, n, p)                       # equations of L
+
+def pre_eq(T, L, p):                                          # equations of T^{-1}(L)
+    m, n = len(T), len(T[0])
+    return [[sum(e[i] * T[i][j] for i in range(m)) % p for j in range(n)] for e in ann(L, m, p)]
+
+def meet(L, M, n, p): return null(list(ann(L, n, p)) + list(ann(M, n, p)), n, p)
+
+def subspaces(n, p):
+    vs = list(product(range(p), repeat=n)); S = {()}
+    for k in range(1, n + 1):
+        S |= {span(list(s) + [v], p) for s in list(S) if len(s) == k - 1 for v in vs}
+    return S
+
+def full(n): return [[int(i == j) for j in range(n)] for i in range(n)]
+
+def pinning_test(p, src, tgt, E, rank):
+    edges = []
+    for _ in range(E):
+        d, c = rng.randrange(len(src)), rng.randrange(len(tgt)); r = rng.randint(0, rank)
+        L = [[rng.randrange(p) for _ in range(r)] for _ in range(tgt[c])]
+        R = [[rng.randrange(p) for _ in range(src[d])] for _ in range(r)]
+        edges.append((d, c, [[sum(L[i][k] * R[k][j] for k in range(r)) % p for j in range(src[d])]
+                             for i in range(tgt[c])]))
+    im = [image(T, full(src[d]), p) for d, c, T in edges]
+    B = {(c, ()) for c in range(len(tgt))}
+    for (e, f) in product(range(E), repeat=2):
+        if edges[e][1] == edges[f][1]:
+            I = meet(im[e], im[f], tgt[edges[e][1]], p)
+            if len(I) <= 1: B.add((edges[e][1], I))
+    while True:                                               # closure
+        new = set(B)
+        for d in range(len(src)):
+            at = [e for e in range(E) if edges[e][0] == d]
+            Ks = {tuple(map(tuple, full(src[d])))}
+            for e in at:                                      # intersections over all sets of edges
+                pre = {null(pre_eq(edges[e][2], L, p), src[d], p) for c, L in B if c == edges[e][1]}
+                Ks |= {meet(K, M, src[d], p) for K in Ks for M in pre}
+            for K in Ks:
+                for e in at:
+                    I = image(edges[e][2], K, p)
+                    if len(I) <= 1: new.add((edges[e][1], I))
+        if new == B: break
+        B = new
+    def A(c, S):
+        if len(S) == 1 and (c, S) not in B:
+            P = {im[e] for e in range(E) if edges[e][1] == c and len(im[e]) == 2
+                 and span(list(im[e]) + list(S), p) == im[e]}
+            if len(P) == 1: return P.pop()
+        return S
+    bad = n = free = 0
+    for d in range(len(src)):
+        at = [e for e in range(E) if edges[e][0] == d]
+        for S in subspaces(src[d], p):
+            pin = [e for e in at if (edges[e][1], image(edges[e][2], S, p)) in B]
+            K = null([q for e in pin for q in pre_eq(edges[e][2], image(edges[e][2], S, p), p)], src[d], p)
+            for e in at:
+                TS, TK = image(edges[e][2], S, p), image(edges[e][2], K, p); n += 1
+                ok = TK == A(edges[e][1], TS)
+                ok &= (TK == TS and len(TK) <= 1) if e in pin else (TK == im[e] and len(TK) == 2)
+                free += TK != TS; bad += not ok
+    return bad, n, free
+
+
+def check_pinning():
+    tot = [0, 0, 0]
+    for p in (2, 3, 5):
+        for _ in range(120 if p < 5 else 40):
+            src = [rng.randint(1, 3) for _ in range(rng.randint(1, 2))]
+            tgt = [rng.randint(1, 3) for _ in range(rng.randint(1, 2))]
+            tot = [a + b for a, b in zip(tot, pinning_test(p, src, tgt, rng.randint(1, 4), 2))]
+    control = sum(pinning_test(3, [3], [3], 3, 3)[0] for _ in range(40))
+    assert tot[0] == 0 and tot[2] > 0
+    assert control > 0      # maps of rank 3 violate the lemma, so the test can fail
+    print("pinning lemma of Section 7 over F_2, F_3, F_5: ok (%d cases)" % tot[1])
 
 
 if __name__ == "__main__":
@@ -223,4 +316,5 @@ if __name__ == "__main__":
     check_free()
     check_rounding_example()
     check_section9()
+    check_pinning()
     print("all checks passed")
