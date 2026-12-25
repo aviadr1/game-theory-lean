@@ -27,7 +27,7 @@ Removing the referee exposes sharp mathematical boundaries in probability, Bayes
 | 3 | `n-player-coin-coup-early-attack-avoidance` | **Proved** | `#194763` (closed) | `Games.Coup.CoinCoup.hoard_until_forced_pure_spe_exists` |
 | 4 | `endogenous-resampling-uniform-value` | **Open** | `#194760` (open) | — |
 | 5 | `coin-coup-guaranteed-spe-coin-monotonicity` | **Proved** | `#194961` (closed) | `Games.Coup.CoinCoup.guaranteed_spe_coin_monotone` |
-| 6 | `third-party-retaliation-suppression-characterization` | **Open** | `#194964` (open) | — |
+| 6 | `third-party-retaliation-suppression-characterization` | **Proposed rule disproved; exact rule proved** | `#194964` (open) | `ThirdPartyRetaliationSuppression.suppression_rule` in [`EliminationSuppression`](../research/EliminationSuppression/README.md) |
 
 ---
 
@@ -229,6 +229,8 @@ Let $\mathrm{SPE}_1(\mathrm{Pass})$ and $\mathrm{SPE}_1(\mathrm{Challenge})$ den
 $$\forall u \in \mathrm{SPE}_1(\mathrm{Pass}),\ \forall v \in \mathrm{SPE}_1(\mathrm{Challenge}),\quad u > v.$$
 
 **Open Question 6.** For every integer $n \ge 6$ and every $k \in \{1, \dots, n - 2\}$, does $(n, k)$ admit universal pure-SPE challenge suppression if and only if $k \ne n - 3$?
+
+**Answer: no.** The rule holds for $n = 6, 7$ and fails at $(n, k) = (8, 3)$, a counterexample first reported by drdedge in a review of proposal 194964 (22 December 2026). The exact rule, proved in Lean for every $n \ge 5$ and $1 \le k \le n - 2$, is: suppression exists if and only if $k \le 2$, or $k = n - 2$, or $k = 3$ and $n$ is odd. See [`docs/research/EliminationSuppression`](../research/EliminationSuppression/README.md).
 
 ---
 
