@@ -58,9 +58,10 @@ generally, the independent model may be reweighted by any product of log-concave
 functions, with no internal zeros, of the individual loads, and with three or
 more bins this condition is also necessary. We draw consequences for randomized
 algorithms: Lipschitz functions of the loads are concentrated, whatever the
-capacities; lowering a capacity stochastically increases all other loads; and
-every fractional assignment that respects integer capacities can be rounded with
-exact marginals to a random assignment with negatively associated loads. The
+capacities; lowering a capacity stochastically increases all other loads; and,
+among the random assignments that respect given integer capacities and have
+prescribed marginals, the one of maximum entropy has conditionally negatively
+associated loads. The
 new step in the main theorem is a version of the Feder--Mihail argument for
 blocks of threshold indicators, which starts from a two-bin inequality of Kahn
 and Neiman. The main theorem has been formalized in Lean~4.
@@ -400,13 +401,18 @@ properties. That argument stops at \eqref{eq:caps}: the capacities make the ball
 dependent, and Example~\ref{ex:eight} shows that the indicators
 $\one\{\sigma(e)=j\}$, from which it starts, are no longer NA. By
 Theorem~\ref{thm:tilted} the loads still are. When all capacities are one, the
-set of occupied bins is strongly Rayleigh, by the theory of~\cite{BBL09}; for larger
+set of occupied bins is strongly Rayleigh~\cite{BBL09}: for independent balls the
+slots of Theorem~\ref{thm:slots} are strongly Rayleigh, and capacity one means that all slots
+of each bin but one are empty, up to an external field. For larger
 capacities the generating polynomial need not be stable (Section~\ref{rem:SR}).
 
 Negative association gives Chernoff bounds for sums of functions of single loads,
 such as the number of full bins (Corollary~\ref{cor:chernoff}). For arbitrary
-Lipschitz functions of a negatively associated family, concentration is an open
-question of Mossel, stated by Pemantle and Peres~\cite{PP14}. For loads it holds:
+Lipschitz functions of negatively associated binary variables, concentration is a
+question of Mossel, stated by Pemantle and Peres~\cite{PP14}, who proved it for strongly
+Rayleigh measures; we are not aware of an answer in general. Garbe and
+Vondr\'ak~\cite{GV18} proved concentration under negative regression. For loads we
+obtain a bound in terms of the number of balls:
 
 \begin{theorem}[Concentration]\label{thm:conc}
 Let $p$ and $w$ be as in Theorem~\ref{thm:tilted}, with $m\ge1$. Let $D>0$ and let
@@ -420,7 +426,16 @@ $\sum_kb_k=m-1$. Then $\operatorname{Var}_wf(B)\le D^2m$, and for all $a\ge0$
 
 No monotonicity is assumed, and the bound does not depend on the capacities, on
 $n$, or on $p$. Examples with $D=1$ are the maximal load, and the largest total
-load of a group of bins from a given family of groups.
+load of a group of bins from a given family of groups. If every load can take only
+two values, the number of balls can be replaced by a smaller number:
+
+\begin{corollary}[Two possible loads]\label{cor:two}
+Let $u_j-\ell_j\le1$ for all $j$, let the event \eqref{eq:caps} have positive
+probability, and suppose that $r=m-\sum_j\ell_j\ge1$. Then, conditionally on \eqref{eq:caps},
+Theorem~\ref{thm:conc} holds with $r$ in place of $m$.
+\end{corollary}
+
+Here $r\le n$, so the bound does not grow with the number of balls.
 
 \begin{theorem}[Changing a capacity]\label{thm:shift}
 Let $p$ and $w$ be as in Theorem~\ref{thm:tilted}, let $U\subseteq[n]$, and let
@@ -435,14 +450,15 @@ bins increases stochastically.
 
 The conclusions survive \emph{adaptive} inspection. Suppose that an algorithm
 asks questions of the form ``is $B_j>t$?'', each depending on the earlier
-answers. Each transcript of positive probability confines every $B_j$ to an
+answers and possibly on randomness that is independent of the assignment. Each transcript of positive probability confines every $B_j$ to an
 interval, so the conditional law given the transcript is again of the form
 $\PP_{w'}$, and all theorems of this section hold for it, for the bins already
 inspected as well.
 
 Finally, laws of this form exist for all prescribed marginals. Let $x=(x_{ej})$
 be a \emph{fractional assignment}: a nonnegative matrix with row sums one and
-column sums $\sum_ex_{ej}\in[\ell_j,u_j]$, where $\ell_j$ and $u_j$ are integers.
+column sums $\sum_ex_{ej}\in[\ell_j,u_j]$, with $\ell_j$ and $u_j$ as above; in particular, the
+finite ones among them are integers.
 
 \begin{theorem}[Rounding]\label{thm:round}
 Among the laws of random assignments $\sigma$ with $\PP(\sigma(e)=j)=x_{ej}$ for all
@@ -461,11 +477,24 @@ Srinivasan~\cite{GKPS06} has the same marginals and load bounds, with negative
 correlation among the edges at one vertex. For capacity one, it was shown by
 Pollner, Saberi and Wikum~\cite{PSW25} that the set of offline nodes left free is
 negatively associated.
-Theorem~\ref{thm:round} concerns a different law, and we make no claim about
-sampling from it efficiently. Online rounding schemes with strong negative
-dependence were studied by Naor, Srinivasan and Wajc~\cite{NSW25}. Which online
-schemes for bins with capacities have negatively associated loads is a natural
-question that we leave open.
+The existence of a rounding with exact marginals and negatively associated loads
+already follows from their lemma. Put $s_j=\sum_ex_{ej}$, split bin $j$ into
+$\lfloor s_j\rfloor$ slots of capacity one and, if $s_j\notin\Z$, one further slot
+of capacity $s_j-\lfloor s_j\rfloor$, and distribute the column $(x_{ej})_e$ over
+these slots so that every slot is filled to its capacity. Dependent rounding of the
+resulting fractional matching takes polynomial time, and the loads, being sums over
+disjoint sets of slots, are negatively associated and lie in
+$\{\lfloor s_j\rfloor,\lceil s_j\rceil\}$. What Theorem~\ref{thm:round} adds is that
+the maximum entropy law on the assignments themselves has this property, for
+arbitrary integer bounds $\ell_j\le u_j$, and that its loads are CNA and satisfy
+Theorem~\ref{thm:conc}. We make no claim about sampling from this law efficiently.
+For matchings, product-weight laws with prescribed marginals and negatively
+correlated matched vertices were used in~\cite{CFHLZ26}, on the basis of a BK
+inequality of M\'esz\'aros~\cite{Mes20}. Online rounding schemes with strong negative
+dependence were studied by Naor, Srinivasan and Wajc~\cite{NSW25}. If the balls
+choose independently and each bin accepts the first $u_j$ of them, then the loads are
+$\min(B_j,u_j)$, hence negatively associated, but marginals are lost. Is there an online
+scheme for bins with capacities which has negatively associated loads and a better rounding ratio?
 
 The proofs are in Section~\ref{sec:cap}.
 
@@ -1930,8 +1959,7 @@ $h_j(k)=\one\{k=0\}$ it is the number of empty bins.
 \begin{proof}[Proof of Theorem~\ref{thm:conc}]
 Normalize the slot weight $\nu_w$ of \eqref{eq:nu} to a probability measure $\nu$,
 and let $F(y)=f(|y|)$ for $y\in\cY$. By \eqref{eq:nu-mu}, $F$ has under $\nu$ the law of
-$f(B)$ under $\PP_w$, and $\nu$-almost every $y$ has exactly $m$ occupied slots. We may
-assume $m\ge1$.
+$f(B)$ under $\PP_w$, and $\nu$-almost every $y$ has exactly $m$ occupied slots. We have $m\ge1$ by assumption.
 
 \step{Occupying one more slot changes the mean of $F$ by at most $D$.}
 Let $A$ be a set of slots with $\nu(Y_i=1\ \forall i\in A)>0$, let $\nu^A$ be $\nu$
@@ -1968,8 +1996,17 @@ $mD^2$.
 The proof is that of Pemantle and Peres~\cite{PP14} for homogeneous measures with the
 stochastic covering property. The input from this paper is that
 Theorem~\ref{thm:slots} provides that property for the slots. For independent balls
-the inequality of McDiarmid gives $\exp(-2a^2/(D^2m))$, so conditioning on the loads
-costs at most a factor four in the exponent.
+the inequality of McDiarmid gives $\exp(-2a^2/(D^2m))$, so our exponent is smaller by a
+factor four. For modified logarithmic Sobolev inequalities under the stochastic covering
+property see Hermon and Salez~\cite{HS23}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:two}]
+Let $X_j=B_j-\ell_j\in\{0,1\}$. By Theorem~\ref{thm:tilted}(b) the vector $X$ is CNA, and
+$\sum_jX_j=r$. So the preceding proof applies to $X$ in place of $Y$, with bins in
+place of slots and $F(X)=f(\ell+X)$: if $X'$ and $X''$ differ by
+emptying one coordinate and filling another, then $\ell+X'$ and $\ell+X''$ differ by one
+move. Finally $r\le\sum_j(u_j-\ell_j)\le n$.
+\end{proof}
 
 \subsection{Changing a capacity}
 \begin{proof}[Proof of Theorem~\ref{thm:shift}]
@@ -1992,6 +2029,7 @@ $\EE_w[g(B_u)]=\EE_wf(B)$.
 \subsection{Rounding with maximum entropy}
 \begin{proof}[Proof of Theorem~\ref{thm:round}]
 \step{Feasibility.}
+We may replace $u_j$ by $\min(u_j,m)$, so all bounds are integers.
 Let $\cP$ be the set of nonnegative $m\times n$ matrices with row sums $1$ and $j$th
 column sum in $[\ell_j,u_j]$ for all $j$. Its constraint matrix is the incidence matrix of a
 bipartite graph together with bounds, hence totally unimodular, and the bounds are
@@ -2374,8 +2412,9 @@ The proofs in this paper were found and formalized in Lean, and the text was
 drafted from the formal development, with substantial assistance from large
 language models (Google Gemini, Anthropic Claude and OpenAI Codex), working
 under the direction of Aviad Rozenhek. The numbered statements were also
-tested by exact computation on small cases (the script \lean{check_paper.py},
-next to the source of this paper in the repository). The formal statements
+tested by exact computation on small cases (the scripts \lean{check_paper.py} and
+\lean{check_capacities.py}, next to the source of this paper in the repository), except
+Theorem~\ref{thm:round}, which was tested numerically. The formal statements
 listed in Appendix~\ref{sec:formal} were checked by the Lean kernel. The
 exposition is written so that every step can be verified by a reader without
 reference to the formalization or to these tools.
@@ -2532,6 +2571,11 @@ P.~Br\"and\'en and J.~Huh,
 Ann.\ of Math.\ (2) \textbf{192} (2020), 821--891,
 \href{https://arxiv.org/abs/1902.03719}{arXiv:1902.03719}.
 
+\bibitem[CFHLZ26]{CFHLZ26}
+Y.~Chen, Y.~Feng, W.~Hu, S.~Li and R.~Zhang,
+\emph{Santa Claus and weighted Nash social welfare with subadditive valuations},
+preprint (2026), \href{https://arxiv.org/abs/2611.05229}{arXiv:2611.05229}.
+
 \bibitem[Chan25]{Chan25}
 S.~H.~Chan,
 \emph{Normalized matching property for competing urn models},
@@ -2557,6 +2601,16 @@ ACM, 1992, pp.~26--38.
 R.~Gandhi, S.~Khuller, S.~Parthasarathy and A.~Srinivasan,
 \emph{Dependent rounding and its applications to approximation algorithms},
 J.~ACM \textbf{53} (2006), 324--360.
+
+\bibitem[GV18]{GV18}
+K.~Garbe and J.~Vondr\'ak,
+\emph{Concentration of Lipschitz functions of negatively dependent variables},
+preprint (2018), \href{https://arxiv.org/abs/1804.10084}{arXiv:1804.10084}.
+
+\bibitem[HS23]{HS23}
+J.~Hermon and J.~Salez,
+\emph{Modified log-Sobolev inequalities for strong-Rayleigh measures},
+\href{https://arxiv.org/abs/1902.02775}{arXiv:1902.02775}.
 
 \bibitem[Hip26]{Hip26}
 Hiphex (GitHub user),
@@ -2599,6 +2653,11 @@ The mathlib Community,
 \emph{The Lean mathematical library},
 in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified
 Programs and Proofs (CPP 2020), ACM, 2020, pp.~367--381.
+
+\bibitem[Mes20]{Mes20}
+A.~M\'esz\'aros,
+\emph{A BK inequality for random matchings},
+preprint (2020), \href{https://arxiv.org/abs/2006.07234}{arXiv:2006.07234}.
 
 \bibitem[NSW25]{NSW25}
 J.~Naor, A.~Srinivasan and D.~Wajc,

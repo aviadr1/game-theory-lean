@@ -100,6 +100,22 @@ for _ in range(120):
             assert mean(law2, f) >= mean(law, f)
             count["capacity change"] += 1
 
+# two possible loads per bin: the variance is at most r = m - sum of lower bounds
+for _ in range(150):
+    m, n = rng.randint(2, 5), rng.randint(2, 4)
+    p = [[Fr(rng.choice([0, 1, 1, 2, 5, 9])) for _ in range(n)] for _ in range(m)]
+    low = [rng.randint(0, 2) for _ in range(n)]
+    law, r = load_law(p, [[Fr(lo <= k <= lo + 1) for k in range(m + 1)] for lo in low]), m - sum(low)
+    if law and r >= 1:
+        simplex = [b for b in product(range(m + 1), repeat=n) if sum(b) == m]
+        T = rng.sample(simplex, rng.randint(1, min(3, len(simplex))))
+        f = lambda b: min(sum(abs(x - y) for x, y in zip(b, t)) // 2 for t in T)
+        mu = mean(law, f)
+        assert mean(law, lambda b: (f(b) - mu) ** 2) <= r
+        for a in range(1, m + 1):
+            assert float(mean(law, lambda b: f(b) - mu >= a)) <= exp(-a * a / (2 * r)) + 1e-12
+        count["two loads"] += 1
+
 # the example with four balls and four bins of capacity one
 choices = [(1, 3), (1, 4), (2, 4), (2, 3)]
 good = [s for s in product(*choices) if len(set(s)) == 4]
