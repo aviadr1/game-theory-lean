@@ -14,13 +14,14 @@
 \newcommand{\cC}{\mathcal{C}}
 \newcommand{\cD}{\mathcal{D}}
 \newcommand{\cM}{\mathcal{M}}
+\newcommand{\cP}{\mathcal{P}}
 \newcommand{\cW}{\mathcal{W}}
 \newcommand{\cT}{\mathcal{T}}
 \newcommand{\cY}{\mathcal{Y}}
 \newcommand{\lean}[1]{\nolinkurl{#1}}
 \newcommand{\ff}[2]{(#1)_{#2}}
 
-\title[CNA for generalized interval urn measures]{Conditional negative association for\\ generalized interval urn measures}
+\title[Balls and bins with capacities]{Negative association for\\ balls and bins with capacities}
 
 \author{Lead Authors}
 
@@ -32,42 +33,63 @@
 \proposaltrue
 \ifdefined\finalversion\proposalfalse\fi
 \ifproposal
-  \date{Draft of December 8, 2026}
+  \date{Draft of December 25, 2026}
   \thanks{This draft was prepared by Aviad Rozenhek and is proposed as a joint
   paper with lead authors who are invited to join it. It has not yet been
   reviewed or approved by them.}
 \else
-  \date{December 8, 2026}
+  \date{December 25, 2026}
 \fi
 
-\subjclass[2020]{Primary 60C05; Secondary 05A20, 05C30, 60E15}
-\keywords{Competing urns, negative association, conditional negative association,
+\subjclass[2020]{Primary 60C05; Secondary 05A20, 60E15, 68W20}
+\keywords{Balls and bins, competing urns, dependent rounding, concentration, negative association, conditional negative association,
 Feder--Mihail property, log-concavity, Lorentzian polynomials, formal verification}
 
 \begin{document}
 
 \begin{abstract}
-Drop $m$ balls independently into $n$ urns, each ball according to its own
-distribution, and let $B_j$ be the number of balls in urn~$j$. For each urn fix a
-partition of $\{0,\dots,m\}$ into intervals, and record which interval contains
-$B_j$. We prove that the resulting random vector is conditionally negatively
-associated. This answers a question of Kahn and Neiman on generalized threshold
-and interval urn measures. More generally, we prove negative association of
-$(B_1,\dots,B_n)$ after reweighting the model by any product of log-concave
-functions, with no internal zeros, of the individual occupancies, and we show
-that with three or more urns this condition on the functions is also necessary. Kahn and Neiman had
-reduced the case of identically distributed balls to a two-urn inequality, which
-they proved for arbitrary balls; the new step is to derive negative association
-from that inequality without assuming identical distributions, by a version of
-the Feder--Mihail argument for blocks of threshold indicators. We also
-give a second proof, in which each urn is represented by exchangeable slots; it
-relies on ultra-log-concavity of the occupancy marginals, which we derive from the
-theory of Lorentzian polynomials. All results have been formalized in Lean~4.
+Throw $m$ balls independently into $n$ bins, each ball with its own distribution.
+It is classical that the loads of the bins are negatively associated. We prove
+that they remain so when each bin has a capacity, or more generally when the load
+of each bin is conditioned to lie in a given interval; and that this also holds
+conditionally on interval information about any of the loads. This
+answers a question of Kahn and Neiman on generalized interval urn measures. More
+generally, the independent model may be reweighted by any product of log-concave
+functions, with no internal zeros, of the individual loads, and with three or
+more bins this condition is also necessary. We draw consequences for randomized
+algorithms: Lipschitz functions of the loads are concentrated, whatever the
+capacities; lowering a capacity stochastically increases all other loads; and
+every fractional assignment that respects integer capacities can be rounded with
+exact marginals to a random assignment with negatively associated loads. The
+new step in the main theorem is a version of the Feder--Mihail argument for
+blocks of threshold indicators, which starts from a two-bin inequality of Kahn
+and Neiman. The main theorem has been formalized in Lean~4.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
+
+Randomized algorithms often assign balls to bins: jobs to servers, keys to
+buckets, online nodes to offline nodes. If the balls choose independently, the loads of the
+bins are negatively associated, and sums over the bins obey Chernoff bounds as if the
+loads were independent. In many applications the bins have capacities, and
+conditioning on them destroys the independence of the balls. This paper shows that
+the conclusion survives.
+
+\begin{theorem}[Bins with capacities]\label{thm:lead}
+Let $m$ balls choose independently among $n$ bins, each with its own distribution,
+and let $\ell_j\le u_j$ be such that the event
+$Q=\{\ell_j\le B_j\le u_j\text{ for all }j\}$ has positive probability, where $B_j$ is the
+load of bin~$j$. Then, conditionally on $Q$, the loads $B_1,\dots,B_n$ are negatively
+associated.
+\end{theorem}
+
+This is a case of a theorem on log-concave weights (Theorem~\ref{thm:tilted}), which
+also settles a question of Kahn and Neiman. We first describe that question, then
+the general theorem, and in Section~\ref{sec:intro-cap} the consequences for
+capacities, concentration and rounding. Following Kahn and Neiman we also call the bins
+\emph{urns}.
 
 \subsection{Competing urns}
 Throughout, $m\ge 0$ and $n\ge 1$ are integers, $[m]=\{1,\dots,m\}$ is a set of
@@ -194,8 +216,12 @@ property~\cite[Theorems~1.4 and~1.5]{Chan25}. He restated the remaining cases
 as~\cite[Question~7.1]{Chan25}, and remarked that his argument adapts to
 interval measures in which every interval has one or two elements. Whether the
 normalized matching property persists under conditioning on arbitrary intervals
-was asked in~\cite[Question~17]{KN12} and is open, as far as we know; the method
+was asked in~\cite[Question~17]{KN12}; a positive answer has recently been proved in
+Lean~\cite{Hip26}. The method
 of the present paper does not go through it. We settle the remaining cases.
+After our proof had been made public (Appendix~\ref{sec:formal}), Li~\cite{Li26}
+gave another one, also formalized in Lean, by an induction on the
+balls in which conditional means are compared as the endpoints of the intervals grow.
 
 \begin{theorem}\label{thm:interval}
 Generalized interval urn measures are CNA. In particular, generalized threshold
@@ -359,6 +385,91 @@ reports. For a single function $f(B)=\one\{B_v>t\}$ this is a direct
 consequence of the two-urn inequality (Corollary~\ref{cor:threshold-bit}); the
 passage to functions of several urns is the point.
 
+\subsection{Bins with capacities}\label{sec:intro-cap}
+We now read the results for random assignments: balls are jobs, clients or online
+nodes, urns are servers, slots or offline nodes, and we say \emph{bin} for urn. Let
+$\ell_j\in\N$ and $u_j\in\N\cup\{\infty\}$ with $\ell_j\le u_j$, and condition the independent balls on
+\begin{equation}\label{eq:caps}
+  \ell_j\le B_j\le u_j\qquad\text{for all bins } j .
+\end{equation}
+This is $\PP_w$ for $w_j=\one_{[\ell_j,u_j]}$. Without capacities, the loads
+of independent balls are NA even if every ball has its own distribution; this is a
+theorem of Dubhashi and Ranjan~\cite{DR98}, and Theorem~10 of the notes of
+Wajc~\cite{Waj17}, where it follows in two lines from the $0$--$1$ principle and closure
+properties. That argument stops at \eqref{eq:caps}: the capacities make the balls
+dependent, and Example~\ref{ex:eight} shows that the indicators
+$\one\{\sigma(e)=j\}$, from which it starts, are no longer NA. By
+Theorem~\ref{thm:tilted} the loads still are. When all capacities are one, the
+set of occupied bins is strongly Rayleigh, by the theory of~\cite{BBL09}; for larger
+capacities the generating polynomial need not be stable (Section~\ref{rem:SR}).
+
+Negative association gives Chernoff bounds for sums of functions of single loads,
+such as the number of full bins (Corollary~\ref{cor:chernoff}). For arbitrary
+Lipschitz functions of a negatively associated family, concentration is an open
+question of Mossel, stated by Pemantle and Peres~\cite{PP14}. For loads it holds:
+
+\begin{theorem}[Concentration]\label{thm:conc}
+Let $p$ and $w$ be as in Theorem~\ref{thm:tilted}, with $m\ge1$. Let $D>0$ and let
+$f\colon\N^n\to\R$ change by at most $D$ when one ball changes its bin:
+$|f(b+e_i)-f(b+e_j)|\le D$ for all $i,j\in[n]$ and all $b\in\N^n$ with
+$\sum_kb_k=m-1$. Then $\operatorname{Var}_wf(B)\le D^2m$, and for all $a\ge0$
+\[
+  \PP_w\bigl(f(B)-\EE_wf(B)\ge a\bigr)\;\le\;\exp\Bigl(-\frac{a^2}{2D^2m}\Bigr).
+\]
+\end{theorem}
+
+No monotonicity is assumed, and the bound does not depend on the capacities, on
+$n$, or on $p$. Examples with $D=1$ are the maximal load, and the largest total
+load of a group of bins from a given family of groups.
+
+\begin{theorem}[Changing a capacity]\label{thm:shift}
+Let $p$ and $w$ be as in Theorem~\ref{thm:tilted}, let $U\subseteq[n]$, and let
+$w'_j=\theta_jw_j$ for $j\in U$, with nonincreasing $\theta_j\colon\N\to[0,\infty)$, and
+$w'_j=w_j$ for $j\notin U$. Suppose that the $w'_j$ are admissible and
+$|\mu_{w'}|>0$. Then $\EE_{w'}f(B)\ge\EE_wf(B)$ for every nondecreasing $f$ which
+depends only on $[n]\setminus U$.
+\end{theorem}
+
+So if the capacities of some bins are lowered, the joint law of the loads of all other
+bins increases stochastically.
+
+The conclusions survive \emph{adaptive} inspection. Suppose that an algorithm
+asks questions of the form ``is $B_j>t$?'', each depending on the earlier
+answers. Each transcript of positive probability confines every $B_j$ to an
+interval, so the conditional law given the transcript is again of the form
+$\PP_{w'}$, and all theorems of this section hold for it, for the bins already
+inspected as well.
+
+Finally, laws of this form exist for all prescribed marginals. Let $x=(x_{ej})$
+be a \emph{fractional assignment}: a nonnegative matrix with row sums one and
+column sums $\sum_ex_{ej}\in[\ell_j,u_j]$, where $\ell_j$ and $u_j$ are integers.
+
+\begin{theorem}[Rounding]\label{thm:round}
+Among the laws of random assignments $\sigma$ with $\PP(\sigma(e)=j)=x_{ej}$ for all
+$e,j$ and $\ell_j\le B_j\le u_j$ almost surely for all $j$, there is exactly one of maximum
+entropy. It is $\PP_w$ for some nonnegative matrix $p$ and indicators $w_j$ of
+intervals. Hence under this law the loads are CNA, and Theorem~\ref{thm:conc} holds.
+\end{theorem}
+
+In other words, every fractional $b$-matching in which the vertices on one side
+have capacity one can be rounded without loss in the marginals, never exceeding a
+capacity, and with negatively associated loads. (A ball which may stay
+unmatched gets an additional bin without capacity.) With
+$\ell_j=\lfloor\sum_ex_{ej}\rfloor$ and $u_j=\lceil\sum_ex_{ej}\rceil$ every load is also within
+one of its mean. The dependent rounding of Gandhi, Khuller, Parthasarathy and
+Srinivasan~\cite{GKPS06} has the same marginals and load bounds, with negative
+correlation among the edges at one vertex. For capacity one, it was shown by
+Pollner, Saberi and Wikum~\cite{PSW25} that the set of offline nodes left free is
+negatively associated.
+Theorem~\ref{thm:round} concerns a different law, and we make no claim about
+sampling from it efficiently. Online rounding schemes with strong negative
+dependence were studied by Naor, Srinivasan and Wajc~\cite{NSW25}. Which online
+schemes for bins with capacities have negatively associated loads is a natural
+question that we leave open.
+
+The proofs are in Section~\ref{sec:cap}.
+
+\subsection{Marginals and slots}
 The remaining results concern a second proof, which does use more general
 weights than indicators of intervals.
 
@@ -508,7 +619,8 @@ gives a second proof of Theorem~\ref{thm:tilted}(a), drawn as a dashed arrow.}
 \end{figure}
 
 \subsection{Formal verification}
-Every theorem, proposition and corollary of this paper, and both counterexamples
+Every theorem, proposition and corollary of this paper outside
+Sections~\ref{sec:intro-cap} and~\ref{sec:cap}, and both counterexamples
 of Section~\ref{sec:remarks}, have been formalized in the Lean~4 proof assistant~\cite{Lean4} on top of the Mathlib library~\cite{Mathlib}, and checked by the
 Lean kernel. The formal development is self-contained: it includes proofs of the
 orientation inequality of Kahn and Neiman and of the instance of the
@@ -527,6 +639,7 @@ Theorem~\ref{thm:rr2}. Section~\ref{sec:pivot} contains the abstract
 Feder--Mihail-type arguments, and Section~\ref{sec:thresholds} applies them to
 prove Theorems~\ref{thm:criterion}, \ref{thm:tilted}(a) and~\ref{thm:monotone}.
 Section~\ref{sec:slots} proves Theorems~\ref{thm:ulc} and~\ref{thm:slots}.
+Section~\ref{sec:cap} proves the results on capacities, rounding and concentration.
 Section~\ref{sec:remarks} shows that the hypotheses cannot be weakened and
 gives an application to contingency tables. Section~\ref{sec:final} contains
 remarks on related classes of measures and open problems, and
@@ -1780,6 +1893,160 @@ $I\times[m]$ and $J\times[m]$, which are disjoint. By Theorem~\ref{thm:slots}
 \]
 \end{proof}
 
+\section{Capacities, rounding and concentration}\label{sec:cap}
+
+We prove the results of Section~\ref{sec:intro-cap}. Throughout, $e_j\in\N^n$ is
+the $j$th unit vector, and a \defn{move} is the passage from $b+e_i$ to $b+e_j$:
+one ball changes its bin.
+
+\subsection{Sums of functions of single loads}
+\begin{corollary}[Chernoff bounds]\label{cor:chernoff}
+Let $p$ and $w$ be as in Theorem~\ref{thm:tilted}, let $h_j\colon\N\to[0,1]$
+$(j\in[n])$ be all nondecreasing or all nonincreasing, and put
+$S=\sum_jh_j(B_j)$ and $\lambda=\EE_wS$. Then
+\begin{equation}\label{eq:mgf}
+  \EE_w\,e^{tS}\;\le\;\prod_{j\in[n]}\EE_w\,e^{t\,h_j(B_j)}\qquad(t\in\R).
+\end{equation}
+Consequently, for $\delta\in(0,1)$ and $a\ge0$,
+\begin{gather*}
+  \PP_w\bigl(S\ge(1+\delta)\lambda\bigr)\le e^{-\delta^2\lambda/3},\qquad
+  \PP_w\bigl(S\le(1-\delta)\lambda\bigr)\le e^{-\delta^2\lambda/2},\\
+  \PP_w\bigl(|S-\lambda|\ge a\bigr)\le2e^{-2a^2/n}.
+\end{gather*}
+\end{corollary}
+
+\begin{proof}
+For fixed $t$ the functions $e^{t\,h_j}$, $j\in[n]$, are positive and all monotone in
+the same direction, so \eqref{eq:mgf} follows from Theorem~\ref{thm:tilted}(a) by
+induction on the number of factors. (If all of them are nonincreasing, apply
+negative association to their negatives.) Given \eqref{eq:mgf}, the usual proofs
+of the bounds of Chernoff and Hoeffding for independent variables apply.
+\end{proof}
+
+With $h_j(k)=\one\{k\ge u_j\}$ the sum $S$ is the number of full bins, and with
+$h_j(k)=\one\{k=0\}$ it is the number of empty bins.
+
+\subsection{Lipschitz functions of all loads}
+\begin{proof}[Proof of Theorem~\ref{thm:conc}]
+Normalize the slot weight $\nu_w$ of \eqref{eq:nu} to a probability measure $\nu$,
+and let $F(y)=f(|y|)$ for $y\in\cY$. By \eqref{eq:nu-mu}, $F$ has under $\nu$ the law of
+$f(B)$ under $\PP_w$, and $\nu$-almost every $y$ has exactly $m$ occupied slots. We may
+assume $m\ge1$.
+
+\step{Occupying one more slot changes the mean of $F$ by at most $D$.}
+Let $A$ be a set of slots with $\nu(Y_i=1\ \forall i\in A)>0$, let $\nu^A$ be $\nu$
+conditioned on this event, and let $s\notin A$ be a slot with
+$q=\nu^A(Y_s=1)>0$. We claim that
+\begin{equation}\label{eq:one-slot}
+  \bigl|\,\EE_{\nu^A}[F\mid Y_s=1]-\EE_{\nu^A}[F]\,\bigr|\le D .
+\end{equation}
+If $q=1$ the left side is $0$. Let $q<1$. By Theorem~\ref{thm:slots} the slot
+indicators are NA under $\nu^A$. Applied to $Y_s$ and to nondecreasing functions of
+the other indicators, this says that the law of $(Y_i)_{i\ne s}$ given $Y_s=1$ is
+stochastically dominated by its law given $Y_s=0$. By Strassen's theorem there is a
+coupling $(Y',Y'')$ of the laws of $Y$ given $Y_s=1$ and given $Y_s=0$ such that
+$Y'_i\le Y''_i$ for all $i\ne s$. Both have $m$ occupied slots, and $s$ is occupied
+in $Y'$ only. So $Y''$ arises from $Y'$ by emptying $s$ and filling exactly one other
+slot, and $|Y'|$ and $|Y''|$ are equal or differ by one move. Hence
+$|F(Y')-F(Y'')|\le D$, and the left side of \eqref{eq:one-slot} is
+\[
+  (1-q)\,\bigl|\EE_{\nu^A}[F\mid Y_s=1]-\EE_{\nu^A}[F\mid Y_s=0]\bigr|\le D .
+\]
+
+\step{A martingale with $m$ steps.}
+Given $Y$, let $(S_1,\dots,S_m)$ be a uniformly random ordering of its occupied
+slots, and let $M_k=\EE[F(Y)\mid S_1,\dots,S_k]$. Every $y$ whose occupied slots
+include the distinct slots $s_1,\dots,s_k$ satisfies
+$\PP(S_1=s_1,\dots,S_k=s_k\mid Y=y)=(m-k)!/m!$, and this does not depend on $y$. So
+given $S_1=s_1,\dots,S_k=s_k$ the law of $Y$ is $\nu^A$ with $A=\{s_1,\dots,s_k\}$, and
+by \eqref{eq:one-slot} $|M_k-M_{k-1}|\le D$ for $k=1,\dots,m$. Since
+$M_0=\EE_wf(B)$ and $M_m=F(Y)$, the Azuma--Hoeffding inequality gives the tail
+bound. The increments of a martingale are orthogonal, so the variance is at most
+$mD^2$.
+\end{proof}
+
+The proof is that of Pemantle and Peres~\cite{PP14} for homogeneous measures with the
+stochastic covering property. The input from this paper is that
+Theorem~\ref{thm:slots} provides that property for the slots. For independent balls
+the inequality of McDiarmid gives $\exp(-2a^2/(D^2m))$, so conditioning on the loads
+costs at most a factor four in the exponent.
+
+\subsection{Changing a capacity}
+\begin{proof}[Proof of Theorem~\ref{thm:shift}]
+It suffices to change the weight of one bin $u\in U$ at a time: the function $f$
+depends on no bin of $U$, the intermediate weights are admissible, and they have
+positive total mass, because every assignment of positive weight under $\mu_{w'}$ has
+positive weight under each of them. So let
+$w'_u=\theta w_u$ with $\theta$ nonincreasing. Then
+\[
+  \EE_{w'}f(B)=\frac{\EE_w[f(B)\,\theta(B_u)]}{\EE_w[\theta(B_u)]}
+  =\frac{\EE_w[g(B_u)\,\theta(B_u)]}{\EE_w[\theta(B_u)]},\qquad
+  g(k)=\EE_w[f(B)\mid B_u=k].
+\]
+By Theorem~\ref{thm:monotone}, $g$ is nonincreasing on the support of $B_u$. Since
+$\theta$ is nonincreasing too, Chebyshev's inequality gives
+$\EE_w[g(B_u)\theta(B_u)]\ge\EE_w[g(B_u)]\,\EE_w[\theta(B_u)]$, and
+$\EE_w[g(B_u)]=\EE_wf(B)$.
+\end{proof}
+
+\subsection{Rounding with maximum entropy}
+\begin{proof}[Proof of Theorem~\ref{thm:round}]
+\step{Feasibility.}
+Let $\cP$ be the set of nonnegative $m\times n$ matrices with row sums $1$ and $j$th
+column sum in $[\ell_j,u_j]$ for all $j$. Its constraint matrix is the incidence matrix of a
+bipartite graph together with bounds, hence totally unimodular, and the bounds are
+integers. So the vertices of $\cP$ are integral, that is, they are the matrices
+$(\one\{\sigma(e)=j\})$ of the assignments $\sigma$ with
+$\ell_j\le B_j(\sigma)\le u_j$ for all $j$; and $x\in\cP$ is a mixture of them.
+
+\step{The support.}
+Let $p^0_{ej}=\one\{x_{ej}>0\}$. For a bin $j$ let $x_j=\sum_ex_{ej}$; put
+$[\ell'_j,u'_j]=\{x_j\}$ if $x_j\in\{\ell_j,u_j\}$, and $[\ell'_j,u'_j]=[\ell_j,u_j]$ otherwise. Let
+$\Sigma$ be the set of all $\sigma$ with $p^0_{e,\sigma(e)}=1$ for all $e$ and
+$\ell'_j\le B_j(\sigma)\le u'_j$ for all $j$. A feasible law, that is, one with
+marginals $x$ and loads in the given ranges, is supported on $\Sigma$: a nonnegative
+variable with mean zero vanishes almost surely, and this applies to
+$\one\{\sigma(e)=j\}$ if $x_{ej}=0$, to $B_j-\ell_j$ if $x_j=\ell_j$, and to $u_j-B_j$ if
+$x_j=u_j$. The matrices of the elements of $\Sigma$ are the integral points, hence include all the
+vertices, of the smallest face of $\cP$ which contains $x$, and $x$ lies in
+the relative interior of this face. So $x$ is a mixture of the elements of $\Sigma$ in
+which each of them has positive weight.
+
+\step{The maximizer.}
+The feasible laws form a nonempty compact convex set, and the entropy is
+continuous and strictly concave; so there is a unique maximizer $\PP_x$. It charges
+every element of $\Sigma$: otherwise moving from $\PP_x$ towards a feasible law with
+full support would increase the entropy, since the derivative of $-r\log r$ at
+$r=0$ is $+\infty$. On the laws with full support on $\Sigma$ the constraints are the
+linear equations $\PP(\sigma(e)=j)=x_{ej}$, so by Lagrange's theorem there are reals
+$\theta_{ej}$ and $\theta$ with
+\[
+  \log\PP_x(\sigma)=\theta+\sum_{e\in[m]}\theta_{e,\sigma(e)}\qquad(\sigma\in\Sigma).
+\]
+With $p_{ej}=p^0_{ej}\,e^{\theta_{ej}}$ and $w_j=\one_{[\ell'_j,u'_j]}$ this says
+that $\PP_x=\PP_w$ for the weight $\mu_w$ of \eqref{eq:muw}. The sequences $w_j$ are admissible, so
+Theorems~\ref{thm:tilted}, \ref{thm:monotone} and~\ref{thm:conc} apply.
+\end{proof}
+
+\subsection{What fails}
+\begin{example}[Edges, and balls with sizes]\label{ex:eight}
+Let $m=n=4$, let every bin have capacity one, and let the balls $1,2,3,4$ choose
+uniformly from the bins $\{1,3\}$, $\{1,4\}$, $\{2,4\}$, $\{2,3\}$. The four
+two-element sets form a cycle of length eight in the bipartite graph of balls and
+bins. It has two perfect matchings, so exactly two assignments
+respect the capacities:
+\[
+  (1,4,2,3)\qquad\text{and}\qquad(3,1,4,2),
+\]
+where the $e$th entry is the bin of ball $e$. Each has conditional
+probability $\tfrac12$. All loads are equal to one, but
+$\one\{\sigma(1)=1\}=\one\{\sigma(3)=2\}$ is a fair coin. So two edges which share neither ball
+nor bin can be positively correlated. If balls $1$ and $3$ have size one and balls $2$ and $4$
+have size zero, then the total sizes in bins $1$ and $2$ are equal and not constant;
+so negative association does not extend to loads of balls with sizes. Without
+capacities it does, since the indicators $\one\{\sigma(e)=j\}$ are then NA.
+\end{example}
+
 \section{Sharpness and an application}\label{sec:remarks}
 
 We show that neither intervals nor admissibility can be relaxed
@@ -2065,7 +2332,10 @@ balls with different distributions can be derived from the classical theorems.
 \subsection{Normalized matching}
 Does the normalized matching property hold for generalized urn models
 conditioned on intervals~\cite[Question~17]{KN12}? The proofs above do not
-decide this.
+decide this. A positive answer, with a proof in Lean by the GitHub user Hiphex, was
+accepted by the site Left to Solve on December~24, 2026~\cite{Hip26}. We have not
+checked the argument beyond its verification there, and we do not know whether the
+property holds for all admissible tilts.
 
 \subsection{External fields}
 Which external fields on the slot indicators preserve negative
@@ -2283,6 +2553,17 @@ T.~Feder and M.~Mihail,
 in: Proceedings of the 24th Annual ACM Symposium on Theory of Computing (STOC),
 ACM, 1992, pp.~26--38.
 
+\bibitem[GKPS06]{GKPS06}
+R.~Gandhi, S.~Khuller, S.~Parthasarathy and A.~Srinivasan,
+\emph{Dependent rounding and its applications to approximation algorithms},
+J.~ACM \textbf{53} (2006), 324--360.
+
+\bibitem[Hip26]{Hip26}
+Hiphex (GitHub user),
+\emph{Normalized matching for interval-conditioned competing urns}, Lean proof on
+the site Left to Solve, December 2026,
+\href{https://github.com/lefttosolve2/open-math-agents/pull/349432}{lefttosolve2/open-math-agents\#349432}.
+
 \bibitem[JDP83]{JDP83}
 K.~Joag-Dev and F.~Proschan,
 \emph{Negative association of random variables, with applications},
@@ -2307,16 +2588,45 @@ L.~de~Moura and S.~Ullrich,
 in: Automated Deduction -- CADE 28, Lecture Notes in Comput.\ Sci.\ 12699,
 Springer, 2021, pp.~625--635.
 
+\bibitem[Li26]{Li26}
+S.~Li,
+\emph{Conditional negative association for generalized interval urn measures},
+manuscript and Lean proof, December 20, 2026,
+\url{https://github.com/SatoriYoukai/generalized-interval-urns}.
+
 \bibitem[Mathlib]{Mathlib}
 The mathlib Community,
 \emph{The Lean mathematical library},
 in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified
 Programs and Proofs (CPP 2020), ACM, 2020, pp.~367--381.
 
+\bibitem[NSW25]{NSW25}
+J.~Naor, A.~Srinivasan and D.~Wajc,
+\emph{Online dependent rounding schemes for bipartite matchings, with
+applications}, SODA 2025,
+\href{https://arxiv.org/abs/2301.08680}{arXiv:2301.08680}.
+
 \bibitem[Pem00]{Pem00}
 R.~Pemantle,
 \emph{Towards a theory of negative dependence},
 J.~Math.\ Phys.\ \textbf{41} (2000), 1371--1390.
+
+\bibitem[PP14]{PP14}
+R.~Pemantle and Y.~Peres,
+\emph{Concentration of Lipschitz functionals of determinantal and other strong
+Rayleigh measures},
+Combin.\ Probab.\ Comput.\ \textbf{23} (2014), 140--160,
+\href{https://arxiv.org/abs/1108.0687}{arXiv:1108.0687}.
+
+\bibitem[PSW25]{PSW25}
+T.~Pollner, A.~Saberi and A.~Wikum,
+\emph{Optimal rounding for two-stage bipartite matching}, preprint (2025),
+\href{https://arxiv.org/abs/2510.20153}{arXiv:2510.20153}.
+
+\bibitem[Waj17]{Waj17}
+D.~Wajc,
+\emph{Negative association: definition, properties, and applications}, lecture notes,
+\url{https://www.cs.cmu.edu/~dwajc/notes/Negative%20Association.pdf}.
 
 \end{thebibliography}
 
