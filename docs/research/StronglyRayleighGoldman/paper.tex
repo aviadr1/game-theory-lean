@@ -12,6 +12,13 @@
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\im}{\operatorname{Im}}
 \newcommand{\re}{\operatorname{Re}}
+% the four masses of Theorem 1.5: a bar over e or f means that it is absent
+\newcommand{\mEF}{m(e,f)}
+\newcommand{\mE}{m(e,\bar f)}
+\newcommand{\mF}{m(\bar e,f)}
+\newcommand{\mO}{m(\bar e,\bar f)}
+% the imaginary unit; never write it as a bare i, which is an index
+\newcommand{\iu}{\mathrm{i}}
 \newcommand{\T}{\mathsf{T}}
 \newcommand{\Gm}[3]{\Gamma_{#1}(#2,#3)}
 \newcommand{\abs}[1]{\lvert#1\rvert}
@@ -31,7 +38,7 @@
 \author{Aviad Rozenhek}
 \address{CTO, tapin.io}
 
-\date{Draft of December 9, 2026}
+\date{Draft of December 25, 2026}
 
 \subjclass[2020]{Primary 60C05; Secondary 26C10, 60G55, 15A15}
 \keywords{Strongly Rayleigh measures, determinantal processes, negative correlation,
@@ -119,7 +126,7 @@ the cosine--sine decomposition of a partitioned unitary matrix, and the case
 $n=3$ takes most of that paper.
 
 The difficulty is that the conditioning leaves the class of determinantal
-processes, and every other class for which negative correlation is known.
+processes, and also the larger class of strongly Rayleigh measures.
 Figure~\ref{fig:example} shows the smallest example. A determinantal process is
 \emph{strongly Rayleigh} in the sense of Borcea, Br\"and\'en and
 Liggett~\cite{BBL09}: its generating polynomial does not vanish when all
@@ -252,13 +259,30 @@ Give each set $T\subseteq[N]$ the weight
   w(T)\;=\;\prod_{i\,:\,T\cap R_i=\emptyset}\alpha_i ,
 \]
 so that $T$ pays a factor $\alpha_i$ for each set $R_i$ that it misses. For
-distinct elements $e,f\notin R_1\cup\dots\cup R_k$ and $a,b\in\{0,1\}$ let
-$m_{ab}$ be the sum of $\mu(T)\,w(T)$ over the sets $T$ with
-$\one[e\in T]=a$ and $\one[f\in T]=b$. Then
+distinct elements $e,f\notin R_1\cup\dots\cup R_k$ let
+\begin{align*}
+  \mEF&=\sum_{T\,:\,e\in T,\ f\in T}\mu(T)\,w(T), &
+  \mE&=\sum_{T\,:\,e\in T,\ f\notin T}\mu(T)\,w(T),\\
+  \mF&=\sum_{T\,:\,e\notin T,\ f\in T}\mu(T)\,w(T), &
+  \mO&=\sum_{T\,:\,e\notin T,\ f\notin T}\mu(T)\,w(T),
+\end{align*}
+where a bar marks an element that is not in $T$. Then
 \begin{equation}\label{eq:soft}
-  m_{00}\,m_{11}\;\le\;m_{10}\,m_{01}.
+  \mO\,\mEF\;\le\;\mE\,\mF.
 \end{equation}
 \end{theorem}
+
+If $\mu=\PP$ is a probability, the four numbers are probabilities too. Let $S$ have
+law $\PP$, and excuse each index $i$ with probability $\alpha_i$, independently of
+$S$ and of the other indices. Let $\mathcal N_\alpha$ be the event that $S$ meets
+every $R_i$ whose index is not excused. Given $S=T$ this event has probability
+$w(T)$, so
+\begin{align*}
+  \mEF&=\PP(e\in S,\ f\in S,\ \mathcal N_\alpha), &
+  \mE&=\PP(e\in S,\ f\notin S,\ \mathcal N_\alpha),\\
+  \mF&=\PP(e\notin S,\ f\in S,\ \mathcal N_\alpha), &
+  \mO&=\PP(e\notin S,\ f\notin S,\ \mathcal N_\alpha).
+\end{align*}
 
 For $\alpha_1=\dots=\alpha_k=0$ the weight $w$ is the indicator of the event that
 $T$ meets every $R_i$, and~\eqref{eq:soft} says that $\{e\in S\}$ and $\{f\in S\}$
@@ -266,6 +290,20 @@ are negatively correlated given that event. In general~\eqref{eq:soft} says the
 same for the measure proportional to $\mu\,w$.
 
 \subsection{What was known}
+Theorem~\ref{thm:soft} can also be deduced from recent work of Fang and Ma on
+G\aa rding polynomials~\cite{FM26}, which we learned of after our proof was
+complete. The complement $S'=[N]\setminus S$ is again strongly Rayleigh, and in
+terms of $S'$ the factor $\alpha_i$ is paid when $R_i\subseteq S'$. The symbol of
+this weighting, in the sense of~\cite[Definition~7.1]{FM26}, has for each $R_i$
+the factor $\prod_{j\in R_i}(1+u_j)-(1-\alpha_i)$. On the diagonal it is
+$(1+u)^{\abs{R_i}}-(1-\alpha_i)$, whose largest real root is at least $-1$, while
+all its nonconstant derivatives have the single root $-1$; so its root sequence is
+monotone, as in~\cite[Example~13.4]{FM26}. By~\cite[Theorem~7.2]{FM26} the
+weighted measure then has a multiaffine G\aa rding polynomial with nonnegative
+coefficients, and such polynomials satisfy~\eqref{eq:soft}. The proof given here
+is different and self-contained, and it is the one formalized in Lean. The passage
+from elements to sets is not part of~\cite{FM26}.
+
 For $k=0$, inequality~\eqref{eq:main} is the negative correlation of two
 increasing events that depend on disjoint sets, which holds for all strongly
 Rayleigh measures~\cite[Theorem~4.9]{BBL09}; for determinantal processes it is
@@ -308,13 +346,43 @@ Write $S$ for a random set with law $\mu$. The indicator of $\{S\cap
 R\ne\emptyset\}$ is $1-\one[S\cap R=\emptyset]$, so the generating polynomial of
 $\mu$ restricted to this event is the difference of $g_\mu$ and of $g_\mu$ with
 the variables of $R$ set to zero. Both are real stable; the difference is not.
-With $k$ sets one has an alternating sum of $2^k$ stable polynomials, and what
-has to be shown is the inequality $p_{00}\,p_{11}\le p_{10}\,p_{01}$ for the four
-coefficients of this sum as a polynomial in $z_e$ and $z_f$, the other variables
-being set to $1$.
+With $k$ sets one has an alternating sum of $2^k$ stable polynomials. Set all
+variables except $z_e$ and $z_f$ to $1$ in this sum, and let $p_{ab}$ be the
+coefficient of $z_e^a\,z_f^b$ in the result, for $a,b\in\{0,1\}$.
 
-For a polynomial $p_{00}+p_{10}x+p_{01}y+p_{11}xy$ with $p_{00}>0$ consider the
-quadratic
+These four numbers have a direct meaning. Let $\mathcal N$ be the event that $S$
+meets each of the $k$ sets, and write $\mu(\mathcal E)$ for the sum of $\mu(T)$ over
+the sets $T$ in an event $\mathcal E$. Then
+\begin{align*}
+  p_{00}&=\mu(e\notin S,\ f\notin S,\ \mathcal N), &
+  p_{10}&=\mu(e\in S,\ f\notin S,\ \mathcal N),\\
+  p_{01}&=\mu(e\notin S,\ f\in S,\ \mathcal N), &
+  p_{11}&=\mu(e\in S,\ f\in S,\ \mathcal N).
+\end{align*}
+If $\mu$ is a probability measure, $p_{00}$ is the probability that $\mathcal N$
+occurs and neither $e$ nor $f$ is in $S$, $p_{11}$ is the probability that
+$\mathcal N$ occurs and both are in $S$, and so on. In general the $p_{ab}$ are masses,
+with sum $Z=\mu(\mathcal N)$. They are the four masses of
+Theorem~\ref{thm:soft} with all $\alpha_i=0$: we have $p_{00}=\mO$, $p_{10}=\mE$,
+$p_{01}=\mF$ and $p_{11}=\mEF$.
+
+What has to be shown is $p_{00}\,p_{11}\le p_{10}\,p_{01}$, and this
+is~\eqref{eq:main} for single points. Indeed, let $\phi=[N]\setminus S$, so that
+$e\in\phi$ means $e\notin S$. Given $\mathcal N$, the probabilities of
+$\{e\in\phi\}$, $\{f\in\phi\}$ and $\{e,f\in\phi\}$ are $(p_{00}+p_{01})/Z$,
+$(p_{00}+p_{10})/Z$ and $p_{00}/Z$. In the difference
+\[
+  (p_{00}+p_{01})(p_{00}+p_{10})-p_{00}\,(p_{00}+p_{10}+p_{01}+p_{11})
+  \;=\;p_{10}\,p_{01}-p_{00}\,p_{11}
+\]
+the terms $p_{00}^2$, $p_{00}\,p_{10}$ and $p_{00}\,p_{01}$ cancel. Dividing by $Z^2$, we
+see that~\eqref{eq:main} for $A=\{e\}$ and $B=\{f\}$ is the inequality
+$p_{00}\,p_{11}\le p_{10}\,p_{01}$.
+
+The induction needs polynomials that do not come from measures, so from now on
+$p_{ab}$ is the coefficient of $x^ay^b$ in a polynomial
+$p_{00}+p_{10}x+p_{01}y+p_{11}xy$ with real coefficients of any sign. If
+$p_{00}>0$, consider the quadratic
 \[
   q(u)\;=\;p_{00}\,u^2+(p_{10}+p_{01})\,u+p_{11}.
 \]
@@ -453,7 +521,8 @@ Section~\ref{sec:det} is not shown: it is self-contained.}
 
 \section{Stable polynomials}\label{sec:tools}
 
-Let $\HH=\{z\in\C:\im z>0\}$. A polynomial $P\in\C[z_1,\dots,z_n]$ is
+Let $\HH=\{z\in\C:\im z>0\}$. The upright letter $\iu$ denotes the imaginary
+unit, $\iu^2=-1$; the italic letter $i$ is always an index. A polynomial $P\in\C[z_1,\dots,z_n]$ is
 \defn{stable} if $P(z)\ne0$ for all $z\in\HH^n$, and \defn{real stable} if in
 addition its coefficients are real. With this definition the zero polynomial is
 not stable. A polynomial is \defn{multiaffine} if it has degree at most one in
@@ -461,18 +530,18 @@ each variable. We use the following operations; all of them are
 standard~\cite{BBL09,Wag11}, and we include the short proofs.
 
 \begin{lemma}\label{lem:ops}
-Let $P\in\R[z_1,\dots,z_n]$ be real stable, and let $i\ne j$ be indices.
+Let $P\in\R[z_1,\dots,z_n]$ be real stable, and let $j\ne l$ be indices.
 \begin{enumerate}
 \item\label{op:scale} For $\lambda>0$ and $a\in\R$, the polynomials obtained from
-  $P$ by replacing $z_i$ with $\lambda z_i$, with $z_i+a$, or with $z_j$ are
+  $P$ by replacing $z_j$ with $\lambda z_j$, with $z_j+a$, or with $z_l$ are
   stable.
 \item\label{op:spec} For $a\in\R$, the polynomial obtained from $P$ by setting
-  $z_i=a$ is stable or identically zero.
-\item\label{op:inv} If $P$ has degree at most $d$ in $z_i$, then
-  $z_i^{\,d}\,P(z_1,\dots,-1/z_i,\dots,z_n)$ is stable.
-\item\label{op:shear} Suppose that $P$ has degree at most one in $z_i$, and write
-  $P=P_0+z_iP_1$ with $P_0,P_1$ free of $z_i$. Then for every $\alpha\in\R$ the
-  polynomial $P_0+z_i(P_1+\alpha P_0)$ is stable, and $P_1$ is stable or
+  $z_j=a$ is stable or identically zero.
+\item\label{op:inv} If $P$ has degree at most $d$ in $z_j$, then
+  $z_j^{\,d}\,P(z_1,\dots,-1/z_j,\dots,z_n)$ is stable.
+\item\label{op:shear} Suppose that $P$ has degree at most one in $z_j$, and write
+  $P=P_0+z_jP_1$ with $P_0,P_1$ free of $z_j$. Then for every $\alpha\in\R$ the
+  polynomial $P_0+z_j(P_1+\alpha P_0)$ is stable, and $P_1$ is stable or
   identically zero.
 \item\label{op:dual} If $P$ is multiaffine, then
   $z_1\cdots z_n\,P(1/z_1,\dots,1/z_n)$ is stable.
@@ -481,22 +550,32 @@ Let $P\in\R[z_1,\dots,z_n]$ be real stable, and let $i\ne j$ be indices.
 
 \begin{proof}
 \ref{op:scale} and \ref{op:inv}: the maps $z\mapsto\lambda z$, $z\mapsto z+a$ and
-$z\mapsto-1/z$ send $\HH$ to itself, and $z_i\ne0$ on $\HH$.
+$z\mapsto-1/z$ send $\HH$ to itself, and $z_j\ne0$ for $z_j\in\HH$.
 
-\ref{op:spec}: the polynomials $P(z_1,\dots,a+\mathrm{i}/m,\dots,z_n)$, for
-$m=1,2,\dots$, do not vanish on $\HH^{n-1}$ and converge, uniformly on compact
-sets, to $P$ with $z_i=a$. By Hurwitz's theorem in several variables
+\ref{op:spec}: put $z_j=a+\iu/m$, a point of $\HH$, for $m=1,2,\dots$. The
+resulting polynomials in the other $n-1$ variables do not vanish on $\HH^{n-1}$ and
+converge, uniformly on compact sets, to $P$ with $z_j=a$. By Hurwitz's theorem in several variables
 (see~\cite[footnote~3 on p.~96]{COSW04}) the limit is either free of zeros
 in $\HH^{n-1}$ or identically zero.
 
-\ref{op:shear}: for $z\in\HH$ and real $\alpha$ we have $1+\alpha z\ne0$ and
+\ref{op:shear}: let $z\in\HH$ and let $\alpha$ be real. Then $1+\alpha z\ne0$, since
+its imaginary part is $\alpha\im z\ne0$ if $\alpha\ne0$, and it is $1$ if
+$\alpha=0$. Multiplying numerator and denominator by $1+\alpha\bar z$, we get
 \[
-  \im\frac{z}{1+\alpha z}\;=\;\frac{\im z}{\abs{1+\alpha z}^2}\;>\;0 .
+  \im\frac{z}{1+\alpha z}
+  \;=\;\im\frac{z+\alpha\abs z^2}{\abs{1+\alpha z}^2}
+  \;=\;\frac{\im z}{\abs{1+\alpha z}^2}\;>\;0 .
 \]
-So $(1+\alpha z_i)\,P(\dots,z_i/(1+\alpha z_i),\dots)=P_0\,(1+\alpha
-z_i)+z_iP_1$ does not vanish on $\HH^n$. For the second claim, $P_1$ is the limit
-of $P(\dots,\mathrm{i}m,\dots)/(\mathrm{i}m)$ as $m\to\infty$, and Hurwitz's
-theorem applies as before.
+So $z\mapsto z/(1+\alpha z)$ maps $\HH$ into itself, and
+\[
+  (1+\alpha z_j)\,P\Bigl(z_1,\dots,\frac{z_j}{1+\alpha z_j},\dots,z_n\Bigr)
+  \;=\;(1+\alpha z_j)\,P_0+z_jP_1\;=\;P_0+z_j(P_1+\alpha P_0)
+\]
+is a product of two factors that do not vanish on $\HH^n$. For the second claim, put
+$z_j=\iu\,m$, a point of $\HH$, for $m=1,2,\dots$. The polynomials
+$P(z_1,\dots,\iu\,m,\dots,z_n)/(\iu\,m)=P_1+P_0/(\iu\,m)$ in the other
+$n-1$ variables do not vanish on $\HH^{n-1}$ and converge to $P_1$ as $m\to\infty$, and
+Hurwitz's theorem applies as before.
 
 \ref{op:dual}: since $P$ has real coefficients, $P(\bar z)=\overline{P(z)}$, so
 $P$ does not vanish when all variables have negative imaginary part; and
@@ -504,7 +583,7 @@ $z\mapsto1/z$ sends $\HH$ to the lower half-plane.
 \end{proof}
 
 We call the operation of~\ref{op:shear} the \defn{shear} of $P$ in the variable
-$z_i$ with parameter $\alpha$.
+$z_j$ with parameter $\alpha$.
 
 A real stable polynomial in one variable has only real roots, since its roots
 come in conjugate pairs. For a polynomial of degree at most two this gives an
@@ -514,6 +593,11 @@ inequality between the coefficients:
 \end{equation}
 Indeed, if $c\ne0$ this is the condition for real roots, and if $c=0$ it is
 trivial.
+
+In the next lemma $p_{ab}$ is the coefficient of $x^ay^b$, and it may be negative. If
+$h$ is the generating polynomial of a measure $\mu$ on the subsets of $\{e,f\}$, with
+$x=z_e$ and $y=z_f$, then $p_{ab}$ is a mass: $p_{00}=\mu(\emptyset)$,
+$p_{10}=\mu(\{e\})$, $p_{01}=\mu(\{f\})$ and $p_{11}=\mu(\{e,f\})$.
 
 \begin{lemma}[Two variables]\label{lem:rayleigh}
 If $h(x,y)=p_{00}+p_{10}x+p_{01}y+p_{11}xy$ is real stable, then
@@ -589,15 +673,15 @@ Suppose that $F_1(\rho)>0$. Then $F_0/F_1$ is analytic near $\rho$ and real on
 the real axis. If $\rho$ is a simple root of $F_0$, then $F_0'(\rho)>0$, because
 $\rho$ is the larger root and the leading coefficient is positive, and
 \[
-  \frac{F_0}{F_1}(\rho-\mathrm{i}\varepsilon)
-  \;=\;-\mathrm{i}\varepsilon\,\frac{F_0'(\rho)}{F_1(\rho)}+O(\varepsilon^2)
+  \frac{F_0}{F_1}(\rho-\iu\varepsilon)
+  \;=\;-\iu\varepsilon\,\frac{F_0'(\rho)}{F_1(\rho)}+O(\varepsilon^2)
 \]
 has negative imaginary part for small $\varepsilon>0$,
 contradicting~\eqref{eq:nev}. If $\rho$ is a double root, then
 $F_0(u)=a(u-\rho)^2$ with $a>0$, and at
-$u=\rho+\varepsilon e^{-\mathrm{i}\pi/4}$, which has negative imaginary part,
+$u=\rho+\varepsilon e^{-\iu\pi/4}$, which has negative imaginary part,
 \[
-  \frac{F_0}{F_1}(u)\;=\;-\mathrm{i}\,\varepsilon^2\,\frac{a}{F_1(\rho)}+O(\varepsilon^3)
+  \frac{F_0}{F_1}(u)\;=\;-\iu\,\varepsilon^2\,\frac{a}{F_1(\rho)}+O(\varepsilon^3)
 \]
 again contradicts~\eqref{eq:nev}. Hence $F_1(\rho)\le0$.
 \end{proof}
@@ -902,8 +986,10 @@ Let $V=[N]\setminus\{e,f\}$, let $P=g_\mu$ with $x=z_e$ and $y=z_f$, let
 $I=[k]$, $c_i=1-\alpha_i$ and $B=V\setminus R_I$. By Lemma~\ref{lem:meaning} with
 $J=I$ and $S=B$,
 \[
-  \Phi_I(B)\;=\;m_{00}+m_{10}\,x+m_{01}\,y+m_{11}\,xy .
+  \Phi_I(B)\;=\;\mO+\mE\,x+\mF\,y+\mEF\,xy .
 \]
+So the coefficients $p_{00}^I(B)$, $p_{10}^I(B)$, $p_{01}^I(B)$ and $p_{11}^I(B)$ are
+the masses $\mO$, $\mE$, $\mF$ and $\mEF$.
 Suppose first that $\mu(\emptyset)>0$ and that $\alpha_i>0$ for all $i$. For
 $J\subseteq I$ and $B\subseteq S\subseteq B\cup R_{I\setminus J}$ we have
 $S\cap R_J=\emptyset$, so by Lemma~\ref{lem:meaning}
@@ -954,8 +1040,8 @@ with law proportional to $\mu\,w$, then
 for all nondecreasing functions $f,g\colon\{0,1,2,\dots\}\to\R$.
 \end{theorem}
 
-For $A=\{e\}$ and $B=\{f\}$ the matrix is $\bigl(\begin{smallmatrix}m_{00}&m_{01}\\
-m_{10}&m_{11}\end{smallmatrix}\bigr)$, and the theorem is Theorem~\ref{thm:soft}.
+For $A=\{e\}$ and $B=\{f\}$ the matrix is $\bigl(\begin{smallmatrix}\mO&\mF\\
+\mE&\mEF\end{smallmatrix}\bigr)$, and the theorem is Theorem~\ref{thm:soft}.
 The proof reduces the general case to this one by symmetrization. For a set
 $A\subseteq[N]$, the \defn{symmetrization} of a measure $\mu$ on $2^{[N]}$ over
 $A$ is the average of the measures $T\mapsto\mu(\sigma(T))$ over all
@@ -1011,8 +1097,10 @@ $v\in(A\cup B)\setminus(A'\cup B'\cup\{e,f\})$ and take the coefficient of
 $\prod_{v\in A'\cup B'}z_v$. The result is the generating polynomial of the
 measure $T\mapsto\mu'(T\cup A'\cup B')$ on the subsets of $[N]\setminus(A'\cup
 B')$, and it is real stable or zero by Lemma~\ref{lem:ops}\ref{op:spec}
-and~\ref{op:shear}. That measure has the same numbers $m_{ab}$ as $\mu'$, since
-the sets $A'$ and $B'$ are disjoint from $\{e,f\}$ and from the sets $R_i$. Let $m'_{ab}$ be these numbers; if $\mu'=0$ they are all zero. By the
+and~\ref{op:shear}. That measure has the same four masses in
+Theorem~\ref{thm:soft} as $\mu'$, since the sets $A'$ and $B'$ are disjoint from
+$\{e,f\}$ and from the sets $R_i$. Call them $m'_{00}=\mO$, $m'_{10}=\mE$,
+$m'_{01}=\mF$ and $m'_{11}=\mEF$; if $\mu'=0$ they are all zero. By the
 invariance of $\mu$, each of the $\binom{\abs A}{i+a}\binom{\abs B}{j+b}$ choices of
 $T\cap A$ and $T\cap B$ with $\abs{T\cap A}=i+a$ and $\abs{T\cap B}=j+b$
 contributes the same amount to $M_{i+a,\,j+b}$, so
@@ -1083,16 +1171,18 @@ Let $V_0=[N]\setminus(R_1\cup\dots\cup R_k)$, let $h$ be the generating
 polynomial in question, up to the normalization, and let
 $\lambda\in(0,\infty)^{V_0}$. The measure $\mu^\lambda(T)=\mu(T)\prod_{i\in T\cap
 V_0}\lambda_i$ is strongly Rayleigh by Lemma~\ref{lem:ops}\ref{op:scale}. Let
-$e\ne f$ be elements of $V_0$ and let $m^\lambda_{ab}$ be the numbers of
+$e\ne f$ be elements of $V_0$ and mark with $\lambda$ the four masses of
 Theorem~\ref{thm:soft} for $\mu^\lambda$. Then
 \[
-  h(\lambda)=\sum_{a,b}m^\lambda_{ab},\qquad
-  \lambda_e\frac{\partial h}{\partial z_e}(\lambda)=m^\lambda_{10}+m^\lambda_{11},\qquad
-  \lambda_e\lambda_f\frac{\partial^2h}{\partial z_e\,\partial z_f}(\lambda)=m^\lambda_{11},
+  h(\lambda)=m^\lambda(e,f)+m^\lambda(e,\bar f)+m^\lambda(\bar e,f)+m^\lambda(\bar e,\bar f),
+\]
+\[
+  \lambda_e\frac{\partial h}{\partial z_e}(\lambda)=m^\lambda(e,\bar f)+m^\lambda(e,f),\qquad
+  \lambda_e\lambda_f\frac{\partial^2h}{\partial z_e\,\partial z_f}(\lambda)=m^\lambda(e,f),
 \]
 and similarly for $f$. So $\lambda_e\lambda_f$ times the difference of the two
 sides of the Rayleigh inequality is
-$m^\lambda_{10}\,m^\lambda_{01}-m^\lambda_{00}\,m^\lambda_{11}\ge0$. The last
+$m^\lambda(e,\bar f)\,m^\lambda(\bar e,f)-m^\lambda(\bar e,\bar f)\,m^\lambda(e,f)\ge0$. The last
 assertion is Example~\ref{ex:seven}.
 \end{proof}
 
@@ -1142,12 +1232,13 @@ Theorem~\ref{thm:main}.
 \begin{proof}
 \step{The two inequalities are equivalent.}
 Split $\mathcal N(\cF)$ into four events according to whether
-$A\subseteq\phi$ and whether $B\subseteq\phi$, and let $m_{11},m_{10},m_{01},m_{00}$
-be their masses; for instance $m_{10}=\mu(A\subseteq\phi,\ B\not\subseteq\phi,\
-\mathcal N(\cF))$. With $Z=m_{00}+m_{10}+m_{01}+m_{11}=M(\cF)$,
-inequality~\eqref{eq:sets} reads $m_{11}Z\le(m_{10}+m_{11})(m_{01}+m_{11})$ and
-inequality~\eqref{eq:M} reads $m_{00}Z\le(m_{00}+m_{01})(m_{00}+m_{10})$. Each
-of them is equivalent to $m_{00}\,m_{11}\le m_{10}\,m_{01}$.
+$A\subseteq\phi$ and whether $B\subseteq\phi$, and let $n_{11},n_{10},n_{01},n_{00}$
+be their masses; for instance $n_{10}=\mu(A\subseteq\phi,\ B\not\subseteq\phi,\
+\mathcal N(\cF))$. With
+$Z=n_{00}+n_{10}+n_{01}+n_{11}=M(\cF)$,
+inequality~\eqref{eq:sets} reads $n_{11}Z\le(n_{10}+n_{11})(n_{01}+n_{11})$ and
+inequality~\eqref{eq:M} reads $n_{00}Z\le(n_{00}+n_{01})(n_{00}+n_{10})$. Each
+of them is equivalent to $n_{00}\,n_{11}\le n_{10}\,n_{01}$.
 
 \step{Single points.}
 Let $A=\{e\}$ and $B=\{f\}$. The measure $\mu^*(S)=\mu([N]\setminus S)$ has
@@ -1155,8 +1246,9 @@ generating polynomial $z_1\cdots z_N\,g_\mu(1/z_1,\dots,1/z_N)$, so it is
 strongly Rayleigh by Lemma~\ref{lem:ops}\ref{op:dual}. For
 $S=[N]\setminus\phi$ we have $C\not\subseteq\phi$ if and only if $S\cap
 C\ne\emptyset$. Apply Theorem~\ref{thm:soft} to $\mu^*$ with the sets $R_i$ the
-members of $\cF$ and with all $\alpha_i=0$. Its numbers $m_{ab}$ are the numbers
-$m_{1-a,1-b}$ of Step~1, and its conclusion is $m_{11}\,m_{00}\le m_{01}\,m_{10}$.
+members of $\cF$ and with all $\alpha_i=0$. An element is in $S$ when
+it is not in $\phi$, so the masses of that theorem are $\mEF=n_{00}$, $\mE=n_{01}$,
+$\mF=n_{10}$ and $\mO=n_{11}$ in the notation of Step~1, and its conclusion is $n_{11}\,n_{00}\le n_{01}\,n_{10}$.
 
 \step{Sets.}
 We prove~\eqref{eq:sets} by induction on $\abs A+\abs B$, for all strongly
@@ -1409,15 +1501,15 @@ likewise for the others; so
 $Q(\sigma,\tau)=(\sigma+\tau)^2\,\delta(\tau/(\sigma+\tau))\ge0$, and by
 continuity $Q\ge0$ on all of $\R^2$. Now $Q$ is a quadratic form,
 \[
-  Q(\sigma,\tau)=\sigma^2\delta(0)+\sigma\tau\,m+\tau^2\delta(1),\qquad
-  m=u(0)v(1)+u(1)v(0)-a(0)w(1)-a(1)w(0),
+  Q(\sigma,\tau)=\sigma^2\delta(0)+\sigma\tau\,\eta +\tau^2\delta(1),\qquad
+  \eta =u(0)v(1)+u(1)v(0)-a(0)w(1)-a(1)w(0),
 \]
-and it is nonnegative, so $m^2\le4\,\delta(0)\,\delta(1)$. Write
+and it is nonnegative, so $\eta ^2\le4\,\delta(0)\,\delta(1)$. Write
 $\pi_e=u(1)/a(1)$ and $\pi^0_e=u(0)/a(0)$ for the two probabilities of $\{e\in
 S\}$, and $\pi_f,\pi^0_f$ likewise. Then $w(1)/a(1)=\pi_e\pi_f-r$ and
 $w(0)/a(0)=\pi^0_e\pi^0_f-r^0$, so
 \[
-  \frac{m}{a(0)\,a(1)}
+  \frac{\eta}{a(0)\,a(1)}
   \;=\;\pi^0_e\pi_f+\pi_e\pi^0_f-(\pi_e\pi_f-r)-(\pi^0_e\pi^0_f-r^0)
   \;=\;r+r^0-(\pi^0_e-\pi_e)(\pi^0_f-\pi_f).
 \]
@@ -1453,44 +1545,46 @@ negative.
 Let $\mu$ be a strongly Rayleigh measure on $2^{[N]}$, let $R\subseteq[N]$ and
 let $\alpha\le1$ be a real number. Give each set $T$ the weight $w(T)=1$ if
 $T\cap R\ne\emptyset$ and $w(T)=\alpha$ otherwise, and for distinct $e,f\notin R$
-define $m_{ab}$ as in Theorem~\ref{thm:soft}. Then $m_{00}\,m_{11}\le
-m_{10}\,m_{01}$. If $R$ is a single element, this holds for all real $\alpha$.
+define the four masses as in Theorem~\ref{thm:soft}. Then
+$\mO\,\mEF\le\mE\,\mF$. If $R$ is a single element, this holds for all real $\alpha$.
 \end{corollary}
 
 \begin{proof}
 Let $a_1,u_1,v_1,w_1$ be the masses under $\mu$ of the whole space and of the
 events $\{e\in S\}$, $\{f\in S\}$, $\{e,f\in S\}$, and let $a_0,u_0,v_0,w_0$ be
 the masses of the same events intersected with $\{S\cap R=\emptyset\}$. Let
-$c=1-\alpha\ge0$. The polynomial $m_{00}+m_{10}x+m_{01}y+m_{11}xy$ has the value
+$c=1-\alpha\ge0$. The polynomial $\mO+\mE\,x+\mF\,y+\mEF\,xy$ has the value
 $a_1-ca_0$ at $(1,1)$, and its partial derivatives there are $u_1-cu_0$,
 $v_1-cv_0$ and $w_1-cw_0$. By~\eqref{eq:delta},
 \[
-  m_{10}\,m_{01}-m_{00}\,m_{11}
-  \;=\;(u_1-cu_0)(v_1-cv_0)-(a_1-ca_0)(w_1-cw_0)
-  \;=\;\delta_1-c\,m+c^2\delta_0 ,
+  \begin{aligned}
+  \mE\,\mF-\mO\,\mEF
+  &\;=\;(u_1-cu_0)(v_1-cv_0)-(a_1-ca_0)(w_1-cw_0)\\
+  &\;=\;\delta_1-c\,\eta +c^2\delta_0 ,
+  \end{aligned}
 \]
 where $\delta_\tau=u_\tau v_\tau-a_\tau w_\tau$ and
-$m=u_0v_1+u_1v_0-a_0w_1-a_1w_0$. If $a_0=0$ this is $\delta_1\ge0$. Otherwise the
+$\eta =u_0v_1+u_1v_0-a_0w_1-a_1w_0$. If $a_0=0$ this is $\delta_1\ge0$. Otherwise the
 computation in the proof of Theorem~\ref{thm:contraction} gives
 \[
-  m\;=\;a_0a_1\bigl(r+r^0-(\pi^0_e-\pi_e)(\pi^0_f-\pi_f)\bigr)
+  \eta \;=\;a_0a_1\bigl(r+r^0-(\pi^0_e-\pi_e)(\pi^0_f-\pi_f)\bigr)
   \;\le\;2\,a_0a_1\sqrt{r\,r^0}\;=\;2\sqrt{\delta_0\,\delta_1},
 \]
 where the inequality is~\eqref{eq:contraction}. So
-$m_{10}\,m_{01}-m_{00}\,m_{11}\ge(\sqrt{\delta_1}-c\sqrt{\delta_0})^2\ge0$ for
-$c\ge0$. If $R$ is a single element, then $\abs m\le2\sqrt{\delta_0\delta_1}$ by
+$\mE\,\mF-\mO\,\mEF\ge(\sqrt{\delta_1}-c\sqrt{\delta_0})^2\ge0$ for
+$c\ge0$. If $R$ is a single element, then $\abs \eta \le2\sqrt{\delta_0\delta_1}$ by
 Step~1 of that proof, and the same conclusion holds for $c<0$.
 \end{proof}
 
-Conversely, if $\delta_1-c\,m+c^2\delta_0\ge0$ for all $c\ge0$, then
-$m\le2\sqrt{\delta_0\delta_1}$, which is~\eqref{eq:contraction}. For a set $R$
+Conversely, if $\delta_1-c\,\eta +c^2\delta_0\ge0$ for all $c\ge0$, then
+$\eta \le2\sqrt{\delta_0\delta_1}$, which is~\eqref{eq:contraction}. For a set $R$
 with two or more elements the condition $\alpha\le1$ cannot be dropped. To see
 this, take the determinantal measure of Section~\ref{sec:det} with $C=I$ in
 $\R^d$, $d\ge2$, with $v_e=e_1$ and $v_f=e_2$, and with $R=\{r_1,\dots,r_d\}$
 and $v_{r_l}=e_l$. As in Remarks~\ref{rem:coeff} and~\ref{rem:tilt}, the
 coefficients of the polynomial $P$ of Proposition~\ref{prop:sharp} are then the
-numbers $m_{ab}$ of the corollary with $\alpha=1-c$, up to a common positive
-factor, and Proposition~\ref{prop:sharp} gives $m_{10}m_{01}-m_{00}m_{11}<0$ for
+four masses of the corollary with $\alpha=1-c$, up to a common positive
+factor, and Proposition~\ref{prop:sharp} gives $\mE\,\mF-\mO\,\mEF<0$ for
 every $\alpha>1$. For two sets, negative weights are no longer
 allowed.
 
@@ -1502,9 +1596,9 @@ $f=1$, $R_1=\{2\}$ and $R_2=\{3,4,5\}$, with $\alpha_1=-2$ and $\alpha_2=-1$.
 A set $T$ misses $R_1$ when it contains $3$, and it misses $R_2$ only when
 $T=\{0,1,2\}$. In the notation of Theorem~\ref{thm:soft} this gives
 \[
-  m_{11}=-1-2=-3,\qquad m_{10}=m_{01}=m_{00}=1-2=-1,
+  \mEF=-1-2=-3,\qquad \mE=\mF=\mO=1-2=-1,
 \]
-so that $m_{00}\,m_{11}=3>1=m_{10}\,m_{01}$. Hence Theorem~\ref{thm:soft} does
+so that $\mO\,\mEF=3>1=\mE\,\mF$. Hence Theorem~\ref{thm:soft} does
 not extend to negative numbers $\alpha_i$ when $k\ge2$, and the positivity
 condition of Remark~\ref{rem:negative} cannot be dropped.
 \end{example}
@@ -1748,7 +1842,9 @@ Then $p_{00}\,p_{11}\le p_{10}\,p_{01}$.
 For $A_1=v_iv_i^\T$, $A_2=v_jv_j^\T$, $c=1$ and suitable $B$ and $E$, the
 polynomial $P$ has only these four coefficients, and they are the weights, inside
 the event $\{S\cap R\ne\emptyset\}$, of the four events that say whether $i\in S$
-and whether $j\in S$. The inequality is then Theorem~\ref{thm:goldman}
+and whether $j\in S$: the first index of $p_{ab}$ refers to $i$ and the second to
+$j$, so that $p_{10}$ is the weight of the sets that contain $i$ and not $j$, and
+$p_{11}$ is the weight of the sets that contain both. The inequality is then Theorem~\ref{thm:goldman}
 (Remark~\ref{rem:coeff}).
 
 \subsection{Preliminaries}\label{sec:prelim}
@@ -2080,8 +2176,11 @@ Lemma~\ref{lem:coeff} it has the form $p_{00}+p_{10}x+p_{01}y+p_{11}xy$, and
 In the notation of~\eqref{eq:weights} we have $w_i=p_{10}+p_{11}$,
 $w_j=p_{01}+p_{11}$, $w_{ij}=p_{11}$ and $Z=p_{00}+p_{10}+p_{01}+p_{11}$, so
 \[
-  w_i\,w_j-Z\,w_{ij}\;=\;p_{10}\,p_{01}-p_{00}\,p_{11}.
+  w_i\,w_j-Z\,w_{ij}
+  \;=\;(p_{10}+p_{11})(p_{01}+p_{11})-(p_{00}+p_{10}+p_{01}+p_{11})\,p_{11}
+  \;=\;p_{10}\,p_{01}-p_{00}\,p_{11},
 \]
+because the terms $p_{10}\,p_{11}$, $p_{01}\,p_{11}$ and $p_{11}^2$ cancel.
 So Theorem~\ref{thm:goldman} is the inequality $p_{00}\,p_{11}\le p_{10}\,p_{01}$
 of Theorem~\ref{thm:blocks} for $A_1=v_iv_i^\T$, $A_2=v_jv_j^\T$ and $c=1$.
 
@@ -2198,14 +2297,14 @@ generating polynomial
   g(z_1,z_2,z_3)=\tfrac17\bigl((z_1+1)(z_2+1)(z_3+1)-z_1z_2z_3\bigr).
 \]
 It is not real stable. Indeed, $7\,g(t,t,t)=(t+1)^3-t^3=3t^2+3t+1$ vanishes at
-$t=-\frac12+\frac{\sqrt3}{6}\,\mathrm{i}$, which has positive imaginary part, so
+$t=-\frac12+\frac{\sqrt3}{6}\,\iu$, which has positive imaginary part, so
 $g$ vanishes at a point all of whose coordinates have positive imaginary part.
 For any two of the three elements the left-hand side of~\eqref{eq:cov} is
 $\frac37\cdot\frac37-\frac17=\frac2{49}$.
 
 In Corollary~\ref{cor:formula} we have here $F_0=I$ and $F=2I$, so $W=3I$. The
 square in~\eqref{eq:cov} is zero, the second term of the numerator is
-$8\,\Gm{\frac12I}{e_i}{e_j}=2$, and $\det F-\det F_0=7$. So in this example the
+$8\,\Gm{\frac12I}{e_1}{e_2}=2$, and $\det F-\det F_0=7$. So in this example the
 whole covariance comes from the second term.
 
 Although the conditioned law of $S\setminus R$ is not of the form~\eqref{eq:f},
@@ -2227,25 +2326,25 @@ Let $A_1=A_2=E=I$ be the $3\times3$ identity matrix and $B=0$. The polynomial
 \]
 vanishes at the point
 \[
-  x=y=1+\tfrac12\,\mathrm{i},\qquad z=\bigl(1+\tfrac12\,\mathrm{i}\bigr)\bigl(-3+\sqrt3\,\mathrm{i}\bigr),
+  x=y=1+\tfrac12\,\iu,\qquad z=\bigl(1+\tfrac12\,\iu\bigr)\bigl(-3+\sqrt3\,\iu\bigr),
 \]
 all of whose coordinates have positive imaginary part. In particular $Q$ is not
 stable.
 \end{proposition}
 
 \begin{proof}
-Put $u=1+\frac12\mathrm{i}$ and $r=-3+\sqrt3\,\mathrm{i}$, so that $x=y=u$ and
+Put $u=1+\frac12\iu$ and $r=-3+\sqrt3\,\iu$, so that $x=y=u$ and
 $z=ur$. Then
 \[
   Q(u,u,ur)=u^3\bigl((2+r)^3-8\bigr)=u^3\,r\,(r^2+6r+12),
 \]
-and $r^2+6r+12=(r+3)^2+3=(\sqrt3\,\mathrm{i})^2+3=0$. The imaginary part of $z$
+and $r^2+6r+12=(r+3)^2+3=(\sqrt3\,\iu)^2+3=0$. The imaginary part of $z$
 is $\sqrt3-\frac32$, which is positive because $3>\frac94$.
 \end{proof}
 
 For these matrices and $c=1$ the polynomial of Theorem~\ref{thm:blocks} is
 $P(x,y)=Q(x,y,1)$, and it is not stable either: $P(t,t)=(2t+1)^3-(2t)^3=12t^2+6t+1$
-vanishes at $t=-\frac14+\frac{\sqrt3}{12}\,\mathrm{i}$.
+vanishes at $t=-\frac14+\frac{\sqrt3}{12}\,\iu$.
 
 \subsection{Several sets}\label{ss:several}
 For several conditioning sets, Theorem~\ref{thm:soft} gives the inequality of
@@ -2274,7 +2373,7 @@ consists of $a$, $b$ and the vectors $v_r$, with $C=B$. If it vanishes at
 $(1,\dots,1)$, then it is identically zero, because its coefficients are
 nonnegative, and $P=0$. Otherwise it is the generating polynomial of a strongly
 Rayleigh measure (Lemma~\ref{lem:detstable}), and by Lemma~\ref{lem:meaning} the
-coefficients of $P$ are the numbers $m_{ab}$ of Theorem~\ref{thm:soft} for this
+coefficients of $P$ are the four masses of Theorem~\ref{thm:soft} for this
 measure, the sets $R_t$ and $\alpha_t=1-c_t$.
 \end{proof}
 
@@ -2560,7 +2659,7 @@ the difference of the two sides is $(g-ch)^2+cw$ with $w\ge0$ and $c=1-\alpha$
 
 \subsection{Formulas}
 The proof of Theorem~\ref{thm:soft} gives no expression for
-$m_{10}\,m_{01}-m_{00}\,m_{11}$. For determinantal measures and $k\le2$ such
+$\mE\,\mF-\mO\,\mEF$. For determinantal measures and $k\le2$ such
 expressions are known (Corollary~\ref{cor:formula} and~\cite[Theorem~3]{Gol25});
 see Section~\ref{ss:several} and Question~\ref{q:two}.
 
@@ -2821,6 +2920,11 @@ Adv.\ in Appl.\ Math.\ \textbf{32} (2004), 88--187.
 S.~H.~Chan,
 \emph{Normalized matching property for competing urn models},
 preprint (2025), \href{https://arxiv.org/abs/2509.06273}{arXiv:2509.06273}.
+
+\bibitem[FM26]{FM26}
+H.~Fang and B.~Ma,
+\emph{G\aa rding polynomials},
+preprint, arXiv:2604.27755v3, 2026.
 
 \bibitem[FM92]{FM92}
 T.~Feder and M.~Mihail,
