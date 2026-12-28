@@ -1,12 +1,12 @@
 title = "Kuhn poker: the game value is −1/18 for the first player"
 category = "imperfect-information"
 tier = 2
-status = "formalized"
+status = "solved"
 literature = "known"
 references = ["H. W. Kuhn, 'A simplified two-person poker', Contributions to the Theory of Games I (1950)."]
 needs = []
-solved_by = []
-ai_assisted = ""
+solved_by = ["cumminsjames"]
+ai_assisted = "Claude Code"
 purpose = "Decide when to bluff a Jack or call with a Queen using just the private card and public bets. Check the average over actual deals."
 description = """
 Three-card poker with one betting round: the smallest game where bluffing appears
