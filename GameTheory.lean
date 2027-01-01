@@ -7,5 +7,6 @@ import GameTheory.ZeroSumGame
 import GameTheory.MakerBreaker
 import GameTheory.MultiPlayerGame
 import GameTheory.Rational
+import GameTheory.ChanceTree
 import GameTheory.EliminationContest
 import GameTheory.Audit
