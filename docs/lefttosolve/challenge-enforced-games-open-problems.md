@@ -22,7 +22,7 @@ Removing the referee exposes sharp mathematical boundaries in probability, Bayes
 
 | # | ID | Status | Left to Solve PR | Lean 4 Formalization |
 |---|---|---|---|---|
-| 1 | `strongly-rayleigh-sequential-truncation-monotonicity` | **Open** | `#194765` (open) | — |
+| 1 | `strongly-rayleigh-sequential-truncation-monotonicity` | **Proved** | `#194765` (open) | `StronglyRayleighSequentialTruncation.main_full` |
 | 2 | `challenge-enforced-protocol-deterrence` | **Disproved** | `#194758` (closed) | `Games.Coup.ProtocolReversal.protocol_deterrence_reversal` |
 | 3 | `n-player-coin-coup-early-attack-avoidance` | **Proved** | `#194763` (closed) | `Games.Coup.CoinCoup.hoard_until_forced_pure_spe_exists` |
 | 4 | `endogenous-resampling-uniform-value` | **Open** | `#194760` (open) | — |
@@ -31,9 +31,9 @@ Removing the referee exposes sharp mathematical boundaries in probability, Bayes
 
 ---
 
-## 2. Open Problem 1: Sequential Threshold Truncation of Block-Sum Strongly Rayleigh Measures
+## 2. Problem 1 (Proved in Lean 4): Sequential Threshold Truncation of Block-Sum Strongly Rayleigh Measures
 
-**ID:** `strongly-rayleigh-sequential-truncation-monotonicity`
+**ID:** `strongly-rayleigh-sequential-truncation-monotonicity` *(proved affirmatively)*
 
 ### Background and Motivation
 
@@ -60,6 +60,10 @@ Fix a remaining block $i \in \{r+1, \dots, m\}$, let $S = \{0, r+1, \dots, m\} \
 $$\mathbb{E}_\mu\!\left[f(X_S) \mid E \cap \{X_i = c_2\}\right] \le \mathbb{E}_\mu\!\left[f(X_S) \mid E \cap \{X_i = c_1\}\right]?$$
 
 An affirmative proof establishes monotone threshold equilibria across all sequential finite-pool strategic-substitutes games; a counterexample shows that sequential challenge truncation can break negative dependence and induce non-monotone equilibria.
+
+### Resolution (Proved)
+
+The inequality holds for every such $\mu$, $E$, $i$, $f$ and every pair of levels. The Lean theorem `StronglyRayleighSequentialTruncation.main_full` has exactly the statement above. The key step also follows from a preprint of Fang and Ma, [arXiv:2604.27755](https://arxiv.org/abs/2604.27755). [Proof guide and Lean files](../research/SequentialTruncation/README.md)
 
 ---
 
