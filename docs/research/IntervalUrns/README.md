@@ -6,7 +6,7 @@ Each ball independently chooses an urn according to its own distribution. Each u
 
 ## The paper
 
-The paper is a draft prepared by Aviad Rozenhek and proposed as a joint paper with Swee Hong Chan, who has not yet reviewed or approved it. It writes out every step of both proofs below, so that the argument can be checked without the Lean code. Its appendix maps each numbered statement to its Lean declaration. It is not approved for posting. [PDF](paper.pdf) · [LaTeX source](paper.tex)
+The paper is a draft prepared by Aviad Rozenhek. Lead authors may be invited to join it; none has reviewed or approved it. It writes out every step of both proofs below, so that the argument can be checked without the Lean code. Its appendix maps each numbered statement to its Lean declaration. It is not approved for posting. [PDF](paper.pdf) · [LaTeX source](paper.tex)
 
 | Paper section | Content |
 | --- | --- |
@@ -15,8 +15,10 @@ The paper is a draft prepared by Aviad Rozenhek and proposed as a joint paper wi
 | 5 | The Feder–Mihail pivot argument, in a form that compares two measures and a form for blocks of bits. |
 | 6 | First proof, with threshold indicators. It works for any class of measures that is closed under interval restrictions and satisfies the two-urn comparison. It also shows that the other urns are stochastically decreasing in one urn’s exact count. |
 | 7 | Second proof, with shuffled slots, and ultra-log-concavity of each urn’s marginal. |
-| 8 | Two examples, a proof that the log-concavity condition on the weights cannot be weakened, and an application to the rows and columns of weighted contingency tables with fixed margins. |
-| 9 | The relation to strongly Rayleigh and Lorentzian measures, and open problems. |
+| 8 | Bins with capacities: concentration of Lipschitz functions of the loads, the effect of changing a capacity, and rounding with maximum entropy. |
+| 9 | The balls in one bin: their indicators are conditionally negatively associated for every log-concave weight, and the set of balls grows stochastically with the load. |
+| 10 | Two examples, a proof that the log-concavity condition on the weights cannot be weakened, and an application to the rows and columns of weighted contingency tables with fixed margins. |
+| 11 | The relation to strongly Rayleigh and Lorentzian measures, and open problems. |
 | Appendix A | The formalization: what the Lean statements say, and a table from each numbered statement to its declaration. |
 
 ## Reading the Lean statement
@@ -44,6 +46,6 @@ Both routes use independence of the balls. Extending the result to general stron
 
 ## Reproducing the proof
 
-From the repository root, run `python3 tools/mathlib/verify.py` to build the optional Mathlib project, replay its declarations in the Lean kernel, and audit their axioms. From this directory, run `tectonic paper.tex` to rebuild the PDF. Run `python3 check_paper.py` to test every numbered statement of the paper on small random models in exact arithmetic, including Kahn–Neiman’s inequality on random multigraphs the examples and counterexamples in Section 8, and the product form for identical balls with the nonidentical example in Section 9.3. It takes a few seconds. Run `python3 check_intervals.py` to reproduce the conditional-event counts below. The manuscript and formalization used AI assistance. [LaTeX source](paper.tex) · [Statement checks](check_paper.py)
+From the repository root, run `python3 tools/mathlib/verify.py` to build the optional Mathlib project, replay its declarations in the Lean kernel, and audit their axioms. From this directory, run `tectonic paper.tex` to rebuild the PDF. Run `python3 check_paper.py` to test every numbered statement of the paper on small random models in exact arithmetic, including Kahn–Neiman’s inequality on random multigraphs the examples and counterexamples in Section 10, and the product form for identical balls with the nonidentical example in Section 11.3. It takes a few seconds. Run `python3 check_capacities.py` to test the statements on capacities, concentration and rounding and on the balls in one bin (Sections 1.3, 8 and 9) in the same way, except the existence of the maximum entropy law. Run `python3 check_intervals.py` to reproduce the conditional-event counts below. The manuscript and formalization used AI assistance. [LaTeX source](paper.tex) · [Statement checks](check_paper.py)
 
 The original proof notebook and exact enumeration include 35,589 same-urn and 61,491 cross-urn pair comparisons in two nonidentical examples. An additional seeded check exercised sparse rows, deterministic destinations and bins of width at least three. In 5,547 conditional event comparisons, 488 had both events nonconstant. All comparisons used integer arithmetic. [Original notebook and slot enumerator](https://github.com/aviadr1/open-math-agents/blob/2f0fe07e805215cea3c68dc234e79455337fbe61/research/strongly-rayleigh-sequential-truncation-monotonicity/CompetingUrnIntervals.md) · [Conditional-event check](check_intervals.py)
