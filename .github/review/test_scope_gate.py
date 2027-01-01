@@ -1,7 +1,7 @@
-"""Approval belongs to an authorized human, this commit, and a passing scope check.
+"""Scope gate posts success or failure automatically from the mechanical scope check.
 
-A refusal posts a failure status and the job still succeeds, so the red check does not outlive a
-later approval comment."""
+A refusal posts a failure status and the job still succeeds, so a red check does not outlive a
+later title edit."""
 from contextlib import redirect_stderr
 from io import StringIO
 import os
@@ -17,19 +17,21 @@ HEAD = "a" * 40
 
 
 class StatusTests(unittest.TestCase):
-    def run_gate(self, body, role="admin", user_type="User", mixed=False, author="owner"):
+    def run_gate(self, mixed=False, author="stranger", existing_comments=None):
         states = []
+        comment_calls = []
 
         def github(endpoint, *args):
             if "/statuses/" in endpoint:
                 states.extend(x for x in args if x.startswith("state="))
                 return {}
             if "/comments?" in endpoint:
-                return [{"user": {"login": "owner", "type": user_type}, "body": body}]
-            if endpoint.endswith("/permission"):
-                who = endpoint.split("/collaborators/")[1].split("/")[0]
-                return {"permission": role if who == "owner" else "read",
-                        "role_name": role if who == "owner" else "read"}
+                return existing_comments if existing_comments is not None else []
+            if "/issues/" in endpoint and "/comments" in endpoint:
+                method = args[1] if len(args) >= 2 and args[0] == "-X" else "GET"
+                body = next((x[5:] for x in args if x.startswith("body=")), "")
+                comment_calls.append((method, endpoint, body))
+                return {"id": 99}
             return {"state": "open", "base": {"ref": "main", "sha": "base"},
                     "head": {"sha": HEAD}, "title": "[tooling] one change",
                     "user": {"login": author, "type": "User"}}
@@ -40,25 +42,44 @@ class StatusTests(unittest.TestCase):
                 patch.object(scope_gate, "check", return_value="tooling", side_effect=ValueError("mixed") if mixed else None), \
                 redirect_stderr(StringIO()):
             scope_gate.main()  # a refusal is a failure status, never a failed job
-        return states
+        return states, comment_calls
 
-    def test_decisions(self):
-        command = "/scope-ok " + HEAD
-        for body, role, user_type, mixed, expected in [
-            (command, "admin", "User", False, "success"),
-            (command, "maintain", "User", False, "success"),
-            (command, "admin", "User", True, "failure"),
-            (command, "read", "User", False, "failure"),
-            (command, "admin", "Bot", False, "failure"),
-            ("/scope-ok " + "b" * 40, "admin", "User", False, "failure"),
-        ]:
-            with self.subTest(role=role, user_type=user_type, mixed=mixed, expected=expected):
-                self.assertEqual(self.run_gate(body, role, user_type, mixed, author="author"), ["state=pending", "state=" + expected])
+    def test_automated_scope_decision_and_sticky_comment(self):
+        states, calls = self.run_gate(mixed=False, author="stranger")
+        self.assertEqual(states, ["state=pending", "state=success"])
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0][0], "POST")
+        self.assertIn(scope_gate.MARKER, calls[0][2])
+        self.assertIn(":+1:", calls[0][2])
+        self.assertIn("`tooling`", calls[0][2])
 
-    def test_maintainer_own_pr_needs_no_comment(self):
-        self.assertEqual(self.run_gate("hello", author="owner"), ["state=pending", "state=success"])
-        self.assertEqual(self.run_gate("hello", author="owner", mixed=True), ["state=pending", "state=failure"])
+        states, calls = self.run_gate(mixed=True, author="stranger")
+        self.assertEqual(states, ["state=pending", "state=failure"])
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0][0], "POST")
+        self.assertIn(scope_gate.MARKER, calls[0][2])
+        self.assertIn(":x:", calls[0][2])
+        self.assertIn("mixed", calls[0][2])
 
-    def test_other_authors_still_need_a_maintainer_comment(self):
-        self.assertEqual(self.run_gate("hello", author="stranger"), ["state=pending", "state=failure"])
-        self.assertEqual(self.run_gate("/scope-ok " + HEAD, author="stranger"), ["state=pending", "state=success"])
+    def test_updates_existing_sticky_comment_in_place(self):
+        old_comment = {
+            "id": 42,
+            "user": {"login": "github-actions[bot]"},
+            "body": scope_gate.sticky_body("example/game", HEAD, error="mixed"),
+        }
+        states, calls = self.run_gate(mixed=False, author="owner", existing_comments=[old_comment])
+        self.assertEqual(states, ["state=pending", "state=success"])
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0][0], "PATCH")
+        self.assertEqual(calls[0][1], "repos/example/game/issues/comments/42")
+        self.assertIn(":+1:", calls[0][2])
+
+    def test_skips_comment_update_when_unchanged(self):
+        same_comment = {
+            "id": 42,
+            "user": {"login": "github-actions[bot]"},
+            "body": scope_gate.sticky_body("example/game", HEAD, scope="tooling"),
+        }
+        states, calls = self.run_gate(mixed=False, author="owner", existing_comments=[same_comment])
+        self.assertEqual(states, ["state=pending", "state=success"])
+        self.assertEqual(calls, [])
