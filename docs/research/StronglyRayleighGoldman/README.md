@@ -37,6 +37,11 @@ that are not determinantal; the results of Section 5; and the proofs in
 Section 6. The deduction of the BK inequality from the conjecture, and the
 `k ≤ 2` determinantal cases, are Goldman's. The paper says this in Section 1.3.
 
+**Related work.** Theorem 1.5 can also be deduced from Theorem 7.2 of Fang and Ma
+([arXiv:2604.27755](https://arxiv.org/abs/2604.27755)), which we learned of after our
+proof was complete. The proof here is different and self-contained, and it is the one
+formalized in Lean. The passage from elements to sets is not in their paper.
+
 ## Files
 
 | File | Content |
