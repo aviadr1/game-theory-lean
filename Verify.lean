@@ -84,6 +84,7 @@ import Solutions.GobbletGobblers.OpeningSymmetry
 import Solutions.GobbletGobblers.OptimalWinPly
 import Solutions.MNK.TicTacToeDraw
 import Solutions.MatrixClassics.PenaltyKickEquilibrium
+import Solutions.SubtractionGame.Bachet
 import Solutions.SubtractionGame.Mod4
 import Solutions.UnstableUnicorns.NeighWar
 import Solutions.Wythoff.BeattyCharacterization
@@ -169,6 +170,7 @@ import Solutions.Wythoff.BeattyCharacterization
 #audit_solution Solutions.GobbletGobblers.OptimalWinPly.proof proves Problems.GobbletGobblers.OptimalWinPly.statement
 #audit_solution Solutions.MNK.TicTacToeDraw.proof proves Problems.MNK.TicTacToeDraw.statement
 #audit_solution Solutions.MatrixClassics.PenaltyKickEquilibrium.proof proves Problems.MatrixClassics.PenaltyKickEquilibrium.statement
+#audit_solution Solutions.SubtractionGame.Bachet.proof proves Problems.SubtractionGame.Bachet.statement
 #audit_solution Solutions.SubtractionGame.Mod4.proof proves Problems.SubtractionGame.Mod4.statement
 #audit_solution Solutions.UnstableUnicorns.NeighWar.proof proves Problems.UnstableUnicorns.NeighWar.statement
 #audit_solution Solutions.Wythoff.BeattyCharacterization.proof proves Problems.Wythoff.BeattyCharacterization.statement
